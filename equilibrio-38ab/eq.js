@@ -63,7 +63,7 @@ function jeu(){
  var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),on=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b);
  z.hidden=!on;if(!on)return;
  var r=new Date(CONGES.b);r.setDate(r.getDate()+1);
- $('#eq-jeu-quand').textContent='En congés · retour le '+dateLongue(r);
+ $('#eq-jeu-quand').textContent='En congés · retour le '+dateCourte(r);
  var an=$('#eq-annonce');if(an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href='#eq-jeu';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}
  var u='jeu/'+(DEMO_CG?'?demo=1':'');$$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){a.href=u});
 }
