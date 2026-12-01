@@ -324,7 +324,7 @@ if(PIN){montre('connexion',false);$('#pin').value=PIN;occupe($('#entrer'),true,'
   var demo=n>=16777216,g=Math.floor(n/4194304)%4,j=Math.floor(n/1024)%4096,lim=new Date(ORIG);lim.setDate(lim.getDate()+j);
   var auj=new Date();auj.setHours(0,0,0,0);var d=lim.getDate()+' '+MO[lim.getMonth()]+' '+lim.getFullYear();
   if(lim<auj)return {etat:'vieux',titre:CAD[g]||'Cadeau',t:'Code expiré depuis le '+d+'.'};
-  return {etat:'ok',titre:CAD[g]||'Cadeau',t:'Code valable jusqu\'au '+d+'.'+(demo?' (code d\'aperçu, gagné en testant le jeu)':'')+' Une fois par table.'};
+  return {etat:'ok',titre:CAD[g]||'Cadeau',t:'Code valable jusqu\'au '+d+'.'+(demo?' Code d\'aperçu, gagné en testant le jeu.':'')+' Une fois par table.'};
  }
  function go(){var r=verifier(document.getElementById('j-code').value),z=document.getElementById('j-res');z.hidden=false;z.className='j-res '+r.etat;z.innerHTML=(r.titre?'<b>'+r.titre+'</b>':'')+r.t}
  document.getElementById('j-ok').addEventListener('click',go);

@@ -14,8 +14,8 @@
 <meta name="description" content="Equilibrio, restaurant de cuisine latino-américaine moderne au centre de Namur : tapas et plats à partager, ceviche, banane plantain, saveurs d'Équateur. Midi du mercredi au samedi, soir du mardi au samedi.">
 <meta name="theme-color" content="#f6b514">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/v2/arche-bol.webp">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="img/v2/arche-bol.webp" imagesrcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" imagesizes="(max-width:640px) 62vw, 30vw">
 <link rel="stylesheet" href="../_kit/v2.css">
 <!-- v2 du 01/12/2026 : photos du Drive partagé par Equilibrio (photographes du restaurant ; jamais le dossier du 25 janvier). Réglages lus sur le serveur Google Apps Script du site (eq.js). Noms de plats : uniquement ceux que citent les avis Google (cités mot pour mot). « Restaurant · Traiteur » : lu sur la vitrine (photo de la façade). Plan : Google Maps intégré (01/12/2026). -->
 <style>
@@ -96,7 +96,7 @@ img{display:block;max-width:100%}
 .sceau .et{color:var(--jaune);font-size:14px;letter-spacing:2px;margin:6px 0 4px}
 .sceau span{font-size:12px;font-weight:700;letter-spacing:.04em}
 @keyframes monte{from{opacity:0;transform:translateY(22px)}}
-@keyframes lettre{from{opacity:0;transform:translateY(40%) skewX(-8deg)}}
+@keyframes lettre{from{transform:translateY(40%) skewX(-8deg)}}
 @keyframes arche{from{opacity:0;clip-path:inset(100% 0 0 0 round 999px 999px 26px 26px)}to{opacity:1;clip-path:inset(0 0 0 0 round 999px 999px 26px 26px)}}
 @keyframes vole{from{opacity:0;transform:translateY(70px) rotate(10deg) scale(.88)}}
 @keyframes pose{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
@@ -509,6 +509,8 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 .eq-marque{padding:6px 0}
 .k-barre{transform:translateY(calc(100% + 80px))}
 .k-barre.vis,.k-barre.haut{transform:none}
+.k-barre{background:var(--papier)!important}
+.en-conges .k-barre .b-etat{display:none}
 .k-barre:not(.vis) .b-etat{visibility:hidden}
 @media (max-width:640px){
  .eq-hero .env{display:flex;flex-direction:column;align-items:stretch;padding-top:16px;gap:20px}
@@ -561,7 +563,7 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 <section class="eq-hero">
  <div class="env">
   <div>
-   <p class="caps"><i></i>Cuisine latino<span class="lg">-américaine</span> · Namur</p>
+   <p class="caps"><i></i><span>Cuisine latino<span class="lg">-américaine</span> · Namur</span></p>
    <h1><span>Equilibrio</span></h1>
    <p class="sous">Tapas et plats à partager</p>
    <p class="lead">Ceviche, banane plantain, croquettes de manioc : la cuisine d'Équateur d'Hirwin, faite avec les produits d'ici, et de la musique latine en fond.</p>
@@ -572,9 +574,9 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
    <p class="eq-suivre"><span>Suivez-nous</span><span class="eq-reseaux"><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></span></p>
   </div>
   <div class="scene" data-profond>
-   <figure class="arche" data-p="-10"><img src="img/v2/arche-bol.webp" alt="Bol de poisson mariné, chips de plantain, maïs grillé, carottes et fleur de ciboulette, sur une nappe tissée" width="1100" height="1650" fetchpriority="high"><figcaption>Poisson mariné, maïs grillé, plantain</figcaption></figure>
-   <figure class="tuile t1" data-p="14"><img src="img/v2/croquettes-fleur.webp" alt="Croquettes dorées garnies d'une fleur, sur une assiette noire" width="1600" height="1066"><figcaption>Croquettes dorées</figcaption></figure>
-   <figure class="tuile t2" data-p="18"><img src="img/v2/pisco.webp" alt="Pisco sour à la mousse blanche saupoudrée de cannelle, sur une table bleue" width="1100" height="1650"><figcaption>Le pisco sour</figcaption></figure>
+   <figure class="arche" data-p="-10"><img src="img/v2/arche-bol.webp" srcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" sizes="(max-width:640px) 62vw, 30vw" alt="Bol de poisson mariné, chips de plantain, maïs grillé, carottes et fleur de ciboulette, sur une nappe tissée" width="1100" height="1650" fetchpriority="high"><figcaption>Poisson mariné, maïs grillé, plantain</figcaption></figure>
+   <figure class="tuile t1" data-p="14"><img src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 35vw, 14vw" alt="Croquettes dorées garnies d'une fleur, sur une assiette noire" width="1600" height="1066"><figcaption>Croquettes dorées</figcaption></figure>
+   <figure class="tuile t2" data-p="18"><img src="img/v2/pisco.webp" srcset="img/v2/pisco-700.webp 700w, img/v2/pisco.webp 1100w" sizes="(max-width:640px) 35vw, 14vw" alt="Pisco sour à la mousse blanche saupoudrée de cannelle, sur une table bleue" width="1100" height="1650"><figcaption>Le pisco sour</figcaption></figure>
    <a class="sceau" href="#avis" data-p="26" aria-label="Note Google 4,8 sur 5, 364 avis"><b>4,8</b><span class="et" aria-hidden="true">★★★★★</span><span>364 avis Google</span></a>
   </div>
  </div>
@@ -589,7 +591,7 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  </div>
  <a class="eq-jeu-cartes" href="jeu/" data-jeu-lien aria-hidden="true" tabindex="-1">
   <span class="c c1"><img src="img/jeu/hirwin.webp" alt="" loading="lazy"><b>Hirwin</b></span>
-  <span class="c c2"><img src="img/v2/croquettes-fleur.webp" alt="" loading="lazy"><b>Manioc&nbsp;?</b></span>
+  <span class="c c2"><img src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="" loading="lazy"><b>Manioc&nbsp;?</b></span>
   <span class="c c3"><img src="img/jeu/salle.webp" alt="" loading="lazy"><b>En salle</b></span>
  </a>
 </div></section>
@@ -614,26 +616,26 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  </div>
  <div>
   <div class="eq-cdm-img" id="eq-carte-img" hidden></div>
-  <div class="eq-cdm-vide" id="eq-carte-vide"><img src="img/v2/menu.webp" alt="La carte d'Equilibrio posée sur une nappe tissée, à côté d'un photophore" width="1600" height="1066" loading="lazy"><div><span class="caps">La carte de saison</span><p>Les classiques restent, le reste suit le marché.</p></div></div>
+  <div class="eq-cdm-vide" id="eq-carte-vide"><img src="img/v2/menu.webp" srcset="img/v2/menu-700.webp 700w, img/v2/menu.webp 1600w" sizes="(max-width:640px) 100vw, 50vw" alt="La carte d'Equilibrio posée sur une nappe tissée, à côté d'un photophore" width="1600" height="1066" loading="lazy"><div><span class="caps">La carte de saison</span><p>Les classiques restent, le reste suit le marché.</p></div></div>
  </div>
 </div></section>
 
 <section class="eq-sec" id="carte"><div class="env">
  <div class="titre"><p class="kick caps">La carte en photos</p><h2 class="ub">Ceviche, plantain, manioc&nbsp;: <em>l'Amérique du Sud</em> à partager</h2><p>Des assiettes colorées, montées avec soin, pour picorer à plusieurs ou garder pour soi. Les photos viennent de la cuisine d'Hirwin.</p></div>
  <div class="eq-menu">
-  <article class="plat grand"><span class="tag">Coup de cœur</span><div class="img"><img src="img/v2/bol-dessus.webp" alt="Bol vu du dessus : poisson mariné, chips de banane plantain, maïs grillé, carottes et fleur de ciboulette" width="1600" height="1067" loading="lazy"><a class="reseau" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Voir sur Instagram</span></a></div><div class="txt"><h3>Le ceviche</h3><p>Poisson mariné, oignon rouge, chips de banane plantain et maïs grillé.</p><blockquote>« […] le ceviche, d'une fraîcheur absolue avec ses chifles de banane plantain et son maïs grillé. »<cite><img src="img/avis/fridgeirr-g.webp" alt="" width="24" height="24">Fridgeirr G., avis Google 5 étoiles</cite></blockquote><a class="orig" href="#f-ceviche">D'où vient le ceviche</a></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/croquettes-sauce.webp" alt="Deux croquettes dorées posées sur une sauce crémeuse, fleur comestible" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Croquettes dorées</h3><p>Croustillantes dehors, fondantes dedans, sur sauce crémeuse.</p><a class="orig" href="#f-manioc">Le manioc</a></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/empanadas.webp" alt="Chaussons dorés sur une planche, crudités et petite sauce" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Chaussons dorés</h3><p>Pâte croustillante, crudités et sauce maison.</p></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/tour.webp" alt="Tour de purée jaune et de betterave, fleur violette, sauce orangée" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La tour colorée</h3><p>Purée dorée, betterave, fleur comestible.</p></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/salade-patate.webp" alt="Assiette de patate douce, plantain, oignon rouge et herbes" width="1100" height="1650" loading="lazy"><a class="reseau" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><span>Facebook</span></a></div><div class="txt"><h3>L'assiette du marché</h3><p>Patate douce, plantain, oignon rouge, herbes fraîches.</p><a class="orig" href="#f-plantain">La banane plantain</a></div></article>
+  <article class="plat grand"><span class="tag">Coup de cœur</span><div class="img"><img src="img/v2/bol-dessus.webp" srcset="img/v2/bol-dessus-700.webp 700w, img/v2/bol-dessus.webp 1600w" sizes="(max-width:640px) 100vw, 50vw" alt="Bol vu du dessus : poisson mariné, chips de banane plantain, maïs grillé, carottes et fleur de ciboulette" width="1600" height="1067" loading="lazy"><a class="reseau" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Voir sur Instagram</span></a></div><div class="txt"><h3>Le ceviche</h3><p>Poisson mariné, oignon rouge, chips de banane plantain et maïs grillé.</p><blockquote>« […] le ceviche, d'une fraîcheur absolue avec ses chifles de banane plantain et son maïs grillé. »<cite><img src="img/avis/fridgeirr-g.webp" alt="" width="24" height="24">Fridgeirr G., avis Google 5 étoiles</cite></blockquote><a class="orig" href="#f-ceviche">D'où vient le ceviche</a></div></article>
+  <article class="plat"><div class="img"><img src="img/v2/croquettes-sauce.webp" srcset="img/v2/croquettes-sauce-700.webp 700w, img/v2/croquettes-sauce.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Deux croquettes dorées posées sur une sauce crémeuse, fleur comestible" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Croquettes dorées</h3><p>Croustillantes dehors, fondantes dedans, sur sauce crémeuse.</p><a class="orig" href="#f-manioc">Le manioc</a></div></article>
+  <article class="plat"><div class="img"><img src="img/v2/empanadas.webp" srcset="img/v2/empanadas-700.webp 700w, img/v2/empanadas.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Chaussons dorés sur une planche, crudités et petite sauce" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Chaussons dorés</h3><p>Pâte croustillante, crudités et sauce maison.</p></div></article>
+  <article class="plat"><div class="img"><img src="img/v2/tour.webp" srcset="img/v2/tour-700.webp 700w, img/v2/tour.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Tour de purée jaune et de betterave, fleur violette, sauce orangée" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La tour colorée</h3><p>Purée dorée, betterave, fleur comestible.</p></div></article>
+  <article class="plat"><div class="img"><img src="img/v2/salade-patate.webp" srcset="img/v2/salade-patate-700.webp 700w, img/v2/salade-patate.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Assiette de patate douce, plantain, oignon rouge et herbes" width="1100" height="1650" loading="lazy"><a class="reseau" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><span>Facebook</span></a></div><div class="txt"><h3>L'assiette du marché</h3><p>Patate douce, plantain, oignon rouge, herbes fraîches.</p><a class="orig" href="#f-plantain">La banane plantain</a></div></article>
   <div class="mot"><span class="q" aria-hidden="true">“</span><p>Gros coup de cœur pour les Muchin de manioc (ces croquettes au fromage Morbier avec leur sauce ail maison sont incroyables) […]</p><cite><img src="img/avis/fridgeirr-g.webp" alt="" width="34" height="34">Fridgeirr G., avis Google 5 étoiles</cite></div>
-  <article class="plat"><div class="img"><img src="img/v2/poulet-herbes.webp" alt="Volaille dorée, sauce verte aux herbes, champignons et patate douce" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Volaille aux herbes</h3><p>Sauce verte, champignons, patate douce.</p></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/sphere.webp" alt="Boule dorée sur sauce crémeuse, tomate cerise et herbes" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La boule dorée</h3><p>Sauce crémeuse, tomate cerise, herbes.</p></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/bol-asperges.webp" alt="Plat en terre cuite : asperges vertes, maïs et fleurs" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Asperges et maïs</h3><p>En plat de terre cuite, à partager.</p></div></article>
-  <article class="plat"><span class="tag j">Le dessert</span><div class="img"><img src="img/v2/creme-brulee.webp" alt="Crème caramélisée, carambole et boule de sorbet" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Le dessert du moment</h3><p>Crème caramélisée, carambole, sorbet.</p></div></article>
+  <article class="plat"><div class="img"><img src="img/v2/poulet-herbes.webp" srcset="img/v2/poulet-herbes-700.webp 700w, img/v2/poulet-herbes.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Volaille dorée, sauce verte aux herbes, champignons et patate douce" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Volaille aux herbes</h3><p>Sauce verte, champignons, patate douce.</p></div></article>
+  <article class="plat"><div class="img"><img src="img/v2/sphere.webp" srcset="img/v2/sphere-700.webp 700w, img/v2/sphere.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Boule dorée sur sauce crémeuse, tomate cerise et herbes" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La boule dorée</h3><p>Sauce crémeuse, tomate cerise, herbes.</p></div></article>
+  <article class="plat"><div class="img"><img src="img/v2/bol-asperges.webp" srcset="img/v2/bol-asperges-700.webp 700w, img/v2/bol-asperges.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Plat en terre cuite : asperges vertes, maïs et fleurs" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Asperges et maïs</h3><p>En plat de terre cuite, à partager.</p></div></article>
+  <article class="plat"><span class="tag j">Le dessert</span><div class="img"><img src="img/v2/creme-brulee.webp" srcset="img/v2/creme-brulee-700.webp 700w, img/v2/creme-brulee.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Crème caramélisée, carambole et boule de sorbet" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Le dessert du moment</h3><p>Crème caramélisée, carambole, sorbet.</p></div></article>
   <div class="equi"><svg class="balance" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8v46M18 56h28M12 16h40"/><circle cx="32" cy="8" r="3" fill="currentColor"/><path d="M12 16 4 34h16zM52 16l-8 18h16z"/><path d="M4 34a8 5 0 0 0 16 0M44 34a8 5 0 0 0 16 0"/></svg><div><h3>Ici et là-bas, en équilibre</h3><p>« La cuisine est gourmande, colorée, le mariage de produits locaux et de saveurs equatorienne est juste sublime. »</p><cite>stéphanie c., avis Google 5 étoiles</cite></div></div>
-  <article class="plat boisson"><div class="img"><img src="img/v2/cocktail-fume.webp" alt="Cocktail fumé dans un verre, citron vert" width="1100" height="1650" loading="lazy"><a class="reseau" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Instagram</span></a></div><div class="txt"><h3>Le cocktail fumé</h3><p>Servi sous un nuage de fumée.</p></div></article>
-  <article class="plat boisson"><div class="img"><img src="img/v2/margarita.webp" alt="Cocktail au citron vert dans un verre à pied, nappe rose" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Citron vert et sel</h3><p>Pour ouvrir l'appétit en terrasse.</p></div></article>
+  <article class="plat boisson"><div class="img"><img src="img/v2/cocktail-fume.webp" srcset="img/v2/cocktail-fume-700.webp 700w, img/v2/cocktail-fume.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail fumé dans un verre, citron vert" width="1100" height="1650" loading="lazy"><a class="reseau" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Instagram</span></a></div><div class="txt"><h3>Le cocktail fumé</h3><p>Servi sous un nuage de fumée.</p></div></article>
+  <article class="plat boisson"><div class="img"><img src="img/v2/margarita.webp" srcset="img/v2/margarita-700.webp 700w, img/v2/margarita.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail au citron vert dans un verre à pied, nappe rose" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Citron vert et sel</h3><p>Pour ouvrir l'appétit en terrasse.</p></div></article>
   <div class="suivre-carte"><span class="icos" aria-hidden="true"><svg class="ico"><use href="#i-ig"/></svg><svg class="ico"><use href="#i-fb"/></svg></span><h3>Les nouveaux plats passent d'abord sur Instagram et Facebook</h3><p>Photos de la carte, vidéos en cuisine, soirées spéciales : tout ce qui sort de chez Hirwin.</p><div class="duo-btn"><a class="btn clair" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a class="btn clair" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></div></div>
  </div>
 </div></section>
@@ -677,9 +679,9 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 <section class="eq-sec eq-lieu" id="lieu"><div class="env">
  <div class="titre"><p class="kick caps">Le lieu et l'équipe</p><h2 class="ub">Nappes tissées, musique latine, <em>accueil d'amis</em></h2><p>Une vitrine en arc de pierre rue du Collège, des tables colorées sur le trottoir, des nappes tissées et de la musique latine dedans. En salle et derrière le bar, Hirwin et son équipe, que les clients décrivent souriants, drôles et aux petits soins.</p></div>
  <div class="lieu-grille">
-  <figure class="lg-facade"><img src="img/v2/facade-nuit.webp" alt="La vitrine d'Equilibrio éclairée le soir, rue du Collège" width="1100" height="1650" loading="lazy"><figcaption>La vitrine, le soir</figcaption></figure>
-  <figure class="lg-irwin"><img src="img/v2/irwin-service.webp" alt="Service à table sur la terrasse" width="1100" height="1650" loading="lazy"><figcaption>En terrasse, aux petits soins</figcaption></figure>
-  <figure class="lg-equipe"><img src="img/v2/equipe-terrasse.webp" alt="Un membre de l'équipe trinque avec un client en terrasse" width="1100" height="1650" loading="lazy"><figcaption>L'équipe, toujours partante</figcaption></figure>
+  <figure class="lg-facade"><img src="img/v2/facade-nuit.webp" srcset="img/v2/facade-nuit-700.webp 700w, img/v2/facade-nuit.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="La vitrine d'Equilibrio éclairée le soir, rue du Collège" width="1100" height="1650" loading="lazy"><figcaption>La vitrine, le soir</figcaption></figure>
+  <figure class="lg-irwin"><img src="img/v2/irwin-service.webp" srcset="img/v2/irwin-service-700.webp 700w, img/v2/irwin-service.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="Service à table sur la terrasse" width="1100" height="1650" loading="lazy"><figcaption>En terrasse, aux petits soins</figcaption></figure>
+  <figure class="lg-equipe"><img src="img/v2/equipe-terrasse.webp" srcset="img/v2/equipe-terrasse-700.webp 700w, img/v2/equipe-terrasse.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Un membre de l'équipe trinque avec un client en terrasse" width="1100" height="1650" loading="lazy"><figcaption>L'équipe, toujours partante</figcaption></figure>
   <div class="lg-texte">
    <div class="fait"><svg><use href="#i-coeur"/></svg><h3>Reçus comme des amis</h3><p>« Il nous accueille avec gentillesse, comme des amis. »<cite>Nathalie L., Google</cite></p></div>
    <div class="fait"><svg><use href="#i-verre"/></svg><h3>Pisco sour en apéro</h3><p>« […] goûter le pisco sour en apéro, c'est une tuerie ! »<cite>Nathalie L., Google</cite></p></div>
@@ -697,12 +699,12 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  <div class="vie">
   <div class="vie-tete"><div><h3>La vie chez Equilibrio</h3><p>Les photos et les vidéos d'Hirwin, au fil des semaines.</p></div><div class="duo-btn"><a class="btn clair" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a class="btn clair" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></div></div>
   <div class="eq-photos" id="eq-photos">
-   <figure><img src="img/v2/vitrine-nuit.webp" alt="La vitrine éclairée le soir" loading="lazy"></figure>
-   <figure><img src="img/v2/irwin-cuisine.webp" alt="En cuisine" loading="lazy"></figure>
-   <figure><img src="img/v2/bol-crevettes.webp" alt="Bol de crevettes et fleurs" loading="lazy"></figure>
-   <figure><img src="img/v2/cocktail-citron.webp" alt="Cocktail au citron vert" loading="lazy"></figure>
-   <figure><img src="img/v2/bolon-noir.webp" alt="Assiette dressée sur ardoise" loading="lazy"></figure>
-   <figure><img src="img/v2/lama.webp" alt="Le lama en laine de la décoration" loading="lazy"></figure>
+   <figure><img src="img/v2/vitrine-nuit.webp" srcset="img/v2/vitrine-nuit-700.webp 700w, img/v2/vitrine-nuit.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="La vitrine éclairée le soir" loading="lazy"></figure>
+   <figure><img src="img/v2/irwin-cuisine.webp" srcset="img/v2/irwin-cuisine-700.webp 700w, img/v2/irwin-cuisine.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="En cuisine" loading="lazy"></figure>
+   <figure><img src="img/v2/bol-crevettes.webp" srcset="img/v2/bol-crevettes-700.webp 700w, img/v2/bol-crevettes.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Bol de crevettes et fleurs" loading="lazy"></figure>
+   <figure><img src="img/v2/cocktail-citron.webp" srcset="img/v2/cocktail-citron-700.webp 700w, img/v2/cocktail-citron.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail au citron vert" loading="lazy"></figure>
+   <figure><img src="img/v2/bolon-noir.webp" srcset="img/v2/bolon-noir-700.webp 700w, img/v2/bolon-noir.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Assiette dressée sur ardoise" loading="lazy"></figure>
+   <figure><img src="img/v2/lama.webp" srcset="img/v2/lama-700.webp 700w, img/v2/lama.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Le lama en laine de la décoration" loading="lazy"></figure>
   </div>
  </div>
 </div></section>
@@ -737,7 +739,7 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
   </div>
  </div>
  <div class="eq-plan">
-  <iframe src="https://www.google.com/maps?q=Equilibrio,+Rue+du+Coll%C3%A8ge+3,+5000+Namur&hl=fr&z=17&output=embed" title="Plan Google Maps : Equilibrio, rue du Collège 3, Namur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display:block;width:100%;aspect-ratio:6/5;height:auto;border:0;border-radius:inherit"></iframe>
+  <iframe src="https://www.google.com/maps?q=50.4636499,4.8637092&hl=fr&z=17&output=embed" title="Plan Google Maps : Equilibrio, rue du Collège 3, Namur" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="position:absolute;inset:0;display:block;width:100%;height:100%;border:0;border-radius:inherit"></iframe>
   <a class="btn ind itin" href="https://www.google.com/maps/dir/?api=1&destination=50.4636499,4.8637092" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>
  </div>
 </div></section>

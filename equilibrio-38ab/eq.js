@@ -61,7 +61,7 @@ function liens(){
 var DEMO_CG=/[?&]conge=demo\b/.test(location.search);
 function jeu(){
  var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),on=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b);
- z.hidden=!on;if(!on)return;
+ z.hidden=!on;document.body.classList.toggle('en-conges',on);if(!on)return;
  var r=new Date(CONGES.b);r.setDate(r.getDate()+1);
  $('#eq-jeu-quand').textContent='En congés · retour le '+dateCourte(r);
  var an=$('#eq-annonce');if(an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href='#eq-jeu';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}

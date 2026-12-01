@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://mfgraphic.be/equilibrio-38ab/og.jpg">
 <meta name="theme-color" content="#f6b514">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet"></noscript>
 <!-- Jeu de congé (01/12/2026), idée d'Hirwin en visio : « On est fermé, mais profitez qu'on n'est pas là pour jouer avec nous ».
      L'équipe, les plats préférés, les cadeaux et la durée se règlent dans JEU (plus bas). Aperçu sans congés : ?demo=1 -->
 <style>
@@ -230,7 +230,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(190px + env(safe-area-
  <button type="button" class="cadeau" id="cadeau" aria-label="Retourner la carte cadeau">
   <span class="in">
    <span class="face"><span class="bx"><b>Votre cadeau</b><span>Touchez pour le découvrir</span></span></span>
-   <span class="dos"><span class="tissage" aria-hidden="true"></span><small class="caps">Offert par l'équipe</small><h3 id="c-titre"></h3><p id="c-sous"></p><span class="signe"><img id="c-img" src="../img/v2/creme-brulee.webp" alt=""><span><i id="c-mot"></i><b>Hirwin et l'équipe</b></span></span><span class="code"><b id="c-code"></b><span id="c-date"></span></span></span>
+   <span class="dos"><span class="tissage" aria-hidden="true"></span><small class="caps">Offert par l'équipe</small><h3 id="c-titre"></h3><p id="c-sous"></p><span class="signe"><img id="c-img" src="../img/v2/creme-brulee-700.webp" alt=""><span><i id="c-mot"></i><b>Hirwin et l'équipe</b></span></span><span class="code"><b id="c-code"></b><span id="c-date"></span></span></span>
   </span>
  </button>
  <p class="regle" id="regle"></p>
@@ -251,7 +251,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(190px + env(safe-area-
 <div class="voile" id="voile"></div>
 <div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="f-titre"><div class="boite">
  <div class="poignee" aria-hidden="true"></div>
- <div class="f-tete"><img id="f-img" src="../img/v2/croquettes-fleur.webp" alt=""><div><small id="f-bravo">Bien vu&nbsp;!</small><h3 id="f-titre"></h3></div></div>
+ <div class="f-tete"><img id="f-img" src="../img/v2/croquettes-fleur-700.webp" alt=""><div><small id="f-bravo">Bien vu&nbsp;!</small><h3 id="f-titre"></h3></div></div>
  <div class="savoir"><b>Le saviez-vous&nbsp;?</b><p id="f-fait"></p><p id="f-ici"></p></div>
  <button type="button" class="gros" id="f-ok">Continuer</button>
 </div></div>
@@ -266,23 +266,23 @@ var JEU={
   {id:'cuisine',nom:'En cuisine',qui:'La cuisine',de:'de la cuisine',role:'aux fourneaux',dessin:'cuisine',plat:'plantain'}
  ],
  plats:{
-  manioc:{nom:'Muchín de manioc',court:'Manioc',img:'../img/v2/croquettes-fleur.webp',indice:'quelque chose de doré, fourré au fromage',
+  manioc:{nom:'Muchín de manioc',court:'Manioc',img:'../img/v2/croquettes-fleur-700.webp',indice:'quelque chose de doré, fourré au fromage',
    fait:'Le manioc ne vient pas d\'Afrique&nbsp;: il a été domestiqué en Amazonie, à sa lisière sud. Il n\'a traversé l\'océan qu\'ensuite.',
    ici:'Chez Equilibrio, il devient le muchín&nbsp;: une croquette fourrée au fromage, avec la sauce à l\'ail maison.'},
-  ceviche:{nom:'Le ceviche',court:'Ceviche',img:'../img/v2/bol-dessus.webp',indice:'quelque chose de frais, au citron',
+  ceviche:{nom:'Le ceviche',court:'Ceviche',img:'../img/v2/bol-dessus-700.webp',indice:'quelque chose de frais, au citron',
    fait:'En Équateur, le poisson baigne dans un jus de citron, parfois d\'orange, avec tomate et oignon rouge.',
    ici:'On le sert avec des chifles de plantain et du maïs grillé, comme sur la côte.'},
-  pisco:{nom:'Le pisco sour',court:'Pisco sour',img:'../img/v2/pisco.webp',indice:'quelque chose qui se boit, avec de la mousse',
+  pisco:{nom:'Le pisco sour',court:'Pisco sour',img:'../img/v2/pisco-700.webp',indice:'quelque chose qui se boit, avec de la mousse',
    fait:'Le pisco est une eau-de-vie de raisin des Andes. Battu avec du citron vert et un blanc d\'œuf, il devient le pisco sour.',
    ici:'C\'est l\'apéritif de la maison, celui que citent les avis.'},
-  plantain:{nom:'La banane plantain',court:'Plantain',img:'../img/v2/bolon-noir.webp',indice:'une banane… qui ne se mange pas crue',
+  plantain:{nom:'La banane plantain',court:'Plantain',img:'../img/v2/bolon-noir-700.webp',indice:'une banane… qui ne se mange pas crue',
    fait:'La banane plantain arrive aux Amériques en 1516, plantée à Saint-Domingue. Aujourd\'hui, l\'Équateur est le premier exportateur de bananes au monde.',
    ici:'En fines tranches frites, elle devient les chifles, la chips de la côte équatorienne.'}
  },
  cadeaux:[
-  {id:0,titre:'Un dessert offert',sous:'Le postre del día, pour finir en douceur.',img:'../img/v2/creme-brulee.webp',mot:'On vous garde le dessert du jour.',poids:40},
-  {id:1,titre:'Un cocktail offert',sous:'Pisco sour ou cocktail du moment.',img:'../img/v2/pisco.webp',mot:'Le pisco sour vous attend au bar.',poids:30},
-  {id:2,titre:'−10 % sur l\'addition',sous:'Pour toute la table, le jour de votre retour.',img:'../img/v2/terrasse.webp',mot:'Venez à plusieurs, c\'est pour toute la table.',poids:30}
+  {id:0,titre:'Un dessert offert',sous:'Le postre del día, pour finir en douceur.',img:'../img/v2/creme-brulee-700.webp',mot:'On vous garde le dessert du jour.',poids:40},
+  {id:1,titre:'Un cocktail offert',sous:'Pisco sour ou cocktail du moment.',img:'../img/v2/pisco-700.webp',mot:'Le pisco sour vous attend au bar.',poids:30},
+  {id:2,titre:'−10 % sur l\'addition',sous:'Pour toute la table, le jour de votre retour.',img:'../img/v2/terrasse-700.webp',mot:'Venez à plusieurs, c\'est pour toute la table.',poids:30}
  ],
  validite:30 /* jours après la réouverture */
 };
