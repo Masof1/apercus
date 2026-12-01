@@ -663,3 +663,6 @@ a.ligne-contact:hover { border-color: var(--sapin); box-shadow: var(--ombre); co
   .avis-defile { -webkit-mask-image: none; mask-image: none; }
 }
 @media (max-width: 600px) { .avis-g { width: 78vw; } .avis-note-n { font-size: 1.7rem; } }
+
+/* L'attribut hidden l'emporte toujours (sinon « Demande envoyée » s'affichait avant l'envoi) */
+[hidden] { display: none !important; }

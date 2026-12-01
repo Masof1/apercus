@@ -769,3 +769,6 @@ main:has(.fiche) .fil, main:has(.fiche) .fil a { color: #e4f3f0; }
 main:has(.fiche) .fil [aria-current] { color: #fff; }
 
 .heros-plein .film-cadre img { object-position: 70% 40%; }
+
+/* L'attribut hidden l'emporte toujours (sinon « Demande envoyée » s'affichait avant l'envoi) */
+[hidden] { display: none !important; }
