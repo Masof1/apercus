@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="fr-BE">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biens à louer et à vendre : entrepôts, commerces, bureaux | IMMO BARKUS</title>
@@ -23,6 +22,7 @@
      chargée seulement après « Accepter » dans le bandeau cookies (consentement exigé dans l'UE).
      Les boutons à suivre portent déjà un attribut data-suivi="…" (voir AUDIT.html, partie Mesure). -->
 <script>document.documentElement.classList.add('js')</script>
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -43,7 +43,7 @@
   <a href="index.html#agence">L'agence</a>
   <a href="contact.html">Contact</a>
   <a class="btn btn-plein" href="tel:+3271159158" data-suivi="appel-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Appeler le 071 15 91 58</a>
-  <a class="btn btn-wa" href="https://wa.me/32478977685" data-suivi="whatsapp-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 9.2c.2 2.6 2.2 4.6 4.8 4.9l1-1.3 1.9.9c-.2 1-1 1.7-2 1.7-3.7 0-6.6-3-6.6-6.6 0-1 .7-1.8 1.7-2l.9 1.9z"/></svg> WhatsApp</a>
+  <a class="btn btn-clair" href="mailto:info@immobarkus.com" data-suivi="mail-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg> Écrire un e-mail</a>
 </nav>
 <main id="contenu">
   <div class="tete-page"><div class="conteneur"><h1 id="titre-liste">Biens à louer</h1><p id="sous-titre-liste">Entrepôts, surfaces commerciales, bureaux et terrains autour de Charleroi.</p></div></div>
@@ -65,15 +65,15 @@
     <div class="grille-biens" id="grille"></div>
     <div class="vide" id="vide" hidden><h2>Aucun bien ne correspond, pour l'instant</h2><p>De nouveaux mandats arrivent chaque mois. Dites à Benjamin ce que vous cherchez : il vous prévient dès qu'un bien correspond.</p><a class="btn btn-plein" href="#alerte" data-suivi="vide-alerte">Être prévenu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> <button class="btn btn-clair" type="button" id="effacer" data-suivi="vide-effacer">Effacer les filtres</button></div>
     <section class="alerte" id="alerte" aria-labelledby="t-alerte">
-      <div><h2 id="t-alerte">Recevez les nouveaux biens avant tout le monde</h2><p>Dites ce que vous cherchez. Dès qu'un bien correspond, Benjamin vous l'envoie sur WhatsApp, souvent avant sa mise en ligne.</p></div>
+      <div><h2 id="t-alerte">Recevez les nouveaux biens avant tout le monde</h2><p>Dites ce que vous cherchez. Dès qu'un bien correspond, Benjamin vous l'envoie par e-mail, souvent avant sa mise en ligne.</p></div>
       <form novalidate data-formulaire="alerte">
         <label class="champ"><span>Je cherche</span><select class="controle" name="type"><option>Un entrepôt</option><option>Un commerce</option><option>Des bureaux</option><option>Un terrain</option><option>Autre</option></select></label>
         <label class="champ"><span>Surface (m²)</span><input class="controle" name="surface" inputmode="numeric" placeholder="ex. 400"></label>
         <label class="champ"><span>Commune ou zone</span><input class="controle" name="zone" placeholder="ex. Gosselies"></label>
-        <label class="champ"><span>GSM (WhatsApp)</span><input class="controle" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required><span class="message-erreur"></span></label>
+        <label class="champ"><span>E-mail</span><input class="controle" name="email" type="email" autocomplete="email" required><span class="message-erreur"></span></label>
         <label class="consentement"><input type="checkbox" name="consent" required> J'accepte de recevoir les nouveaux biens d'IMMO BARKUS. Un mot suffit pour arrêter.</label>
-        <button class="btn btn-plein" type="submit" data-suivi="alerte-envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 9.2c.2 2.6 2.2 4.6 4.8 4.9l1-1.3 1.9.9c-.2 1-1 1.7-2 1.7-3.7 0-6.6-3-6.6-6.6 0-1 .7-1.8 1.7-2l.9 1.9z"/></svg> M'envoyer les nouveaux biens</button>
-        <div class="succes" hidden role="status" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>C'est noté.</b>Vous recevrez les prochains biens qui correspondent sur WhatsApp.</div></div>
+        <button class="btn btn-plein" type="submit" data-suivi="alerte-envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg> M'envoyer les nouveaux biens</button>
+        <div class="succes" hidden role="status" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>C'est noté.</b>Vous recevrez les prochains biens qui correspondent par e-mail.</div></div>
       </form>
     </section>
     <details class="historique" id="historique">

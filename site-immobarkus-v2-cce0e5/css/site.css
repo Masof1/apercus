@@ -440,7 +440,7 @@ textarea.controle { padding: 12px 14px; min-height: 120px; resize: vertical; lin
 @media (max-width: 1020px) {
   .fiche { grid-template-columns: 1fr; }
   .contact-fiche { position: static; }
-  .barre-mobile { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid var(--ligne); box-shadow: 0 -8px 24px -18px rgba(10,47,43,.5); transform: translateY(110%); transition: transform .35s var(--sortie); }
+  .barre-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid var(--ligne); box-shadow: 0 -8px 24px -18px rgba(10,47,43,.5); transform: translateY(110%); transition: transform .35s var(--sortie); }
   .barre-mobile.visible { transform: none; }
   .barre-mobile { transition-duration: .28s; }
   .barre-mobile .btn { padding: 0 10px; min-height: 50px; font-size: .92rem; gap: 7px; }
