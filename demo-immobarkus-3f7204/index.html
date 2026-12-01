@@ -1134,7 +1134,7 @@ const resteRelances = () => R.a_relancer.filter(r => !memo["fait:" + r.contact])
 // [vue, libellé, badge, badge chaud, touche après « g »]
 // une chaîne = titre de section
 const MENU = [
-  ["accueil", "Accueil", null, false, "a"], ["dictee", "Dicter", () => "nouveau", true, "d"],
+  ["accueil", "Accueil", null, false, "a"], ["dictee", "Dicter", null, false, "d"],
   "Clients",
   ["relances", "Relances", resteRelances, true, "r"], ["carnet", "Carnet", () => E.contacts.length, false, "c"],
   ["agenda", "Agenda et mails", null, false, "e"], ["standard", "Standard IA", null, false, "s"],
