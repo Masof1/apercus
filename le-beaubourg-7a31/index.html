@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Le Beaubourg · Brasserie et grill à Theux</title>
+<meta name="description" content="Le Beaubourg, brasserie-restaurant place du Perron à Theux : grillades, plats de brasserie faits maison et minute, terrasse sur la place. Ouvert 7 jours sur 7. Réservez votre table.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cotes.webp">
+<link rel="stylesheet" href="../_kit/v2.css">
+<!-- Sources (relevées par Mathys Fanuel) :
+     · Fiche Google de Le Beaubourg (Pl. du Perron 14, 4910 Theux, 087 78 68 08) relevée le 19/11/2026 et revue le 01/12/2026 : horaires, 882 avis (note 4,2 non affichée), 5 avis cités mot pour mot, 15 photos (12 différentes retenues).
+     · Plats, prix et mentions : lus sur le set de table imprimé visible sur les photos de la fiche (planche apéritive 20 €, vins, boissons chaudes, « tous nos plats étant faits maison et minute », règle des 8 personnes). Les prix illisibles ne sont pas montrés.
+     · Cuisine « belge, française et grillades » et e-mail : fiche OpenStreetMap / fiche prospect. Plan : © OpenStreetMap.
+     · Couleurs prises sur les photos : pierre bleue des façades de la place, menuiseries vert ardoise, grès bleu des assiettes, braise du grill, velours moutarde des fauteuils.
+     · Monogramme BR : redessiné d'après les vitrines et le set de table. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Le Beaubourg","servesCuisine":["Belge","Française","Grillades"],"telephone":"+32 87 78 68 08","email":"lebeaubourg.theux@live.be","address":{"@type":"PostalAddress","streetAddress":"Place du Perron 14","postalCode":"4910","addressLocality":"Theux","addressCountry":"BE"},"geo":{"@type":"GeoCoordinates","latitude":50.5353685,"longitude":5.8134466},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"10:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"10:00","closes":"22:00"}],"acceptsReservations":true}
+</script>
+<style>
+:root{
+ --pierre:#f3f0ea;--pierre-b:#e7e2d9;--carte:#fbfcfb;--encre:#14222a;--bleu:#1d3540;--ardoise:#2f3f3c;
+ --braise:#e5562a;--braise-c:#ff8a52;--gres:#5e9a9b;--gres-c:#cfe2e1;--moutarde:#e0a63c;--doux:#56646a;--trait:rgba(20,34,42,.13);
+ --cond:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--ease:cubic-bezier(.16,1,.3,1);
+ --k-fond:#f3f0ea;--k-carte:#fbfcfb;--k-encre:#14222a;--k-doux:#56646a;--k-accent:#5e9a9b;--k-accent-f:#4a8283;--k-sur-accent:#0d181d;--k-trait:rgba(20,34,42,.14);--k-r:14px;--k-titre:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--k-ombre:0 50px 90px -50px rgba(0,0,0,.65);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--pierre);color:var(--encre);font:17.5px/1.62 "Gelasio",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--braise);color:#fff}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--braise);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+.maquette{background:var(--encre);color:#dfe6e6;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px}
+.maquette b{color:var(--braise-c)}
+.env{max-width:1240px;margin:auto;padding:0 32px}
+.cartouche{display:inline-flex;align-items:center;gap:9px;font:800 15px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--braise)}
+.cartouche::before{content:"";width:15px;height:15px;border-radius:50%;border:2.5px solid currentColor;border-left-color:transparent;transform:rotate(-40deg);flex:none}
+.sombre .cartouche{color:var(--braise-c)}
+.h2{font:800 clamp(44px,5.6vw,84px)/.88 var(--cond);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;margin-top:16px}
+.h2 em{font-style:normal;color:var(--braise)}
+.sombre .h2 em{color:var(--braise-c)}
+.chapeau{color:var(--doux);font-size:18.5px;max-width:52ch;margin-top:20px}
+.sombre{background:var(--encre);color:#e8eeee}
+.sombre .chapeau{color:#b8c6c8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;font:800 19px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background .2s,box-shadow .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-p{background:var(--braise);color:#fff;box-shadow:0 18px 34px -16px rgba(229,86,42,.8)}
+.btn-p:hover{background:#cf4518;transform:translateY(-2px)}
+.btn-s{color:var(--encre);box-shadow:inset 0 0 0 1.5px rgba(20,34,42,.35)}
+.btn-s:hover{box-shadow:inset 0 0 0 1.5px var(--encre)}
+.sombre .btn-s{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.btn:active{transform:scale(.97)}
+.ic{width:20px;height:20px;flex:none}
+
+/* ---- Signature : l'anneau ouvert du monogramme BR, chauffé à la braise ---- */
+.anneau{position:absolute;inset:-6%;width:112%;height:112%;pointer-events:none;overflow:visible;fill:none;stroke:var(--braise);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:86 14;filter:drop-shadow(0 0 5px rgba(229,86,42,.45))}
+.rond{position:relative;aspect-ratio:1}
+.rond>.plat{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px -28px rgba(20,34,42,.6)}
+.rond>.plat img{width:100%;height:100%;object-fit:cover}
+html.js .trace .anneau{stroke-dasharray:0 100;transition:stroke-dasharray 1.6s var(--ease) .2s}
+html.js .trace.vu .anneau{stroke-dasharray:86 14}
+.orne{position:absolute;pointer-events:none;fill:none;stroke:var(--braise);stroke-width:.35;stroke-dasharray:86 14;opacity:.55}
+
+/* ---- Apparitions ---- */
+html.js .rv{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+html.js .rv.vu{opacity:1;transform:none}
+
+/* ---- En-tête ---- */
+.bb-tete{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--pierre) 88%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid transparent;transition:border-color .3s}
+.bb-tete.ombre{border-bottom-color:var(--trait)}
+.bb-tete .env{display:flex;align-items:center;gap:30px;height:74px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--encre)}
+.marque svg{width:46px;height:46px;flex:none}
+.marque svg .m-anneau{stroke:var(--braise)}
+.marque span{font:800 27px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.bb-liens{display:flex;gap:28px;margin-left:auto;font:800 17px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase}
+.bb-liens a{text-decoration:none;color:var(--doux);padding:10px 0;transition:color .2s}
+.bb-liens a:hover{color:var(--braise)}
+.bb-tete .btn{min-height:46px;padding:10px 20px;font-size:17px}
+.appel-rond{display:none;width:48px;height:48px;border-radius:50%;align-items:center;justify-content:center;background:var(--braise);color:#fff;flex:none}
+.appel-rond svg{width:20px;height:20px}
+
+/* ---- Héros : affiche centrée ---- */
+.bb-heros{position:relative;overflow:hidden;padding:22px 0 36px;background:radial-gradient(60% 55% at 50% 62%,rgba(229,86,42,.16),transparent 70%),radial-gradient(40% 40% at 12% 90%,rgba(224,166,60,.12),transparent 70%),var(--pierre)}
+.bb-heros .env{max-width:1320px}
+.geant{text-align:center;font:800 clamp(78px,14.2vw,212px)/.8 var(--cond);text-transform:uppercase;letter-spacing:-.012em;white-space:nowrap;position:relative;z-index:1}
+.geant .le{font:italic 500 .3em/1 "Gelasio",serif;text-transform:none;letter-spacing:0;color:var(--braise);vertical-align:.95em;margin-right:.06em}
+.geant>span{display:inline-block;animation:monte 1s var(--ease) both}
+.geant>span+span{animation-delay:.08s}
+@keyframes monte{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+.affiche{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr);gap:40px;align-items:center;margin-top:18px;position:relative;z-index:2}
+.affiche .gauche{animation:fond .9s var(--ease) .35s both}
+.affiche .droite{animation:fond .9s var(--ease) .45s both;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.lede{font-size:clamp(18.5px,1.45vw,21px);line-height:1.55;max-width:30ch}
+.lede i{color:var(--braise)}
+.mini-faits{list-style:none;padding:0;margin-top:22px;display:grid;gap:8px;font:800 16px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+.mini-faits li{display:flex;align-items:center;gap:10px}
+.mini-faits li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--braise);border-left-color:transparent;transform:rotate(-40deg)}
+.statut-l{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font:800 16px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+.mot-heros{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;margin-top:18px;max-width:330px;background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:12px 16px 12px 12px;text-decoration:none;box-shadow:0 24px 40px -30px rgba(20,34,42,.5)}
+.mot-heros img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 45%}
+.mot-heros q{quotes:"« " " »";font:italic 500 16.5px/1.35 "Gelasio",serif;display:block}
+.mot-heros small{display:block;margin-top:5px;font:800 13.5px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
+.mot-heros small i{font-style:normal;color:#f2a900;letter-spacing:1px}
+.k-barre.cache-heros{transform:translateY(170%)!important;pointer-events:none}
+.pastille-vert{width:9px;height:9px;border-radius:50%;background:#2f9a5a;box-shadow:0 0 0 4px rgba(47,154,90,.18);flex:none}
+.pastille-vert.ferme{background:var(--moutarde);box-shadow:0 0 0 4px rgba(224,166,60,.25)}
+@keyframes fond{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.medaillon{position:relative;aspect-ratio:1;width:100%;animation:pose 1.3s var(--ease) .2s both}
+@keyframes pose{from{opacity:0;transform:scale(.86) rotate(-20deg)}to{opacity:1;transform:none}}
+.medaillon .texte-rond{position:absolute;inset:0;width:100%;height:100%;animation:tourne 60s linear infinite;overflow:visible}
+.medaillon .texte-rond text{font:800 4.3px var(--cond);letter-spacing:.55px;fill:var(--encre);text-transform:uppercase}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.medaillon .rond{position:absolute;inset:13%}
+.medaillon .plat{border:8px solid var(--carte)}
+.medaillon .anneau{stroke-width:1.2}
+.medaillon::after{content:"";position:absolute;inset:-7%;border-radius:50%;border:1px dashed rgba(229,86,42,.35);pointer-events:none}
+.medaillon .pastille-p{position:absolute;right:-2%;bottom:12%;background:var(--encre);color:#fff;border-radius:999px;padding:10px 16px 9px;font:800 15px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);animation:fond .9s var(--ease) 1s both}
+.medaillon .pastille-p b{color:var(--braise-c)}
+.vignette{position:absolute;width:23%;border-radius:50%;overflow:hidden;border:6px solid var(--carte);box-shadow:0 20px 40px -20px rgba(20,34,42,.6);animation:pose 1.2s var(--ease) .6s both}
+.vignette img{width:100%;aspect-ratio:1;object-fit:cover}
+.vignette.v1{left:-4%;bottom:6%}
+
+/* ---- La place ---- */
+.bb-place{padding:110px 0 116px;background:var(--pierre-b);position:relative;overflow:hidden}
+.bb-place .tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.bb-place .tete .chapeau{margin:0}
+.bande{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:18px;margin-top:52px;align-items:end}
+.bande figure{position:relative;border-radius:18px;overflow:hidden;background:#cdd6d6}
+.bande img{width:100%;object-fit:cover}
+.bande .f1 img{aspect-ratio:4/3}
+.bande .f2 img{aspect-ratio:3/4}
+.bande .f3 img{aspect-ratio:3/4.4}
+.bande figcaption{position:absolute;left:12px;bottom:12px;background:var(--carte);border-radius:999px;padding:8px 14px 7px;font:800 14.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+.faits3{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.faits3 li{display:grid;grid-template-columns:50px 1fr;gap:14px;align-items:start}
+.faits3 .rond{width:44px;color:var(--braise)}
+.faits3 .rond>span{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
+.faits3 .rond svg.i{width:20px;height:20px}
+.faits3 .anneau{stroke-width:3.4;filter:none}
+.faits3 b{display:block;font:800 21px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.faits3 span.t{color:var(--doux);font-size:16.5px}
+
+/* ---- Grill (braise) ---- */
+.bb-grill{padding:120px 0 128px;position:relative;overflow:hidden}
+.bb-grill::before{content:"";position:absolute;left:-10%;top:10%;width:60%;height:80%;background:radial-gradient(closest-side,rgba(229,86,42,.28),transparent);pointer-events:none}
+.bb-grill .env{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:76px;align-items:center;position:relative}
+.bb-grill .grand{max-width:560px;width:100%;margin:auto}
+.bb-grill .grand .plat{box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.bb-grill .grand .anneau{stroke-width:1.1;filter:drop-shadow(0 0 8px rgba(255,120,60,.8))}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.duo figure{position:relative;border-radius:16px;overflow:hidden}
+.duo img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s var(--ease)}
+.duo figure:hover img{transform:scale(1.04)}
+.duo figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(20,34,42,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.35;color:#d6e0e1}
+.duo figcaption b{display:block;font:800 19px/1.05 var(--cond);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;color:#fff}
+.citation{margin-top:32px;padding-left:22px;border-left:3px solid var(--braise)}
+.citation p{font-style:italic;font-size:20px;line-height:1.5;color:#fff}
+.citation footer{display:flex;align-items:center;gap:10px;margin-top:12px;font:800 15px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:#a9b8ba}
+.citation footer img{width:30px;height:30px;border-radius:50%}
+
+/* ---- La carte (set de table) ---- */
+.bb-carte{padding:116px 0 120px}
+.bb-carte .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 60px}
+.bb-carte .tete .chapeau{margin-top:0;max-width:44ch}
+.ronds{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,44px);margin:58px auto 0;max-width:1060px}
+.ronds figure{text-align:center}
+.ronds figcaption{margin-top:22px;font:800 20px/1.1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.ronds figcaption small{display:block;font:italic 400 15px/1.4 "Gelasio",serif;letter-spacing:0;text-transform:none;color:var(--doux);margin-top:4px}
+.ronds .plat img{transition:transform 1.2s var(--ease)}
+.ronds figure:hover .plat img{transform:rotate(14deg) scale(1.05)}
+.set{margin-top:66px;background:var(--carte);border-radius:22px;padding:44px clamp(22px,4vw,52px) 30px;box-shadow:0 30px 60px -46px rgba(20,34,42,.5);border:1px solid var(--trait)}
+.set-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(26px,4vw,56px)}
+.rubrique{display:inline-block;background:var(--encre);color:#fff;font:800 21px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;padding:10px 14px 8px;border-radius:9px;margin-bottom:14px}
+.set ul{list-style:none;padding:0}
+.set ul+.bloc{margin-top:30px}
+.set li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(20,34,42,.2);font:600 20px/1.25 var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.set li small{font:italic 400 14.5px/1.3 "Gelasio",serif;letter-spacing:0;text-transform:none;color:var(--doux)}
+.set li .px{margin-left:auto;font-weight:800;white-space:nowrap;color:var(--braise)}
+.set li .nom{flex:1 1 auto;min-width:0}
+.planche{background:var(--braise);color:#fff;border-radius:14px;padding:20px 20px 18px;margin-bottom:24px}
+.planche b{display:flex;justify-content:space-between;gap:12px;font:800 25px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.planche>span{display:block;margin-top:8px;font-size:15.5px;line-height:1.4;color:#fff3ec}
+.set-pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:30px;padding-top:18px;border-top:1px solid var(--trait);font:800 15.5px/1.3 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+.set-pied q{quotes:"« " " »";color:var(--encre)}
+
+/* ---- Avis : mur de citations ---- */
+.bb-avis{padding:116px 0 120px;background:var(--pierre-b);position:relative;overflow:hidden}
+.avis-mur{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:start;position:relative}
+@media (min-width:901px){.avis-une{position:sticky;top:110px}}
+.avis-une blockquote{margin-top:22px}
+.avis-une .grosse{font:italic 500 clamp(25px,2.3vw,33px)/1.32 "Gelasio",serif;text-wrap:pretty}
+.avis-une .grosse em{font-style:italic;color:var(--braise)}
+.qui{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:15.5px;color:var(--doux)}
+.qui img{width:44px;height:44px;border-radius:50%}
+.qui strong{display:block;color:var(--encre);font:800 18px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.qui .g{width:20px;height:20px;margin-left:auto}
+.et{color:#f2a900;letter-spacing:2px;font-size:15px}
+.lien-fiche{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font:800 17px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--braise);padding-bottom:6px}
+.lien-fiche svg{width:20px;height:20px}
+.avis-liste{display:grid;gap:16px}
+.ticket{background:var(--carte);border-radius:18px;padding:22px 24px;border:1px solid var(--trait);position:relative}
+.ticket:nth-child(even){margin-left:36px}
+.ticket p{font-size:16.5px;line-height:1.55}
+.ticket .qui{margin-top:14px}
+.ticket .qui img{width:36px;height:36px}
+.avis-note{margin-top:26px;font-size:13.5px;color:var(--doux)}
+
+/* ---- Réservation ---- */
+.bb-resa{padding:116px 0 124px;position:relative;overflow:hidden;background:var(--bleu)}
+.bb-resa .env{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:56px;align-items:start;position:relative}
+.bb-resa .h2{color:#fff}
+.resa-faits{list-style:none;padding:0;margin-top:30px;display:grid;gap:12px;font-size:16.5px;color:#d3dfe0}
+.resa-faits li{display:flex;gap:12px;align-items:baseline}
+.resa-faits li::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--braise-c);border-left-color:transparent;transform:rotate(-30deg);flex:none;translate:0 1px}
+.resa-faits a{color:#fff;font-weight:600}
+.bb-resa .k-resa{box-shadow:0 60px 100px -50px rgba(0,0,0,.8)}
+.bb-resa .monogramme-fond{position:absolute;right:-150px;top:-130px;width:560px;height:560px;opacity:.09;color:var(--braise-c);pointer-events:none}
+
+/* ---- Infos ---- */
+.bb-infos{padding:110px 0 120px}
+.bb-infos .env{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.bb-horaires{margin-top:30px;background:var(--carte);border-radius:18px;padding:12px 24px;box-shadow:0 30px 60px -50px rgba(20,34,42,.5);border:1px solid var(--trait)}
+.bb-horaires .ligne{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--trait);font:600 20px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.bb-horaires .ligne:last-child{border-bottom:0}
+.bb-horaires .ligne .j{display:flex;align-items:center;gap:12px}
+.bb-horaires .ligne .ri{width:22px;height:22px;position:relative;flex:none;opacity:0}
+.bb-horaires .anneau{stroke-width:5;filter:none}
+.bb-horaires .ligne.auj{color:var(--braise);font-weight:800}
+.bb-horaires .ligne.auj .ri{opacity:1}
+.statut{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:800 17px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.coord{display:grid;gap:14px;margin-top:28px;font-size:17px}
+.coord a{font-weight:600}
+.coord div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.coord svg{width:20px;height:20px;color:var(--braise);margin-top:4px}
+.plan{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 40px 70px -50px rgba(20,34,42,.6);background:#ddd}
+.plan img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.repere{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.repere span{display:flex;align-items:center;gap:8px;background:var(--encre);color:#fff;border-radius:999px;padding:8px 14px 7px 8px;font:800 16px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,0,0,.5)}
+.repere span svg{width:24px;height:24px;color:#fff}
+.repere i{width:2px;height:16px;background:var(--encre)}
+.osm{position:absolute;right:8px;bottom:6px;font:11px system-ui,sans-serif;background:rgba(255,255,255,.8);padding:2px 6px;border-radius:4px}
+.plan-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* ---- Pied ---- */
+.pied{background:var(--encre);color:#b3c0c2;padding:56px 0 64px;font-size:15px;line-height:1.7}
+.pied .marque{color:#fff;margin-bottom:18px}
+.pied a{color:#fff}
+
+/* ---- Responsive ---- */
+@media (max-width:1080px){
+ .bb-liens{display:none}
+ .bb-tete .btn{margin-left:auto}
+ .affiche{grid-template-columns:minmax(0,1fr) minmax(0,400px) minmax(0,1fr);gap:28px}
+}
+@media (max-width:900px){
+ .env{padding:0 20px}
+ .bb-tete .env{height:66px;gap:12px}
+ .bb-tete .btn{display:none}
+ .appel-rond{display:flex;margin-left:auto}
+ .marque svg{width:40px;height:40px}
+ .marque span{font-size:24px}
+ .bb-heros{padding:22px 0 58px}
+ .geant{font-size:clamp(60px,19.5vw,150px)}
+ .geant .le{display:block;font-size:.34em;margin:0 0 6px}
+ .bb-heros .orne{display:none}
+ .affiche{grid-template-columns:1fr;margin-top:10px;gap:26px;justify-items:center;text-align:center}
+ .affiche .gauche,.affiche .droite{padding-top:0}
+ .affiche .medaillon{order:-1;max-width:430px;width:92%}
+ .affiche .droite{align-items:stretch;width:100%;max-width:430px}
+ .mot-heros{display:none}
+ .lede{margin:auto}
+ .mini-faits{justify-content:center;grid-template-columns:auto auto;gap:8px 18px}
+ .statut-l{justify-content:center}
+ .bb-place .tete,.bb-grill .env,.avis-mur,.bb-resa .env,.bb-infos .env{grid-template-columns:1fr;gap:40px}
+ .bb-place,.bb-grill,.bb-carte,.bb-avis,.bb-resa,.bb-infos{padding:76px 0 80px}
+ .bande{grid-template-columns:1fr 1fr;margin-top:36px}
+ .bande .f1{grid-column:1/-1}
+ .faits3{grid-template-columns:1fr;gap:16px}
+ .bb-grill .grand{max-width:440px;width:88%}
+ .ronds{grid-template-columns:repeat(2,1fr);gap:34px 26px;margin-top:42px}
+ .set-cols{grid-template-columns:1fr}
+ .ticket:nth-child(even){margin-left:0}
+}
+@media (max-width:560px){
+ body{font-size:17px}
+ .medaillon .plat{border-width:5px}
+ .medaillon .pastille-p{font-size:13px;padding:8px 12px 7px;right:0}
+ .duo{gap:12px}
+ .duo figcaption{left:6px;right:6px;bottom:6px;padding:8px 10px;font-size:13.5px}
+ .duo figcaption b{font-size:16px}
+ .set{padding:30px 18px 22px;border-radius:18px}
+ .set li{font-size:18px}
+ .bb-horaires{padding:6px 18px}
+ .ticket{padding:18px}
+ .pied{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html.js .rv{opacity:1;transform:none}
+ html.js .trace .anneau{stroke-dasharray:86 14}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mono" viewBox="0 0 100 100"><circle class="m-anneau" cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="232 45" transform="rotate(-188 50 50)"/><path fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round" d="M24 36h14a7 7 0 0 1 0 14H24zM24 50h16a7 7 0 0 1 0 14H24zM56 64V36h14a7 7 0 0 1 0 14H56M66 50l8 14"/></symbol>
+ <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+ <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M6 10v10M18 10v10M8 4v3M16 4v3M12 4v3"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+ <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2z"/></symbol>
+ <symbol id="i-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-fauteuil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19v2M18 19v2M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4"/><path d="M3 12a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+ <symbol id="i-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol>
+ <symbol id="i-g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
+ <symbol id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="100" transform="rotate(-140 50 50)"/></symbol>
+</svg>
+
+<div class="maquette">Maquette proposée par <b>Mathys Fanuel</b> à Le Beaubourg · ce n'est pas le site officiel · non publiée</div>
+
+<div class="bb-tete" id="tete"><div class="env">
+ <a class="marque" href="#" aria-label="Le Beaubourg, accueil"><svg aria-hidden="true"><use href="#mono"/></svg><span>Le Beaubourg</span></a>
+ <div class="bb-liens" role="navigation" aria-label="Sections">
+  <a href="#place">La place</a><a href="#grill">Le grill</a><a href="#carte">La carte</a><a href="#avis">Avis</a><a href="#infos">Horaires</a>
+ </div>
+ <a class="btn btn-p" href="#reserver"><svg class="ic"><use href="#i-table"/></svg>Réserver une table</a>
+ <a class="appel-rond" href="tel:+3287786808" aria-label="Appeler Le Beaubourg : 087 78 68 08"><svg><use href="#i-tel"/></svg></a>
+</div></div>
+
+<main>
+<!-- ============ HÉROS : affiche centrée, l'assiette dans l'anneau BR ============ -->
+<section class="bb-heros">
+ <div class="env">
+  <h1 class="geant" aria-label="Le Beaubourg"><span class="le">Le</span><span>Beaubourg</span></h1>
+  <div class="affiche">
+   <div class="gauche">
+    <span class="cartouche">Brasserie · Grill · Theux</span>
+    <p class="lede" style="margin-top:16px">Grillades, plats de brasserie <i>faits maison et minute</i>, et une terrasse sur la place du Perron.</p>
+    <ul class="mini-faits"><li>7 jours sur 7</li><li>Dès 10 h</li><li>Midi et soir</li><li>Terrasse</li></ul>
+   </div>
+   <div class="medaillon">
+    <svg class="texte-rond" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cercle-txt" d="M50,50 m-46.5,0 a46.5,46.5 0 1,1 93,0 a46.5,46.5 0 1,1 -93,0"/></defs><text><textPath href="#cercle-txt" textLength="290" lengthAdjust="spacing">Brasserie · Grillades · Terrasse · Place du Perron · Theux · Fait maison et minute ·</textPath></text></svg>
+    <div class="rond trace"><div class="plat"><img class="tourne" src="img/cotes.webp" alt="Côtes de porc grillées, sauce et salade, vues de dessus" width="1000" height="1000" fetchpriority="high"></div><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></div>
+    <span class="pastille-p">Place du Perron <b>14</b></span>
+   </div>
+   <div class="droite">
+    <a class="btn btn-p" href="#reserver">Réserver une table<svg><use href="#i-fleche"/></svg></a>
+    <a class="btn btn-s" href="tel:+3287786808"><svg class="ic"><use href="#i-tel"/></svg>087 78 68 08</a>
+    <span class="statut-l" id="statut-heros"><i class="pastille-vert"></i>Ouvert 7 jours sur 7</span>
+    <a class="mot-heros" href="#avis"><img src="img/terrasse.webp" alt="" width="1200" height="1600"><span><q>[…] Le tout situé sur une place charmante. […]</q><small><b>Victoire</b> · avis Google <i aria-label="5 étoiles sur 5">★★★★★</i></small></span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ LA PLACE ============ -->
+<section id="place" class="bb-place">
+ <div class="env">
+  <div class="tete rv">
+   <div><span class="cartouche">Place du Perron</span><h2 class="h2">Une terrasse au soleil, <em>une salle au calme</em></h2></div>
+   <p class="chapeau">Le Beaubourg donne sur la place du Perron, au cœur de Theux. On choisit sa table : dehors sur la place, ou dedans, dans les fauteuils de velours moutarde.</p>
+  </div>
+  <div class="bande">
+   <figure class="f1 rv"><img src="img/facade.webp" alt="La façade du Beaubourg en pierre, l'enseigne et le monogramme BR aux vitrines" width="1200" height="900"><figcaption>La façade</figcaption></figure>
+   <figure class="f2 rv"><img src="img/terrasse.webp" alt="Une Lindemans Pêcheresse servie en terrasse, face aux façades de la place" width="1200" height="1600"><figcaption>La terrasse</figcaption></figure>
+   <figure class="f3 rv"><img src="img/salle.webp" alt="La salle : table ronde réservée, fauteuils en velours moutarde, bar en lattes de bois" width="1200" height="1600"><figcaption>La salle</figcaption></figure>
+  </div>
+  <ul class="faits3">
+   <li class="rv"><span class="rond trace"><span><svg class="i"><use href="#i-soleil"/></svg></span><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span><span><b>La terrasse sur la place</b><span class="t">Une bière fruitée ou un café dès 10 h, face aux façades de pierre.</span></span></li>
+   <li class="rv"><span class="rond trace"><span><svg class="i"><use href="#i-fauteuil"/></svg></span><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span><span><b>Une salle accueillante</b><span class="t">« L'ambiance est assez calme […] et l'endroit accueillant », note Jean Paul C.</span></span></li>
+   <li class="rv"><span class="rond trace"><span><svg class="i"><use href="#i-p"/></svg></span><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span><span><b>Facile de se garer</b><span class="t">« Nombreuses places de parking à proximité », selon Philippe S.</span></span></li>
+  </ul>
+ </div>
+</section>
+
+<!-- ============ LE GRILL ============ -->
+<section id="grill" class="bb-grill sombre">
+ <div class="env">
+  <div class="rond grand trace rv"><div class="plat"><img class="tourne" src="img/entrecote.webp" alt="Entrecôte grillée, marquée par le grill, servie sur assiette noire" width="1000" height="1000"></div><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></div>
+  <div class="rv">
+   <span class="cartouche">Le grill</span>
+   <h2 class="h2">Ce qui sort <em>de la braise</em></h2>
+   <p class="chapeau">Entrecôte, pavé, côtes, travers : la viande est saisie au moment de la commande et servie avec sa sauce maison et une salade fraîche. Une cuisine de brasserie franche, belge et française.</p>
+   <div class="duo">
+    <figure><img src="img/pave.webp" alt="Pavé de bœuf au gros sel, sauce dans un ramequin, salade" width="1200" height="1500"><figcaption><b>Le pavé de bœuf</b>Gros sel, sauce à part, salade croquante.</figcaption></figure>
+    <figure><img src="img/travers.webp" alt="Travers de porc laqués et grillades servis sur une planche en bois" width="1200" height="1500"><figcaption><b>Les travers</b>Laqués, servis sur la planche avec les grillades.</figcaption></figure>
+   </div>
+   <blockquote class="citation">
+    <p>« Si vous voulez manger de Vrais plats brasserie vraiment préparés sur place, ne cherchez plus. »</p>
+    <footer><img src="img/avis/philippe-swinnen.webp" alt="" width="30" height="30">Philippe S., avis Google ★★★★★</footer>
+   </blockquote>
+  </div>
+ </div>
+</section>
+
+<!-- ============ LA CARTE ============ -->
+<section id="carte" class="bb-carte">
+ <div class="env">
+  <div class="tete rv">
+   <div><span class="cartouche">La carte</span><h2 class="h2">Les classiques, <em>faits maison</em></h2></div>
+   <p class="chapeau">Boulets en sauce, scampis, truite, burger : « une carte avec quelques incontournables et certains plats locaux », comme l'écrit un client. Voici ce qu'on lit sur le set de table.</p>
+  </div>
+  <div class="ronds">
+   <figure class="rv"><div class="rond trace"><div class="plat"><img src="img/boulets.webp" alt="Deux boulets nappés de sauce brune, salade, assiette en grès bleu" width="1000" height="1000"></div><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></div><figcaption>Les boulets<small>En sauce, avec leur salade</small></figcaption></figure>
+   <figure class="rv"><div class="rond trace"><div class="plat"><img src="img/scampis-creme.webp" alt="Scampis dans une sauce crémée, persil frais" width="1000" height="1000"></div><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></div><figcaption>Les scampis<small>Dans leur sauce crémée</small></figcaption></figure>
+   <figure class="rv"><div class="rond trace"><div class="plat"><img src="img/truite.webp" alt="Truite entière, persil, salade et beurre fondu" width="1400" height="1050"></div><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></div><figcaption>La truite<small>Entière, persillée, citron</small></figcaption></figure>
+   <figure class="rv"><div class="rond trace"><div class="plat"><img src="img/burger.webp" alt="Burger maison au pain brioché, salade et sauce" width="1200" height="1200" style="object-position:62% 50%"></div><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></div><figcaption>Le burger<small>Pain doré, steak épais</small></figcaption></figure>
+  </div>
+
+  <div class="set rv" aria-label="Extrait de la carte, d'après le set de table">
+   <div class="set-cols">
+    <div>
+     <span class="rubrique">Les entrées</span>
+     <ul>
+      <li><span class="nom">Les fondus parmesan maison</span></li>
+      <li><span class="nom">Les croquettes de crevettes maison</span></li>
+      <li><span class="nom">Le carpaccio de bœuf</span></li>
+      <li><span class="nom">Les ravioles fraîches</span></li>
+     </ul>
+     <div class="bloc"><span class="rubrique">Les salades</span>
+     <ul>
+      <li><span class="nom">César <small>parmesan</small></span></li>
+      <li><span class="nom">Chèvre chaud sur tartine</span></li>
+      <li><span class="nom">Niçoise <small>œufs, tomates</small></span></li>
+     </ul></div>
+    </div>
+    <div>
+     <span class="rubrique">Les pâtes</span>
+     <ul>
+      <li><span class="nom">Spaghetti bolognaise</span></li>
+      <li><span class="nom">Spaghetti carbonara <small>au guanciale</small></span></li>
+     </ul>
+     <div class="bloc"><span class="rubrique">Petite restauration</span>
+     <ul>
+      <li><span class="nom">Croque monsieur</span></li>
+      <li><span class="nom">Croque madame</span></li>
+      <li><span class="nom">Croque Beaubourg <small>uniquement le midi</small></span></li>
+     </ul></div>
+    </div>
+    <div>
+     <div class="planche"><b><span>La planche apéritive</span><span>20&nbsp;€</span></b><span>Assortiment de frits pour 2 personnes, servi de 12 h à 14 h 30 et à partir de 18 h.</span></div>
+     <span class="rubrique">Au verre, à la bouteille</span>
+     <ul>
+      <li><span class="nom">Morgon Côte du Py <small>Domaine Laurent Gauthier</small></span><span class="px">44,00&nbsp;€</span></li>
+      <li><span class="nom">Saint-Estèphe <small>L'Éclat, Tour de Pez</small></span><span class="px">48,00&nbsp;€</span></li>
+      <li><span class="nom">Champagne <small>à la coupe</small></span><span class="px">12,00&nbsp;€</span></li>
+      <li><span class="nom">Café <small>Charles Liégeois</small></span><span class="px">3,30&nbsp;€</span></li>
+      <li><span class="nom">Chocolat chaud <small>Van Houten</small></span><span class="px">4,90&nbsp;€</span></li>
+     </ul>
+    </div>
+   </div>
+   <div class="set-pied"><q>Tous nos plats étant faits maison et minute</q><span>Extrait du set de table · carte complète sur place</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ AVIS : mur de citations ============ -->
+<section id="avis" class="bb-avis">
+ <svg class="orne" style="left:-220px;bottom:-200px;width:560px;height:560px" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100" transform="rotate(60 50 50)"/></svg>
+ <div class="env avis-mur">
+  <div class="avis-une rv">
+   <span class="cartouche">Ils y ont mangé</span>
+   <blockquote>
+    <p class="grosse">« Nous avons très bien déjeuné! Le service ainsi que l’accueil est impeccable. La nourriture très bonne. <em>Le tout situé sur une place charmante.</em> Je recommande »</p>
+    <footer class="qui"><img src="img/avis/victoire.webp" alt="" width="44" height="44"><span><strong>Victoire</strong><span class="et" aria-label="5 étoiles sur 5">★★★★★</span> · il y a 2 mois</span><svg class="g" viewBox="0 0 48 48" aria-label="Avis Google"><use href="#i-g"/></svg></footer>
+   </blockquote>
+   <a class="lien-fiche" href="https://www.google.com/maps/place/Le+Beaubourg/@50.5353685,5.8134466,17z/data=!3m1!4b1!4m6!3m5!1s0x47c08a80341c4b13:0x1f8a6b6919907ec5!8m2!3d50.5353685!4d5.8134466!16s%2Fg%2F11b76tsrv0" target="_blank" rel="noopener">Lire les 882 avis sur Google<svg><use href="#i-ext"/></svg></a>
+   <p class="avis-note">Avis publiés sur Google, cités mot pour mot (coupe signalée par […]). Relevés le 19 novembre 2026.</p>
+  </div>
+  <div class="avis-liste">
+   <article class="ticket rv"><span class="et" aria-label="5 étoiles sur 5">★★★★★</span><p>Si vous voulez manger de Vrais plats brasserie vraiment préparés sur place, ne cherchez plus.  Assurément une des meilleures brasseries dans la région! Service toujours sympa et nombreuses places de parking à proximité. Prix plus que corrects et bons choix de vins.</p><footer class="qui"><img src="img/avis/philippe-swinnen.webp" alt="" width="36" height="36"><span><strong>Philippe S.</strong>il y a 2 ans</span><svg class="g" viewBox="0 0 48 48" aria-label="Avis Google"><use href="#i-g"/></svg></footer></article>
+   <article class="ticket rv"><span class="et" aria-label="5 étoiles sur 5">★★★★★</span><p>Nous avons choisi par hasard parmi les nombreux établissements de la place. Avec des fumeurs en terrasse, nous avons préféré l'intérieur. L'ambiance est assez calme, peut être grâce à la clientèle assez âgée du lieu et l'endroit accueillant. Carte avec quelques incontournables et certains plats locaux, nous avons choisi une truite et un steak. Service rapide et souriant, nous conseillons cet établissement sans aucun soucis.</p><footer class="qui"><img src="img/avis/jean-paul-chaumont.webp" alt="" width="36" height="36"><span><strong>Jean Paul C.</strong>il y a 3 mois</span><svg class="g" viewBox="0 0 48 48" aria-label="Avis Google"><use href="#i-g"/></svg></footer></article>
+   <article class="ticket rv"><span class="et" aria-label="4 étoiles sur 5">★★★★<span style="opacity:.25">★</span></span><p>Endroit simple mais de qualité.<br>Un service sympathique et agréable.<br>Je vous le recommande fortement</p><footer class="qui"><img src="img/avis/frederic-houben.webp" alt="" width="36" height="36"><span><strong>Frederic H.</strong>il y a 5 mois</span><svg class="g" viewBox="0 0 48 48" aria-label="Avis Google"><use href="#i-g"/></svg></footer></article>
+   <article class="ticket rv"><span class="et" aria-label="4 étoiles sur 5">★★★★<span style="opacity:.25">★</span></span><p>Très beau cadre , accueil sympathique.<br>Le repas était très bon . […] Il est préférable de réserver .</p><footer class="qui"><img src="img/avis/jessica-muller.webp" alt="" width="36" height="36"><span><strong>Jessica M.</strong>il y a un an</span><svg class="g" viewBox="0 0 48 48" aria-label="Avis Google"><use href="#i-g"/></svg></footer></article>
+  </div>
+ </div>
+</section>
+
+<!-- ============ RÉSERVATION ============ -->
+<section id="reserver" class="bb-resa sombre">
+ <svg class="monogramme-fond" aria-hidden="true"><use href="#mono"/></svg>
+ <div class="env">
+  <div class="rv">
+   <span class="cartouche">Réserver</span>
+   <h2 class="h2">« Il est préférable <em>de réserver</em> »</h2>
+   <p class="chapeau" style="font-size:15.5px;margin-top:12px">— Jessica M., avis Google</p>
+   <p class="chapeau">Choisissez le jour, l'heure et le nombre de couverts : la table vous attend, midi ou soir.</p>
+   <ul class="resa-faits">
+    <li>Ouvert 7 jours sur 7 : midi dès 12 h, soir dès 18 h</li>
+    <li>Vendredi et samedi, ouvert jusqu'à 22 h</li>
+    <li>À partir de 8 personnes, la maison vous remercie de limiter le choix à 4 plats différents</li>
+    <li>Une question ? <a href="tel:+3287786808">087 78 68 08</a></li>
+   </ul>
+  </div>
+  <div id="k-resa" class="k-resa rv"></div>
+ </div>
+</section>
+
+<!-- ============ HORAIRES ET ACCÈS ============ -->
+<section id="infos" class="bb-infos">
+ <div class="env">
+  <div class="rv">
+   <span class="cartouche">Horaires et accès</span>
+   <h2 class="h2">Ouvert tous les jours, <em>dès le café</em></h2>
+   <div class="bb-horaires" id="horaires">
+    <div class="ligne" data-j="1"><span class="j"><span class="ri rond"><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span>Lundi</span><span class="h">10 h – 21 h</span></div>
+    <div class="ligne" data-j="2"><span class="j"><span class="ri rond"><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span>Mardi</span><span class="h">10 h – 21 h</span></div>
+    <div class="ligne" data-j="3"><span class="j"><span class="ri rond"><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span>Mercredi</span><span class="h">10 h – 21 h</span></div>
+    <div class="ligne" data-j="4"><span class="j"><span class="ri rond"><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span>Jeudi</span><span class="h">10 h – 21 h</span></div>
+    <div class="ligne" data-j="5"><span class="j"><span class="ri rond"><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span>Vendredi</span><span class="h">10 h – 22 h</span></div>
+    <div class="ligne" data-j="6"><span class="j"><span class="ri rond"><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span>Samedi</span><span class="h">10 h – 22 h</span></div>
+    <div class="ligne" data-j="0"><span class="j"><span class="ri rond"><svg class="anneau" aria-hidden="true"><use href="#ring"/></svg></span>Dimanche</span><span class="h">10 h – 21 h</span></div>
+   </div>
+   <p class="statut" id="statut"><i class="pastille-vert"></i>Ouvert 7 jours sur 7</p>
+   <div class="coord">
+    <div><svg><use href="#i-pin"/></svg><span>Place du Perron 14, 4910 Theux</span></div>
+    <div><svg><use href="#i-tel"/></svg><a href="tel:+3287786808">087 78 68 08</a></div>
+    <div><svg><use href="#i-mail"/></svg><a href="mailto:lebeaubourg.theux@live.be">lebeaubourg.theux@live.be</a></div>
+   </div>
+  </div>
+  <div class="rv">
+   <div class="plan">
+    <img src="img/plan.webp" alt="Plan : Le Beaubourg, place du Perron au centre de Theux" width="1200" height="800">
+    <div class="repere"><span><svg aria-hidden="true"><use href="#mono"/></svg>Le Beaubourg</span><i></i></div>
+    <span class="osm">© OpenStreetMap</span>
+   </div>
+   <div class="plan-actions">
+    <a class="btn btn-p" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.5353685,5.8134466" target="_blank" rel="noopener"><svg class="ic"><use href="#i-route"/></svg>Itinéraire</a>
+    <a class="btn btn-s" href="tel:+3287786808"><svg class="ic"><use href="#i-tel"/></svg>Appeler</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="pied"><div class="env">
+ <a class="marque" href="#"><svg aria-hidden="true"><use href="#mono"/></svg><span>Le Beaubourg</span></a>
+ Brasserie · Restaurant · Grillades — Place du Perron 14, 4910 Theux · <a href="tel:+3287786808">087 78 68 08</a> · lebeaubourg.theux@live.be<br>
+ Maquette réalisée par Mathys Fanuel · photos et avis repris de la fiche Google de Le Beaubourg (avis cités mot pour mot, relevés le 19 novembre 2026) · plats et prix d'après le set de table visible sur ces photos · plan © OpenStreetMap
+</div></footer>
+
+<div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#k-resa"><a class="k-b1" href="#reserver"><svg><use href="#i-table"/></svg>Réserver une table</a><a class="k-b2" href="tel:+3287786808" aria-label="Appeler Le Beaubourg"><svg><use href="#i-tel"/></svg></a></div>
+
+<script>
+(function(){var t=document.getElementById('tete');addEventListener('scroll',function(){t.classList.toggle('ombre',scrollY>10)},{passive:true})})();
+
+/* Apparitions + tracé de l'anneau (signature) */
+(function(){
+ var els=document.querySelectorAll('.rv,.trace');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vu')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.transitionDelay=Math.min(sib,4)*80+'ms';el.classList.add('vu');io.unobserve(el)}})},{rootMargin:'0px 0px -6% 0px'});
+ els.forEach(function(e){io.observe(e)});
+ document.querySelectorAll('.bb-heros .trace').forEach(function(e){setTimeout(function(){e.classList.add('vu')},350)});
+})();
+
+/* Barre mobile du kit masquée tant que les boutons du héros sont à l'écran */
+(function(){var d=document.querySelector('.affiche .droite');if(!d||!('IntersectionObserver' in window))return;var vu=true;new IntersectionObserver(function(e){vu=e[0].isIntersecting;var b=document.querySelector('.k-barre');if(b)b.classList.toggle('cache-heros',vu)}).observe(d)})();
+
+/* Les assiettes tournent doucement au défilement */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var imgs=[].slice.call(document.querySelectorAll('img.tourne')),f=false;
+ function maj(){f=false;var y=scrollY;imgs.forEach(function(i,k){i.style.transform='rotate('+((k%2?-1:1)*y*0.04).toFixed(2)+'deg) scale(1.02)'})}
+ addEventListener('scroll',function(){if(!f){f=true;requestAnimationFrame(maj)}},{passive:true});
+})();
+
+/* Horaires : jour surligné + statut (horaires de la fiche Google) */
+(function(){
+ var H={0:[10,21],1:[10,21],2:[10,21],3:[10,21],4:[10,21],5:[10,22],6:[10,22]};
+ var n=new Date(),j=n.getDay(),m=n.getHours()*60+n.getMinutes(),h=H[j];
+ var l=document.querySelector('#horaires .ligne[data-j="'+j+'"]');if(l)l.classList.add('auj');
+ var txt,ouv=false;
+ if(m>=h[0]*60&&m<h[1]*60){ouv=true;txt='Ouvert maintenant · jusqu’à '+h[1]+' h'}
+ else if(m<h[0]*60){txt='Aujourd’hui de '+h[0]+' h à '+h[1]+' h'}
+ else{txt='Rouvre demain à 10 h'}
+ ['statut','statut-heros'].forEach(function(id){var s=document.getElementById(id);if(s)s.innerHTML='<i class="pastille-vert'+(ouv?'':' ferme')+'"></i>'+txt});
+})();
+
+/* Réservation de table (kit v2) : 7 jours sur 7, service du midi et du soir.
+   Créneaux dans les horaires de la fiche Google (10 h – 21 h, 22 h vendredi et samedi) ; service midi et soir lu sur le set de table (12 h – 14 h 30, dès 18 h). */
+(function(){
+ var midi=['12:00','12:30','13:00','13:30','14:00'],soir=['18:00','18:30','19:00','19:30','20:00'],tard=['20:30','21:00'];
+ var base=midi.concat(soir),long=base.concat(tard);
+ window.KIT_RESA={type:'table',ouverts:[0,1,2,3,4,5,6],creneaux:base,creneauxJour:{5:long,6:long},
+  aideJours:'Ouvert 7 jours sur 7',max:20,defaut:2,
+  aideMax:'À partir de 8 personnes : 4 plats différents au plus pour la table.',
+  champs:[{nom:'email',lab:'E-mail (facultatif)',type:'email',ac:'email',ph:'vous@exemple.be'},{nom:'note',lab:'Une précision ? (terrasse, anniversaire, poussette…)',zone:true,plein:true,ph:'Facultatif'}],
+  envoyer:'Réserver ma table',
+  merci:'Merci {prenom}, c’est noté !',
+  merciTxt:'Sur le vrai site, Le Beaubourg reçoit votre réservation et vous la confirme par SMS ou par téléphone.'};
+})();
+</script>
+<script src="../_kit/v2.js" defer></script>
+</body>
+</html>
