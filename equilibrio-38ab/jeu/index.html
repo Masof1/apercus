@@ -187,6 +187,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(190px + env(safe-area-
 .actions{display:grid;gap:10px;margin-top:14px}
 .agenda{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;font-weight:800;font-size:15px;color:var(--magenta-f);text-decoration:none}
 .agenda svg{width:20px;height:20px}
+.cadeau:not(.ouvert)~.regle,.cadeau:not(.ouvert)~.agenda{visibility:hidden}
 .produits{margin-top:28px}
 .produits h3{font:700 16px/1.2 Unbounded,system-ui,sans-serif;margin-bottom:10px}
 .produits ul{list-style:none;padding:0;display:grid;gap:8px}
@@ -450,7 +451,7 @@ function finir(){
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Equilibrio//Jeu//FR','BEGIN:VEVENT','UID:reouverture-'+g.code+'@equilibrio','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+RO.getFullYear()+('0'+(RO.getMonth()+1)).slice(-2)+('0'+RO.getDate()).slice(-2),'SUMMARY:Equilibrio rouvre ! Mon cadeau : '+C.titre+' (code '+g.code+')','LOCATION:Rue du Collège 3, 5000 Namur','DESCRIPTION:Réserver : 0493 55 77 27','END:VEVENT','END:VCALENDAR'].join('\r\n');
   var ag=$('#agenda');ag.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);ag.hidden=false;
  }else{
-  cad.hidden=true;$('#agenda').hidden=true;
+  cad.hidden=true;cad.classList.add('ouvert');$('#agenda').hidden=true;
   $('#regle').textContent='Le cadeau se gagne pendant nos congés. En attendant, on vous garde une table.';
  }
  setTimeout(function(){$('#fin').scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'});$('#fin-titre').focus&&$('#fin-titre').setAttribute('tabindex','-1');$('#fin-titre').focus({preventScroll:true})},60);
