@@ -187,6 +187,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(190px + env(safe-area-
 .actions{display:grid;gap:10px;margin-top:14px}
 .agenda{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;font-weight:800;font-size:15px;color:var(--magenta-f);text-decoration:none}
 .agenda svg{width:20px;height:20px}
+.agenda[hidden]{display:none}
 .cadeau:not(.ouvert)~.regle,.cadeau:not(.ouvert)~.agenda{visibility:hidden}
 .produits{margin-top:28px}
 .produits h3{font:700 16px/1.2 Unbounded,system-ui,sans-serif;margin-bottom:10px}
@@ -294,7 +295,7 @@ var JEU={
 var API='https://script.google.com/macros/s/AKfycbzgZawvwCCx422HWRS9OVxZZA3gacCVsxzL70LTnNrcWsO4JefFVEjhS7r1O39ecMU6/exec';
 var MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var DEMO=/[?&](demo|conge=demo)\b/.test(location.search);
+var DEMO=/[?&](demo|conge=demo)\b/.test(location.search),TJ_DEMO=/[?&]toujours=demo\b/.test(location.search);
 function $(s){return document.querySelector(s)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function jour0(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
@@ -312,9 +313,12 @@ function conges(d){var r=(d&&d.reglages)||{},a=lit(r.conges_debut),b=lit(r.conge
 function lireConges(){
  var c=null;try{c=JSON.parse(localStorage.getItem('eq-site-v2')||'null')}catch(e){}
  CG=conges(c);
+  var auj0=jour0(new Date());
+  if(!(CG&&auj0>=CG.a&&auj0<=CG.b)&&(TJ_DEMO||(c&&c.reglages&&c.reglages.jeu_toujours==='oui')))CG={a:auj0,b:auj0,toujours:true,demo:TJ_DEMO};
  if(DEMO){var t=jour0(new Date());CG={a:t,b:plus(t,13),demo:true};$('#demo').hidden=false}
  var auj=jour0(new Date());
- $('#ferme').textContent=CG&&auj>=CG.a&&auj<=CG.b?'En congés jusqu\'au '+dateCourte(CG.b):'Le jeu de l\'équipe';
+ $('#ferme').textContent=CG&&CG.toujours?'Le jeu de l\'équipe':CG&&auj>=CG.a&&auj<=CG.b?'En congés jusqu\'au '+dateCourte(CG.b):'Le jeu de l\'équipe';
+  if(CG&&CG.toujours){var ip=document.querySelector('.intro>p:not(.ferme)');if(ip)ip.textContent='Trouvez le plat préféré de chacun de l\'équipe. On ne perd jamais, un cadeau vous attend à votre prochaine visite.';var dm=$('#demo');if(dm&&TJ_DEMO){dm.hidden=false;dm.textContent='Aperçu : le jeu tel qu\'il s\'affiche toute l\'année'}var rb=document.querySelector('a.gros[href="../#reserver"]');if(rb&&rb.lastChild)rb.lastChild.textContent='Réserver une table'}
 }
 function actif(){var auj=jour0(new Date());return !!(CG&&auj>=CG.a&&auj<=CG.b)}
 lireConges();
@@ -428,7 +432,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#feuille
 
 /* ---------- Fin et cadeau ---------- */
 function tirer(){var t=0,r;JEU.cadeaux.forEach(function(c){t+=c.poids});r=Math.random()*t;for(var i=0;i<JEU.cadeaux.length;i++){r-=JEU.cadeaux[i].poids;if(r<0)return JEU.cadeaux[i]}return JEU.cadeaux[0]}
-function cleConges(){return CG?(CG.demo?'demo-':'')+CG.a.toISOString().slice(0,10)+'_'+CG.b.toISOString().slice(0,10):'hors'}
+function cleConges(){if(CG&&CG.toujours)return 'toujours-'+new Date().toISOString().slice(0,7)+(CG.demo?'-demo':'');return CG?(CG.demo?'demo-':'')+CG.a.toISOString().slice(0,10)+'_'+CG.b.toISOString().slice(0,10):'hors'}
 function finir(){
  E.fini=true;clearInterval(minuteur);var s=temps();
  $('#plateau').classList.add('parti');
@@ -439,7 +443,7 @@ function finir(){
  if(actif()){
   var g=null,cle=cleConges();try{g=JSON.parse(localStorage.getItem('eq-jeu')||'null')}catch(e){}
   if(!g||g.cle!==cle){
-   var c=tirer(),reouv=plus(CG.b,1),lim=plus(reouv,JEU.validite);
+   var c=tirer(),reouv=CG.toujours?jour0(new Date()):plus(CG.b,1),lim=plus(reouv,JEU.validite);
    g={cle:cle,id:c.id,code:fabriquerCode(c.id,lim,!!CG.demo),lim:lim.toISOString(),reouv:reouv.toISOString()};
    try{localStorage.setItem('eq-jeu',JSON.stringify(g))}catch(e){}
   }
@@ -450,6 +454,7 @@ function finir(){
   cad.hidden=false;
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Equilibrio//Jeu//FR','BEGIN:VEVENT','UID:reouverture-'+g.code+'@equilibrio','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+RO.getFullYear()+('0'+(RO.getMonth()+1)).slice(-2)+('0'+RO.getDate()).slice(-2),'SUMMARY:Equilibrio rouvre ! Mon cadeau : '+C.titre+' (code '+g.code+')','LOCATION:Rue du Collège 3, 5000 Namur','DESCRIPTION:Réserver : 0493 55 77 27','END:VEVENT','END:VCALENDAR'].join('\r\n');
   var ag=$('#agenda');ag.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);ag.hidden=false;
+  if(CG.toujours){ag.hidden=true;$('#c-date').innerHTML='Valable jusqu\'au<br>'+dateCourte(L)+' '+L.getFullYear();$('#regle').textContent='Montrez ce code à votre prochaine visite, une fois par table. Une capture d\'écran suffit. '+(CG.demo?'(Aperçu : code de démonstration.)':'')}
  }else{
   cad.hidden=true;cad.classList.add('ouvert');$('#agenda').hidden=true;
   $('#regle').textContent='Le cadeau se gagne pendant nos congés. En attendant, on vous garde une table.';
@@ -460,7 +465,7 @@ function finir(){
 $('#cadeau').addEventListener('click',function(){var c=this;if(c.classList.contains('ouvert'))return;c.classList.add('ouvert');c.setAttribute('aria-label','Votre cadeau : '+$('#c-titre').textContent+', code '+$('#c-code').textContent);confettis()});
 $('#rejouer').addEventListener('click',function(){E={choix:null,carteChoix:null,trouves:{},essais:0,t0:0,fini:false,ordre:[]};clearInterval(minuteur);$('#temps').textContent='0:00';$('#fin').classList.remove('vis');$('#cadeau').classList.remove('ouvert');$('#plateau').classList.remove('parti');construire();scrollTo({top:0,behavior:reduit?'auto':'smooth'})});
 $('#partager').addEventListener('click',function(){
- var u=location.origin+location.pathname,t='Equilibrio est en congés : saurais-tu trouver le plat préféré de chacun ? Un cadeau à la clé.';
+ var u=location.origin+location.pathname,t=CG&&CG.toujours?'Saurais-tu trouver le plat préféré de chacun chez Equilibrio ? Un cadeau à la clé.':'Equilibrio est en congés : saurais-tu trouver le plat préféré de chacun ? Un cadeau à la clé.';
  if(navigator.share){navigator.share({title:'Le jeu de congé · Equilibrio',text:t,url:u}).catch(function(){})}
  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){bulle('Lien copié, il ne reste qu\'à l\'envoyer.')})}
 });

@@ -94,6 +94,48 @@ input:focus,textarea:focus{outline:none;border-color:var(--magenta)}
 .resa b{font-size:16px}
 .resa span{font-size:14px;color:var(--doux)}
 .resa a{color:var(--magenta-f);font-weight:800;font-size:15px}
+.r-jour{margin:0 0 18px}
+.r-jour>h2{font:700 18px/1.2 Unbounded,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+.r-jour>h2 small{display:block;font:800 12px/1.3 Manrope,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:3px}
+.fiche.passee .l1 b{font:800 15px/1.3 Manrope,system-ui,sans-serif}
+.jauges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.jauge{background:var(--papier);border:1px solid var(--trait);border-radius:14px;padding:10px 12px}
+.jauge span{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
+.jauge b{display:block;font:700 19px/1.2 Unbounded,system-ui,sans-serif;margin:3px 0 7px}
+.jauge b small{font:700 13px Manrope,system-ui,sans-serif;color:var(--doux)}
+.jauge i{display:block;height:8px;border-radius:8px;background:var(--sable);overflow:hidden}
+.jauge i em{display:block;height:100%;background:var(--vert);border-radius:8px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.jauge.pleine i em{background:var(--magenta)}
+.fiche{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:14px;margin-bottom:10px;display:grid;gap:6px}
+.fiche.refusee,.fiche.annulee{opacity:.55}
+.fiche .l1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fiche .l1 b{font:700 18px/1.2 Unbounded,system-ui,sans-serif}
+.fiche .l1 b small{font:700 14px Manrope,system-ui,sans-serif;color:var(--doux);margin-left:4px}
+.pastille{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--sable);color:#5a4a1a}
+.pastille.confirmee{background:#dff3e6;color:#0e5a35}.pastille.refusee,.pastille.annulee{background:#fde8ee;color:#8a0b3c}
+.fiche .qui{font-weight:800;font-size:16px}
+.fiche .qui a{color:var(--magenta-f);font-weight:800;text-decoration:none;white-space:nowrap}
+.fiche .mot{background:var(--creme);border-radius:10px;padding:8px 12px;font-size:14.5px}
+.fiche .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.fiche .act button{min-height:48px;border-radius:12px;border:0;font-weight:800;font-size:15px}
+.fiche .act .oui{background:var(--vert);color:#fff}
+.fiche .act .non{background:transparent;box-shadow:inset 0 0 0 2px var(--trait);color:var(--indigo)}
+.fiche .act .non.sur{background:#8a0b3c;color:#fff;box-shadow:none}
+.fiche .petit{font-size:13px;color:var(--doux)}
+.fiche .lien-annul{background:none;border:0;color:var(--doux);font-weight:700;font-size:13.5px;text-decoration:underline;justify-self:start;min-height:36px;padding:0}
+.reglage{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.reglage b{display:block;font-size:16px}
+.reglage span{display:block;font-size:13.5px;color:var(--doux);line-height:1.4;margin-top:2px}
+.nb{display:flex;align-items:center;gap:8px}
+.nb button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--trait);background:var(--creme);font-size:22px;font-weight:800;line-height:1}
+.nb output{min-width:34px;text-align:center;font:700 20px Unbounded,system-ui,sans-serif}
+.apercu-mail{margin-top:12px;border-radius:14px;background:var(--creme);padding:14px;font-size:14.5px;line-height:1.5;display:none}
+.apercu-mail.vis{display:block}
+.apercu-mail p+p{margin-top:8px}
+.apercu-mail .faux-btn{display:inline-block;background:var(--magenta);color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;margin:4px 0}
+.lien-mini{background:none;border:0;color:var(--magenta-f);font-weight:800;font-size:14px;padding:8px 0 0;min-height:36px}
+.tuile .badge{display:inline-block;background:var(--magenta);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+h2.sous{font:800 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);margin:22px 0 10px}
 .connexion{max-width:380px;margin:30px auto 0;text-align:center}
 .connexion h1{font-size:22px}
 .code{display:flex;justify-content:center;gap:8px;margin:20px 0 14px}
@@ -141,7 +183,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--magenta)}
    <button class="tuile" data-ouvre="photos" type="button"><svg><use href="#i-photo"/></svg><b>Photos</b><span>Ajouter ou retirer</span></button>
    <button class="tuile" data-ouvre="horaires" type="button"><svg><use href="#i-horloge"/></svg><b>Horaires</b><span>Midi et soir</span></button>
    <button class="tuile" data-ouvre="conges" type="button" id="t-conges"><svg><use href="#i-soleil"/></svg><b>Congés</b><span id="t-conges-txt">Fermer le resto et les réservations</span></button>
-   <button class="tuile" data-ouvre="resas" type="button"><svg><use href="#i-table"/></svg><b>Réservations</b><span>Les dernières demandes</span></button>
+   <button class="tuile" data-ouvre="resas" type="button"><svg><use href="#i-table"/></svg><b>Réservations<span class="badge" id="t-resas-n" hidden></span></b><span id="t-resas-txt">Accepter, refuser, tables libres</span></button>
    <button class="tuile" data-ouvre="logo" type="button"><svg><use href="#i-logo"/></svg><b>Logo</b><span>En haut du site</span></button>
    <button class="tuile" data-ouvre="liens" type="button"><svg><use href="#i-lien"/></svg><b>Liens et annonce</b><span>Instagram, Facebook, message</span></button>
    <button class="tuile large jeu" data-ouvre="jeu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><div><b>Le jeu de congé</b><span style="display:block;color:#3b3550">Vérifier le code cadeau d'un client</span></div></button>
@@ -192,8 +234,15 @@ input:focus,textarea:focus{outline:none;border-color:var(--magenta)}
  <!-- Réservations -->
  <section class="panneau" id="p-resas">
   <h1>Réservations</h1>
-  <p class="aide">Les 30 dernières demandes reçues par le site. Elles arrivent aussi sur equilibriobe@gmail.com.</p>
-  <div class="carte" id="r-liste"></div>
+  <p class="aide">Confirmez ou refusez d'un geste&nbsp;: le client reçoit un mail tout de suite. Les demandes arrivent aussi sur equilibriobe@gmail.com.</p>
+  <div id="r-liste"></div>
+  <h2 class="sous">Réglages</h2>
+  <div class="carte">
+   <div class="reglage"><div><b>Mail «&nbsp;votre avis Google&nbsp;»</b><span>Le lendemain du repas, vers 11&nbsp;h, le client reçoit un merci et le lien pour laisser un avis. Jamais pour une demande refusée ou annulée.</span></div><button type="button" class="bascule" role="switch" aria-checked="true" aria-label="Mail d'avis Google le lendemain" id="r-avis"></button></div>
+   <button type="button" class="lien-mini" id="r-voir">Voir le mail</button>
+   <div class="apercu-mail" id="r-apercu"><p><b>Merci pour hier soir, Julie</b></p><p>Bonjour Julie,<br>Merci d'être venus hier soir chez Equilibrio. J'espère que le voyage vous a plu&nbsp;!</p><p>Si vous avez passé un bon moment, un petit avis sur Google nous aide énormément&nbsp;: c'est comme ça que d'autres gens découvrent notre cuisine. Ça prend 30&nbsp;secondes.</p><p><span class="faux-btn">Laisser mon avis sur Google</span></p><p>Et si quelque chose ne vous a pas plu, répondez simplement à ce mail&nbsp;: je le lis moi-même.</p><p>À bientôt,<br>Hirwin et toute l'équipe d'Equilibrio</p></div>
+  </div>
+  <div class="carte"><div class="reglage"><div><b>Tables dans la salle</b><span>Pour calculer les tables libres (une table pour 4 personnes).</span></div><div class="nb"><button type="button" id="r-moins" aria-label="Une table de moins">−</button><output id="r-tables">15</output><button type="button" id="r-plus" aria-label="Une table de plus">+</button></div></div></div>
  </section>
 
  <!-- Logo -->
@@ -215,6 +264,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--magenta)}
    <button class="btn mag" type="button" id="j-ok">Vérifier le code</button>
    <div class="j-res" id="j-res" role="status" hidden></div>
   </div>
+  <div class="carte"><div class="reglage"><div><b>Le jeu toute l'année</b><span>En plus des congés, le jeu s'affiche en bas du site toute l'année. Le cadeau est valable 30&nbsp;jours, une fois par table.</span></div><button type="button" class="bascule" role="switch" aria-checked="false" aria-label="Le jeu toute l'année" id="j-toujours"></button></div></div>
   <a class="btn ind" href="../jeu/?demo=1" target="_blank" rel="noopener">Voir le jeu (aperçu)</a>
   <p class="aide" style="margin-top:14px">Les prénoms, les photos de l'équipe, le plat préféré de chacun et les cadeaux&nbsp;: envoyez-les à Mathys, il les met à jour.</p>
  </section>
@@ -261,7 +311,7 @@ function entrer(){var b=$('#entrer'),v=$('#pin').value.replace(/\D/g,'');if(v.le
 $('#entrer').onclick=entrer;$('#pin').addEventListener('keydown',function(e){if(e.key==='Enter')entrer()});
 $('#pin').addEventListener('input',function(){$('#pin-err').textContent='';if(this.value.replace(/\D/g,'').length===6)entrer()});
 document.querySelectorAll('[data-ouvre]').forEach(function(b){b.onclick=function(){montre(b.dataset.ouvre)}});
-function etatTuiles(){var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=new Date().toISOString().slice(0,10);
+function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=new Date().toISOString().slice(0,10);
  var actif=r.conges_debut&&r.conges_fin&&r.conges_fin>=auj;t.classList.toggle('etat',!!actif);x.textContent=actif?'Actifs : '+fr(r.conges_debut)+' → '+fr(r.conges_fin):'Fermer le resto et les réservations'}
 function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]):k}
 
@@ -274,9 +324,51 @@ function rendre(id){if(!D)return;var r=D.reglages;
    return '<div class="service"><span>'+(s==='midi'?'Midi':'Soir')+'</span><button type="button" class="bascule" role="switch" aria-checked="'+on+'" aria-label="'+(s==='midi'?'Midi':'Soir')+' du '+JL[j]+' ouvert" data-bascule="'+s+'_'+j+'"></button><div class="heures'+(on?'':' off')+'" data-h="'+s+'_'+j+'">'+choix(m?pad(m[1]):def[0],'Ouverture')+'<i>à</i>'+choix(m?pad(m[2]):def[1],'Fermeture')+'</div></div>'}).join('')+'</div>'}).join('');majEtatJours()}
  if(id==='conges'){$('#c-debut').value=r.conges_debut||'';$('#c-fin').value=r.conges_fin||'';$('#c-msg').value=r.conges_message||''}
  if(id==='liens'){$('#l-ig').value=r.instagram||'https://www.instagram.com/equilibrionamur/';$('#l-fb').value=r.facebook||'';$('#l-annonce').value=r.annonce||''}
- if(id==='resas'){$('#r-liste').innerHTML='<div class="squelette"></div>';appel({op:'resas'}).then(function(d){if(!d.ok){$('#r-liste').innerHTML='<p class="vide">'+esc(d.erreur)+'</p>';return}
-  $('#r-liste').innerHTML=d.resas.length?d.resas.map(function(l){var tel=String(l[6]).replace(/[^\d+]/g,'');return '<div class="resa"><b>'+esc(l[1])+' · '+esc(l[2])+' · '+esc(l[3])+' pers.</b><span>'+esc(l[4]+' '+l[5])+' · reçue le '+esc(l[0])+'</span>'+(l[8]?'<span>« '+esc(l[8])+' »</span>':'')+'<span><a href="tel:'+esc(tel)+'">'+esc(l[6])+'</a> · <a href="mailto:'+esc(l[7])+'">'+esc(l[7])+'</a></span></div>'}).join(''):'<p class="vide">Aucune demande pour l\'instant.</p>'})}
+ if(id==='resas')rendreResas();
+ if(id==='jeu')$('#j-toujours').setAttribute('aria-checked',r.jeu_toujours==='oui');
 }
+/* Réservations : à venir par jour, remplissage des tables, confirmer / refuser */
+var RS=null,JC=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MC=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function nbTables(){return +(D&&D.reglages.tables)||15}
+function tablesDe(x){return Math.max(1,Math.ceil((+x.couverts||2)/4))}
+function vivante(x){return x.statut!=='refusée'&&x.statut!=='annulée'}
+function ecart(k,auj){var p=k.split('-'),a=auj.split('-');return Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(+a[0],+a[1]-1,+a[2]))/864e5)}
+function nomJour(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return JC[d.getDay()]+' '+d.getDate()+' '+MC[d.getMonth()]}
+function titreJour(k,auj){var e=ecart(k,auj),n=nomJour(k);return e===0?'Aujourd\'hui':e===1?'Demain':e===-1?'Hier':n.charAt(0).toUpperCase()+n.slice(1)}
+function heureH(h){var p=String(h).split(':');return (+p[0])+' h'+(p[1]&&p[1]!=='00'?' '+p[1]:'')}
+function classe(st){return {'confirmée':'confirmee','refusée':'refusee','annulée':'annulee'}[st]||''}
+function fiche(x){var tel=String(x.tel).replace(/[^\d+]/g,''),c=classe(x.statut);
+ return '<div class="fiche '+c+'" data-n="'+x.n+'"><div class="l1"><b>'+esc(heureH(x.heure))+'<small>'+x.couverts+' pers.</small></b><span class="pastille '+c+'">'+esc(x.statut)+'</span></div>'
+ +'<div class="qui">'+esc(x.prenom+' '+x.nom)+' · <a href="tel:'+esc(tel)+'">'+esc(x.tel)+'</a></div>'
+ +(x.note?'<div class="mot">« '+esc(x.note)+' »</div>':'')
+ +(x.statut==='à confirmer'?'<div class="act"><button type="button" class="oui" data-st="confirmée">Confirmer</button><button type="button" class="non" data-st="refusée">Refuser</button></div><div class="petit">Le client reçoit un mail dès que vous touchez.</div>'
+  :x.statut==='confirmée'?'<button type="button" class="lien-annul" data-st="annulée">Le client a annulé</button>':'')
+ +(x.avis?'<div class="petit">Mail d\'avis envoyé le '+esc(x.avis.slice(8,10)+'/'+x.avis.slice(5,7))+'</div>':'')+'</div>'}
+function jauge(nom,l){var pris=l.filter(vivante).reduce(function(s,x){return s+tablesDe(x)},0),T=nbTables(),libres=Math.max(0,T-pris),pc=Math.min(100,Math.round(pris/T*100));
+ return '<div class="jauge'+(libres===0?' pleine':'')+'"><span>'+nom+'</span><b>'+libres+' <small>tables libres sur '+T+'</small></b><i><em style="width:'+pc+'%"></em></i></div>'}
+function dessinerResas(){var z=$('#r-liste');if(!RS){z.innerHTML='<div class="squelette"></div>';return}
+ var auj=RS.auj,av=RS.resas.filter(function(x){return x.jour>=auj}).sort(function(a,b){return (a.jour+a.heure)<(b.jour+b.heure)?-1:1}),jours={};
+ av.forEach(function(x){(jours[x.jour]=jours[x.jour]||[]).push(x)});
+ var h=Object.keys(jours).map(function(k){var l=jours[k],mi=l.filter(function(x){return x.heure<'16:00'}),so=l.filter(function(x){return x.heure>='16:00'});
+  var nv=l.filter(vivante).length,e=ecart(k,auj);return '<section class="r-jour"><h2><small>'+(e<=1?esc(nomJour(k))+' · ':'')+nv+' réservation'+(nv>1?'s':'')+'</small>'+titreJour(k,auj)+'</h2><div class="jauges">'+jauge('Midi',mi)+jauge('Soir',so)+'</div>'+l.map(fiche).join('')+'</section>'}).join('');
+ if(!h)h='<div class="vide">Aucune réservation à venir pour l\'instant.<br>Les nouvelles demandes s\'afficheront ici.</div>';
+ var passees=RS.resas.filter(function(x){return x.jour<auj}).slice(-10).reverse();
+ if(passees.length)h+='<h2 class="sous">Déjà passées</h2>'+passees.map(function(x){return '<div class="fiche passee '+classe(x.statut)+'"><div class="l1"><b>'+esc(titreJour(x.jour,auj)+(ecart(x.jour,auj)===-1?' · '+nomJour(x.jour):''))+'<small>'+esc(heureH(x.heure))+' · '+x.couverts+' pers.</small></b><span class="pastille '+classe(x.statut)+'">'+esc(x.statut)+'</span></div><div class="qui">'+esc(x.prenom+' '+x.nom)+'</div>'+(x.avis?'<div class="petit">Mail d\'avis envoyé ✓</div>':'')+'</div>'}).join('');
+ z.innerHTML=h}
+function chargerResas(){return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;RS=d;badgeResas();return d})}
+function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;$('#t-resas-txt').textContent=n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):'Accepter, refuser, tables libres'}
+function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();
+ dessinerResas();chargerResas().then(dessinerResas).catch(function(e){$('#r-liste').innerHTML='<div class="vide">'+esc((e&&e.erreur)||'Pas de connexion.')+'<br><button type="button" class="lien-mini" id="r-re">Réessayer</button></div>';var b=$('#r-re');if(b)b.onclick=rendreResas})}
+$('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;var f=b.closest('.fiche'),n=+f.dataset.n,st=b.dataset.st,x=RS.resas.filter(function(y){return y.n===n})[0];if(!x)return;
+ if(st!=='confirmée'&&!b.classList.contains('sur')){var t0=b.textContent;b.classList.add('sur');b.textContent=st==='refusée'?'Toucher pour refuser':'Toucher pour confirmer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=t0}},3500);return}
+ f.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
+ appel({op:'statut',ligne:n,statut:st,recue:x.recue}).then(function(d){if(!d.ok){toast(d.erreur||'Pas enregistré, réessayez.',true);dessinerResas();return}
+  x.statut=st;dessinerResas();badgeResas();toast(st==='confirmée'?(d.mail?'Confirmée. '+x.prenom+' a reçu un mail.':'Confirmée.'):st==='refusée'?(d.mail?'Refusée. Un mail est parti chez '+x.prenom+'.':'Refusée.'):'Annulée : la table est libérée.')})});
+$('#r-avis').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);enregistrer(null,{avis_auto:on?'oui':'non'},on?'Mail d\'avis activé.':'Mail d\'avis arrêté.').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
+$('#j-toujours').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);enregistrer(null,{jeu_toujours:on?'oui':'non'},on?'Le jeu est en ligne toute l\'année.':'Le jeu revient aux congés seulement.').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
+$('#r-voir').onclick=function(){var a=$('#r-apercu'),v=!a.classList.contains('vis');a.classList.toggle('vis',v);this.textContent=v?'Cacher le mail':'Voir le mail'};
+var tTab;function changerTables(k){var v=Math.max(1,Math.min(80,nbTables()+k));D.reglages.tables=String(v);$('#r-tables').textContent=v;dessinerResas();clearTimeout(tTab);tTab=setTimeout(function(){enregistrer(null,{tables:String(v)},'Nombre de tables enregistré.')},900)}
+$('#r-moins').onclick=function(){changerTables(-1)};$('#r-plus').onclick=function(){changerTables(1)};
 function choix(v,lab){var o='';for(var m=6*60;m<=24*60;m+=15){var h=('0'+Math.floor(m/60)%24).slice(-2)+':'+('0'+m%60).slice(-2);if(m===24*60)h='00:00';o+='<option value="'+h+'"'+(h===v?' selected':'')+'>'+(+h.slice(0,2))+' h '+h.slice(3)+'</option>'}return '<select aria-label="'+lab+'">'+o+'</select>'}
 function pad(h){var p=h.split(':');return ('0'+p[0]).slice(-2)+':'+p[1]}
 function majEtatJours(){ORDRE.forEach(function(j){var o=['midi','soir'].filter(function(s){return $('[data-bascule="'+s+'_'+j+'"]').getAttribute('aria-checked')==='true'});var e=$('[data-etat="'+j+'"]');e.textContent=o.length?(o.length===2?'midi et soir':o[0]):'fermé'})}

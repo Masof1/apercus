@@ -425,6 +425,15 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 .eq-photos{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,280px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;overscroll-behavior-x:contain}
 .eq-photos figure{margin:0;aspect-ratio:4/5;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:#2a2748}
 .eq-photos img{width:100%;height:100%;object-fit:cover}
+.eq-photos .reel a{position:relative;display:block;height:100%;color:#fff;text-decoration:none}
+.eq-photos .reel a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,55,0) 45%,rgba(28,26,55,.82))}
+.eq-photos .reel .lecture{position:absolute;left:50%;top:44%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,253,247,.92);color:#c8175d;display:grid;place-items:center;z-index:1;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.eq-photos .reel .lecture svg{width:28px;height:28px;margin-left:4px}
+.eq-photos .reel a:hover .lecture,.eq-photos .reel a:focus-visible .lecture{transform:scale(1.08)}
+.eq-photos .reel .reel-txt{position:absolute;left:16px;right:16px;bottom:16px;z-index:1}
+.eq-photos .reel .reel-txt b{display:block;font:700 20px/1.15 Unbounded,system-ui,sans-serif}
+.eq-photos .reel .reel-txt small{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;opacity:.9;margin-top:4px}
+.eq-photos .reel .reel-txt .ico{width:16px;height:16px}
 .btn.clair{background:#fff;color:var(--indigo)}
 .btn.clair:hover{background:var(--jaune-c)}
 
@@ -704,15 +713,16 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  </div>
  <div class="duo" id="evenements">
   <div class="bloc etage"><span class="chiffre" aria-hidden="true">20</span><span class="caps">La salle à l'étage</span><h3>Jusqu'à 20 personnes, rien qu'à vous</h3><p>Au-dessus du restaurant, une salle pour les groupes : anniversaire, repas d'entreprise, fête de famille. On y a déjà célébré un mariage de 18 personnes. Elle se loue aussi pour vos événements.</p>
-   <ul class="puces"><li>Groupes jusqu'à 20</li><li>Repas d'entreprise</li><li>Anniversaires</li><li>Location de la salle</li></ul>
+   <ul class="puces"><li>Groupes jusqu'à 20</li><li>Repas d'entreprise</li><li>Réunion puis repas</li><li>Anniversaires</li><li>Location de la salle</li></ul>
    <div class="actions"><a class="btn ind" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appeler pour la salle</a></div></div>
-  <div class="bloc traiteur"><span class="caps">Traiteur et événements</span><h3>Equilibrio vient aussi chez vous</h3><p>Mariages, fêtes, réceptions : Hirwin prépare des plats pour l'occasion et se déplace jusqu'à votre événement. Chaque fête est différente, alors on en parle ensemble, au téléphone.</p>
-   <ul class="puces"><li>Mariages</li><li>Fêtes privées</li><li>Repas d'équipe</li><li>Déplacement</li></ul>
+  <div class="bloc traiteur"><span class="caps">Traiteur et événements</span><h3>Equilibrio vient aussi chez vous</h3><p>Mariages, fêtes de famille, réceptions : Hirwin prépare des plats pour l'occasion et se déplace jusqu'à votre événement, ou vient cuisiner chez vous. Chaque fête est différente, alors on en parle ensemble, au téléphone.</p>
+   <ul class="puces"><li>Mariages</li><li>Fêtes de famille</li><li>Chef à domicile</li><li>Repas d'équipe</li><li>Déplacement</li></ul>
    <div class="actions"><a class="btn mag" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appelez Hirwin</a><a class="btn creux" href="https://wa.me/32493557727?text=Bonjour%20Equilibrio%2C%20j%27organise%20un%20%C3%A9v%C3%A9nement%20et%20j%27aimerais%20en%20parler." target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>
  </div>
  <div class="vie">
   <div class="vie-tete"><div><h3>La vie chez Equilibrio</h3><p>Les photos et les vidéos d'Hirwin, au fil des semaines.</p></div><div class="duo-btn"><a class="btn clair" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a class="btn clair" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></div></div>
   <div class="eq-photos" id="eq-photos">
+   <figure class="reel"><a data-ig-reels href="https://www.instagram.com/equilibrionamur/reels/" target="_blank" rel="noopener" aria-label="Voir les vidéos d'Equilibrio sur Instagram"><img src="img/v2/service-terrasse-700.webp" srcset="img/v2/service-terrasse-700.webp 700w, img/v2/service-terrasse.webp 1100w" sizes="(max-width:640px) 68vw, 25vw" alt="Hirwin sert un plat en terrasse" loading="lazy"><span class="lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="reel-txt"><b>Les vidéos</b><small><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Reels sur Instagram</small></span></a></figure>
    <figure><img src="img/v2/vitrine-nuit.webp" srcset="img/v2/vitrine-nuit-700.webp 700w, img/v2/vitrine-nuit.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="La vitrine éclairée le soir" loading="lazy"></figure>
    <figure><img src="img/v2/irwin-cuisine.webp" srcset="img/v2/irwin-cuisine-700.webp 700w, img/v2/irwin-cuisine.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="En cuisine" loading="lazy"></figure>
    <figure><img src="img/v2/bol-crevettes.webp" srcset="img/v2/bol-crevettes-700.webp 700w, img/v2/bol-crevettes.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Bol de crevettes et fleurs" loading="lazy"></figure>

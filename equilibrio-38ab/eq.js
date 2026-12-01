@@ -54,18 +54,24 @@ function liens(){
  $$('[data-fb]').forEach(function(a){a.href=fb});
  $$('[data-ig]').forEach(function(a){if(ig){a.href=ig;a.hidden=false}else a.hidden=true});
  $$('[data-ig-ligne]').forEach(function(p){p.hidden=!ig});
+ $$('[data-ig-reels]').forEach(function(a){a.href=(ig||IG).replace(/\/?(\?.*)?$/,'/reels/')});
  $$('[data-social]').forEach(function(a){a.href=ig||fb;var l=a.querySelector('[data-social-nom]');if(l)l.textContent=ig?'Instagram':'Facebook'});
 }
 
-/* ---------- Jeu de congé : visible pendant les congés (ou en aperçu avec ?conge=demo) ---------- */
-var DEMO_CG=/[?&]conge=demo\b/.test(location.search);
+/* ---------- Jeu de l'équipe : pendant les congés (en haut), ou toute l'année si Hirwin l'allume (en bas) ; aperçus ?conge=demo et ?jeu=demo ---------- */
+var DEMO_CG=/[?&]conge=demo\b/.test(location.search),DEMO_JT=/[?&]jeu=demo\b/.test(location.search);
 function jeu(){
- var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),on=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b);
- z.hidden=!on;document.body.classList.toggle('en-conges',on);if(!on)return;
- var r=new Date(CONGES.b);r.setDate(r.getDate()+1);
- $('#eq-jeu-quand').textContent='En congés · retour le '+dateCourte(r);
- var an=$('#eq-annonce');if(an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href='#eq-jeu';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}
- var u='jeu/'+(DEMO_CG?'?demo=1':'');$$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){a.href=u});
+ var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),cg=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b),tj=!cg&&(DEMO_JT||R.jeu_toujours==='oui'),on=cg||tj;
+ z.hidden=!on;document.body.classList.toggle('en-conges',cg);z.classList.toggle('toujours',tj);if(!on)return;
+ if(cg){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);$('#eq-jeu-quand').textContent='En congés · retour le '+dateCourte(r)}
+ else{
+  $('#eq-jeu-quand').textContent='Le jeu de l\'équipe';
+  $('#eq-jeu-titre').innerHTML='Qui aime <em>quoi</em>&nbsp;? Jouez avec nous';
+  var p=z.querySelector('.eq-jeu-txt>p:not(.caps)');if(p)p.textContent='Trouvez le plat préféré de chacun de l\'équipe. On ne perd jamais, et un cadeau vous attend à votre prochaine visite.';
+  var avant=$('#infos');if(avant&&z.nextElementSibling!==avant)avant.parentNode.insertBefore(z,avant);
+ }
+ var an=$('#eq-annonce');if(cg&&an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href='#eq-jeu';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}
+ var u='jeu/'+(DEMO_CG?'?demo=1':DEMO_JT?'?toujours=demo':'');$$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){a.href=u});
 }
 
 /* ---------- Carte du moment, photos, logo ---------- */
@@ -78,7 +84,7 @@ function carte(d){
 }
 function photos(d){
  var z=$('#eq-photos');if(!z||!d.photos||!d.photos.length)return;
- z.innerHTML=d.photos.map(function(id){return '<figure><img src="'+img(id,900)+'" alt="Chez Equilibrio" loading="lazy"></figure>'}).join('');
+ var reel=z.querySelector('.reel');z.innerHTML=d.photos.map(function(id){return '<figure><img src="'+img(id,900)+'" alt="Chez Equilibrio" loading="lazy"></figure>'}).join('');if(reel)z.insertBefore(reel,z.firstChild);
 }
 function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img.logo');if(d.logo){if(!i){i=document.createElement('img');i.className='logo';i.alt='Equilibrio';a.prepend(i)}i.src=img(d.logo,400);a.classList.add('a-logo')}else if(i){i.remove();a.classList.remove('a-logo')}})}
 
