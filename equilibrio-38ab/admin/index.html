@@ -51,6 +51,9 @@ label.ch textarea{min-height:84px;resize:vertical}
 input:focus,textarea:focus{outline:none;border-color:var(--magenta)}
 .apercu{display:grid;gap:10px;margin-bottom:14px}
 .apercu img{width:100%;border-radius:14px;border:1px solid var(--trait);background:#fff}
+.page-carte{margin:0;position:relative}
+.page-carte button{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;background:rgba(28,26,55,.85);color:#fff;font-weight:800;font-size:14px;padding:10px 14px}
+.page-carte button.sur{background:var(--magenta)}
 .vide{border:2px dashed var(--trait);border-radius:16px;padding:26px 16px;text-align:center;color:var(--doux);font-size:15px;margin-bottom:14px}
 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .grille figure{position:relative;margin:0;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--sable)}
@@ -241,7 +244,7 @@ function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]
 
 /* Rendus */
 function rendre(id){if(!D)return;var r=D.reglages;
- if(id==='carte'){$('#carte-apercu').innerHTML=D.carte.length?D.carte.map(function(f){return '<img src="'+img(f.id,900)+'" alt="Carte actuelle">'}).join(''):'<div class="vide">Pas encore de carte en ligne.<br>Le site montre les classiques en attendant.</div>'}
+ if(id==='carte'){$('#carte-apercu').innerHTML=D.carte.length?D.carte.map(function(f,i){return '<figure class="page-carte"><img src="'+img(f.id,900)+'" alt="Carte actuelle, page '+(i+1)+'"><button type="button" data-retirer-carte="'+f.id+'">Retirer cette page</button></figure>'}).join(''):'<div class="vide">Pas encore de carte en ligne.<br>Le site montre les classiques en attendant.</div>'}
  if(id==='photos'){$('#photos-grille').innerHTML=D.photos.map(function(f){return '<figure><img src="'+img(f.id,400)+'" alt=""><button type="button" data-retirer="'+f.id+'" aria-label="Retirer cette photo">×</button></figure>'}).join('')||'<div class="vide" style="grid-column:1/-1">Aucune photo pour l\'instant.</div>'}
  if(id==='logo'){$('#logo-apercu').innerHTML=D.logo.length?'<img src="'+img(D.logo[0].id,600)+'" alt="Logo actuel" style="max-height:160px;object-fit:contain;padding:12px">':'<div class="vide">Pas de logo : le site écrit « Equilibrio » en lettres.</div>'}
  if(id==='horaires'){$('#h-liste').innerHTML=ORDRE.map(function(j){return '<div class="jour"><h3>'+JL[j]+'<em data-etat="'+j+'"></em></h3>'+['midi','soir'].map(function(s){var v=r[s+'_'+j]||'',m=v.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/),on=!!m,def=s==='midi'?['11:30','14:30']:['18:30','21:30'];
@@ -274,6 +277,9 @@ function envoyerImages(dossier,files,remplacer){var n=files.length,fait=0,pr=$('
 $('#f-carte').onchange=function(){envoyerImages('carte',this.files,true);this.value=''};
 $('#f-photos').onchange=function(){envoyerImages('photos',this.files,false);this.value=''};
 $('#f-logo').onchange=function(){envoyerImages('logo',this.files,true);this.value=''};
+$('#carte-apercu').addEventListener('click',function(e){var b=e.target.closest('[data-retirer-carte]');if(!b)return;
+ if(!b.classList.contains('sur')){b.classList.add('sur');b.textContent='Toucher encore pour retirer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent='Retirer cette page'}},3500);return}
+ b.disabled=true;b.textContent='Retrait…';appel({op:'retirer',dossier:'carte',id:b.dataset.retirerCarte}).then(function(d){if(!d.ok){toast(d.erreur||'Pas retirée.',true);b.disabled=false;b.textContent='Retirer cette page';return}D.carte=D.carte.filter(function(f){return f.id!==b.dataset.retirerCarte});rendre('carte');toast(D.carte.length?'Page retirée.':'Carte retirée : le site montre les classiques.')})});
 $('#photos-grille').addEventListener('click',function(e){var b=e.target.closest('[data-retirer]');if(!b)return;
  if(!b.classList.contains('sur')){b.classList.add('sur');b.textContent='Retirer ?';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent='×'}},3500);return}
  b.disabled=true;b.innerHTML='<span class="tourne"></span>';appel({op:'retirer',dossier:'photos',id:b.dataset.retirer}).then(function(d){if(!d.ok){toast(d.erreur||'Pas retirée.',true);b.disabled=false;b.textContent='×';return}D.photos=D.photos.filter(function(f){return f.id!==b.dataset.retirer});rendre('photos');toast('Photo retirée du site (gardée dans le Drive).')})});
