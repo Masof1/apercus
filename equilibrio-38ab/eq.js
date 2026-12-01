@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 var API='https://script.google.com/macros/s/AKfycbzgZawvwCCx422HWRS9OVxZZA3gacCVsxzL70LTnNrcWsO4JefFVEjhS7r1O39ecMU6/exec';
-var TEL='0493 55 77 27',TELI='+32493557727';
+var IG='https://www.instagram.com/equilibrionamur/',TEL='0493 55 77 27',TELI='+32493557727';
 var JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],JC=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 var DEF={reglages:{midi_0:'',soir_0:'',midi_1:'',soir_1:'',midi_2:'',soir_2:'18:30-21:00',midi_3:'11:30-14:30',soir_3:'18:30-21:00',midi_4:'11:30-14:30',soir_4:'18:30-21:30',midi_5:'11:30-15:00',soir_5:'18:30-21:30',midi_6:'11:30-15:00',soir_6:'18:30-21:30',conges_debut:'',conges_fin:'',conges_message:'',annonce:'',instagram:'',facebook:'https://www.facebook.com/equilibrionamur',max_couverts:'16'},carte:[],photos:[],logo:''};
 var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -50,11 +50,22 @@ function bandeau(){
  b.hidden=!txt;b.querySelector('span').textContent=txt;
 }
 function liens(){
- var fb=R.facebook||DEF.reglages.facebook,ig=R.instagram||'';
+ var fb=R.facebook||DEF.reglages.facebook,ig=R.instagram||IG;
  $$('[data-fb]').forEach(function(a){a.href=fb});
  $$('[data-ig]').forEach(function(a){if(ig){a.href=ig;a.hidden=false}else a.hidden=true});
  $$('[data-ig-ligne]').forEach(function(p){p.hidden=!ig});
  $$('[data-social]').forEach(function(a){a.href=ig||fb;var l=a.querySelector('[data-social-nom]');if(l)l.textContent=ig?'Instagram':'Facebook'});
+}
+
+/* ---------- Jeu de congé : visible pendant les congés (ou en aperçu avec ?conge=demo) ---------- */
+var DEMO_CG=/[?&]conge=demo\b/.test(location.search);
+function jeu(){
+ var z=$('#eq-jeu');if(!z)return;var auj=jour0(new Date()),on=!!(CONGES&&auj>=CONGES.a&&auj<=CONGES.b);
+ z.hidden=!on;if(!on)return;
+ var r=new Date(CONGES.b);r.setDate(r.getDate()+1);
+ $('#eq-jeu-quand').textContent='En congés · retour le '+dateLongue(r);
+ var an=$('#eq-annonce');if(an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href='#eq-jeu';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}
+ var u='jeu/'+(DEMO_CG?'?demo=1':'');$$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){a.href=u});
 }
 
 /* ---------- Carte du moment, photos, logo ---------- */
@@ -74,7 +85,8 @@ function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img
 function appliquer(d){
  R={};for(var k in DEF.reglages)R[k]=DEF.reglages[k];for(k in (d.reglages||{}))if(d.reglages[k]!==undefined)R[k]=d.reglages[k];
  var a=lit(R.conges_debut),b=lit(R.conges_fin);CONGES=a&&b&&b>=a?{a:a,b:b}:null;
- horaires();statut();bandeau();liens();carte(d);photos(d);logo(d);if(window.EQ_RESA)window.EQ_RESA.maj();
+ if(DEMO_CG){var t0=jour0(new Date());CONGES={a:t0,b:new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+13)}}
+ horaires();statut();bandeau();liens();carte(d);photos(d);logo(d);jeu();if(window.EQ_RESA)window.EQ_RESA.maj();
 }
 
 /* ---------- Réservation ---------- */
@@ -130,9 +142,12 @@ function resa(el){
  return {maj:function(){if(S.e===0){if(S.date&&(!slots(S.date).length||enConges(S.date))){S.date=null;S.heure=null}if(!S.date){var p1=jours().filter(function(j){return j.ok})[0];if(p1)S.date=p1.d}rendu()}}};
 }
 
+/* ---------- Barre du bas visible dès l'arrivée sur téléphone (appeler, réserver) ---------- */
+function barreHaut(){var b=$('.k-barre'),c=$('#reserver');if(!b)return;function f(){var r=c&&c.getBoundingClientRect(),d=r&&r.top<innerHeight&&r.bottom>0;b.classList.toggle('haut',innerWidth<=640&&scrollY<=innerHeight*.7&&!d)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 /* ---------- Démarrage ---------- */
 var cache=null;try{cache=JSON.parse(localStorage.getItem('eq-site-v2')||'null')}catch(e){}
 var el=$('#k-resa');if(el)window.EQ_RESA=resa(el);
+barreHaut();
 appliquer(cache||DEF);
 fetch(API).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){try{localStorage.setItem('eq-site-v2',JSON.stringify(d))}catch(e){}appliquer(d)}}).catch(function(){});
 })();
