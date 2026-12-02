@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Maquettes de sites de commerces construites par MFgraphic">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="accueil/icone-180.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://mfgraphic.be/#studio","name":"MFgraphic","description":"Création de sites internet pour commerces, restaurants, gîtes et artisans en Belgique. La maquette du site est construite avant le premier appel, puis terminée avec le commerçant en 48 h.","url":"https://mfgraphic.be/","image":"https://mfgraphic.be/accueil/og.jpg","logo":"https://mfgraphic.be/accueil/icone-512.png","email":"mathys@mfgraphic.be","telephone":"+32 489 99 36 11","address":{"@type":"PostalAddress","addressCountry":"BE"},"areaServed":[{"@type":"Country","name":"Belgique"},{"@type":"AdministrativeArea","name":"Wallonie"}],"knowsLanguage":"fr","founder":{"@type":"Person","name":"Mathys Fanuel"},"serviceType":["Création de site internet","Site vitrine pour commerce","Site de restaurant avec réservation"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["ProfessionalService","LocalBusiness"],"@id":"https://mfgraphic.be/#studio","name":"MFgraphic","description":"Création de sites internet pour commerces, restaurants, gîtes et artisans en Belgique. La maquette du site est construite avant le premier appel, puis terminée avec le commerçant en 48 h.","url":"https://mfgraphic.be/","image":"https://mfgraphic.be/accueil/og.jpg","logo":"https://mfgraphic.be/accueil/icone-512.png","email":"mathys@mfgraphic.be","telephone":"+32 489 99 36 11","address":{"@type":"PostalAddress","addressRegion":"Wallonie","addressCountry":"BE"},"areaServed":[{"@type":"City","name":"Namur"},{"@type":"City","name":"Charleroi"},{"@type":"City","name":"Mons"},{"@type":"AdministrativeArea","name":"Wallonie"},{"@type":"Country","name":"Belgique"}],"knowsLanguage":"fr","founder":{"@type":"Person","name":"Mathys Fanuel"},"serviceType":["Création de site internet","Site vitrine pour commerce","Site de restaurant avec réservation"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+32 489 99 36 11","email":"mathys@mfgraphic.be","availableLanguage":"fr"},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Restaurants à Namur","url":"https://mfgraphic.be/site-internet-restaurant-namur/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Restaurants à Mons","url":"https://mfgraphic.be/site-internet-restaurant-mons/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commerces à Charleroi","url":"https://mfgraphic.be/site-internet-charleroi/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Coiffeurs et barbiers","url":"https://mfgraphic.be/site-internet-salon-de-coiffure/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gîtes et chambres d'hôtes","url":"https://mfgraphic.be/site-internet-gite-chambre-dhotes/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Boulangeries","url":"https://mfgraphic.be/site-internet-boulangerie/"}}],"slogan":"Satisfait ou remboursé 30 jours"},{"@type":"WebSite","@id":"https://mfgraphic.be/#site","url":"https://mfgraphic.be/","name":"MFgraphic","inLanguage":"fr-BE","publisher":{"@id":"https://mfgraphic.be/#studio"}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23EDE6D8'/%3E%3Crect x='8' y='50' width='48' height='4' fill='%23B33419'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%231A1713'%3EMF%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="accueil/polices/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="accueil/polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -116,6 +116,9 @@ section[id]{scroll-margin-top:var(--head)}
 .hero .sub{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--on-ink-2);max-width:30em;margin-top:clamp(24px,2.6vw,36px)}
 .hero .act{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;margin-top:clamp(28px,3vw,44px)}
 .hero .act .appel{font-weight:500;color:var(--on-ink)}
+.gar-l{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:22px;font-size:16px;color:var(--on-ink-2)}
+.gar-l a{color:var(--on-ink);font-weight:600;text-decoration-color:var(--rule-ink)}
+.gar-l a,.gar-l span{display:inline-flex;align-items:center;min-height:44px;padding-block:0!important}
 .hero-pied{grid-column:1/-1;position:relative;z-index:2;background:var(--ink);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid var(--rule-ink);padding:14px var(--bord);font-size:15px;color:var(--on-ink-2)}
 .hero-pied a{color:var(--on-ink)}
 .rh a,.hero-pied a,main p a:not(.btn):not(.lien),.corps a{padding-block:13px}
@@ -243,6 +246,20 @@ figure figcaption{font-size:15px;color:var(--ink-2);margin-top:12px}
 .ca{aspect-ratio:560/700}.ca img{width:257.14%;margin:-23.21% 0 0 -132.14%}
 .cd{aspect-ratio:460/320}.cd img{width:313.04%;margin:-35.87% 0 0 -182.61%}
 
+/* garantie */
+.gar-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-top:clamp(40px,5vw,72px);align-items:start}
+.gar-g h2{grid-column:1/7;font-size:clamp(46px,6.6vw,104px);line-height:.96;letter-spacing:-.02em}
+.gar-d{grid-column:7/-1;border-top:1px solid var(--rule)}
+.gar-d div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.gar-d dt{font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.15}
+.gar-d dd{color:var(--ink-2)}
+.gar-d div:last-child dd{color:var(--ink);font-weight:600}
+.gar-n{padding:22px 0 var(--sec);font-size:15px;color:var(--ink-2)}
+.fin-l{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:10px}
+.fin-l .appel{margin-top:0!important}
+.fin-g{margin-top:18px;font-size:16px;color:var(--on-ink-2)}
+.metiers{flex:1 0 100%;border-bottom:1px solid var(--rule-ink);padding-bottom:12px;margin-bottom:8px}
+
 /* qui */
 .qui-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:clamp(40px,5vw,72px) 0 var(--sec)}
 .qui-g h2{grid-column:1/7}
@@ -319,7 +336,8 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
   .et-t{grid-column:2}
   .et-v{grid-column:1/-1;margin-top:28px}
   .v1{grid-template-columns:1fr}
-  .qui-g,.faq-g{display:block}
+  .qui-g,.faq-g,.gar-g{display:block}
+  .gar-d{margin-top:32px}
   .qui-g .txt,.faq-g .qs{margin-top:28px}
   .fin{min-height:0}
   .fin .act{align-self:stretch}.fin .act .btn{flex:1 1 100%}
@@ -336,7 +354,7 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
   .pl-fin .btn{flex:1 1 100%}
   .quatre{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
   .bande{grid-template-columns:1fr;gap:8px}
-  .compris div{grid-template-columns:1fr;gap:4px}
+  .compris div,.gar-d div{grid-template-columns:1fr;gap:4px}
   .fiche div{grid-template-columns:7em 1fr}
 }
 @media (prefers-reduced-motion:reduce){
@@ -355,6 +373,7 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
     <nav class="nav-d" aria-label="Navigation principale">
       <a href="#maquettes">Maquettes</a>
       <a href="#methode">Méthode</a>
+      <a href="#garantie">Garantie</a>
       <a href="#questions">Questions</a>
       <a class="tab" href="tel:+32489993611">0489 99 36 11</a>
       <a class="btn btn-p" data-mail href="mailto:mathys@mfgraphic.be">Écrire à Mathys</a>
@@ -364,6 +383,7 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
       <nav class="menu-p" aria-label="Navigation sur téléphone">
         <a class="l" href="#maquettes">Maquettes</a>
         <a class="l" href="#methode">Méthode</a>
+        <a class="l" href="#garantie">Garantie</a>
         <a class="l" href="#questions">Questions</a>
         <div class="row">
           <a class="btn btn-p" href="tel:+32489993611">Appeler</a>
@@ -383,6 +403,7 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
       <a class="btn btn-p" href="#maquettes">Voir les maquettes</a>
       <a class="lien appel tab" href="tel:+32489993611">Ou appelez-moi au 0489&nbsp;99&nbsp;36&nbsp;11</a>
     </div>
+    <p class="gar-l"><a href="#garantie">Satisfait ou remboursé 30&nbsp;jours</a><span>Rien à payer avant d'avoir vu votre site</span></p>
     <p class="venu" id="venu"></p>
   </div>
   <div class="mur" id="mur" aria-hidden="true">
@@ -485,6 +506,21 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
   </div>
 </section>
 
+<section class="sec gar" id="garantie" aria-labelledby="t-gar">
+  <div class="wrap">
+    <div class="rh-vide" aria-hidden="true"></div>
+    <div class="gar-g">
+      <h2 id="t-gar">Satisfait ou remboursé, 30&nbsp;jours.</h2>
+      <dl class="gar-d">
+        <div><dt>Avant la mise en ligne</dt><dd>Rien à payer avant d'avoir vu votre site. La maquette est faite, vous l'ouvrez, vous décidez.</dd></div>
+        <div><dt>Pendant 30&nbsp;jours</dt><dd>Quelque chose ne vous convient pas&nbsp;? Vous me le dites et je le corrige.</dd></div>
+        <div><dt>Si ça ne va toujours pas</dt><dd>Je vous rembourse tout ce que vous avez payé, et je retire le site.</dd></div>
+      </dl>
+    </div>
+    <p class="gar-n">Les 30&nbsp;jours partent de la mise en ligne. Un mail ou un appel suffit. <a href="mentions/#garantie">Les conditions, en cinq lignes</a></p>
+  </div>
+</section>
+
 <section class="sec" aria-labelledby="t-dans">
   <div class="wrap">
     <div class="rh-vide" aria-hidden="true"></div>
@@ -551,6 +587,7 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
       <div class="qs">
         <details class="q"><summary>Pourquoi avoir fait mon site sans me demander&nbsp;?<i aria-hidden="true"></i></summary><p>Parce qu'un site se juge mieux qu'il ne s'explique. Vous voyez le vôtre avant de décider quoi que ce soit, et si la maquette ne vous parle pas, vous n'avez rien à faire.</p></details>
         <details class="q"><summary>Combien ça coûte&nbsp;?<i aria-hidden="true"></i></summary><p>Ça dépend de votre commerce et de ce que vous voulez y mettre. On en parle simplement, par mail ou par téléphone, et vous avez un prix clair avant de dire oui.</p></details>
+        <details class="q"><summary>Et si le site ne me convient pas une fois en ligne&nbsp;?<i aria-hidden="true"></i></summary><p>Vous avez 30&nbsp;jours. Je corrige ce qui ne va pas, et si je n'y arrive pas, je vous rembourse tout ce que vous avez payé et je retire le site.</p></details>
         <details class="q"><summary>Je peux changer des choses&nbsp;?<i aria-hidden="true"></i></summary><p>Oui, c'est prévu pour ça. Photos, textes, couleurs, horaires&nbsp;: dites-le et la maquette change dans la journée.</p></details>
         <details class="q"><summary>Combien de temps avant d'être en ligne&nbsp;?<i aria-hidden="true"></i></summary><p>48&nbsp;h après votre accord sur la maquette. Je m'occupe du nom de domaine.</p></details>
         <details class="q"><summary>J'ai déjà un site.<i aria-hidden="true"></i></summary><p>La maquette part de votre site actuel et de votre fiche Google. Vous comparez les deux côte à côte, et vous gardez ce que vous préférez.</p></details>
@@ -568,7 +605,8 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
     <div class="act" id="finAct">
       <a class="btn btn-p" data-mail data-sujet="Une maquette pour mon commerce" href="mailto:mathys@mfgraphic.be">Demander ma maquette</a>
     </div>
-    <a class="lien appel tab" href="tel:+32489993611">ou appelez le 0489&nbsp;99&nbsp;36&nbsp;11</a>
+    <p class="fin-l"><a class="lien appel tab" href="tel:+32489993611">ou appelez le 0489&nbsp;99&nbsp;36&nbsp;11</a><a class="lien appel" href="https://wa.me/32489993611" rel="noopener">WhatsApp</a></p>
+    <p class="fin-g">Satisfait ou remboursé 30&nbsp;jours.</p>
   </div>
   <div class="ruban" id="ruban" aria-hidden="true"><div class="ruban-in" id="rubanIn"></div></div>
 </section>
@@ -576,10 +614,12 @@ footer a{color:var(--on-ink);text-decoration:none;display:inline-flex;align-item
 
 <footer class="ink">
   <div class="wrap">
+    <nav class="metiers" aria-label="Par métier et par ville"><a href="site-internet-restaurant-namur/">Restaurants à Namur</a><a href="site-internet-restaurant-mons/">Restaurants à Mons</a><a href="site-internet-charleroi/">Commerces à Charleroi</a><a href="site-internet-salon-de-coiffure/">Coiffeurs et barbiers</a><a href="site-internet-gite-chambre-dhotes/">Gîtes et chambres d'hôtes</a><a href="site-internet-boulangerie/">Boulangeries</a></nav>
     <span>MFgraphic · Mathys Fanuel · Belgique · © 2026</span>
     <nav aria-label="Pied de page">
       <a href="mailto:mathys@mfgraphic.be">mathys@mfgraphic.be</a>
       <a class="tab" href="tel:+32489993611">0489&nbsp;99&nbsp;36&nbsp;11</a>
+      <a href="https://wa.me/32489993611" rel="noopener">WhatsApp</a>
       <a href="mentions/">Mentions légales</a>
       <a href="mentions/#confidentialite">Confidentialité</a>
     </nav>
@@ -624,7 +664,7 @@ let moi=null;
   const base=location.pathname.replace(/[^/]*$/,'');
   let slug=new URLSearchParams(location.search).get('m');
   if(!slug&&document.referrer){try{const r=new URL(document.referrer);if(r.origin===location.origin&&r.pathname.startsWith(base)){slug=r.pathname.slice(base.length).split('/')[0]}}catch(e){}}
-  if(!slug||!/^[a-z0-9-]+$/.test(slug))return;
+  if(!slug||!/^[a-z0-9-]+$/.test(slug)||/^(site-internet-|mentions|realisations|accueil)/.test(slug))return;
   const f=M.find(x=>x.s===slug);
   if(f){
     moi=f;
@@ -703,5 +743,6 @@ let moi=null;
 })();
 })();
 </script>
+<script src="accueil/mesure.js" defer></script>
 </body>
 </html>
