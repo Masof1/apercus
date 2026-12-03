@@ -261,7 +261,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
   <h1>Qui aime <em>quoi</em>&nbsp;?</h1>
   <p id="intro-txt">Glissez chaque plat sur la personne qui le préfère. On ne perd jamais&nbsp;: moins vous faites d'erreurs, plus le cadeau est beau.</p>
   <ul class="paliers" id="paliers" aria-label="Les cadeaux à gagner"></ul>
-  <p class="p-def" id="p-def">Chaque mauvaise réponse compte comme un essai de plus&nbsp;: sans aucune erreur, c'est du 1er coup.</p>
+  <p class="p-def" id="p-def">Chaque mauvaise réponse compte comme un essai de plus&nbsp;: sans aucune erreur, c'est du 1er coup. Au-delà de 3&nbsp;essais, le 3e cadeau reste à vous.</p>
   <span class="demo" id="demo" hidden>Aperçu : le jeu tel qu'il s'affiche pendant les congés</span>
  </div>
 </header>
@@ -313,8 +313,8 @@ var JEU={
  equipe:[
   {nom:'Hirwin',role:'le chef',plat:'manioc',photo:'../img/jeu/hirwin.webp'},
   {nom:'En salle',qui:'La salle',de:'de la salle',role:'toujours le sourire',plat:'ceviche',photo:'../img/jeu/salle.webp'},
-  {nom:'Au bar',qui:'Le bar',de:'du bar',role:'les cocktails',plat:'pisco',dessin:'bar'},
-  {nom:'En cuisine',qui:'La cuisine',de:'de la cuisine',role:'aux fourneaux',plat:'plantain',dessin:'cuisine'}
+  {nom:'En cuisine',qui:'La cuisine',de:'de la cuisine',role:'aux fourneaux',plat:'pisco',photo:'../img/jeu/cuisine.webp'},
+  {nom:'La brigade',qui:'La brigade',de:'de la brigade',role:'la mise en place',plat:'plantain',photo:'../img/jeu/cuisine2.webp'}
  ],
  plats:[
   {id:'manioc',nom:'Muchín de manioc',court:'Manioc',img:'../img/v2/croquettes-fleur-700.webp',indice:'quelque chose de doré, fourré au fromage',
@@ -330,10 +330,10 @@ var JEU={
    fait:'La banane plantain arrive aux Amériques en 1516, plantée à Saint-Domingue. Aujourd\'hui, l\'Équateur est le premier exportateur de bananes au monde.',
    ici:'En fines tranches frites, elle devient les chifles, la chips de la côte équatorienne.'}
  ],
- /* Paliers : 0 erreur = jeu_c1, 1 ou 2 erreurs = jeu_c2, 3 erreurs ou plus = jeu_c3 (un essai = une réponse ; chaque mauvaise réponse ajoute un essai) */
+ /* Paliers (Hirwin, appel du 03/12) : 1er essai (0 erreur) = jeu_c1, 2e essai (1 erreur) = jeu_c2, 3e essai et au-delà (2 erreurs ou plus) = jeu_c3 */
  cadeaux:[
   {titre:'Un tapas offert',img:'../img/v2/croquettes-sauce-700.webp',mot:'Du premier coup : chapeau.'},
-  {titre:'Un cocktail offert',img:'../img/v2/pisco-700.webp',mot:'Presque parfait, bien joué.'},
+  {titre:'−10 % sur l\'addition',img:'../img/v2/service-terrasse-700.webp',mot:'Presque parfait, bien joué.'},
   {titre:'−5 % sur l\'addition',img:'../img/v2/terrasse-700.webp',mot:'Bien joué, on vous attend.'}
  ],
  bravo:'../img/v3/jeu-bravo-700.webp',
@@ -419,8 +419,8 @@ function fabriquerCode(rang,limite,demo){
  var c=controle(v);v.push(Math.floor(c/32),c%32);
  var s=v.map(function(x){return B32[x]}).join('');return s.slice(0,4)+'-'+s.slice(4);
 }
-function rangDe(erreurs){return erreurs===0?0:erreurs<=2?1:2}
-var LIB_PALIER=['Du 1er coup','En 2 ou 3 essais','Au-delà'];
+function rangDe(erreurs){return erreurs===0?0:erreurs===1?1:2}
+var LIB_PALIER=['Du 1er coup','Au 2e essai','Au 3e essai'];
 
 /* ---------- Ticket gagné : gardé 30 jours sur l'appareil, pas de 2e partie ---------- */
 function lireTicket(){var t=null;try{t=JSON.parse(localStorage.getItem(CLE_TICKET)||'null')}catch(e){}
@@ -535,7 +535,7 @@ function essayer(id,k){
  if(navigator.vibrate)try{navigator.vibrate([10,40,10])}catch(e){}
  var bon=CFG.plats[p.plat];
  var r0=rangDe(E.erreurs-1),r1=rangDe(E.erreurs);majPalier(r1!==r0);
- reaction('rate','Pas celui-là !','Indice&nbsp;: <em>'+esc(p.qui)+'</em> préfère '+esc(bon.indice)+'.',4200);
+ reaction('rate','Pas celui-là !','Indice&nbsp;: <em>'+esc(p.qui)+'</em> préfère '+esc(bon.indice)+'.',2800);
  annonce('Pas celui-là. Indice : '+p.qui+' préfère '+bon.indice+'.'+(r1!==r0&&actif()?' Cadeau en jeu : '+CFG.cadeaux[r1].titre+'.':''));
  remettre();
  return false;
@@ -587,7 +587,7 @@ function ticket(t,nouveau){
  $('#fin-titre').textContent=nouveau?'Bravo !':'Votre cadeau vous attend';
  $('#resume').textContent=nouveau?t.resume:'Gagné le '+dateCourte(G)+'. Une partie par personne : vous pourrez rejouer après le '+dateCourte(L)+'.';
  $('#c-titre').textContent=t.titre;
- $('#c-sous').textContent=['Gagné du 1er coup','Gagné en 2 ou 3 essais','Gagné en allant jusqu\'au bout'][t.rang]+', le '+dateCourte(G)+'.';
+ $('#c-sous').textContent=['Gagné du 1er coup','Gagné au 2e essai','Gagné au 3e essai ou plus'][t.rang]+', le '+dateCourte(G)+'.';
  $('#c-img').src=t.img||CFG.bravo;$('#c-mot').textContent=t.mot||'';$('#c-code').textContent=t.code;
  $('#c-date').innerHTML='Valable jusqu\'au<br><strong>'+esc(dateCourte(L)+' '+L.getFullYear())+'</strong>';
  $('#regle').innerHTML='Montrez ce code '+(t.conges?'à notre retour':'à votre prochaine visite')+', avant le <b>'+esc(dateLongue(L))+'</b>. Une fois par table, une capture d\'écran suffit.'+(t.demo?' (Aperçu : code d\'essai.)':'');

@@ -689,6 +689,41 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 }
 .eq-jeu-cartes .c3{z-index:3}
 @media (prefers-reduced-motion:reduce){.cdm-page,.prod{transition:none}}
+
+/* ===== Deux plats, deux voyages (chaulafán + tiradito, demandé par Hirwin le 03/12) ===== */
+.voy{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+.voy::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(246,181,20,.16),transparent);pointer-events:none}
+.voy .titre h2{color:#fff}.voy .titre h2 em{color:var(--jaune-c)}.voy .titre .kick{color:var(--jaune-c)}.voy .titre p{color:rgba(255,255,255,.78)}
+.voy-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;position:relative}
+.voy-carte{color:var(--indigo);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
+.voy-carte.chifa{background:#fff3d6}.voy-carte.nikkei{background:#fbe1ea}
+.voy-img{position:relative;aspect-ratio:16/11;overflow:hidden;background:#fcf9f4}
+.voy-img img{width:100%;height:100%;object-fit:cover}
+.voy-carte.nikkei .voy-img img{object-position:50% 58%}
+.voy-carte.chifa .voy-img{background:#fff3d6}
+.voy-carte.chifa .voy-img img{object-fit:contain;padding:34px 20px 4px;mix-blend-mode:multiply;filter:brightness(1.03)}
+.voy-an{z-index:1}
+.voy-carte.nikkei .voy-img::after{content:"";position:absolute;inset:0 auto auto 0;width:65%;height:50%;background:radial-gradient(at 0 0,rgba(28,26,55,.6),transparent 70%);pointer-events:none}
+.voy-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.voy-an{position:absolute;left:16px;top:14px;font:400 46px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.voy-carte.chifa .voy-an{color:var(--magenta-f);text-shadow:none}
+.voy-txt{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
+.trajet{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:12px;flex-wrap:wrap}
+.trajet i{flex:0 0 22px;height:2px;background:currentColor;opacity:.5;position:relative}
+.trajet i::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left:6px solid currentColor;border-right:0}
+.voy-tete{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.voy-carte h3{font:700 clamp(23px,2.3vw,30px)/1.08 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.voy-prix{flex:none;font-weight:800;font-size:17px;background:var(--indigo);color:#fff;border-radius:999px;padding:5px 13px}
+.voy-sous{font:400 20px/1.2 "Instrument Serif",Georgia,serif;font-style:italic;color:#4a4560;margin:4px 0 14px}
+.voy-txt>p.hist{font-size:16px;line-height:1.55;margin-bottom:18px}
+.voy-ici{margin-top:auto;background:rgba(255,255,255,.7);border-radius:14px;padding:13px 15px;font-size:15px;line-height:1.45}
+.voy-ici b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:4px}
+.voy-ici .pim{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;background:#b3261e;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+.voy-pied{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:40px;position:relative}
+.voy-pied p{color:rgba(255,255,255,.8);font-size:16px}
+.voy-pied p b{color:#fff}
+@media (max-width:860px){.voy-grille{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:640px){.voy .titre{margin-bottom:30px}.voy-txt{padding:18px 18px 20px}.voy-an{font-size:38px}.voy-pied{margin-top:28px}.voy-pied .btn{width:100%}.voy-txt>p.hist{font-size:15.5px}}
 </style></head>
 <body>
 <div class="maquette">Maquette proposée par <b>Mathys Fanuel</b> à Equilibrio · ce n'est pas le site officiel</div>
@@ -743,7 +778,7 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
   <p class="caps"><i></i><span id="eq-jeu-quand">On est en congés</span></p>
   <h2 class="ub" id="eq-jeu-titre">On est fermés&nbsp;: <em>jouez avec nous</em></h2>
   <p>Profitez qu'on ne soit pas là&nbsp;: trouvez le plat préféré de chacun de l'équipe. On ne perd jamais, et un cadeau vous attend pour notre retour.</p>
-  <ul class="eq-jeu-lots"><li><small>Du 1er coup</small><span data-r="jeu_c1">Un tapas offert</span></li><li><small>En 2 ou 3 essais</small><span data-r="jeu_c2">Un cocktail offert</span></li><li><small>Au-delà</small><span data-r="jeu_c3">−5&nbsp;% sur l'addition</span></li></ul>
+  <ul class="eq-jeu-lots"><li><small>Du 1er coup</small><span data-r="jeu_c1">Un tapas offert</span></li><li><small>Au 2e essai</small><span data-r="jeu_c2">−10&nbsp;% sur l'addition</span></li><li><small>Au 3e essai et +</small><span data-r="jeu_c3">−5&nbsp;% sur l'addition</span></li></ul>
   <a class="btn mag" id="eq-jeu-lien" href="jeu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg>Jouer, ça prend une minute</a>
  </div>
  <a class="eq-jeu-cartes" href="jeu/" data-jeu-lien aria-hidden="true" tabindex="-1">
@@ -785,6 +820,33 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 </div>
 <dialog class="visio" id="eq-visio" aria-label="La carte en grand"><div class="visio-in"><img alt="" id="eq-visio-img" src="img/v3/menu-p2-800.webp"><div class="visio-bas"><button type="button" data-v="-1" aria-label="Page précédente">‹</button><span id="eq-visio-n"></span><button type="button" data-v="1" aria-label="Page suivante">›</button><button type="button" class="visio-x" data-v="x">Fermer</button></div></div></dialog>
 </section>
+
+<section class="eq-sec voy" id="voyages" aria-labelledby="voy-titre"><div class="env">
+ <div class="titre"><p class="kick caps">Deux plats, deux voyages</p><h2 class="ub" id="voy-titre">L'Asie, passée par <em>l'Amérique du Sud</em></h2><p>Le chef aime raconter ces deux plats. Ils sont nés de migrations&nbsp;: des Chinois, puis des Japonais, arrivés de l'autre côté du Pacifique avec leur cuisine. Ils sont à la carte d'automne, pour goûter l'histoire.</p></div>
+ <div class="voy-grille">
+  <article class="voy-carte chifa">
+   <div class="voy-img"><img data-slot="voyage-chaulafan" data-slot-sec="Deux plats, deux voyages" data-slot-nom="Le chaulafán" src="img/v3/chaulafan-700.webp" srcset="img/v3/chaulafan-700.webp 700w, img/v3/chaulafan.webp 1257w" sizes="(max-width:860px) 100vw, 50vw" alt="Chaulafán : riz sauté aux scampis, petits pois, poivron et coriandre" width="1257" height="805" loading="lazy"><span class="voy-an" aria-hidden="true">1849</span></div>
+   <div class="voy-txt">
+    <p class="trajet"><span class="voy-vh">Le trajet : </span><span>Chine</span><i aria-hidden="true"></i><span>Pérou</span><i aria-hidden="true"></i><span>Équateur</span></p>
+    <div class="voy-tete"><h3>Chaulafán</h3><span class="voy-prix">19&nbsp;€</span></div>
+    <p class="voy-sous">la cuisine chifa</p>
+    <p class="hist">Entre 1849 et 1874, près de 100&nbsp;000 travailleurs chinois traversent le Pacifique jusqu'au Pérou. Leur cuisine garde un nom cantonais, la chifa, et gagne l'Équateur. Là-bas, le riz sauté prend un nom à lui&nbsp;: le chaulafán.</p>
+    <p class="voy-ici"><b>Chez Equilibrio</b>Riz et quinoa sautés, œuf brouillé, légumes de saison, sauces maison. Végé, scampis, poulet ou mixte.</p>
+   </div>
+  </article>
+  <article class="voy-carte nikkei">
+   <div class="voy-img"><img data-slot="voyage-tiradito" data-slot-sec="Deux plats, deux voyages" data-slot-nom="Le tiradito nikkei" src="img/v3/tiradito-700.webp" srcset="img/v3/tiradito-700.webp 700w, img/v3/tiradito.webp 1100w" sizes="(max-width:860px) 100vw, 50vw" alt="Tiradito nikkei : poisson tranché fin, leche de tigre, oignon rouge et betterave" width="1100" height="1467" loading="lazy"><span class="voy-an" aria-hidden="true">1899</span></div>
+   <div class="voy-txt">
+    <p class="trajet"><span class="voy-vh">Le trajet : </span><span>Japon</span><i aria-hidden="true"></i><span>Pérou</span></p>
+    <div class="voy-tete"><h3>Tiradito nikkei</h3><span class="voy-prix">20&nbsp;€</span></div>
+    <p class="voy-sous">la cuisine nikkei</p>
+    <p class="hist">Le 3 avril 1899, le Sakura Maru débarque 790 Japonais au port de Callao, au Pérou. Leurs descendants, les Nikkei, y apportent le geste du sashimi&nbsp;: dans le tiradito, le poisson n'est plus coupé en dés comme le ceviche, il est tranché fin.</p>
+    <p class="voy-ici"><b>Chez Equilibrio</b>Poisson du jour tranché façon sashimi, nappé de leche de tigre nikkei, une pointe acidulée et pimentée.<span class="pim">Relevé</span></p>
+   </div>
+  </article>
+ </div>
+ <div class="voy-pied"><a class="btn mag" href="#reserver"><svg><use href="#i-table"/></svg>Réserver pour les goûter</a><p><b>Demandez au chef</b>&nbsp;: il raconte la suite à table.</p></div>
+</div></section>
 
 <section class="eq-sec" id="carte"><div class="env">
  <div class="titre"><p class="kick caps">La carte en photos</p><h2 class="ub">Ceviche, plantain, manioc&nbsp;: <em>l'Amérique du Sud</em> à partager</h2><p>Des assiettes colorées, montées avec soin, pour picorer à plusieurs ou garder pour soi. Toutes les photos viennent de notre cuisine.</p></div>

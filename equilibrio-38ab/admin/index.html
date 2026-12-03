@@ -360,8 +360,8 @@ details.pl .tete-pl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12
   <h2 class="sous">Les 3 cadeaux</h2>
   <div class="carte">
    <label class="ch">Du 1er coup<small>Aucune erreur</small><input id="j-c1" maxlength="60" placeholder="Un tapas offert"></label>
-   <label class="ch">En 2 ou 3 essais<small>1 ou 2 erreurs</small><input id="j-c2" maxlength="60" placeholder="Un cocktail offert"></label>
-   <label class="ch" style="margin-bottom:0">Au-delà<small>3 erreurs ou plus</small><input id="j-c3" maxlength="60" placeholder="−5 % sur l'addition"></label>
+   <label class="ch">Au 2e essai<small>1 erreur</small><input id="j-c2" maxlength="60" placeholder="−10 % sur l'addition"></label>
+   <label class="ch" style="margin-bottom:0">Au 3e essai et +<small>2 erreurs ou plus</small><input id="j-c3" maxlength="60" placeholder="−5 % sur l'addition"></label>
   </div>
 
   <h2 class="sous">L'équipe <span id="j-neq"></span></h2>
@@ -391,8 +391,8 @@ details.pl .tete-pl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12
   <h2 class="sous">Les vidéos</h2>
   <p class="note-s">Pour copier un lien dans Instagram&nbsp;: ouvrez la vidéo, touchez l'avion en papier, puis «&nbsp;Copier le lien&nbsp;». Collez-le ici.</p>
   <div class="carte">
-   <label class="ch">Un Reel à montrer sur le site<small>Vide&nbsp;: le site renvoie vers vos Reels.</small><input type="url" id="l-reel" inputmode="url" placeholder="https://www.instagram.com/reel/…"></label>
-   <label class="ch">Une vidéo qui explique un produit<small>Facultatif. Ex.&nbsp;: comment on prépare le muchín.</small><input type="url" id="l-video" inputmode="url" placeholder="https://www.instagram.com/reel/…"></label>
+   <label class="ch">Un Reel à montrer sur le site<small>Vide&nbsp;: on garde le Reel choisi pour vous.</small><input type="url" id="l-reel" inputmode="url" placeholder="https://www.instagram.com/reel/…"></label>
+   <label class="ch">Une vidéo qui explique un produit<small>Vide&nbsp;: on garde la vidéo choisie pour vous (la banane plantain).</small><input type="url" id="l-video" inputmode="url" placeholder="https://www.instagram.com/reel/…"></label>
    <label class="ch" style="margin-bottom:0">Sa phrase d'explication<textarea id="l-video-txt" maxlength="200" placeholder="ex. Le muchín, de la racine de manioc à la croquette dorée."></textarea></label>
   </div>
   <button class="btn mag" type="button" id="l-ok">Enregistrer</button>
@@ -581,8 +581,8 @@ $('#expl-ok').onclick=function(){var o={};for(var i=1;i<=4;i++){o['carte_n'+i+'_
  enregistrer(this,o,'Explications enregistrées. Le site est à jour.')};
 
 /* ===== Le jeu : cadeaux, équipe, plats, réactions (même logique que la page du jeu) ===== */
-var J_DEF={c:['Un tapas offert','Un cocktail offert','−5 % sur l\'addition'],
- equipe:[{nom:'Hirwin',role:'le chef',plat:'manioc',photo:'../img/jeu/hirwin.webp'},{nom:'En salle',role:'toujours le sourire',plat:'ceviche',photo:'../img/jeu/salle.webp'},{nom:'Au bar',role:'les cocktails',plat:'pisco'},{nom:'En cuisine',role:'aux fourneaux',plat:'plantain'}],
+var J_DEF={c:['Un tapas offert','−10 % sur l\'addition','−5 % sur l\'addition'],
+ equipe:[{nom:'Hirwin',role:'le chef',plat:'manioc',photo:'../img/jeu/hirwin.webp'},{nom:'En salle',role:'toujours le sourire',plat:'ceviche',photo:'../img/jeu/salle.webp'},{nom:'En cuisine',role:'aux fourneaux',plat:'pisco',photo:'../img/jeu/cuisine.webp'},{nom:'La brigade',role:'la mise en place',plat:'plantain',photo:'../img/jeu/cuisine2.webp'}],
  plats:[{id:'manioc',nom:'Muchín de manioc',court:'Manioc',indice:'quelque chose de doré, fourré au fromage',fait:'Le manioc ne vient pas d\'Afrique : il a été domestiqué en Amazonie, à sa lisière sud. Il n\'a traversé l\'océan qu\'ensuite.',ici:'Chez Equilibrio, il devient le muchín : une croquette fourrée au fromage, avec la sauce à l\'ail maison.',img:'../img/v2/croquettes-fleur-700.webp'},
   {id:'ceviche',nom:'Le ceviche',court:'Ceviche',indice:'quelque chose de frais, au citron',fait:'En Équateur, le poisson baigne dans un jus de citron, parfois d\'orange, avec tomate et oignon rouge.',ici:'On le sert avec des chifles de plantain et du maïs grillé, comme sur la côte.',img:'../img/v2/bol-dessus-700.webp'},
   {id:'pisco',nom:'Le pisco sour',court:'Pisco sour',indice:'quelque chose qui se boit, avec de la mousse',fait:'Le pisco est une eau-de-vie de raisin des Andes. Battu avec du citron vert et un blanc d\'œuf, il devient le pisco sour.',ici:'C\'est l\'apéritif de la maison, celui que citent les avis.',img:'../img/v2/pisco-700.webp'},
@@ -658,7 +658,7 @@ if(PIN||JETON){montre('connexion',false);$('#pin').value=PIN;occupe($('#entrer')
 /* Le jeu : vérifier un code (même calcul que la page du jeu, sans serveur) + codes déjà utilisés, retenus sur ce téléphone */
 (function(){
  var B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ',SEL=[7,3,29,11,19,5,23],ORIG=new Date(2026,0,1);
- var DEF=['Un tapas offert','Un cocktail offert','−5 % sur l\'addition'],PAL=['du 1er coup','en 2 ou 3 essais','en plus de 3 essais'];
+ var DEF=['Un tapas offert','−10 % sur l\'addition','−5 % sur l\'addition'],PAL=['du 1er coup','au 2e essai','au 3e essai ou plus'];
  var MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
  var CLE='eq-codes-utilises',dernier=null;
  function utilises(){try{return JSON.parse(localStorage.getItem(CLE)||'{}')||{}}catch(e){return {}}}
