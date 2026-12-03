@@ -771,6 +771,8 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 }
 .lead-long{font-size:clamp(16px,1.15vw,17.5px);line-height:1.6;max-width:52ch}
 </style>
+<link href="https://cdn.jsdelivr.net/gh/barestho/barestho-widget-integration@latest/style-barestho.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/gh/barestho/barestho-widget-integration@latest/script-barestho.js" defer></script>
+<style id="g5-barestho">.g5-barestho{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px}.g5-barestho .barestho-widget.in-page{max-width:420px;height:640px;border-radius:22px;box-shadow:0 0 0 1px var(--trait),0 40px 70px -40px rgba(158,15,72,.55)}.g5-barestho-note{font-size:13.5px;color:var(--doux);text-align:center}@media (max-width:640px){.g5-barestho .barestho-widget.in-page{max-width:none;width:100%}}</style>
 
 <style id="g5">
 /* G5 · blocs repliés (option A). Sans JS : tout reste ouvert. */
@@ -1063,9 +1065,9 @@ body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
 <div class="g5-fermer"><button type="button" data-g5-fermer="origines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Refermer « Nos produits »</button></div></div></section></div></div></div></section>
 
 <section class="eq-sec" id="reserver"><div class="env">
- <div class="titre centre"><p class="kick caps">En trois gestes</p><h2 class="ub">Votre table, <em>midi ou soir</em></h2><p>Le jour, l'heure, le nombre de couverts : l'équipe vous confirme la table par e-mail.</p></div>
+ <div class="titre centre"><p class="kick caps">En trois gestes</p><h2 class="ub">Votre table, <em>midi ou soir</em></h2><p>Choisissez le jour, l'heure et le nombre de couverts, puis laissez vos coordonnées.</p></div>
  <div class="eq-habitue"><img src="../img/avis/steph-p.webp" alt="" width="42" height="42"><p><b>« Un accueil chaleureux, une cuisine d'ailleurs aux mille saveurs parfaitement maîtrisées […] »</b><span>Steph P., sur Google, il y a 5 mois</span></p></div>
- <div id="k-resa" class="k-resa"></div>
+ <div class="g5-barestho"><iframe id="barestho-equilibrio" class="barestho-widget" src="https://equilibrio.reservation.barestho.com/?view=in-page" title="Réserver une table chez Equilibrio" allow="clipboard-write"></iframe><p class="g5-barestho-note">Réservation par Barestho, le carnet de réservation d'Equilibrio.</p></div>
  <p class="eq-cote"><span><svg><use href="#i-horloge"/></svg><span data-fermes>Fermé le dimanche et le lundi</span></span><span><svg><use href="#i-tel"/></svg>Plutôt par téléphone ?&nbsp;<a href="tel:+32493557727">0493 55 77 27</a></span></p>
 </div></section>
 
