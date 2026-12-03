@@ -87,9 +87,9 @@ function carte(d){
 
 function photos(d){
  var z=$('#eq-photos');if(!z||!d.photos||!d.photos.length)return;
- var reel=z.querySelector('.reel');z.innerHTML=d.photos.map(function(id){return '<figure><img src="'+img(id,900)+'" alt="Chez Equilibrio" loading="lazy"></figure>'}).join('');if(reel)z.insertBefore(reel,z.firstChild);
+ var reel=z.querySelector('.reel');z.innerHTML=d.photos.map(function(id){return '<figure><img src="'+img(id,900)+'" alt="Chez Equilibrio" loading="lazy"></figure>'}).join('');$$('img',z).forEach(function(i){i.addEventListener('error',function(){var f=i.closest('figure');if(f)f.remove()})});if(reel)z.insertBefore(reel,z.firstChild);
 }
-function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img.logo');if(d.logo){if(!i){i=document.createElement('img');i.className='logo';i.alt='Equilibrio';a.prepend(i)}i.src=(d.logo==='1BjIy2NkAz3pVpoP5Yh8-62xMsEhXv-Jj'?'img/logo-equilibrio.png':img(d.logo,400));a.classList.add('a-logo')}else if(i){i.remove();a.classList.remove('a-logo')}})}
+function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img.logo');if(d.logo){if(!i){i=document.createElement('img');i.className='logo';i.alt='Equilibrio';a.prepend(i)}i.src=(d.logo==='1BjIy2NkAz3pVpoP5Yh8-62xMsEhXv-Jj'?'img/logo-equilibrio.png':img(d.logo,400));a.classList.add('a-logo')}else if(i){i.src='img/logo-equilibrio.png'}})}
 
 /* ---------- v3 : textes réglables par Hirwin (data-r), photos par section (data-slot) ---------- */
 function textes(){
@@ -97,7 +97,7 @@ function textes(){
  $$('.cdm-note').forEach(function(li){var i=li.getAttribute('data-note'),t=R['carte_n'+i+'_titre'],x=R['carte_n'+i+'_texte'];li.hidden=(t!=null&&x!=null&&!String(t).trim()&&!String(x).trim())});
 }
 function slots(d){var em=d.emplacements||{};$$('img[data-slot]').forEach(function(i){var k=i.getAttribute('data-slot');if(!i.hasAttribute('data-orig')){i.setAttribute('data-orig',i.getAttribute('src'));i.setAttribute('data-orig-set',i.getAttribute('srcset')||'')}
- if(em[k]){i.setAttribute('srcset',img(em[k],1400)+' 1400w');i.src=img(em[k],1400)}else if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}
+ if(em[k]){if(!i.dataset.repli){i.dataset.repli=1;i.addEventListener('error',function(){if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}i.setAttribute('srcset',img(em[k],1400)+' 1400w');i.src=img(em[k],1400)}else if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}
 function appliquer(d){
  R={};for(var k in DEF.reglages)R[k]=DEF.reglages[k];for(k in (d.reglages||{}))if(d.reglages[k]!==undefined)R[k]=d.reglages[k];
  var a=lit(R.conges_debut),b=lit(R.conges_fin);CONGES=a&&b&&b>=a?{a:a,b:b}:null;
