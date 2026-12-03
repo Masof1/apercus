@@ -607,8 +607,9 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 @media (max-width:640px){
  .visio{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}
  .visio-in{height:100%;gap:8px;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
- .visio{overflow:hidden}
- .visio-zone{flex:none;width:100%;height:calc(100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none;border-radius:0}
+ .visio{overflow:hidden;background:#15132b}
+ .visio::backdrop{background:#15132b}
+ .visio-zone{flex:none;width:100%;height:calc(100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none;border-radius:0;background:transparent}
  .visio img{max-height:none;width:100%}
 }
 .visio-bas{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
@@ -616,6 +617,8 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 .visio-bas button{transition:transform 160ms cubic-bezier(.23,1,.32,1)}.visio-bas button:active{transform:scale(.95)}
 .visio-bas .visio-x{font-size:15px;padding:0 18px;background:#fff;color:var(--indigo)}
 .visio[open]{animation:visio 240ms cubic-bezier(.23,1,.32,1)}
+body:has(.visio[open]) .k-barre,body.visio-ouverte .k-barre{visibility:hidden}
+.visio-bas button:disabled{opacity:.35;cursor:default}
 @keyframes visio{from{opacity:0;transform:scale(.97)}}
 /* Nos produits : carrousel qui défile, s'arrête au survol ou au toucher */
 #origines .titre{margin-bottom:34px}
@@ -991,7 +994,7 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  <div class="reseaux"><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a></div>
  <p class="pied-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · Site : <a href="https://mfgraphic.be/" target="_blank" rel="noopener">MFgraphic</a></p><p class="pied-photos">Photos : Equilibrio et ses photographes</p></div></footer>
 <div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#reserver"><a class="k-b1" href="tel:+32493557727" aria-label="Appeler Equilibrio"><svg><use href="#i-tel"/></svg>Appeler</a><a class="k-b2" href="#reserver"><svg><use href="#i-table"/></svg><span class="kb-t"><b>Réserver</b><small class="b-etat"><i></i><span>Midi et soir</span></small></span></a></div>
-<script src="eq.js?v=0312g" defer></script>
+<script src="eq.js?v=0312h" defer></script>
 <script>
 window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
  source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[

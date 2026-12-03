@@ -177,13 +177,14 @@ function visio(){
  var zo=$('#eq-visio-zone');
  function zoom(on,x,y){if(!zo)return;var r=im.getBoundingClientRect(),fx=r.width?(x-r.left)/r.width:.5,fy=r.height?(y-r.top)/r.height:.3;zo.classList.toggle('grossi',on);if(on){zo.scrollLeft=fx*im.offsetWidth-zo.clientWidth/2;zo.scrollTop=fy*im.offsetHeight-zo.clientHeight/2}}
  if(zo)im.addEventListener('click',function(e){zoom(!zo.classList.contains('grossi'),e.clientX,e.clientY)});
- function voir(){zoom(false);if(zo){zo.scrollTop=0;zo.scrollLeft=0}im.src=L[i].src;im.alt=L[i].alt;n.textContent=(i+1)+' / '+L.length;$$('[data-v="-1"],[data-v="1"]',dl).forEach(function(b){b.hidden=L.length<2})}
+ function voir(){zoom(false);if(zo){zo.scrollTop=0;zo.scrollLeft=0}im.src=L[i].src;im.alt=L[i].alt;n.textContent=(i+1)+' / '+L.length;$$('[data-v="-1"],[data-v="1"]',dl).forEach(function(b){b.hidden=L.length<2;b.disabled=(b.dataset.v==='-1'&&i===0)||(b.dataset.v==='1'&&i===L.length-1)});document.body.classList.add('visio-ouverte')}
  function grand(b){var g=b.getAttribute('data-src');if(g)return g;var x=b.querySelector('img');var ss=(x.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];return ss||x.currentSrc||x.src}
  document.addEventListener('click',function(e){var b=e.target.closest('.cdm-page');var bo=e.target.closest('[data-boissons]');
   if(b){L=$$('#eq-carte-pages .cdm-page').map(function(p){return {src:grand(p),alt:p.querySelector('img').alt}});i=+b.getAttribute('data-page')||0;voir();dl.showModal();return}
   if(bo){L=[{src:'img/v3/menu-p1-hd.webp',alt:'Apéritifs, softs et cocktails d\'Equilibrio'},{src:'img/v3/menu-p4-hd.webp',alt:'La carte des vins, digestifs et boissons chaudes'}];i=0;voir();dl.showModal()}});
- dl.addEventListener('click',function(e){var v=e.target.closest('[data-v]');if(e.target===dl||(v&&v.dataset.v==='x')){dl.close();return}if(v){i=(i+ +v.dataset.v+L.length)%L.length;voir()}});
- dl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){i=(i+(e.key==='ArrowRight'?1:-1)+L.length)%L.length;voir()}});
+ dl.addEventListener('close',function(){document.body.classList.remove('visio-ouverte')});
+ dl.addEventListener('click',function(e){var v=e.target.closest('[data-v]');if(e.target===dl||(v&&v.dataset.v==='x')){dl.close();return}if(v&&!v.disabled){i=Math.max(0,Math.min(L.length-1,i+ +v.dataset.v));voir()}});
+ dl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){i=Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowRight'?1:-1)));voir()}});
 }
 /* ---------- v3 : carrousel des produits (défile seul, s'arrête au survol, au toucher ou au clavier) ---------- */
 function carrousel(){
