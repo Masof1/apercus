@@ -434,7 +434,7 @@ function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]
 
 /* Rendus */
 function rendre(id){if(!D)return;var r=D.reglages;
- if(id==='carte'){$('#carte-apercu').innerHTML=D.carte.length?D.carte.map(function(f,i){return '<figure class="page-carte"><img src="'+img(f.id,900)+'" alt="Carte actuelle, page '+(i+1)+'"><button type="button" data-retirer-carte="'+f.id+'">Retirer cette page</button></figure>'}).join(''):'<div class="vide">Le site montre la carte d'automne (vos pages Entrées · Tapas et Plats del mundo).<br>Envoyez vos nouvelles pages pour la remplacer.</div>'}
+ if(id==='carte'){$('#carte-apercu').innerHTML=D.carte.length?D.carte.map(function(f,i){return '<figure class="page-carte"><img src="'+img(f.id,900)+'" alt="Carte actuelle, page '+(i+1)+'"><button type="button" data-retirer-carte="'+f.id+'">Retirer cette page</button></figure>'}).join(''):'<div class="vide">Le site montre la carte d’automne (vos pages Entrées · Tapas et Plats del mundo).<br>Envoyez vos nouvelles pages pour la remplacer.</div>'}
  if(id==='photos')rendreSections();
  if(id==='sec')rendreSection();
  if(id==='carte')rendreExpl();
