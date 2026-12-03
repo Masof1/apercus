@@ -34,13 +34,13 @@ function horaires(){
  $$('[data-fermes]').forEach(function(e){e.textContent=fj});
 }
 function statut(){
- var d=new Date(),j=d.getDay(),h=d.getHours()*60+d.getMinutes(),t,ouvert=false,auj=jour0(d);
- if(enConges(auj)){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);t='En congés · on rouvre le '+dateLongue(r)}
+ var d=new Date(),j=d.getDay(),h=d.getHours()*60+d.getMinutes(),t,c,ouvert=false,auj=jour0(d);
+ if(enConges(auj)){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);t='En congés · on rouvre le '+dateLongue(r);c='En congés'}
  else{var s=services(j),i;
-  for(i=0;i<s.length;i++)if(h>=s[i][0]&&h<s[i][1]){t='Ouvert maintenant · jusqu\'à '+hh(s[i][1]);ouvert=true;break}
-  if(!t)for(i=0;i<s.length;i++)if(h<s[i][0]){t=(s[i][0]<17*60?'Ouvre ce midi à ':'Ouvre ce soir à ')+hh(s[i][0]);break}
-  if(!t)for(var k=1;k<15;k++){var dd=new Date(auj);dd.setDate(dd.getDate()+k);var ss=services(dd.getDay());if(ss.length&&!enConges(dd)){t='Fermé pour le moment · rouvre '+(k===1?'demain':JL[dd.getDay()])+' à '+hh(ss[0][0]);break}}}
- $$('.statut,.statut2,.b-etat').forEach(function(e){e.classList.toggle('ouvert',ouvert);var sp=e.querySelector('span');if(sp&&t)sp.textContent=t});
+  for(i=0;i<s.length;i++)if(h>=s[i][0]&&h<s[i][1]){t='Ouvert maintenant · jusqu\'à '+hh(s[i][1]);c='Ouvert jusqu\'à '+hh(s[i][1]);ouvert=true;break}
+  if(!t)for(i=0;i<s.length;i++)if(h<s[i][0]){t=(s[i][0]<17*60?'Ouvre ce midi à ':'Ouvre ce soir à ')+hh(s[i][0]);c='Ouvre à '+hh(s[i][0]);break}
+  if(!t)for(var k=1;k<15;k++){var dd=new Date(auj);dd.setDate(dd.getDate()+k);var ss=services(dd.getDay());if(ss.length&&!enConges(dd)){t='Fermé pour le moment · rouvre '+(k===1?'demain':JL[dd.getDay()])+' à '+hh(ss[0][0]);c='Rouvre '+(k===1?'demain':JC[dd.getDay()])+' à '+hh(ss[0][0]);break}}}
+ $$('.statut,.statut2,.b-etat').forEach(function(e){e.classList.toggle('ouvert',ouvert);var sp=e.querySelector('span'),v=e.classList.contains('b-etat')?c:t;if(sp&&v)sp.textContent=v});
 }
 function bandeau(){
  var b=$('#eq-annonce');if(!b)return;var txt='',auj=jour0(new Date());
@@ -107,12 +107,21 @@ function appliquer(d){
 
 /* ---------- Réservation ---------- */
 function resa(el){
- var auj=jour0(new Date()),S={e:0,date:null,heure:null,n:2,f:{},envoi:false,err:'',ok:null},anim=true;
+ var auj=jour0(new Date()),S={e:0,date:null,heure:null,n:2,f:{},envoi:false,err:'',ok:null,vu:{},err0:''},anim=true;
+ /* Chaque champ dit ce qui ne va pas et comment le corriger (jamais d'erreur muette) */
+ function errChamp(k){var v=String(S.f[k]||'').trim(),ch;
+  if(k==='prenom')return v?'':'Indiquez votre prénom.';
+  if(k==='nom')return v?'':'Indiquez votre nom de famille.';
+  if(k==='tel'){ch=v.replace(/\D/g,'');if(!v)return 'Indiquez votre numéro : l\'équipe vous appelle si l\'heure n\'est pas possible.';if(/[a-z]/i.test(v))return 'Le numéro ne doit contenir que des chiffres (ex. 0493 55 77 27).';if(ch.length<9)return 'Il manque des chiffres : un numéro belge en compte 9 ou 10 (ex. 0493 55 77 27).';if(ch.length>15)return 'Ce numéro a trop de chiffres : vérifiez-le.';return ''}
+  if(k==='email'){if(!v)return 'Indiquez votre e-mail : la confirmation de la table arrive par là.';if(/\s/.test(v))return 'Retirez les espaces de l\'adresse e-mail.';if(v.indexOf('@')<0)return 'Il manque le @ (ex. prenom@gmail.com).';if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'L\'adresse est incomplète après le @ (ex. prenom@gmail.com).';return ''}
+  return ''}
+ var CHAMPS=['prenom','nom','tel','email'];
+ function majErr(k){var e=el.querySelector('#e-'+k),i=el.querySelector('[name="'+k+'"]');if(!e||!i)return;var m=S.vu[k]?errChamp(k):'';e.textContent=m;e.hidden=!m;if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
  var titres=['Votre table','Vos coordonnées','C\'est envoyé'];
  function max(){return Math.max(1,+R.max_couverts||16)}
  function slots(d){if(!d)return[];var r=[];services(d.getDay()).forEach(function(p){for(var m=p[0];m<=p[1]-60;m+=30)r.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2))});return r}
  function jours(){var r=[];for(var i=0;r.length<21&&i<60;i++){var d=new Date(auj);d.setDate(d.getDate()+i);var ok=slots(d).length>0&&!enConges(d);if(ok&&i===0){var n=new Date();ok=slots(d).some(function(t){var p=t.split(':');return +p[0]*60+ +p[1]>n.getHours()*60+n.getMinutes()+30})}r.push({d:d,ok:ok,cg:enConges(d)})}return r}
- function valide(){if(S.e===0)return S.date&&S.heure;var f=S.f;return (f.prenom||'').trim().length>0&&(f.nom||'').trim().length>0&&(f.tel||'').replace(/\D/g,'').length>=9&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((f.email||'').trim())}
+ function valide(){if(S.e===0)return S.date&&S.heure;return CHAMPS.every(function(k){return !errChamp(k)})}
  function lignes(){var L=[['Date',S.date&&dateLongue(S.date)],['Heure',S.heure&&S.heure.replace(':',' h ')],['Couverts',S.n+' '+(S.n>1?'personnes':'personne')]];var nm=((S.f.prenom||'')+' '+(S.f.nom||'')).trim();if(S.e>0&&nm)L.push(['Au nom de',nm]);return L}
  function resume(){return '<h3>Votre demande</h3><dl>'+lignes().map(function(l){return '<div><dt>'+l[0]+'</dt><dd class="'+(l[1]?'':'vide')+'">'+(l[1]?esc(l[1]):'à choisir')+'</dd></div>'}).join('')+'</dl><p>La demande arrive tout de suite chez Equilibrio. Vous recevez un e-mail dès que l\'équipe confirme votre table.</p>'}
  function etapes(){return '<ol class="k-etapes">'+titres.map(function(t,i){return '<li class="'+(i<S.e?'fait':i===S.e?'en-cours':'')+'">'+t+'</li>'}).join('')+'</ol>'}
@@ -122,17 +131,18 @@ function resa(el){
   if(CONGES&&auj2>=CONGES.a&&auj2<=CONGES.b&&!jours().some(function(j){return j.ok}))return fermePanneau();
   if(S.e===2)return '<div class="k-merci k-panneau"><svg class="k-coche" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg><h3>Merci '+esc(S.f.prenom)+', c\'est envoyé&nbsp;!</h3><p>Votre demande pour <b>'+esc(S.ok.quand)+'</b> ('+esc(S.ok.couverts)+') est arrivée chez Equilibrio. Dès que l\'équipe confirme votre table, vous recevez un e-mail à <b>'+esc(S.f.email)+'</b>. Si l\'heure n\'est pas possible, on vous appelle.</p><div class="k-actions" style="justify-content:center"><button type="button" class="k-retour" data-re>Faire une autre demande</button></div></div>';
   if(S.e===1){var f=S.f;
-   var ch='<label>Prénom<input name="prenom" autocomplete="given-name" value="'+esc(f.prenom||'')+'" required></label><label>Nom<input name="nom" autocomplete="family-name" value="'+esc(f.nom||'')+'" required></label>'
-    +'<label>Téléphone<input name="tel" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(f.tel||'')+'" placeholder="04xx xx xx xx" required></label><label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" value="'+esc(f.email||'')+'" placeholder="pour recevoir la confirmation" required></label>'
+   function champ(k,lab,att){var m=S.vu[k]?errChamp(k):'';return '<label>'+lab+'<input name="'+k+'" '+att+' value="'+esc(f[k]||'')+'" required aria-describedby="e-'+k+'"'+(m?' aria-invalid="true"':'')+'><span class="k-err" id="e-'+k+'" aria-live="polite"'+(m?'':' hidden')+'>'+esc(m)+'</span></label>'}
+   var ch=champ('prenom','Prénom','autocomplete="given-name"')+champ('nom','Nom','autocomplete="family-name"')
+    +champ('tel','Téléphone','type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xx xx xx"')+champ('email','E-mail','type="email" inputmode="email" autocomplete="email" placeholder="pour recevoir la confirmation"')
     +'<label class="plein">Un mot pour l\'équipe <small>(facultatif)</small><textarea name="note" placeholder="ex. un anniversaire, une allergie, une table en terrasse">'+esc(f.note||'')+'</textarea></label>'
     +'<label class="eq-miel" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>';
-   return '<div class="'+(anim?'k-panneau':'')+'"><div class="k-champs">'+ch+'</div>'+(S.err?'<p class="eq-err" role="alert">'+esc(S.err)+' <a href="tel:'+TELI+'">Appeler le '+TEL+'</a></p>':'')+'<div class="k-actions"><button type="button" class="k-retour" data-ret>Retour</button><button type="button" class="k-bouton" data-env'+(valide()&&!S.envoi?'':' disabled')+'>'+(S.envoi?'<span class="eq-tourne" aria-hidden="true"></span>Envoi en cours…':'Envoyer ma demande')+'</button></div><p class="eq-mentions">Vos coordonnées servent uniquement à cette réservation.</p></div>'}
+   return '<div class="'+(anim?'k-panneau':'')+'"><div class="k-champs">'+ch+'</div>'+(S.err?'<p class="eq-err" role="alert">'+esc(S.err)+' <a href="tel:'+TELI+'">Appeler le '+TEL+'</a></p>':'')+'<div class="k-actions"><button type="button" class="k-retour" data-ret>Retour</button><button type="button" class="k-bouton" data-env'+(S.envoi?' disabled':'')+'>'+(S.envoi?'<span class="eq-tourne" aria-hidden="true"></span>Envoi en cours…':'Envoyer ma demande')+'</button></div><p class="eq-mentions">Vos coordonnées servent à cette réservation et, le lendemain, à un petit mail de merci. <a href="confidentialite.html">Vos données</a></p></div>'}
   var js=jours(),cg=CONGES&&js.some(function(j){return j.cg});
   var h='<p class="k-lab">Quel jour ?<small>'+esc(($('[data-fermes]')||{}).textContent||'')+'</small></p><div class="k-defile">'+js.map(function(j){var on=S.date&&cle(S.date)===cle(j.d);return '<button type="button" class="k-jour'+(j.cg?' cg':'')+'" data-jour="'+cle(j.d)+'" aria-pressed="'+!!on+'"'+(j.ok?'':' disabled')+'><small>'+JC[j.d.getDay()].replace('.','')+'</small><b>'+j.d.getDate()+'</b><i>'+(j.cg?'congés':j.ok?MC[j.d.getMonth()]:'fermé')+'</i></button>'}).join('')+'</div>'+(cg?'<p class="k-aide eq-cg-aide">Congés du '+dateCourte(CONGES.a)+' au '+dateCourte(CONGES.b)+' : pas de réservation ces jours-là.</p>':'');
   var sl=slots(S.date),n=new Date();
   h+='<p class="k-lab">À quelle heure ?'+(S.date?'':'<small>Choisissez d\'abord un jour</small>')+'</p><div class="k-grille">'+(S.date?sl:['12:00','12:30','13:00','19:00','19:30','20:00']).map(function(t){var off=!S.date;if(S.date&&cle(S.date)===cle(jour0(n))){var p=t.split(':');off=(+p[0]*60+ +p[1])<=n.getHours()*60+n.getMinutes()+30}return '<button type="button" class="k-puce" data-heure="'+t+'" aria-pressed="'+(S.heure===t)+'"'+(off?' disabled':'')+'>'+t.replace(':',' h ')+'</button>'}).join('')+'</div>';
   h+='<p class="k-lab">Combien de personnes ?</p><div class="k-pas"><button type="button" data-pas="-1" aria-label="Moins"'+(S.n<=1?' disabled':'')+'>−</button><output>'+S.n+' '+(S.n>1?'personnes':'personne')+'</output><button type="button" data-pas="1" aria-label="Plus"'+(S.n>=max()?' disabled':'')+'>+</button></div><p class="k-aide">Plus de '+max()+'&nbsp;? <a href="tel:+32493557727">Appelez-nous</a>'+(max()<20?'&nbsp;: la salle à l\'étage accueille les groupes jusqu\'à 20.':'.')+'</p>';
-  return '<div class="'+(anim?'k-panneau':'')+'">'+h+'<div class="k-actions"><span></span><button type="button" class="k-bouton" data-suiv'+(valide()?'':' disabled')+'>Continuer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>'}
+  return '<div class="'+(anim?'k-panneau':'')+'">'+h+''+(S.err0&&!valide()?'<p class="k-err k-err0" role="alert">'+esc(S.err0)+'</p>':'')+'<div class="k-actions"><span></span><button type="button" class="k-bouton'+(valide()?'':' k-attente')+'" data-suiv>'+(valide()?'Continuer':S.date?'Choisissez une heure':'Choisissez un jour')+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>'}
  function rendu(){var sx=(el.querySelector('.k-defile')||{}).scrollLeft;el.innerHTML='<div class="k-corps">'+etapes()+corps()+'</div><aside class="k-resume" aria-live="polite">'+resume()+'</aside>';var d2=el.querySelector('.k-defile');if(d2&&sx)d2.scrollLeft=sx;anim=false}
  function envoyer(){
   if(S.f.site)return;S.envoi=true;S.err='';rendu();
@@ -144,30 +154,34 @@ function resa(el){
   .catch(function(){clearTimeout(minu);S.envoi=false;S.err='La connexion a coupé, la demande n\'est pas partie. Réessayez ou appelez-nous.';rendu()});
  }
  el.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
-  if(d.jour){S.date=lit(d.jour);if(S.heure&&slots(S.date).indexOf(S.heure)<0)S.heure=null}
-  else if(d.heure)S.heure=d.heure;
+  if(d.jour){S.date=lit(d.jour);if(S.heure&&slots(S.date).indexOf(S.heure)<0)S.heure=null;if(S.heure)S.err0=''}
+  else if(d.heure){S.heure=d.heure;S.err0=''}
   else if(d.pas)S.n=Math.max(1,Math.min(max(),S.n+ +d.pas));
-  else if('suiv' in d){S.e=1;anim=true;rendu();var f=el.querySelector('input');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:reduit?'auto':'smooth'});return}
+  else if('suiv' in d){if(!valide()){S.err0=S.date?'Touchez une heure ci-dessus pour continuer.':'Touchez un jour ci-dessus pour continuer.';rendu();var g=el.querySelector(S.date?'.k-grille':'.k-defile');if(g)g.scrollIntoView({block:'center',behavior:reduit?'auto':'smooth'});return}S.err0='';S.e=1;anim=true;rendu();var f=el.querySelector('input');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:reduit?'auto':'smooth'});return}
   else if('ret' in d){S.e=0;S.err='';anim=true}
-  else if('env' in d){envoyer();return}
-  else if('re' in d){S={e:0,date:null,heure:null,n:2,f:{prenom:S.f.prenom,nom:S.f.nom,tel:S.f.tel,email:S.f.email},envoi:false,err:'',ok:null};anim=true}
+  else if('env' in d){CHAMPS.forEach(function(k){S.vu[k]=true;majErr(k)});var x=CHAMPS.filter(function(k){return errChamp(k)})[0];if(x){var ix=el.querySelector('[name="'+x+'"]');if(ix){ix.focus({preventScroll:true});ix.scrollIntoView({block:'center',behavior:reduit?'auto':'smooth'})}return}envoyer();return}
+  else if('re' in d){S={e:0,date:null,heure:null,n:2,f:{prenom:S.f.prenom,nom:S.f.nom,tel:S.f.tel,email:S.f.email},envoi:false,err:'',ok:null,vu:{},err0:''};anim=true}
   else return;rendu()});
- el.addEventListener('input',function(ev){var t=ev.target;if(!t.name)return;S.f[t.name]=t.value;var b=el.querySelector('[data-env]');if(b)b.disabled=!valide()||S.envoi;el.querySelector('.k-resume').innerHTML=resume()});
+ el.addEventListener('input',function(ev){var t=ev.target;if(!t.name)return;S.f[t.name]=t.value;if(S.vu[t.name])majErr(t.name);el.querySelector('.k-resume').innerHTML=resume()});
+ el.addEventListener('focusout',function(ev){var t=ev.target;if(!t.name||CHAMPS.indexOf(t.name)<0)return;if(String(t.value||'').trim()||S.vu[t.name]){S.vu[t.name]=true;majErr(t.name)}});
  var p0=jours().filter(function(j){return j.ok})[0];if(p0)S.date=p0.d;
  rendu();
  return {maj:function(){if(S.e===0){if(S.date&&(!slots(S.date).length||enConges(S.date))){S.date=null;S.heure=null}if(!S.date){var p1=jours().filter(function(j){return j.ok})[0];if(p1)S.date=p1.d}rendu()}}};
 }
 
 /* ---------- Barre du bas visible dès l'arrivée sur téléphone (appeler, réserver) ---------- */
-function barreHaut(){var b=$('.k-barre'),c=$('#reserver');if(!b)return;function f(){var r=c&&c.getBoundingClientRect(),d=r&&r.top<innerHeight&&r.bottom>0;b.classList.toggle('haut',innerWidth<=640&&scrollY<=innerHeight*.7&&!d)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+function barreHaut(){var b=$('.k-barre'),c=$('#reserver'),z=[c,$('#infos')];if(!b)return;function vu(e){var r=e&&e.getBoundingClientRect();return !!r&&r.top<innerHeight-80&&r.bottom>80}function f(){var d=vu(c);b.classList.toggle('haut',innerWidth<=640&&scrollY<=innerHeight*.7&&!d);b.classList.toggle('cache',z.some(vu))}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 /* ---------- v3 : la carte en grand (visionneuse) ---------- */
 function visio(){
  var dl=$('#eq-visio');if(!dl||!dl.showModal)return;var L=[],i=0,im=$('#eq-visio-img'),n=$('#eq-visio-n');
- function voir(){im.src=L[i].src;im.alt=L[i].alt;n.textContent=(i+1)+' / '+L.length;$$('[data-v="-1"],[data-v="1"]',dl).forEach(function(b){b.hidden=L.length<2})}
+ var zo=$('#eq-visio-zone');
+ function zoom(on,x,y){if(!zo)return;var r=im.getBoundingClientRect(),fx=r.width?(x-r.left)/r.width:.5,fy=r.height?(y-r.top)/r.height:.3;zo.classList.toggle('grossi',on);if(on){zo.scrollLeft=fx*im.offsetWidth-zo.clientWidth/2;zo.scrollTop=fy*im.offsetHeight-zo.clientHeight/2}}
+ if(zo)im.addEventListener('click',function(e){zoom(!zo.classList.contains('grossi'),e.clientX,e.clientY)});
+ function voir(){zoom(false);if(zo){zo.scrollTop=0;zo.scrollLeft=0}im.src=L[i].src;im.alt=L[i].alt;n.textContent=(i+1)+' / '+L.length;$$('[data-v="-1"],[data-v="1"]',dl).forEach(function(b){b.hidden=L.length<2})}
  function grand(b){var g=b.getAttribute('data-src');if(g)return g;var x=b.querySelector('img');var ss=(x.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];return ss||x.currentSrc||x.src}
  document.addEventListener('click',function(e){var b=e.target.closest('.cdm-page');var bo=e.target.closest('[data-boissons]');
   if(b){L=$$('#eq-carte-pages .cdm-page').map(function(p){return {src:grand(p),alt:p.querySelector('img').alt}});i=+b.getAttribute('data-page')||0;voir();dl.showModal();return}
-  if(bo){L=[{src:'img/v3/menu-p1.webp',alt:'Apéritifs, softs et cocktails d\'Equilibrio'},{src:'img/v3/menu-p4.webp',alt:'La carte des vins, digestifs et boissons chaudes'}];i=0;voir();dl.showModal()}});
+  if(bo){L=[{src:'img/v3/menu-p1-hd.webp',alt:'Apéritifs, softs et cocktails d\'Equilibrio'},{src:'img/v3/menu-p4-hd.webp',alt:'La carte des vins, digestifs et boissons chaudes'}];i=0;voir();dl.showModal()}});
  dl.addEventListener('click',function(e){var v=e.target.closest('[data-v]');if(e.target===dl||(v&&v.dataset.v==='x')){dl.close();return}if(v){i=(i+ +v.dataset.v+L.length)%L.length;voir()}});
  dl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){i=(i+(e.key==='ArrowRight'?1:-1)+L.length)%L.length;voir()}});
 }
@@ -192,8 +206,10 @@ function carrousel(){
  $$('[data-pr]').forEach(function(b){b.addEventListener('click',function(){arret(6000);var w=(rail.querySelector('.prod')||{}).offsetWidth||320;var x=z.scrollLeft+(+b.dataset.pr)*(w+20);if(x<0)x+=moitie();z.scrollTo({left:x,behavior:reduit?'auto':'smooth'})})});
  z.addEventListener('scroll',function(){if(!reduit&&z.scrollLeft>=moitie())z.scrollLeft-=moitie()},{passive:true});
 }
+/* ---------- Plan Google Maps : chargé seulement quand on le demande (aucun traceur de Google avant) ---------- */
+function plan(){$$('[data-plan]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.getAttribute('data-plan');f.title='Plan Google Maps : Equilibrio, rue du Collège 3, Namur';f.setAttribute('allowfullscreen','');f.referrerPolicy='no-referrer-when-downgrade';f.style.cssText='position:absolute;inset:0;display:block;width:100%;height:100%;border:0;border-radius:inherit';b.replaceWith(f)})})}
 /* ---------- Démarrage ---------- */
-visio();carrousel();
+visio();carrousel();plan();
 var cache=null;try{cache=JSON.parse(localStorage.getItem('eq-site-v2')||'null')}catch(e){}
 var el=$('#k-resa');if(el)window.EQ_RESA=resa(el);
 barreHaut();
