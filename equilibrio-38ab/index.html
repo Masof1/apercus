@@ -554,6 +554,132 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  .eq-h th,.eq-h td{font-size:14px}
  .eq-reseaux a{padding:0 13px 0 11px;font-size:14px}
 }
+
+/* ================= v3 · demandes de l'appel du 03/12/2026 ================= */
+.eq-marque img.logo{height:50px;max-width:170px}
+.eq-plus-regime{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;border-bottom:2px solid rgba(31,138,91,.45);line-height:1.3}
+.eq-plus-regime svg{color:var(--vert)!important}
+/* La carte du moment : le vrai menu en 2 pages + petites explications */
+.eq-cdm3{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:center}
+.cdm-notes{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:n}
+.cdm-note{background:var(--creme);border:1px solid var(--trait);border-radius:16px;padding:14px 16px 15px;counter-increment:n;position:relative}
+.cdm-note b{display:flex;align-items:center;gap:8px;font:700 14.5px/1.25 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.cdm-note b::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--jaune);color:var(--indigo);display:grid;place-items:center;font-size:11.5px}
+.cdm-note p{font-size:14.5px;line-height:1.45;color:var(--doux);margin-top:6px}
+.cdm-note[hidden]{display:none}
+.eq-cdm-pied .btn.creux{font:inherit;font-weight:700;font-size:16px}
+.eq-cdm-maj{margin-top:14px}
+.cdm-pages{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;perspective:1600px}
+.cdm-page{position:relative;display:block;padding:0;border:0;background:#fff;border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1px var(--trait),0 40px 70px -40px rgba(158,15,72,.55);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.cdm-page.p1{transform:rotate(-1.6deg)}.cdm-page.p2{transform:rotate(1.4deg) translateY(26px)}
+@media (hover:hover) and (pointer:fine){.cdm-page:hover{transform:rotate(0) translateY(-4px);box-shadow:0 0 0 1px var(--trait),0 50px 80px -40px rgba(158,15,72,.7)}.prod:hover{transform:translateY(-4px)}}
+.cdm-page:active{transform:scale(.98)}
+.cdm-page img{width:100%;height:auto;display:block}
+.cdm-onglet{position:absolute;left:10px;top:10px;background:var(--indigo);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.cdm-pages.plus{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cdm-pages.plus .cdm-page{transform:none}
+.regime{margin-top:56px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:#e3f1e8;border-radius:var(--r);padding:24px 28px;scroll-margin-top:90px}
+.regime-ico{width:52px;height:52px;color:var(--vert)}
+.regime h3{font:700 clamp(19px,1.8vw,23px)/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.regime p{font-size:16px;line-height:1.5;margin-top:6px;color:#29413a;max-width:70ch}
+.regime .btn{min-height:48px;font-size:15px;padding:10px 20px;white-space:nowrap}
+.visio{border:0;padding:0;background:transparent;max-width:min(94vw,820px);max-height:96vh;width:100%;margin:auto}
+.visio::backdrop{background:rgba(20,18,40,.86);backdrop-filter:blur(4px)}
+.visio-in{display:flex;flex-direction:column;align-items:center;gap:10px}
+.visio img{max-height:calc(96vh - 70px);width:auto;max-width:100%;border-radius:10px;background:#fff}
+.visio-bas{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
+.visio-bas button{min-width:48px;min-height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 24px/1 Manrope,system-ui,sans-serif;cursor:pointer}
+.visio-bas button{transition:transform 160ms cubic-bezier(.23,1,.32,1)}.visio-bas button:active{transform:scale(.95)}
+.visio-bas .visio-x{font-size:15px;padding:0 18px;background:#fff;color:var(--indigo)}
+.visio[open]{animation:visio 240ms cubic-bezier(.23,1,.32,1)}
+@keyframes visio{from{opacity:0;transform:scale(.97)}}
+/* Nos produits : carrousel qui défile, s'arrête au survol ou au toucher */
+#origines .titre{margin-bottom:34px}
+.prods{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 0 26px;outline:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.prods::-webkit-scrollbar{display:none}
+.prods:focus-visible{outline:2px solid var(--magenta);outline-offset:-2px}
+.prods-rail{display:flex;gap:20px;width:max-content;padding:0 28px}
+.prod{width:min(340px,78vw);flex:none;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 50px -40px rgba(28,26,55,.5);transition:transform 220ms cubic-bezier(.23,1,.32,1);scroll-margin-top:90px}
+.prod.f-plantain .lat{color:#2f2a45}.prod.f-plantain .ici{background:rgba(255,255,255,.78)}
+.prod.f-manioc{background:#e3f1e8}.prod.f-plantain{background:var(--jaune)}.prod.f-ceviche{background:#fbe1ea}.prod.f-aji{background:#ffe6b8}.prod.f-coco{background:#efe8dc}.prod.f-quinoa{background:#e6e3f3}.prod.f-mais{background:#fff1c2}
+.prod-img{aspect-ratio:16/11;overflow:hidden;background:var(--sable)}
+.prod-img img{width:100%;height:100%;object-fit:cover}
+.prod-txt{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.prod h3{font:700 21px/1.12 Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+.prod .lat{font:400 18px/1.2 "Instrument Serif",Georgia,serif;font-style:italic;color:#4a4560;margin:3px 0 12px}
+.prod ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.prod li{font-size:14.5px;line-height:1.48;padding-left:16px;position:relative}
+.prod li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;rotate:45deg;background:var(--magenta)}
+.prod .ici{margin-top:auto;background:rgba(255,255,255,.62);border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.42}
+.prod .ici b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-f);margin-bottom:3px}
+.prod-video{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;font-size:14px;font-weight:800;color:var(--indigo);text-decoration:none}
+.prod-video svg{width:18px;height:18px;color:var(--magenta)}
+.prod-video:hover{text-decoration:underline}
+.prods-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prods-nav>button{width:48px;height:48px;border-radius:50%;border:0;background:var(--indigo);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+.prods-nav>button:active{transform:scale(.95)}
+.prods-nav>button svg{width:22px;height:22px}
+.prod-video-une{margin-left:auto;display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--indigo);background:var(--papier);border:1px solid var(--trait);border-radius:999px;padding:7px 18px 7px 7px;min-height:52px;font-size:14.5px;line-height:1.3;max-width:100%}
+.prod-video-une b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-f)}
+.prod-video-une .pv-ico{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(135deg,#f6b514,#c8175d);display:grid;place-items:center;color:#fff}
+.prod-video-une .pv-ico svg{width:20px;height:20px}
+.prods-sources{margin-top:16px;font-size:13px;color:#4a4560}
+.prods-sources summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+/* Salle à l'étage et traiteur : photos */
+.bloc-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 18px}
+.bloc-photos figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:rgba(28,26,55,.08)}
+.bloc-photos img{width:100%;height:100%;object-fit:cover}
+.bloc-photos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(28,26,55,.8);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.bloc .actions{flex-wrap:wrap}
+.btn.lien{background:transparent;color:var(--indigo);text-decoration:underline;text-underline-offset:4px;padding-inline:10px}
+.bloc .chiffre{z-index:0;pointer-events:none}
+/* Note Google : plus bas, dans les avis */
+.note-avis{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--indigo);background:var(--creme);border:1px solid var(--trait);border-radius:999px;padding:8px 20px 8px 8px;margin-bottom:22px}
+.note-avis b{width:54px;height:54px;border-radius:50%;background:var(--magenta);color:#fff;display:grid;place-items:center;font:700 19px/1 Unbounded,system-ui,sans-serif;letter-spacing:-.03em}
+.note-avis span{font-size:14px;font-weight:700;text-align:left;line-height:1.3}
+.note-avis i{display:block;font-style:normal;color:var(--jaune-f);letter-spacing:2px}
+.titre.centre .note-avis+.kick{display:flex;justify-content:center}
+/* Jeu : les 3 paliers */
+.eq-jeu-lots li{display:flex;flex-direction:column;gap:1px;border-radius:14px;padding:8px 13px}
+.eq-jeu-lots small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--jaune);font-weight:800}
+@media (max-width:1060px){
+ .eq-cdm3{grid-template-columns:minmax(0,1fr);gap:34px}
+ .cdm-pages{max-width:680px}
+ .regime{grid-template-columns:auto minmax(0,1fr)}
+ .regime .btn{grid-column:2;justify-self:start}
+}
+@media (max-width:640px){
+ .cdm-notes{grid-template-columns:minmax(0,1fr);gap:10px}
+ .cdm-pages{gap:12px}
+ .cdm-page.p2{transform:rotate(1.4deg) translateY(16px)}
+ .cdm-onglet{font-size:10px;padding:5px 8px;left:7px;top:7px}
+ .eq-cdm-pied .btn{flex:1 1 100%}
+ .regime{grid-template-columns:minmax(0,1fr);padding:22px 20px;gap:12px;margin-top:44px}
+ .regime-ico{width:40px;height:40px}
+ .regime .btn{grid-column:auto;width:100%}
+ .prods-rail{gap:14px;padding:0 18px}
+ .prod-img{aspect-ratio:4/3}
+ .cdm-page .zoom{font-size:11.5px;padding:5px 10px;right:8px;bottom:8px}
+ .prod-video-une{margin-left:0;width:100%}
+ .prods-nav>button{display:none}
+ .note-avis{margin-bottom:16px}
+}
+@media (max-width:1060px){
+ .eq-cdm3{display:flex;flex-direction:column;align-items:stretch}
+ .cdm-txt{display:contents}
+ .cdm-txt .titre{order:1;margin-bottom:0}
+ .cdm-pages{order:2;width:100%;margin:0 auto}
+ .cdm-notes{order:3;margin:8px 0 0}
+ .eq-cdm-pied{order:4}
+ .eq-cdm-maj{order:5}
+}
+@media (max-width:640px){
+ .eq-cdm3{gap:26px}
+ .cdm-notes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:4px -18px 0;padding:0 18px 6px;scrollbar-width:none}
+ .cdm-notes::-webkit-scrollbar{display:none}
+ .cdm-note{flex:0 0 78%;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.cdm-page,.prod{transition:none}}
 </style></head>
 <body>
 <div class="maquette">Maquette proposée par <b>Mathys Fanuel</b> à Equilibrio · ce n'est pas le site officiel</div>
@@ -578,8 +704,8 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 
 <p class="eq-annonce" id="eq-annonce" role="status" hidden><span></span></p>
 <header class="eq-tete"><div class="env">
- <a class="eq-marque" href="#"><b>Equilibrio</b><span>Cuisine latino · Namur</span></a>
- <div class="eq-liens"><a href="#menu">La carte du moment</a><a href="#carte">En photos</a><a href="#lieu">Le lieu</a><a href="#infos">Horaires et accès</a><a href="tel:+32493557727">0493 55 77 27</a><a class="btn mag" href="#reserver">Réserver une table</a></div>
+ <a class="eq-marque a-logo" href="#" aria-label="Equilibrio, retour en haut"><img class="logo" src="img/logo-equilibrio.png" alt="Equilibrio" width="150" height="46"><b>Equilibrio</b></a>
+ <div class="eq-liens"><a href="#menu">La carte du moment</a><a href="#carte">En photos</a><a href="#origines">Nos produits</a><a href="#lieu">Le lieu</a><a href="#infos">Horaires et accès</a><a href="tel:+32493557727">0493 55 77 27</a><a class="btn mag" href="#reserver">Réserver une table</a></div>
 </div></header>
 
 <main>
@@ -589,18 +715,17 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
    <p class="caps"><i></i><span>Cuisine latino-belge · Namur</span></p>
    <h1><span>Equilibrio</span></h1>
    <p class="sous">Tapas et plats à partager</p>
-   <p class="lead">Ceviche, banane plantain, croquettes de manioc : la cuisine d'Équateur d'Hirwin, faite avec les produits d'ici, et de la musique latine en fond.</p>
+   <p class="lead">Ceviche, banane plantain, croquettes de manioc : une cuisine d'Équateur faite avec les produits d'ici, et de la musique latine en fond.</p>
    <p class="eq-compose">Composez votre repas : quelques tapas au centre de la table, un plat rien que pour vous, ou les deux.</p>
    <p class="statut" id="statut"><i></i><span>Cinq soirs et quatre midis par semaine</span></p>
    <div class="actions"><a class="btn mag a-resa" href="#reserver"><svg><use href="#i-table"/></svg>Réserver une table</a><a class="btn creux a-tel" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appeler le 0493 55 77 27</a></div>
-   <p class="eq-plus"><span><svg><use href="#i-partage"/></svg>Tapas et plats à partager</span><span><svg><use href="#i-soleil"/></svg>Terrasse sur la rue</span><span><svg><use href="#i-boutique"/></svg>Restaurant · Traiteur</span></p>
+   <p class="eq-plus"><span><svg><use href="#i-partage"/></svg>Tapas et plats à partager</span><a class="eq-plus-regime" href="#regime"><svg><use href="#i-feuille"/></svg>Options végé et sans gluten</a><span><svg><use href="#i-soleil"/></svg>Terrasse sur la rue</span><span><svg><use href="#i-boutique"/></svg>Restaurant · Traiteur</span></p>
    <p class="eq-suivre"><span>Suivez-nous</span><span class="eq-reseaux"><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></span></p>
   </div>
   <div class="scene" data-profond>
-   <figure class="arche" data-p="-10"><img src="img/v2/arche-bol.webp" srcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" sizes="(max-width:640px) 62vw, 30vw" alt="Bol de poisson mariné, chips de plantain, maïs grillé, carottes et fleur de ciboulette, sur une nappe tissée" width="1100" height="1650" fetchpriority="high"><figcaption>Poisson mariné, maïs grillé, plantain</figcaption></figure>
-   <figure class="tuile t1" data-p="14"><img src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 35vw, 14vw" alt="Croquettes dorées garnies d'une fleur, sur une assiette noire" width="1600" height="1066"><figcaption>Croquettes dorées</figcaption></figure>
-   <figure class="tuile t2" data-p="18"><img src="img/v2/pisco.webp" srcset="img/v2/pisco-700.webp 700w, img/v2/pisco.webp 1100w" sizes="(max-width:640px) 35vw, 14vw" alt="Pisco sour à la mousse blanche saupoudrée de cannelle, sur une table bleue" width="1100" height="1650"><figcaption>Le pisco sour</figcaption></figure>
-   <a class="sceau" href="#avis" data-p="26" aria-label="Note Google 4,8 sur 5, 364 avis"><b>4,8</b><span class="et" aria-hidden="true">★★★★★</span><span>364 avis Google</span></a>
+   <figure class="arche" data-p="-10"><img data-slot="accueil-1" data-slot-sec="Accueil" data-slot-nom="Grande photo en arche" src="img/v2/arche-bol.webp" srcset="img/v2/arche-bol-700.webp 700w, img/v2/arche-bol.webp 1100w" sizes="(max-width:640px) 62vw, 30vw" alt="Bol de poisson mariné, chips de plantain, maïs grillé, carottes et fleur de ciboulette, sur une nappe tissée" width="1100" height="1650" fetchpriority="high"><figcaption>Poisson mariné, maïs grillé, plantain</figcaption></figure>
+   <figure class="tuile t1" data-p="14"><img data-slot="accueil-2" data-slot-sec="Accueil" data-slot-nom="Petite photo à gauche" src="img/v2/croquettes-fleur.webp" srcset="img/v2/croquettes-fleur-700.webp 700w, img/v2/croquettes-fleur.webp 1600w" sizes="(max-width:640px) 35vw, 14vw" alt="Croquettes dorées garnies d'une fleur, sur une assiette noire" width="1600" height="1066"><figcaption>Croquettes dorées</figcaption></figure>
+   <figure class="tuile t2" data-p="18"><img data-slot="accueil-3" data-slot-sec="Accueil" data-slot-nom="Petite photo à droite" src="img/v2/pisco.webp" srcset="img/v2/pisco-700.webp 700w, img/v2/pisco.webp 1100w" sizes="(max-width:640px) 35vw, 14vw" alt="Pisco sour à la mousse blanche saupoudrée de cannelle, sur une table bleue" width="1100" height="1650"><figcaption>Le pisco sour</figcaption></figure>
   </div>
  </div>
 </section>
@@ -609,7 +734,7 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
   <p class="caps"><i></i><span id="eq-jeu-quand">On est en congés</span></p>
   <h2 class="ub" id="eq-jeu-titre">On est fermés&nbsp;: <em>jouez avec nous</em></h2>
   <p>Profitez qu'on ne soit pas là&nbsp;: trouvez le plat préféré de chacun de l'équipe. On ne perd jamais, et un cadeau vous attend pour notre retour.</p>
-  <ul class="eq-jeu-lots"><li>Un dessert offert</li><li>Un cocktail offert</li><li>−10&nbsp;% sur l'addition</li></ul>
+  <ul class="eq-jeu-lots"><li><small>Du 1er coup</small><span data-r="jeu_c1">Un tapas offert</span></li><li><small>En 2 ou 3 essais</small><span data-r="jeu_c2">Un cocktail offert</span></li><li><small>Au-delà</small><span data-r="jeu_c3">−5&nbsp;% sur l'addition</span></li></ul>
   <a class="btn mag" id="eq-jeu-lien" href="jeu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3 7-8 9-8-9z"/><path d="M4 11h16M12 4v16"/></svg>Jouer, ça prend une minute</a>
  </div>
  <a class="eq-jeu-cartes" href="jeu/" data-jeu-lien aria-hidden="true" tabindex="-1">
@@ -625,74 +750,76 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  <span>Ceviche</span><span class="m">Muchín de manioc</span><span>Chifles de plantain</span><span>Tortillas du jour</span><span class="m">Pisco sour</span><span>Thé glacé maison</span><span>Bruschetta</span><span class="m">Postre del día</span><span>Tapas et plats à partager</span>
 </div></div>
 
-<section class="eq-sec" id="menu"><div class="env eq-cdm">
- <div>
-  <div class="titre"><p class="kick caps">La carte du moment</p><h2 class="ub">Ce qu'on mange <em>cette saison</em></h2><p>Hirwin change sa carte avec les saisons, environ tous les trois mois. La voici telle qu'elle est servie en ce moment, au midi comme au soir.</p></div>
-  <ul class="eq-cdm-liste">
-   <li><b>Ceviche</b><span>chifles de plantain, maïs grillé</span></li>
-   <li><b>Muchín de manioc</b><span>au fromage, sauce à l'ail maison</span></li>
-   <li><b>Tortillas du jour</b><span>selon le marché</span></li>
-   <li><b>Postre del día</b><span>le dessert du jour</span></li>
-   <li><b>Pisco sour</b><span>l'apéritif de la maison</span></li>
-  </ul>
-  <div class="eq-cdm-pied"><a class="btn mag" href="#reserver"><svg><use href="#i-table"/></svg>Réserver une table</a><span class="eq-cdm-maj" id="eq-carte-maj" hidden></span></div>
+<section class="eq-sec" id="menu"><div class="env">
+ <div class="eq-cdm3">
+  <div class="cdm-txt">
+   <div class="titre"><p class="kick caps">La carte du moment</p><h2 class="ub">Ce qu'on mange <em>cette saison</em></h2><p>La carte d'automne, telle qu'elle est servie en ce moment, au midi comme au soir : les tapas d'un côté, les plats del mundo de l'autre.</p></div>
+   <ol class="cdm-notes">
+    <li class="cdm-note" data-note="1"><b data-r="carte_n1_titre">Tapas ou plat</b><p data-r="carte_n1_texte">Chaque tapa peut être servie en version plat généreux, pour 9 € de plus.</p></li>
+    <li class="cdm-note" data-note="2"><b data-r="carte_n2_titre">De saison</b><p data-r="carte_n2_texte">La carte change à chaque saison, avec les produits du moment et l'inspiration du chef.</p></li>
+    <li class="cdm-note" data-note="3"><b data-r="carte_n3_titre">Le muchín de manioc</b><p data-r="carte_n3_texte">Croquette de manioc fourrée au Morbier de chez Kaas, sauce maison à l'ail : le classique que citent les avis.</p></li>
+    <li class="cdm-note" data-note="4"><b data-r="carte_n4_titre">Un peu piquant ?</b><p data-r="carte_n4_texte">Les plats relevés sont marqués d'un piment sur la carte. Demandez-nous, on adapte.</p></li>
+   </ol>
+   <div class="eq-cdm-pied"><a class="btn mag" href="#reserver"><svg><use href="#i-table"/></svg>Réserver une table</a><button type="button" class="btn creux" data-boissons><svg><use href="#i-verre"/></svg>Boissons et vins</button></div>
+   <p class="eq-cdm-maj" id="eq-carte-maj" hidden></p>
+  </div>
+  <div class="cdm-pages" id="eq-carte-pages">
+   <button type="button" class="cdm-page p1" data-page="0" aria-label="Agrandir la carte : entrées et tapas"><img data-slot="carte-p1" data-slot-sec="La carte du moment" data-slot-nom="Page 1 : entrées et tapas" src="img/v3/menu-p2-800.webp" srcset="img/v3/menu-p2-800.webp 800w, img/v3/menu-p2.webp 1400w" sizes="(max-width:640px) 80vw, 28vw" alt="La carte d'automne d'Equilibrio : entrées et tapas" width="1400" height="1966" loading="lazy"><span class="zoom">Agrandir</span></button>
+   <button type="button" class="cdm-page p2" data-page="1" aria-label="Agrandir la carte : plats del mundo"><img data-slot="carte-p2" data-slot-sec="La carte du moment" data-slot-nom="Page 2 : plats" src="img/v3/menu-p3-800.webp" srcset="img/v3/menu-p3-800.webp 800w, img/v3/menu-p3.webp 1400w" sizes="(max-width:640px) 80vw, 28vw" alt="La carte d'automne d'Equilibrio : plats del mundo et dessert" width="1400" height="1966" loading="lazy"><span class="zoom">Agrandir</span></button>
+  </div>
  </div>
- <div>
-  <div class="eq-cdm-img" id="eq-carte-img" hidden></div>
-  <div class="eq-cdm-vide" id="eq-carte-vide"><img src="img/v2/menu.webp" srcset="img/v2/menu-700.webp 700w, img/v2/menu.webp 1600w" sizes="(max-width:640px) 100vw, 50vw" alt="La carte d'Equilibrio posée sur une nappe tissée, à côté d'un photophore" width="1600" height="1066" loading="lazy"><div><span class="caps">La carte de saison</span><p>Les classiques restent, le reste suit le marché.</p></div></div>
+ <div class="regime" id="regime">
+  <svg class="regime-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38c0-16 10-28 30-28 0 20-12 30-28 30"/><path d="M10 38 26 22"/></svg>
+  <div><h3>Végétarien et sans gluten</h3><p data-r="regime">Une option végétarienne pour chaque envie : plusieurs tapas sont végé, et le chaulafan existe en version végé. Sans gluten, allergies ou intolérances : dites-le en réservant ou en salle, la cuisine adapte votre assiette.</p></div>
+  <a class="btn ind" href="#reserver">Le signaler en réservant</a>
  </div>
-</div></section>
+</div>
+<dialog class="visio" id="eq-visio" aria-label="La carte en grand"><div class="visio-in"><img alt="" id="eq-visio-img" src="img/v3/menu-p2-800.webp"><div class="visio-bas"><button type="button" data-v="-1" aria-label="Page précédente">‹</button><span id="eq-visio-n"></span><button type="button" data-v="1" aria-label="Page suivante">›</button><button type="button" class="visio-x" data-v="x">Fermer</button></div></div></dialog>
+</section>
 
 <section class="eq-sec" id="carte"><div class="env">
- <div class="titre"><p class="kick caps">La carte en photos</p><h2 class="ub">Ceviche, plantain, manioc&nbsp;: <em>l'Amérique du Sud</em> à partager</h2><p>Des assiettes colorées, montées avec soin, pour picorer à plusieurs ou garder pour soi. Les photos viennent de la cuisine d'Hirwin.</p></div>
+ <div class="titre"><p class="kick caps">La carte en photos</p><h2 class="ub">Ceviche, plantain, manioc&nbsp;: <em>l'Amérique du Sud</em> à partager</h2><p>Des assiettes colorées, montées avec soin, pour picorer à plusieurs ou garder pour soi. Toutes les photos viennent de notre cuisine.</p></div>
  <div class="eq-menu">
-  <article class="plat grand"><span class="tag">Coup de cœur</span><div class="img"><img src="img/v2/bol-dessus.webp" srcset="img/v2/bol-dessus-700.webp 700w, img/v2/bol-dessus.webp 1600w" sizes="(max-width:640px) 100vw, 50vw" alt="Bol vu du dessus : poisson mariné, chips de banane plantain, maïs grillé, carottes et fleur de ciboulette" width="1600" height="1067" loading="lazy"><a class="reseau" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Voir sur Instagram</span></a></div><div class="txt"><h3>Le ceviche</h3><p>Poisson mariné, oignon rouge, chips de banane plantain et maïs grillé.</p><blockquote>« […] le ceviche, d'une fraîcheur absolue avec ses chifles de banane plantain et son maïs grillé. »<cite><img src="img/avis/fridgeirr-g.webp" alt="" width="24" height="24">Fridgeirr G., avis Google 5 étoiles</cite></blockquote><a class="orig" href="#f-ceviche">D'où vient le ceviche</a></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/croquettes-sauce.webp" srcset="img/v2/croquettes-sauce-700.webp 700w, img/v2/croquettes-sauce.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Deux croquettes dorées posées sur une sauce crémeuse, fleur comestible" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Croquettes dorées</h3><p>Croustillantes dehors, fondantes dedans, sur sauce crémeuse.</p><a class="orig" href="#f-manioc">Le manioc</a></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/empanadas.webp" srcset="img/v2/empanadas-700.webp 700w, img/v2/empanadas.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Chaussons dorés sur une planche, crudités et petite sauce" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Chaussons dorés</h3><p>Pâte croustillante, crudités et sauce maison.</p></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/tour.webp" srcset="img/v2/tour-700.webp 700w, img/v2/tour.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Tour de purée jaune et de betterave, fleur violette, sauce orangée" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La tour colorée</h3><p>Purée dorée, betterave, fleur comestible.</p></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/salade-patate.webp" srcset="img/v2/salade-patate-700.webp 700w, img/v2/salade-patate.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Assiette de patate douce, plantain, oignon rouge et herbes" width="1100" height="1650" loading="lazy"><a class="reseau" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><span>Facebook</span></a></div><div class="txt"><h3>L'assiette du marché</h3><p>Patate douce, plantain, oignon rouge, herbes fraîches.</p><a class="orig" href="#f-plantain">La banane plantain</a></div></article>
+  <article class="plat grand"><span class="tag">Coup de cœur</span><div class="img"><img <img data-slot="plats-1" data-slot-sec="La carte en photos" data-slot-nom="Le ceviche" src="img/v2/bol-dessus.webp" srcset="img/v2/bol-dessus-700.webp 700w, img/v2/bol-dessus.webp 1600w" sizes="(max-width:640px) 100vw, 50vw" alt="Bol vu du dessus : poisson mariné, chips de banane plantain, maïs grillé, carottes et fleur de ciboulette" width="1600" height="1067" loading="lazy"><a class="reseau" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Voir sur Instagram</span></a></div><div class="txt"><h3>Le ceviche</h3><p>Poisson mariné, oignon rouge, chips de banane plantain et maïs grillé.</p><blockquote>« […] le ceviche, d'une fraîcheur absolue avec ses chifles de banane plantain et son maïs grillé. »<cite><img src="img/avis/fridgeirr-g.webp" alt="" width="24" height="24">Fridgeirr G., avis Google 5 étoiles</cite></blockquote><a class="orig" href="#f-ceviche">D'où vient le ceviche</a></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-2" data-slot-sec="La carte en photos" data-slot-nom="Croquettes dorées" src="img/v2/croquettes-sauce.webp" srcset="img/v2/croquettes-sauce-700.webp 700w, img/v2/croquettes-sauce.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Deux croquettes dorées posées sur une sauce crémeuse, fleur comestible" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Croquettes dorées</h3><p>Croustillantes dehors, fondantes dedans, sur sauce crémeuse.</p><a class="orig" href="#f-manioc">Le manioc</a></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-3" data-slot-sec="La carte en photos" data-slot-nom="Chaussons dorés" src="img/v2/empanadas.webp" srcset="img/v2/empanadas-700.webp 700w, img/v2/empanadas.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Chaussons dorés sur une planche, crudités et petite sauce" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Chaussons dorés</h3><p>Pâte croustillante, crudités et sauce maison.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-4" data-slot-sec="La carte en photos" data-slot-nom="La tour colorée" src="img/v2/tour.webp" srcset="img/v2/tour-700.webp 700w, img/v2/tour.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Tour de purée jaune et de betterave, fleur violette, sauce orangée" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La tour colorée</h3><p>Purée dorée, betterave, fleur comestible.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-5" data-slot-sec="La carte en photos" data-slot-nom="L'assiette du marché" src="img/v2/salade-patate.webp" srcset="img/v2/salade-patate-700.webp 700w, img/v2/salade-patate.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Assiette de patate douce, plantain, oignon rouge et herbes" width="1100" height="1650" loading="lazy"><a class="reseau" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><span>Facebook</span></a></div><div class="txt"><h3>L'assiette du marché</h3><p>Patate douce, plantain, oignon rouge, herbes fraîches.</p><a class="orig" href="#f-plantain">La banane plantain</a></div></article>
   <div class="mot"><span class="q" aria-hidden="true">“</span><p>Gros coup de cœur pour les Muchin de manioc (ces croquettes au fromage Morbier avec leur sauce ail maison sont incroyables) […]</p><cite><img src="img/avis/fridgeirr-g.webp" alt="" width="34" height="34">Fridgeirr G., avis Google 5 étoiles</cite></div>
-  <article class="plat"><div class="img"><img src="img/v2/poulet-herbes.webp" srcset="img/v2/poulet-herbes-700.webp 700w, img/v2/poulet-herbes.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Volaille dorée, sauce verte aux herbes, champignons et patate douce" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Volaille aux herbes</h3><p>Sauce verte, champignons, patate douce.</p></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/sphere.webp" srcset="img/v2/sphere-700.webp 700w, img/v2/sphere.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Boule dorée sur sauce crémeuse, tomate cerise et herbes" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La boule dorée</h3><p>Sauce crémeuse, tomate cerise, herbes.</p></div></article>
-  <article class="plat"><div class="img"><img src="img/v2/bol-asperges.webp" srcset="img/v2/bol-asperges-700.webp 700w, img/v2/bol-asperges.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Plat en terre cuite : asperges vertes, maïs et fleurs" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Asperges et maïs</h3><p>En plat de terre cuite, à partager.</p></div></article>
-  <article class="plat"><span class="tag j">Le dessert</span><div class="img"><img src="img/v2/creme-brulee.webp" srcset="img/v2/creme-brulee-700.webp 700w, img/v2/creme-brulee.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Crème caramélisée, carambole et boule de sorbet" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Le dessert du moment</h3><p>Crème caramélisée, carambole, sorbet.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-6" data-slot-sec="La carte en photos" data-slot-nom="Volaille aux herbes" src="img/v2/poulet-herbes.webp" srcset="img/v2/poulet-herbes-700.webp 700w, img/v2/poulet-herbes.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Volaille dorée, sauce verte aux herbes, champignons et patate douce" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Volaille aux herbes</h3><p>Sauce verte, champignons, patate douce.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-7" data-slot-sec="La carte en photos" data-slot-nom="La boule dorée" src="img/v2/sphere.webp" srcset="img/v2/sphere-700.webp 700w, img/v2/sphere.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Boule dorée sur sauce crémeuse, tomate cerise et herbes" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>La boule dorée</h3><p>Sauce crémeuse, tomate cerise, herbes.</p></div></article>
+  <article class="plat"><div class="img"><img <img data-slot="plats-8" data-slot-sec="La carte en photos" data-slot-nom="Asperges et maïs" src="img/v2/bol-asperges.webp" srcset="img/v2/bol-asperges-700.webp 700w, img/v2/bol-asperges.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Plat en terre cuite : asperges vertes, maïs et fleurs" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Asperges et maïs</h3><p>En plat de terre cuite, à partager.</p></div></article>
+  <article class="plat"><span class="tag j">Le dessert</span><div class="img"><img <img data-slot="plats-9" data-slot-sec="La carte en photos" data-slot-nom="Le dessert du moment" src="img/v2/creme-brulee.webp" srcset="img/v2/creme-brulee-700.webp 700w, img/v2/creme-brulee.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Crème caramélisée, carambole et boule de sorbet" width="1600" height="1066" loading="lazy"></div><div class="txt"><h3>Le dessert du moment</h3><p>Crème caramélisée, carambole, sorbet.</p></div></article>
   <div class="equi"><svg class="balance" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8v46M18 56h28M12 16h40"/><circle cx="32" cy="8" r="3" fill="currentColor"/><path d="M12 16 4 34h16zM52 16l-8 18h16z"/><path d="M4 34a8 5 0 0 0 16 0M44 34a8 5 0 0 0 16 0"/></svg><div><h3>Ici et là-bas, en équilibre</h3><p>« La cuisine est gourmande, colorée, le mariage de produits locaux et de saveurs equatorienne est juste sublime. »</p><cite>stéphanie c., avis Google 5 étoiles</cite></div></div>
-  <article class="plat boisson"><div class="img"><img src="img/v2/cocktail-fume.webp" srcset="img/v2/cocktail-fume-700.webp 700w, img/v2/cocktail-fume.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail fumé dans un verre, citron vert" width="1100" height="1650" loading="lazy"><a class="reseau" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Instagram</span></a></div><div class="txt"><h3>Le cocktail fumé</h3><p>Servi sous un nuage de fumée.</p></div></article>
-  <article class="plat boisson"><div class="img"><img src="img/v2/margarita.webp" srcset="img/v2/margarita-700.webp 700w, img/v2/margarita.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail au citron vert dans un verre à pied, nappe rose" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Citron vert et sel</h3><p>Pour ouvrir l'appétit en terrasse.</p></div></article>
-  <div class="suivre-carte"><span class="icos" aria-hidden="true"><svg class="ico"><use href="#i-ig"/></svg><svg class="ico"><use href="#i-fb"/></svg></span><h3>Les nouveaux plats passent d'abord sur Instagram et Facebook</h3><p>Photos de la carte, vidéos en cuisine, soirées spéciales : tout ce qui sort de chez Hirwin.</p><div class="duo-btn"><a class="btn clair" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a class="btn clair" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></div></div>
+  <article class="plat boisson"><div class="img"><img <img data-slot="plats-10" data-slot-sec="La carte en photos" data-slot-nom="Le cocktail fumé" src="img/v2/cocktail-fume.webp" srcset="img/v2/cocktail-fume-700.webp 700w, img/v2/cocktail-fume.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail fumé dans un verre, citron vert" width="1100" height="1650" loading="lazy"><a class="reseau" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Instagram</span></a></div><div class="txt"><h3>Le cocktail fumé</h3><p>Servi sous un nuage de fumée.</p></div></article>
+  <article class="plat boisson"><div class="img"><img <img data-slot="plats-11" data-slot-sec="La carte en photos" data-slot-nom="Citron vert et sel" src="img/v2/margarita.webp" srcset="img/v2/margarita-700.webp 700w, img/v2/margarita.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Cocktail au citron vert dans un verre à pied, nappe rose" width="1100" height="1650" loading="lazy"></div><div class="txt"><h3>Citron vert et sel</h3><p>Pour ouvrir l'appétit en terrasse.</p></div></article>
+  <div class="suivre-carte"><span class="icos" aria-hidden="true"><svg class="ico"><use href="#i-ig"/></svg><svg class="ico"><use href="#i-fb"/></svg></span><h3>Les nouveaux plats passent d'abord sur Instagram et Facebook</h3><p>Photos de la carte, vidéos en cuisine, soirées spéciales : tout ce qui sort de la cuisine.</p><div class="duo-btn"><a class="btn clair" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a class="btn clair" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></div></div>
  </div>
 </div></section>
 
 <section class="eq-sec" id="origines"><div class="env">
- <div class="titre"><p class="kick caps">D'où ça vient</p><h2 class="ub">Trois produits, <em>une histoire</em> chacun</h2><p>Le manioc, la banane plantain et le ceviche sont au cœur de la cuisine d'Hirwin. Voici d'où ils viennent, et où les retrouver dans l'assiette.</p></div>
- <div class="fiches">
-  <article class="fiche f-manioc" id="f-manioc">
-   <svg class="dess" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 50c-6-10 2-26 14-30 8-3 16 0 18 4 2 5-4 9-10 12-9 5-14 13-22 14z"/><path d="M24 44c6-6 12-10 20-14"/><path d="M48 22c3-6 3-12 0-16M48 22c5-3 10-4 13-2"/></svg>
-   <h3>Le manioc</h3><p class="lat">la yuca</p>
-   <ul><li>Il vient de la lisière sud de l'Amazonie, où il a été domestiqué à partir d'une plante sauvage.</li><li>Le muchín est une croquette de manioc fourrée au fromage, un classique de la côte équatorienne.</li></ul>
-   <p class="ici"><b>Chez Equilibrio</b>Le muchín de manioc, au fromage et à la sauce à l'ail maison.</p>
-   <details><summary>Sources</summary><p>Olsen et Schaal, « Evidence on the origin of cassava », <i>PNAS</i> 96 (10), 1999. · El Comercio (Équateur), « Café con muchines de yuca ». · Université laïque Eloy Alfaro de Manabí, <i>Manabí y su comida milenaria</i>.</p></details>
-  </article>
-  <article class="fiche f-plantain" id="f-plantain">
-   <svg class="dess" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18c2 20 16 34 40 34 3 0 4-3 1-4-18-4-28-16-32-32-1-3-9-3-9 2z"/><path d="M12 18l-3-6 6 1"/><path d="M20 26c4 10 12 18 24 22"/></svg>
-   <h3>La banane plantain</h3><p class="lat">el plátano verde</p>
-   <ul><li>Elle descend de bananiers d'Asie du Sud-Est et de Nouvelle-Guinée, cultivés là-bas depuis des millénaires.</li><li>Elle arrive aux Amériques en 1516, plantée à Saint-Domingue par le frère Tomás de Berlanga.</li><li>Aujourd'hui, l'Équateur est le premier exportateur de bananes au monde.</li><li>Les chifles, fines tranches de plantain vert frites, sont la chips de la côte équatorienne.</li></ul>
-   <p class="ici"><b>Chez Equilibrio</b>Les chifles avec le ceviche, et les « paniers de plantain » en entrée que citent les avis.</p>
-   <details><summary>Sources</summary><p>FAO, <i>Banana Market Review</i> 2025. · Encyclopedia.com, « Banana and Plantain ». · El Universo (Guayaquil), « Historia y sabor del bolón de verde », 2018. · Extra (Équateur), sur les chifles.</p></details>
-  </article>
-  <article class="fiche f-ceviche" id="f-ceviche">
-   <svg class="dess" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h48c0 12-10 22-24 22S8 42 8 30z"/><path d="M20 30c2-6 8-10 14-8M30 26c4-4 10-4 14 0"/><circle cx="46" cy="16" r="6"/><path d="M42 12l8 8M46 10v12"/></svg>
-   <h3>Le ceviche</h3><p class="lat">a la ecuatoriana</p>
-   <ul><li>En Équateur, le poisson baigne dans un jus de citron, parfois d'orange, avec tomate et oignon rouge.</li><li>On le mange avec des chifles, du maïs grillé (le tostado) ou du canguil, le pop-corn de la Sierra.</li></ul>
-   <p class="ici"><b>Chez Equilibrio</b>Le ceviche, servi avec ses chifles de plantain et son maïs grillé.</p>
-   <details><summary>Sources</summary><p>El Diario (Équateur), « Una rivalidad eterna entre el ceviche ecuatoriano y el ceviche peruano », 2025. · Primicias, « Ceviche guayaco ». · Culture Trip, « A guide to Ecuadorian ceviches ».</p></details>
-  </article>
+ <div class="titre"><p class="kick caps">Nos produits</p><h2 class="ub">Sept produits, <em>une histoire</em> chacun</h2><p>Le manioc, la banane plantain, le piment jaune des Andes… D'où ils viennent, et où les retrouver dans l'assiette. Le défilé s'arrête quand vous passez dessus.</p></div>
+</div>
+ <div class="prods" id="eq-prods" tabindex="0" aria-roledescription="carrousel" aria-label="Nos produits, faites défiler">
+  <div class="prods-rail">
+  <article class="prod f-manioc" id="f-manioc"><div class="prod-img"><img data-slot="produit-manioc" data-slot-sec="Nos produits" data-slot-nom="Le manioc" src="img/v3/croquettes-manioc-700.webp" alt="Trois croquettes de manioc dorées, chou rouge et sauce" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Le manioc</h3><p class="lat">la yuca</p><ul><li>Domestiqué à la lisière sud de l'Amazonie, à partir d'une plante sauvage.</li><li>Le muchín, croquette de manioc fourrée au fromage, est un classique de la côte équatorienne.</li></ul><p class="ici"><b>Chez Equilibrio</b>Les croquettes de manioc fourrées au Morbier, sauce maison à l'ail.</p><a class="prod-video" href="https://www.instagram.com/reel/DfCdc-iNE1i/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>La vidéo : ça croustille</a></div></article>
+  <article class="prod f-plantain" id="f-plantain"><div class="prod-img"><img data-slot="produit-plantain" data-slot-sec="Nos produits" data-slot-nom="La banane plantain" src="img/v3/corviche-700.webp" alt="Corviche : boulettes de banane plantain, sauce cacahuète et oignon rouge" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>La banane plantain</h3><p class="lat">el plátano verde</p><ul><li>Arrivée aux Amériques en 1516, plantée à Saint-Domingue.</li><li>L'Équateur est aujourd'hui le premier exportateur de bananes au monde.</li></ul><p class="ici"><b>Chez Equilibrio</b>Le corviche : boulette de plantain, sauce cacahuète, coleslaw. Et les chifles, sa chips.</p><a class="prod-video" href="https://www.instagram.com/reel/DePpyfhkW5l/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>La vidéo : une histoire, mille saveurs</a></div></article>
+  <article class="prod f-ceviche" id="f-ceviche"><div class="prod-img"><img data-slot="produit-ceviche" data-slot-sec="Nos produits" data-slot-nom="Ceviche et leche de tigre" src="img/v3/tiradito-700.webp" alt="Tiradito : poisson tranché, leche de tigre et oignon rouge" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Ceviche et leche de tigre</h3><p class="lat">el jugo del ceviche</p><ul><li>Le poisson cru « cuit » dans le citron : la marinade, pimentée, s'appelle leche de tigre.</li><li>Le tiradito, tranché fin, vient de la cuisine nikkei, la rencontre du Japon et du Pérou.</li></ul><p class="ici"><b>Chez Equilibrio</b>Le tiradito nikkei : poisson du jour, leche de tigre, une pointe pimentée.</p></div></article>
+  <article class="prod f-aji" id="f-aji"><div class="prod-img"><img data-slot="produit-aji" data-slot-sec="Nos produits" data-slot-nom="L'ají amarillo" src="img/v2/bol-dessus-700.webp" alt="Bol de poisson mariné, chips de plantain et maïs grillé" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>L'ají amarillo</h3><p class="lat">le piment jaune des Andes</p><ul><li>Un piment doux et fruité, cultivé dans les Andes depuis des millénaires.</li><li>Il colore et parfume une grande partie des sauces du Pérou.</li></ul><p class="ici"><b>Chez Equilibrio</b>Préparé maison, il réveille les sauces de la carte.</p><a class="prod-video" href="https://www.instagram.com/reel/DRDK1dtj-rU/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>La vidéo : notre ají amarillo</a></div></article>
+  <article class="prod f-coco" id="f-coco"><div class="prod-img"><img data-slot="produit-coco" data-slot-sec="Nos produits" data-slot-nom="Le lait de coco" src="img/v3/encocado-700.webp" alt="Plat de fruits de mer dans une sauce dorée" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Le lait de coco</h3><p class="lat">el encocado</p><ul><li>L'encocado vient d'Esmeraldas, sur la côte nord de l'Équateur.</li><li>Une cuisine afro-équatorienne : poisson mijoté dans le lait de coco, poivrons et tomate.</li></ul><p class="ici"><b>Chez Equilibrio</b>L'encocado de poisson, gingembre et citron, avec l'accompagnement du jour.</p></div></article>
+  <article class="prod f-quinoa" id="f-quinoa"><div class="prod-img"><img data-slot="produit-quinoa" data-slot-sec="Nos produits" data-slot-nom="Riz, quinoa et chifa" src="img/v3/croquettes-grenade-700.webp" alt="Assiette colorée, grenade et légumes, croquettes dorées" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Riz, quinoa et chifa</h3><p class="lat">el chaulafan</p><ul><li>La quinoa est cultivée autour du lac Titicaca depuis des milliers d'années.</li><li>Le chaulafan est un riz sauté né de la cuisine chifa, la rencontre de la Chine et de l'Amérique du Sud.</li></ul><p class="ici"><b>Chez Equilibrio</b>Le chaulafan : riz et quinoa sautés, œuf, légumes de saison, végé, scampis ou poulet.</p></div></article>
+  <article class="prod f-mais" id="f-mais"><div class="prod-img"><img data-slot="produit-mais" data-slot-sec="Nos produits" data-slot-nom="Le maïs" src="img/v2/bol-asperges-700.webp" alt="Plat en terre cuite : asperges vertes, maïs et fleurs" loading="lazy" width="700" height="933"></div><div class="prod-txt"><h3>Le maïs</h3><p class="lat">el choclo</p><ul><li>Le choclo est le maïs andin à gros grains, plus tendre et plus sucré.</li><li>Le pastel de choclo le recouvre d'une purée de maïs au basilic.</li></ul><p class="ici"><b>Chez Equilibrio</b>Le pastel de choclo et le maïs grillé du ceviche.</p></div></article>
+  </div>
  </div>
- <p class="saison"><svg><use href="#i-feuille"/></svg>Des produits belges de saison, cuisinés avec les recettes d'Équateur d'Hirwin : le marché du moment, le goût de la côte.</p>
+<div class="env">
+ <div class="prods-nav"><button type="button" data-pr="-1" aria-label="Produit précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-pr="1" aria-label="Produit suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <a class="prod-video-une" data-video-ig href="https://www.instagram.com/reel/DePpyfhkW5l/" target="_blank" rel="noopener"><span class="pv-ico"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span><b>En vidéo</b><span data-video-txt>La banane plantain : une histoire, mille saveurs.</span></span></a></div>
+ <p class="saison"><svg><use href="#i-feuille"/></svg>Des produits belges de saison, cuisinés avec les recettes d'Équateur : le marché du moment, le goût de la côte.</p>
+ <details class="prods-sources"><summary>Sources</summary><p>Olsen et Schaal, « Evidence on the origin of cassava », <i>PNAS</i> 96 (10), 1999. · El Comercio (Équateur), « Café con muchines de yuca ». · FAO, <i>Banana Market Review</i> 2025. · Encyclopedia.com, « Banana and Plantain ». · El Diario (Équateur), « Una rivalidad eterna entre el ceviche ecuatoriano y el ceviche peruano », 2025. · Primicias, « Ceviche guayaco ». · FAO, <i>2013, année internationale du quinoa</i>. · Carte d'automne 2026 d'Equilibrio.</p></details>
 </div></section>
 
 <section class="eq-sec" id="reserver"><div class="env">
- <div class="titre centre"><p class="kick caps">En trois gestes</p><h2 class="ub">Votre table, <em>midi ou soir</em></h2><p>Choisissez le jour, l'heure et le nombre de couverts. La demande arrive directement chez Equilibrio, et vous recevez un e-mail de confirmation.</p></div>
+ <div class="titre centre"><p class="kick caps">En trois gestes</p><h2 class="ub">Votre table, <em>midi ou soir</em></h2><p>Choisissez le jour, l'heure et le nombre de couverts. La demande arrive directement chez Equilibrio, et vous recevez un e-mail dès que l'équipe confirme votre table.</p></div>
  <div class="eq-habitue"><img src="img/avis/steph-p.webp" alt="" width="42" height="42"><p><b>« Un accueil chaleureux, une cuisine d'ailleurs aux mille saveurs parfaitement maîtrisées […] »</b><span>Steph P., sur Google, il y a 5 mois</span></p></div>
  <div id="k-resa" class="k-resa"></div>
  <p class="eq-cote"><span><svg><use href="#i-horloge"/></svg><span data-fermes>Fermé le dimanche et le lundi</span></span><span><svg><use href="#i-tel"/></svg>Plutôt par téléphone ?&nbsp;<a href="tel:+32493557727">0493 55 77 27</a></span></p>
@@ -700,11 +827,11 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
 
 <div class="tissage fin" aria-hidden="true"></div>
 <section class="eq-sec eq-lieu" id="lieu"><div class="env">
- <div class="titre"><p class="kick caps">Le lieu et l'équipe</p><h2 class="ub">Nappes tissées, musique latine, <em>accueil d'amis</em></h2><p>Une vitrine en arc de pierre rue du Collège, des tables colorées sur le trottoir, des nappes tissées et de la musique latine dedans. En salle et derrière le bar, Hirwin et son équipe, que les clients décrivent souriants, drôles et aux petits soins.</p></div>
+ <div class="titre"><p class="kick caps">Le lieu et l'équipe</p><h2 class="ub">Nappes tissées, musique latine, <em>accueil d'amis</em></h2><p>Une vitrine en arc de pierre rue du Collège, des tables colorées sur le trottoir, des nappes tissées et de la musique latine dedans. En salle, en cuisine et derrière le bar, une équipe que les clients décrivent souriante, drôle et aux petits soins.</p></div>
  <div class="lieu-grille">
-  <figure class="lg-facade"><img src="img/v2/facade-nuit.webp" srcset="img/v2/facade-nuit-700.webp 700w, img/v2/facade-nuit.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="La vitrine d'Equilibrio éclairée le soir, rue du Collège" width="1100" height="1650" loading="lazy"><figcaption>La vitrine, le soir</figcaption></figure>
-  <figure class="lg-irwin"><img src="img/v2/irwin-service.webp" srcset="img/v2/irwin-service-700.webp 700w, img/v2/irwin-service.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="Service à table sur la terrasse" width="1100" height="1650" loading="lazy"><figcaption>En terrasse, aux petits soins</figcaption></figure>
-  <figure class="lg-equipe"><img src="img/v2/equipe-terrasse.webp" srcset="img/v2/equipe-terrasse-700.webp 700w, img/v2/equipe-terrasse.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Un membre de l'équipe trinque avec un client en terrasse" width="1100" height="1650" loading="lazy"><figcaption>L'équipe, toujours partante</figcaption></figure>
+  <figure class="lg-facade"><img data-slot="lieu-1" data-slot-sec="Le lieu et l'équipe" data-slot-nom="La vitrine" src="img/v2/facade-nuit.webp" srcset="img/v2/facade-nuit-700.webp 700w, img/v2/facade-nuit.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="La vitrine d'Equilibrio éclairée le soir, rue du Collège" width="1100" height="1650" loading="lazy"><figcaption>La vitrine, le soir</figcaption></figure>
+  <figure class="lg-irwin"><img data-slot="lieu-2" data-slot-sec="Le lieu et l'équipe" data-slot-nom="En terrasse" src="img/v2/irwin-service.webp" srcset="img/v2/irwin-service-700.webp 700w, img/v2/irwin-service.webp 1100w" sizes="(max-width:640px) 100vw, 50vw" alt="Service à table sur la terrasse" width="1100" height="1650" loading="lazy"><figcaption>En terrasse, aux petits soins</figcaption></figure>
+  <figure class="lg-equipe"><img data-slot="lieu-3" data-slot-sec="Le lieu et l'équipe" data-slot-nom="L'équipe" src="img/v3/equipe-trio.webp" srcset="img/v3/equipe-trio-700.webp 700w, img/v3/equipe-trio.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="Trois membres de l'équipe en tablier, en cuisine" width="1100" height="1650" loading="lazy"><figcaption>L'équipe</figcaption></figure>
   <div class="lg-texte">
    <div class="fait"><svg><use href="#i-coeur"/></svg><h3>Reçus comme des amis</h3><p>« Il nous accueille avec gentillesse, comme des amis. »<cite>Nathalie L., Google</cite></p></div>
    <div class="fait"><svg><use href="#i-verre"/></svg><h3>Pisco sour en apéro</h3><p>« […] goûter le pisco sour en apéro, c'est une tuerie ! »<cite>Nathalie L., Google</cite></p></div>
@@ -714,15 +841,15 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  <div class="duo" id="evenements">
   <div class="bloc etage"><span class="chiffre" aria-hidden="true">20</span><span class="caps">La salle à l'étage</span><h3>Jusqu'à 20 personnes, rien qu'à vous</h3><p>Au-dessus du restaurant, une salle pour les groupes : anniversaire, repas d'entreprise, fête de famille. On y a déjà célébré un mariage de 18 personnes. Elle se loue aussi pour vos événements.</p>
    <ul class="puces"><li>Groupes jusqu'à 20</li><li>Repas d'entreprise</li><li>Réunion puis repas</li><li>Anniversaires</li><li>Location de la salle</li></ul>
-   <div class="actions"><a class="btn ind" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appeler pour la salle</a></div></div>
-  <div class="bloc traiteur"><span class="caps">Traiteur et événements</span><h3>Equilibrio vient aussi chez vous</h3><p>Mariages, fêtes de famille, réceptions : Hirwin prépare des plats pour l'occasion et se déplace jusqu'à votre événement, ou vient cuisiner chez vous. Chaque fête est différente, alors on en parle ensemble, au téléphone.</p>
-   <ul class="puces"><li>Mariages</li><li>Fêtes de famille</li><li>Chef à domicile</li><li>Repas d'équipe</li><li>Déplacement</li></ul>
-   <div class="actions"><a class="btn mag" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appelez Hirwin</a><a class="btn creux" href="https://wa.me/32493557727?text=Bonjour%20Equilibrio%2C%20j%27organise%20un%20%C3%A9v%C3%A9nement%20et%20j%27aimerais%20en%20parler." target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>
+   <div class="bloc-photos"><figure><img data-slot="etage-1" data-slot-sec="La salle à l'étage et le traiteur" data-slot-nom="Salle à l'étage (mariage)" src="img/v3/etage-longue-700.webp" alt="Une longue tablée dressée dans la salle" loading="lazy" width="700" height="525"><figcaption>Une grande tablée</figcaption></figure><figure><img data-slot="etage-2" data-slot-sec="La salle à l'étage et le traiteur" data-slot-nom="Salle à l'étage (repas d'entreprise)" src="img/v3/etage-fenetre-700.webp" alt="La salle et ses fenêtres sur la rue, tables dressées" loading="lazy" width="700" height="315"><figcaption>Côté fenêtres</figcaption></figure></div><div class="actions"><a class="btn ind" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Appeler pour la salle</a><a class="btn creux" href="mailto:equilibriobe@gmail.com?subject=Salle%20%C3%A0%20l%27%C3%A9tage&amp;body=Bonjour%20Equilibrio%2C%0A%0AJe%20voudrais%20r%C3%A9server%20la%20salle%20%C3%A0%20l%27%C3%A9tage.%0ADate%20%3A%20%0ANombre%20de%20personnes%20%3A%20%0AOccasion%20%3A%20%0A%0AMerci%20!"><svg><use href="#i-mail"/></svg>Écrire par mail</a></div></div>
+  <div class="bloc traiteur"><span class="caps">Traiteur et événements</span><h3>Equilibrio vient aussi chez vous</h3><p>Mariages, fêtes de famille, réceptions : on prépare des plats et des bouchées pour l'occasion, on se déplace jusqu'à votre événement, ou on vient cuisiner chez vous. Chaque fête est différente, alors on en parle ensemble.</p>
+   <div class="bloc-photos"><figure><img data-slot="traiteur-1" data-slot-sec="La salle à l'étage et le traiteur" data-slot-nom="Traiteur 1" src="img/v3/traiteur-plateaux-700.webp" alt="Plateaux de bouchées préparés pour un événement" loading="lazy" width="700" height="933"><figcaption>Plateaux pour un événement</figcaption></figure><figure><img data-slot="traiteur-2" data-slot-sec="La salle à l'étage et le traiteur" data-slot-nom="Traiteur 2" src="img/v3/planche-700.webp" alt="Planche à partager, sauces maison" loading="lazy" width="700" height="933"><figcaption>Planche à partager</figcaption></figure></div><ul class="puces"><li>Mariages</li><li>Fêtes de famille</li><li>Chef à domicile</li><li>Repas d'équipe</li><li>Déplacement</li></ul>
+   <div class="actions"><a class="btn mag" href="tel:+32493557727"><svg><use href="#i-tel"/></svg>Nous appeler</a><a class="btn creux" href="mailto:equilibriobe@gmail.com?subject=Traiteur%20%2F%20%C3%A9v%C3%A9nement&amp;body=Bonjour%20Equilibrio%2C%0A%0AJ%27organise%20un%20%C3%A9v%C3%A9nement.%0ADate%20%3A%20%0ALieu%20%3A%20%0ANombre%20de%20personnes%20%3A%20%0AOccasion%20%3A%20%0A%0AMerci%20!"><svg><use href="#i-mail"/></svg>Écrire par mail</a><a class="btn lien" href="https://wa.me/32493557727?text=Bonjour%20Equilibrio%2C%20j%27organise%20un%20%C3%A9v%C3%A9nement%20et%20j%27aimerais%20en%20parler." target="_blank" rel="noopener">WhatsApp</a></div></div>
  </div>
  <div class="vie">
-  <div class="vie-tete"><div><h3>La vie chez Equilibrio</h3><p>Les photos et les vidéos d'Hirwin, au fil des semaines.</p></div><div class="duo-btn"><a class="btn clair" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a class="btn clair" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></div></div>
+  <div class="vie-tete"><div><h3>La vie chez Equilibrio</h3><p>Les photos et les vidéos du restaurant, au fil des semaines.</p></div><div class="duo-btn"><a class="btn clair" data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a><a class="btn clair" data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a></div></div>
   <div class="eq-photos" id="eq-photos">
-   <figure class="reel"><a data-ig-reels href="https://www.instagram.com/equilibrionamur/reels/" target="_blank" rel="noopener" aria-label="Voir les vidéos d'Equilibrio sur Instagram"><img src="img/v2/service-terrasse-700.webp" srcset="img/v2/service-terrasse-700.webp 700w, img/v2/service-terrasse.webp 1100w" sizes="(max-width:640px) 68vw, 25vw" alt="Hirwin sert un plat en terrasse" loading="lazy"><span class="lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="reel-txt"><b>Les vidéos</b><small><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Reels sur Instagram</small></span></a></figure>
+   <figure class="reel"><a data-ig-reels href="https://www.instagram.com/reel/DXKQ8xADEd0/" target="_blank" rel="noopener" aria-label="Voir la vidéo d'Equilibrio sur Instagram"><img src="img/v2/service-terrasse-700.webp" srcset="img/v2/service-terrasse-700.webp 700w, img/v2/service-terrasse.webp 1100w" sizes="(max-width:640px) 68vw, 25vw" alt="Hirwin sert un plat en terrasse" loading="lazy"><span class="lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="reel-txt"><b>La vidéo</b><small><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Le Reel sur Instagram</small></span></a></figure>
    <figure><img src="img/v2/vitrine-nuit.webp" srcset="img/v2/vitrine-nuit-700.webp 700w, img/v2/vitrine-nuit.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="La vitrine éclairée le soir" loading="lazy"></figure>
    <figure><img src="img/v2/irwin-cuisine.webp" srcset="img/v2/irwin-cuisine-700.webp 700w, img/v2/irwin-cuisine.webp 1100w" sizes="(max-width:640px) 50vw, 25vw" alt="En cuisine" loading="lazy"></figure>
    <figure><img src="img/v2/bol-crevettes.webp" srcset="img/v2/bol-crevettes-700.webp 700w, img/v2/bol-crevettes.webp 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="Bol de crevettes et fleurs" loading="lazy"></figure>
@@ -774,7 +901,7 @@ blockquote cite{display:flex;align-items:center;gap:8px;font-style:normal;font-w
  <div class="reseaux"><a data-fb href="https://www.facebook.com/equilibrionamur" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>Facebook</a><a data-ig href="https://www.instagram.com/equilibrionamur/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a></div>
  Maquette réalisée par Mathys Fanuel · photos : Equilibrio et ses photographes</div></footer>
 <div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#reserver"><p class="b-etat"><i></i><span>Cinq soirs et quatre midis par semaine</span></p><a class="k-b1" href="tel:+32493557727" aria-label="Appeler Equilibrio"><svg><use href="#i-tel"/></svg>Appeler</a><a class="k-b2" href="#reserver"><svg><use href="#i-table"/></svg><span>Réserver</span></a></div>
-<script src="eq.js?v=0312" defer></script>
+<script src="eq.js?v=0312c" defer></script>
 <script>
 window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Restaurant+Equilibrio/@50.4636499,4.8637092,17z/data=!3m1!4b1!4m6!3m5!1s0x47c199782ba6c323:0x3f9122367f9165ca!8m2!3d50.4636499!4d4.8637092!16s%2Fg%2F11qbv7djf1',note:'4,8',nombre:364,
  source:'Avis publiés sur Google, cités mot pour mot. Relevés le 19 novembre 2026.',avis:[

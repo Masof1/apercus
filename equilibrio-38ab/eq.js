@@ -54,7 +54,8 @@ function liens(){
  $$('[data-fb]').forEach(function(a){a.href=fb});
  $$('[data-ig]').forEach(function(a){if(ig){a.href=ig;a.hidden=false}else a.hidden=true});
  $$('[data-ig-ligne]').forEach(function(p){p.hidden=!ig});
- $$('[data-ig-reels]').forEach(function(a){a.href=(ig||IG).replace(/\/?(\?.*)?$/,'/reels/')});
+ $$('[data-ig-reels]').forEach(function(a){if(!a.dataset.defaut)a.dataset.defaut=a.getAttribute('href');a.href=/^https:\/\//.test(R.reel_url||'')?R.reel_url:a.dataset.defaut});
+ $$('[data-video-ig]').forEach(function(a){if(!a.dataset.defaut)a.dataset.defaut=a.getAttribute('href');var t=a.querySelector('[data-video-txt]');if(t&&!t.dataset.defaut)t.dataset.defaut=t.textContent;var u=/^https:\/\//.test(R.video_ig||'');a.href=u?R.video_ig:a.dataset.defaut;if(t)t.textContent=u&&R.video_ig_texte?R.video_ig_texte:t.dataset.defaut});
  $$('[data-social]').forEach(function(a){a.href=ig||fb;var l=a.querySelector('[data-social-nom]');if(l)l.textContent=ig?'Instagram':'Facebook'});
 }
 
@@ -67,8 +68,8 @@ function jeu(){
  else{
   $('#eq-jeu-quand').textContent='Le jeu de l\'équipe';
   $('#eq-jeu-titre').innerHTML='Qui aime <em>quoi</em>&nbsp;? Jouez avec nous';
-  var p=z.querySelector('.eq-jeu-txt>p:not(.caps)');if(p)p.textContent='Trouvez le plat préféré de chacun de l\'équipe. On ne perd jamais, et un cadeau vous attend à votre prochaine visite.';
-  var avant=$('#infos');if(avant&&z.nextElementSibling!==avant)avant.parentNode.insertBefore(z,avant);
+  var p=z.querySelector('.eq-jeu-txt>p:not(.caps)');if(p)p.textContent='Trouvez le plat préféré de chacun de l\'équipe. On ne perd jamais : moins il vous faut d\'essais, plus le cadeau est beau. Il vous attend à votre prochaine visite, pendant 30 jours.';
+  var fin=$('#infos');if(fin&&fin.nextElementSibling!==z)fin.parentNode.insertBefore(z,fin.nextSibling);
  }
  var an=$('#eq-annonce');if(cg&&an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href='#eq-jeu';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}
  var u='jeu/'+(DEMO_CG?'?demo=1':DEMO_JT?'?toujours=demo':'');$$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){a.href=u});
@@ -76,23 +77,32 @@ function jeu(){
 
 /* ---------- Carte du moment, photos, logo ---------- */
 function carte(d){
- var z=$('#eq-carte-img');if(!z)return;
- if(!d.carte||!d.carte.length){z.hidden=true;$('#eq-carte-vide').hidden=false;return}
- $('#eq-carte-vide').hidden=true;z.hidden=false;
- z.innerHTML=d.carte.map(function(id,i){return '<a class="page" href="'+img(id,2400)+'" target="_blank" rel="noopener" aria-label="Ouvrir la carte en grand'+(d.carte.length>1?', page '+(i+1):'')+'"><img src="'+img(id,1400)+'" alt="La carte du moment d\'Equilibrio'+(d.carte.length>1?', page '+(i+1):'')+'" loading="lazy"><span class="zoom">Agrandir</span></a>'}).join('');
- var m=$('#eq-carte-maj');if(m&&d.carteMaj){var x=new Date(d.carteMaj);m.textContent='Mise à jour le '+dateCourte(x)+' '+x.getFullYear();m.hidden=false}
+ var z=$('#eq-carte-pages');if(!z)return;if(!z.dataset.defaut)z.dataset.defaut=z.innerHTML;
+ var m=$('#eq-carte-maj');
+ if(!d.carte||!d.carte.length){if(z.dataset.v!=='0'){z.innerHTML=z.dataset.defaut;z.classList.remove('plus');z.dataset.v='0'}if(m)m.hidden=true;return}
+ var k=d.carte.join(',');if(z.dataset.v===k)return;z.dataset.v=k;z.classList.toggle('plus',d.carte.length>2);
+ z.innerHTML=d.carte.map(function(id,i){return '<button type="button" class="cdm-page p'+(i%2+1)+'" data-page="'+i+'" data-src="'+img(id,2000)+'" aria-label="Agrandir la carte, page '+(i+1)+'"><img src="'+img(id,1000)+'" alt="La carte du moment d\'Equilibrio, page '+(i+1)+'" loading="lazy"><span class="zoom">Agrandir</span></button>'}).join('');
+ if(m&&d.carteMaj){var x=new Date(d.carteMaj);m.textContent='Mise à jour le '+dateCourte(x)+' '+x.getFullYear();m.hidden=false}
 }
+
 function photos(d){
  var z=$('#eq-photos');if(!z||!d.photos||!d.photos.length)return;
  var reel=z.querySelector('.reel');z.innerHTML=d.photos.map(function(id){return '<figure><img src="'+img(id,900)+'" alt="Chez Equilibrio" loading="lazy"></figure>'}).join('');if(reel)z.insertBefore(reel,z.firstChild);
 }
 function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img.logo');if(d.logo){if(!i){i=document.createElement('img');i.className='logo';i.alt='Equilibrio';a.prepend(i)}i.src=(d.logo==='1BjIy2NkAz3pVpoP5Yh8-62xMsEhXv-Jj'?'img/logo-equilibrio.png':img(d.logo,400));a.classList.add('a-logo')}else if(i){i.remove();a.classList.remove('a-logo')}})}
 
+/* ---------- v3 : textes réglables par Hirwin (data-r), photos par section (data-slot) ---------- */
+function textes(){
+ $$('[data-r]').forEach(function(e){var k=e.getAttribute('data-r');if(!e.hasAttribute('data-defaut'))e.setAttribute('data-defaut',e.textContent);var v=R[k];e.textContent=(v!=null&&String(v).trim())?v:e.getAttribute('data-defaut')});
+ $$('.cdm-note').forEach(function(li){var i=li.getAttribute('data-note'),t=R['carte_n'+i+'_titre'],x=R['carte_n'+i+'_texte'];li.hidden=(t!=null&&x!=null&&!String(t).trim()&&!String(x).trim())});
+}
+function slots(d){var em=d.emplacements||{};$$('img[data-slot]').forEach(function(i){var k=i.getAttribute('data-slot');if(!i.hasAttribute('data-orig')){i.setAttribute('data-orig',i.getAttribute('src'));i.setAttribute('data-orig-set',i.getAttribute('srcset')||'')}
+ if(em[k]){i.setAttribute('srcset',img(em[k],1400)+' 1400w');i.src=img(em[k],1400)}else if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}
 function appliquer(d){
  R={};for(var k in DEF.reglages)R[k]=DEF.reglages[k];for(k in (d.reglages||{}))if(d.reglages[k]!==undefined)R[k]=d.reglages[k];
  var a=lit(R.conges_debut),b=lit(R.conges_fin);CONGES=a&&b&&b>=a?{a:a,b:b}:null;
  if(DEMO_CG){var t0=jour0(new Date());CONGES={a:t0,b:new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+13)}}
- horaires();statut();bandeau();liens();carte(d);photos(d);logo(d);jeu();if(window.EQ_RESA)window.EQ_RESA.maj();
+ horaires();statut();bandeau();liens();textes();slots(d);carte(d);photos(d);logo(d);jeu();if(window.EQ_RESA)window.EQ_RESA.maj();
 }
 
 /* ---------- Réservation ---------- */
@@ -104,13 +114,13 @@ function resa(el){
  function jours(){var r=[];for(var i=0;r.length<21&&i<60;i++){var d=new Date(auj);d.setDate(d.getDate()+i);var ok=slots(d).length>0&&!enConges(d);if(ok&&i===0){var n=new Date();ok=slots(d).some(function(t){var p=t.split(':');return +p[0]*60+ +p[1]>n.getHours()*60+n.getMinutes()+30})}r.push({d:d,ok:ok,cg:enConges(d)})}return r}
  function valide(){if(S.e===0)return S.date&&S.heure;var f=S.f;return (f.prenom||'').trim().length>0&&(f.nom||'').trim().length>0&&(f.tel||'').replace(/\D/g,'').length>=9&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((f.email||'').trim())}
  function lignes(){var L=[['Date',S.date&&dateLongue(S.date)],['Heure',S.heure&&S.heure.replace(':',' h ')],['Couverts',S.n+' '+(S.n>1?'personnes':'personne')]];var nm=((S.f.prenom||'')+' '+(S.f.nom||'')).trim();if(S.e>0&&nm)L.push(['Au nom de',nm]);return L}
- function resume(){return '<h3>Votre demande</h3><dl>'+lignes().map(function(l){return '<div><dt>'+l[0]+'</dt><dd class="'+(l[1]?'':'vide')+'">'+(l[1]?esc(l[1]):'à choisir')+'</dd></div>'}).join('')+'</dl><p>La demande arrive tout de suite chez Equilibrio. Vous recevez un e-mail de confirmation dans la minute.</p>'}
+ function resume(){return '<h3>Votre demande</h3><dl>'+lignes().map(function(l){return '<div><dt>'+l[0]+'</dt><dd class="'+(l[1]?'':'vide')+'">'+(l[1]?esc(l[1]):'à choisir')+'</dd></div>'}).join('')+'</dl><p>La demande arrive tout de suite chez Equilibrio. Vous recevez un e-mail dès que l\'équipe confirme votre table.</p>'}
  function etapes(){return '<ol class="k-etapes">'+titres.map(function(t,i){return '<li class="'+(i<S.e?'fait':i===S.e?'en-cours':'')+'">'+t+'</li>'}).join('')+'</ol>'}
  function fermePanneau(){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);return '<div class="k-merci k-panneau eq-conges"><svg class="eq-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M18.4 5.6 17 7M21 12h-2"/><path d="M4 20h16"/><path d="M7 20a5 5 0 0 1 10 0"/></svg><h3>On est en congés</h3><p>Les réservations en ligne rouvrent le '+dateLongue(r)+'.'+(R.conges_message?' '+esc(R.conges_message):'')+'</p><div class="k-actions" style="justify-content:center"><a class="k-bouton" href="tel:'+TELI+'">Appeler le '+TEL+'</a></div></div>'}
  function corps(){
   var auj2=jour0(new Date());
   if(CONGES&&auj2>=CONGES.a&&auj2<=CONGES.b&&!jours().some(function(j){return j.ok}))return fermePanneau();
-  if(S.e===2)return '<div class="k-merci k-panneau"><svg class="k-coche" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg><h3>Merci '+esc(S.f.prenom)+', c\'est envoyé&nbsp;!</h3><p>Votre demande pour <b>'+esc(S.ok.quand)+'</b> ('+esc(S.ok.couverts)+') est arrivée chez Equilibrio. Un e-mail de confirmation part vers <b>'+esc(S.f.email)+'</b>. Si la table n\'est pas possible à cette heure-là, l\'équipe vous appelle.</p><div class="k-actions" style="justify-content:center"><button type="button" class="k-retour" data-re>Faire une autre demande</button></div></div>';
+  if(S.e===2)return '<div class="k-merci k-panneau"><svg class="k-coche" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg><h3>Merci '+esc(S.f.prenom)+', c\'est envoyé&nbsp;!</h3><p>Votre demande pour <b>'+esc(S.ok.quand)+'</b> ('+esc(S.ok.couverts)+') est arrivée chez Equilibrio. Dès que l\'équipe confirme votre table, vous recevez un e-mail à <b>'+esc(S.f.email)+'</b>. Si l\'heure n\'est pas possible, on vous appelle.</p><div class="k-actions" style="justify-content:center"><button type="button" class="k-retour" data-re>Faire une autre demande</button></div></div>';
   if(S.e===1){var f=S.f;
    var ch='<label>Prénom<input name="prenom" autocomplete="given-name" value="'+esc(f.prenom||'')+'" required></label><label>Nom<input name="nom" autocomplete="family-name" value="'+esc(f.nom||'')+'" required></label>'
     +'<label>Téléphone<input name="tel" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(f.tel||'')+'" placeholder="04xx xx xx xx" required></label><label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" value="'+esc(f.email||'')+'" placeholder="pour recevoir la confirmation" required></label>'
@@ -150,7 +160,40 @@ function resa(el){
 
 /* ---------- Barre du bas visible dès l'arrivée sur téléphone (appeler, réserver) ---------- */
 function barreHaut(){var b=$('.k-barre'),c=$('#reserver');if(!b)return;function f(){var r=c&&c.getBoundingClientRect(),d=r&&r.top<innerHeight&&r.bottom>0;b.classList.toggle('haut',innerWidth<=640&&scrollY<=innerHeight*.7&&!d)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+/* ---------- v3 : la carte en grand (visionneuse) ---------- */
+function visio(){
+ var dl=$('#eq-visio');if(!dl||!dl.showModal)return;var L=[],i=0,im=$('#eq-visio-img'),n=$('#eq-visio-n');
+ function voir(){im.src=L[i].src;im.alt=L[i].alt;n.textContent=(i+1)+' / '+L.length;$$('[data-v="-1"],[data-v="1"]',dl).forEach(function(b){b.hidden=L.length<2})}
+ function grand(b){var g=b.getAttribute('data-src');if(g)return g;var x=b.querySelector('img');var ss=(x.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];return ss||x.currentSrc||x.src}
+ document.addEventListener('click',function(e){var b=e.target.closest('.cdm-page');var bo=e.target.closest('[data-boissons]');
+  if(b){L=$$('#eq-carte-pages .cdm-page').map(function(p){return {src:grand(p),alt:p.querySelector('img').alt}});i=+b.getAttribute('data-page')||0;voir();dl.showModal();return}
+  if(bo){L=[{src:'img/v3/menu-p1.webp',alt:'Apéritifs, softs et cocktails d\'Equilibrio'},{src:'img/v3/menu-p4.webp',alt:'La carte des vins, digestifs et boissons chaudes'}];i=0;voir();dl.showModal()}});
+ dl.addEventListener('click',function(e){var v=e.target.closest('[data-v]');if(e.target===dl||(v&&v.dataset.v==='x')){dl.close();return}if(v){i=(i+ +v.dataset.v+L.length)%L.length;voir()}});
+ dl.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){i=(i+(e.key==='ArrowRight'?1:-1)+L.length)%L.length;voir()}});
+}
+/* ---------- v3 : carrousel des produits (défile seul, s'arrête au survol, au toucher ou au clavier) ---------- */
+function carrousel(){
+ var z=$('#eq-prods');if(!z)return;var rail=z.querySelector('.prods-rail');var vit=reduit?0:.45,cour=0,pause=0,vu=false,t0=0,acc=0,survol=false;
+ if(!reduit){Array.prototype.slice.call(rail.children).forEach(function(k){var c=k.cloneNode(true);c.removeAttribute('id');c.setAttribute('aria-hidden','true');$$('a,button',c).forEach(function(x){x.setAttribute('tabindex','-1')});rail.appendChild(c)})}
+ function moitie(){return rail.scrollWidth/2}
+ function arret(ms){pause=Math.max(pause,performance.now()+(ms||0))}
+ z.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')survol=true});
+ z.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){survol=false;arret(600)}});
+ z.addEventListener('pointerdown',function(){arret(5000)});
+ z.addEventListener('touchstart',function(){arret(5000)},{passive:true});
+ z.addEventListener('wheel',function(){arret(4000)},{passive:true});
+ z.addEventListener('focusin',function(){arret(8000)});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vu=e[0].isIntersecting}).observe(z);else vu=true;
+ function pas(t){var dt=t0?Math.min(48,t-t0):16;t0=t;
+  var cible=(vit&&vu&&!survol&&t>pause&&!document.hidden)?vit:0;cour+=(cible-cour)*Math.min(1,dt/260);if(cour<.01&&!cible)cour=0;
+  if(cour){acc+=cour*dt/16;var n=Math.floor(acc);if(n){acc-=n;z.scrollLeft+=n;if(z.scrollLeft>=moitie())z.scrollLeft-=moitie()}}
+  requestAnimationFrame(pas)}
+ requestAnimationFrame(pas);
+ $$('[data-pr]').forEach(function(b){b.addEventListener('click',function(){arret(6000);var w=(rail.querySelector('.prod')||{}).offsetWidth||320;var x=z.scrollLeft+(+b.dataset.pr)*(w+20);if(x<0)x+=moitie();z.scrollTo({left:x,behavior:reduit?'auto':'smooth'})})});
+ z.addEventListener('scroll',function(){if(!reduit&&z.scrollLeft>=moitie())z.scrollLeft-=moitie()},{passive:true});
+}
 /* ---------- Démarrage ---------- */
+visio();carrousel();
 var cache=null;try{cache=JSON.parse(localStorage.getItem('eq-site-v2')||'null')}catch(e){}
 var el=$('#k-resa');if(el)window.EQ_RESA=resa(el);
 barreHaut();
