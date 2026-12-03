@@ -215,6 +215,13 @@ details.pl .tete-pl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12
 .lien-mini.bas{display:block;margin:14px auto 0;min-height:44px}
 @media (min-width:480px){.slots{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Banc du 03/12 : aucun mot ne sort de l'écran, champ fautif signalé, compteur sous chaque texte */
+body{overflow-wrap:anywhere}
+.ch select{max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.fiche>*,.membre>*,.tete-pl>*,.pl summary b{min-width:0}
+.ch input[aria-invalid=true],.ch textarea[aria-invalid=true]{border-color:#c2185b;box-shadow:0 0 0 3px rgba(194,24,91,.16)}
+.compte-auto{display:block;text-align:right;font-size:12.5px;font-weight:700;color:var(--doux);margin-top:4px}
+.compte-auto.pres{color:#8a5a00}.compte-auto.plein{color:#8a0b3c}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -411,10 +418,16 @@ function img(id,w){return 'https://lh3.googleusercontent.com/d/'+id+'=w'+(w||800
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var tt;function toast(t,err){var e=$('#toast');e.classList.toggle('err',!!err);e.querySelector('i').textContent=err?'!':'✓';e.querySelector('span').textContent=t;e.classList.add('vis');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('vis')},err?6000:3200)}
 function appel(corps){corps.type='admin';corps.pin=PIN;if(JETON)corps.jeton=JETON;
- return fetch(API,{method:'POST',body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(d){
-  if(d&&d.jeton){JETON=d.jeton;localStorage.setItem('eq-jeton',JETON)}
-  if(d&&d.code){JETON='';localStorage.removeItem('eq-jeton')}
-  return d}).catch(function(){return {ok:false,erreur:'Pas de connexion. Vérifiez le réseau et réessayez.'}})}
+ var ac=window.AbortController?new AbortController():null,lim=(window.EQ_DELAI_MS||40000)*(corps.op==='image'?2.5:1),tm=setTimeout(function(){if(ac)ac.abort()},lim);
+ var suite=corps.op==='enregistrer'?' : vos changements sont encore là, touchez Enregistrer à nouveau.':', puis réessayez.';
+ return fetch(API,{method:'POST',body:JSON.stringify(corps),signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw {serveur:1};return r.json().catch(function(){throw {serveur:1}})}).then(function(d){clearTimeout(tm);
+  if(!d||typeof d!=='object')throw {serveur:1};
+  if(d.jeton){JETON=d.jeton;localStorage.setItem('eq-jeton',JETON)}
+  if(d.code){JETON='';localStorage.removeItem('eq-jeton')}
+  return d}).catch(function(e){clearTimeout(tm);
+  if(e&&e.serveur)return {ok:false,erreur:'Le serveur a un petit souci. Attendez une minute'+suite};
+  if(e&&e.name==='AbortError')return {ok:false,erreur:'Le serveur met trop de temps à répondre. Attendez une minute'+suite};
+  return {ok:false,erreur:'Pas de connexion. Vérifiez le réseau'+suite}})}
 function occupe(b,oui,txt){if(!b)return;if(oui){b.dataset.t=b.innerHTML;b.disabled=true;b.innerHTML='<span class="tourne"></span>'+(txt||'Enregistrement…')}else{b.disabled=false;if(b.dataset.t)b.innerHTML=b.dataset.t}}
 function montre(id,pousser,extra){document.querySelectorAll('.panneau').forEach(function(p){p.classList.remove('vis')});$('#p-'+id).classList.add('vis');
  if(pousser!==false&&id!=='accueil'&&id!=='connexion'){var st={p:id};if(extra)for(var k in extra)st[k]=extra[k];history.pushState(st,'')}$('#retour').classList.toggle('vis',id!=='accueil'&&id!=='connexion');scrollTo(0,0);rendre(id)}
@@ -429,7 +442,7 @@ function entrer(){var b=$('#entrer'),v=$('#pin').value.replace(/\D/g,'');if(v.le
 $('#entrer').onclick=entrer;$('#pin').addEventListener('keydown',function(e){if(e.key==='Enter')entrer()});
 $('#pin').addEventListener('input',function(){$('#pin-err').textContent='';if(this.value.replace(/\D/g,'').length===6)entrer()});
 document.querySelectorAll('[data-ouvre]').forEach(function(b){b.onclick=function(){montre(b.dataset.ouvre)}});
-function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=new Date().toISOString().slice(0,10);
+function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
  var actif=r.conges_debut&&r.conges_fin&&r.conges_fin>=auj;t.classList.toggle('etat',!!actif);x.textContent=actif?'Actifs : '+fr(r.conges_debut)+' → '+fr(r.conges_fin):'Fermer le resto et les réservations'}
 function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]):k}
 
@@ -442,11 +455,12 @@ function rendre(id){if(!D)return;var r=D.reglages;
  if(id==='vie'){$('#photos-grille').innerHTML=D.photos.map(function(f){return '<figure><img src="'+img(f.id,400)+'" alt=""><button type="button" data-retirer="'+f.id+'" aria-label="Retirer cette photo">×</button></figure>'}).join('')||'<div class="vide" style="grid-column:1/-1">Aucune photo pour l\'instant.</div>'}
  if(id==='logo'){$('#logo-apercu').innerHTML=D.logo.length?'<img src="'+img(D.logo[0].id,600)+'" alt="Logo actuel" style="max-height:160px;object-fit:contain;padding:12px">':'<div class="vide">Pas de logo : le site écrit « Equilibrio » en lettres.</div>'}
  if(id==='horaires'){$('#h-liste').innerHTML=ORDRE.map(function(j){return '<div class="jour"><h3>'+JL[j]+'<em data-etat="'+j+'"></em></h3>'+['midi','soir'].map(function(s){var v=r[s+'_'+j]||'',m=v.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/),on=!!m,def=s==='midi'?['11:30','14:30']:['18:30','21:30'];
-   return '<div class="service"><span>'+(s==='midi'?'Midi':'Soir')+'</span><button type="button" class="bascule" role="switch" aria-checked="'+on+'" aria-label="'+(s==='midi'?'Midi':'Soir')+' du '+JL[j]+' ouvert" data-bascule="'+s+'_'+j+'"></button><div class="heures'+(on?'':' off')+'" data-h="'+s+'_'+j+'">'+choix(m?pad(m[1]):def[0],'Ouverture')+'<i>à</i>'+choix(m?pad(m[2]):def[1],'Fermeture')+'</div></div>'}).join('')+'</div>'}).join('');majEtatJours()}
- if(id==='conges'){$('#c-debut').value=r.conges_debut||'';$('#c-fin').value=r.conges_fin||'';$('#c-msg').value=r.conges_message||''}
+   return '<div class="service"><span>'+(s==='midi'?'Midi':'Soir')+'</span><button type="button" class="bascule" role="switch" aria-checked="'+on+'" aria-label="'+(s==='midi'?'Midi':'Soir')+' du '+JL[j]+' ouvert" data-bascule="'+s+'_'+j+'"></button><div class="heures'+(on?'':' off')+'" data-h="'+s+'_'+j+'">'+choix(m?pad(m[1]):def[0],'Ouverture')+'<i>à</i>'+choix(m?(pad(m[2])==='00:00'?'24:00':pad(m[2])):def[1],'Fermeture')+'</div></div>'}).join('')+'</div>'}).join('');majEtatJours()}
+ if(id==='conges'){$('#c-debut').min=$('#c-fin').min=aujIso();$('#c-debut').value=r.conges_debut||'';$('#c-fin').value=r.conges_fin||'';$('#c-msg').value=r.conges_message||''}
  if(id==='liens'){$('#l-ig').value=r.instagram||'https://www.instagram.com/equilibrionamur/';$('#l-fb').value=r.facebook||'';$('#l-annonce').value=r.annonce||'';$('#l-reel').value=r.reel_url||'';$('#l-video').value=r.video_ig||'';$('#l-video-txt').value=r.video_ig_texte||'';hauteurs($('#p-liens'))}
  if(id==='resas')rendreResas();
  if(id==='jeu')rendreJeu();
+ comptes($('#p-'+id));
 }
 /* Réservations : à venir par jour, remplissage des tables, confirmer / refuser */
 var RS=null,JC=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MC=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -494,28 +508,56 @@ function maxEnLigne(){return Math.max(2,Math.min(20,parseInt(D&&D.reglages.max_c
 function afficherMax(){var m=maxEnLigne();$('#r-max').textContent=m;$('#r-mmoins').disabled=m<=2;$('#r-mplus').disabled=m>=20}
 var tMax;function changerMax(k){var v=Math.max(2,Math.min(20,maxEnLigne()+k));D.reglages.max_couverts=String(v);afficherMax();clearTimeout(tMax);tMax=setTimeout(function(){enregistrer(null,{max_couverts:String(v)},'Réservation en ligne : jusqu\'à '+v+' personnes.')},900)}
 $('#r-mmoins').onclick=function(){changerMax(-1)};$('#r-mplus').onclick=function(){changerMax(1)};
-function choix(v,lab){var o='';for(var m=6*60;m<=24*60;m+=15){var h=('0'+Math.floor(m/60)%24).slice(-2)+':'+('0'+m%60).slice(-2);if(m===24*60)h='00:00';o+='<option value="'+h+'"'+(h===v?' selected':'')+'>'+(+h.slice(0,2))+' h '+h.slice(3)+'</option>'}return '<select aria-label="'+lab+'">'+o+'</select>'}
+function choix(v,lab){var o='';for(var m=6*60;m<=24*60;m+=15){var h=('0'+Math.floor(m/60)%24).slice(-2)+':'+('0'+m%60).slice(-2);if(m===24*60)h='24:00';o+='<option value="'+h+'"'+(h===v?' selected':'')+'>'+(h==='24:00'?'minuit':(+h.slice(0,2))+' h '+h.slice(3))+'</option>'}return '<select aria-label="'+lab+'">'+o+'</select>'}
 function pad(h){var p=h.split(':');return ('0'+p[0]).slice(-2)+':'+p[1]}
 function majEtatJours(){ORDRE.forEach(function(j){var o=['midi','soir'].filter(function(s){return $('[data-bascule="'+s+'_'+j+'"]').getAttribute('aria-checked')==='true'});var e=$('[data-etat="'+j+'"]');e.textContent=o.length?(o.length===2?'midi et soir':o[0]):'fermé'})}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-bascule]');if(b){var on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);$('[data-h="'+b.dataset.bascule+'"]').classList.toggle('off',!on);majEtatJours()}});
 
 /* Enregistrer des réglages */
-function enregistrer(b,obj,msg){occupe(b,true);return appel({op:'enregistrer',reglages:obj}).then(function(d){occupe(b,false);if(d.ok){for(var k in obj)D.reglages[k]=obj[k];etatTuiles();toast(msg||'Enregistré. Le site est à jour.');return true}toast(d.erreur||'Pas enregistré, réessayez.',true);if(d.code)deconnexion()})}
-$('#h-ok').onclick=function(){var o={};ORDRE.forEach(function(j){['midi','soir'].forEach(function(s){var k=s+'_'+j,on=$('[data-bascule="'+k+'"]').getAttribute('aria-checked')==='true',i=document.querySelectorAll('[data-h="'+k+'"] select');o[k]=on&&i[0].value&&i[1].value?i[0].value+'-'+i[1].value:''})});enregistrer(this,o,'Horaires enregistrés. Le site est à jour.')};
-$('#c-ok').onclick=function(){var a=$('#c-debut').value,b=$('#c-fin').value;if(!a||!b){toast('Choisissez le premier et le dernier jour.',true);return}if(b<a){toast('Le dernier jour est avant le premier.',true);return}enregistrer(this,{conges_debut:a,conges_fin:b,conges_message:$('#c-msg').value.trim()},'Congés activés. Réservations bloquées sur ces dates.')};
+function enregistrer(b,obj,msg){occupe(b,true);return appel({op:'enregistrer',reglages:obj}).then(function(d){occupe(b,false);if(d.ok){var v=d.valeurs||obj;for(var k in obj)D.reglages[k]=(k in v)?v[k]:obj[k];etatTuiles();toast(msg||'Enregistré. Le site est à jour.');return true}toast(d.erreur||'Pas enregistré, réessayez.',true);if(d.champ)montrerChamp(d.champ);if(d.code)deconnexion();return false})}
+/* Règles de saisie (banc du 03/12) : mêmes limites que le serveur, refus poli avant l'envoi */
+var MOT_MAX=25,CHAMP_DE={annonce:'#l-annonce',video_ig_texte:'#l-video-txt',instagram:'#l-ig',facebook:'#l-fb',reel_url:'#l-reel',video_ig:'#l-video',conges_message:'#c-msg',conges_debut:'#c-debut',conges_fin:'#c-fin',regime:'#regime',jeu_c1:'#j-c1',jeu_c2:'#j-c2',jeu_c3:'#j-c3'};
+for(var i_=1;i_<=4;i_++){CHAMP_DE['carte_n'+i_+'_titre']='#n'+i_+'-t';CHAMP_DE['carte_n'+i_+'_texte']='#n'+i_+'-x'}
+function montrerChamp(k){var e=CHAMP_DE[k]&&$(CHAMP_DE[k]);if(!e||!e.offsetParent)return;e.setAttribute('aria-invalid','true');e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'smooth'})}
+function motLong(v){var l=String(v).split(/[\s\-\u2010-\u2014\/]+/);for(var i=0;i<l.length;i++)if(!/^https?:\/\//i.test(l[i])&&Array.from(l[i]).length>MOT_MAX)return l[i];return ''}
+function nomChamp(el){var l=el.closest('label'),t='';if(!l)return 'Ce texte';for(var n=l.firstChild;n;n=n.nextSibling){if(n.nodeType===3)t+=n.textContent;else if(/^(SMALL|INPUT|TEXTAREA|SELECT|SPAN)$/.test(n.tagName))break;else t+=n.textContent}return t.trim()||'Ce texte'}
+function textesOk(z){var l=$$(z+' input[maxlength]:not(#pin):not(#j-code),'+z+' textarea');for(var i=0;i<l.length;i++){var el=l[i],m=motLong(el.value);
+ if(m){var dt=el.closest('details');if(dt)dt.open=true;el.setAttribute('aria-invalid','true');el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'smooth'});
+  toast(nomChamp(el)+' : « '+Array.from(m).slice(0,18).join('')+'… » fait '+Array.from(m).length+' lettres sans espace, il dépasserait de l\'écran d\'un téléphone. Ajoutez des espaces.',true);return false}}return true}
+function aujIso(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function mn(h){var p=String(h).split(':');return +p[0]*60+(+p[1]||0)}
+function hFr(x){return x>=1440?'minuit':Math.floor(x/60)+' h'+(x%60?' '+('0'+x%60).slice(-2):'')}
+function compteAuto(el){if(!el||!el.hasAttribute||!el.hasAttribute('maxlength')||el.id==='pin'||el.id==='j-code'||(el.id&&document.querySelector('[data-compte="'+el.id+'"]')))return;
+ var c=el.nextElementSibling;if(!c||!c.classList.contains('compte-auto')){c=document.createElement('span');c.className='compte-auto';c.setAttribute('aria-hidden','true');el.insertAdjacentElement('afterend',c)}
+ var n=el.value.length,m=+el.getAttribute('maxlength');c.textContent=n+' / '+m;c.classList.toggle('pres',n>=m*.85&&n<m);c.classList.toggle('plein',n>=m)}
+function comptes(z){Array.prototype.forEach.call((z||document).querySelectorAll('input[maxlength],textarea[maxlength]'),compteAuto)}
+$('#h-ok').onclick=function(){var o={},pb='',ouverts=0;ORDRE.forEach(function(j){var p={},J=JL[j].charAt(0).toUpperCase()+JL[j].slice(1);['midi','soir'].forEach(function(s){var k=s+'_'+j,on=$('[data-bascule="'+k+'"]').getAttribute('aria-checked')==='true',i=document.querySelectorAll('[data-h="'+k+'"] select');o[k]=on&&i[0].value&&i[1].value?i[0].value+'-'+i[1].value:'';
+  if(!o[k])return;ouverts++;var a=mn(i[0].value),b=mn(i[1].value);p[s]=[a,b];
+  if(!pb&&b<=a)pb=J+' '+s+' : la fermeture ('+hFr(b)+') doit venir après l\'ouverture ('+hFr(a)+').';else if(!pb&&b-a<60)pb=J+' '+s+' : ouvrez au moins 1 h, sinon aucune table ne peut être réservée.'});
+  if(!pb&&p.midi&&p.soir&&p.midi[1]>p.soir[0])pb=J+' : le midi finit ('+hFr(p.midi[1])+') après le début du soir ('+hFr(p.soir[0])+').'});
+ if(!pb&&!ouverts)pb='Tous les services sont fermés. Pour fermer quelques jours, utilisez plutôt Congés.';
+ if(pb){toast(pb,true);return}
+ enregistrer(this,o,'Horaires enregistrés. Le site est à jour.')};
+$('#c-ok').onclick=function(){var a=$('#c-debut').value,b=$('#c-fin').value,auj=aujIso();if(!a||!b){toast('Choisissez le premier et le dernier jour.',true);return}if(b<a){toast('Le dernier jour est avant le premier.',true);return}
+ if(b<auj){toast('Ces dates sont déjà passées. Choisissez des jours à venir.',true);return}if(ecart(a,auj)>365){toast('Choisissez des congés dans l\'année qui vient.',true);return}if(ecart(b,a)>183){toast('Plus de 6 mois de congés d\'affilée ? Vérifiez les dates.',true);return}
+ if(!textesOk('#p-conges'))return;
+ enregistrer(this,{conges_debut:a,conges_fin:b,conges_message:$('#c-msg').value.trim()},'Congés activés. Réservations bloquées sur ces dates.').then(function(ok){if(ok)rendre('conges')})};
 $('#c-stop').onclick=function(){var b=this;enregistrer(b,{conges_debut:'',conges_fin:'',conges_message:''},'Congés retirés. Tout est rouvert.').then(function(){rendre('conges')})};
-$('#l-ok').onclick=function(){var ig=$('#l-ig').value.trim(),fb=$('#l-fb').value.trim();function ok(u){return !u||/^https:\/\/(www\.)?(instagram|facebook)\.com\//.test(u)}if(!ok(ig)||!ok(fb)){toast('Collez le lien complet, qui commence par https://',true);return}
+$('#l-ok').onclick=function(){var ig=$('#l-ig').value.trim(),fb=$('#l-fb').value.trim();function ok(u){return !u||/^https:\/\/(www\.|m\.|web\.)?(instagram|facebook)\.com\/[^\s<>"]*$/.test(u)}if(!ok(ig)||!ok(fb)){toast('Collez le lien complet, qui commence par https://',true);return}
+ if(ig.length>300||fb.length>300){toast('Ce lien est trop long : copiez seulement l\'adresse de la page, sans la fin.',true);return}ig=ig.split('?')[0];
+ if(!textesOk('#p-liens'))return;
  function vid(u){u=u.trim();if(!u)return '';if(!/^https:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/[A-Za-z0-9_-]+/.test(u))return null;return u.split('?')[0]}
  var re=vid($('#l-reel').value),vi=vid($('#l-video').value);if(re===null||vi===null){toast('Ce lien n\'est pas une vidéo Instagram. Dans Instagram : l\'avion en papier, puis « Copier le lien ».',true);return}
  $('#l-reel').value=re;$('#l-video').value=vi;
- enregistrer(this,{instagram:ig,facebook:fb,annonce:$('#l-annonce').value.trim(),reel_url:re,video_ig:vi,video_ig_texte:$('#l-video-txt').value.trim()})};
+ enregistrer(this,{instagram:ig,facebook:fb,annonce:$('#l-annonce').value.trim(),reel_url:re,video_ig:vi,video_ig_texte:$('#l-video-txt').value.trim()}).then(function(ok){if(ok)rendre('liens')})};
 
 /* Images : réduites sur le téléphone avant l'envoi */
 document.querySelectorAll('[data-choisir]').forEach(function(b){b.onclick=function(){$('#'+b.dataset.choisir).click()}});
-function reduire(f,max){return new Promise(function(ok,ko){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);var x=c.getContext('2d');var png=f.type==='image/png';if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var t=png?'image/png':'image/jpeg';ok({b64:c.toDataURL(t,.86).split(',')[1],mime:t})};im.onerror=function(){ko(new Error('Image illisible'))};im.src=u})}
+function reduire(f,max){return new Promise(function(ok,ko){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){if(!im.naturalWidth||!im.naturalHeight){URL.revokeObjectURL(u);ko(new Error('vide'));return}var svg=f.type==='image/svg+xml',k=svg?max/Math.max(im.naturalWidth,im.naturalHeight):Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);var x=c.getContext('2d');var png=f.type==='image/png'||svg;if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var t=png?'image/png':'image/jpeg';var b64=c.toDataURL(t,.86).split(',')[1]||'';if(b64.length<100){ko(new Error('vide'));return}ok({b64:b64,mime:t})};im.onerror=function(){ko(new Error('Image illisible'))};im.src=u})}
+function pasPhoto(f){if(f.type&&!/^image\//.test(f.type))return '« '+f.name.slice(0,40)+' » n\'est pas une photo. Choisissez une photo (JPEG, PNG, HEIC).';if(f.size>50e6)return 'Photo trop lourde (plus de 50 Mo). Choisissez-en une autre.';return ''}
 function envoyerImages(dossier,files,remplacer){var n=files.length,fait=0,pr=$('#pr-'+dossier),m=$('#m-'+dossier),bt=document.querySelector('[data-choisir="f-'+dossier+'"]');if(!n)return;
  pr.classList.add('vis');pr.firstElementChild.style.width='4%';bt.disabled=true;var stamp=new Date().toISOString().slice(0,16).replace('T',' ').replace(':','.');
- var ch=Promise.resolve(true);Array.prototype.forEach.call(files,function(f,i){ch=ch.then(function(go){if(!go)return false;m.textContent='Envoi de la photo '+(i+1)+' sur '+n+'…';
+ var ch=Promise.resolve(true);Array.prototype.forEach.call(files,function(f,i){ch=ch.then(function(go){if(!go)return false;var pp=pasPhoto(f);if(pp){toast(pp,true);return false}m.textContent='Envoi de la photo '+(i+1)+' sur '+n+'…';
   return reduire(f,dossier==='logo'?1200:2200).then(function(r){return appel({op:'image',dossier:dossier,b64:r.b64,mime:r.mime,remplacer:remplacer&&i===0,nom:dossier==='carte'?'Carte '+stamp+' p'+(i+1):undefined})}).then(function(d){if(!d.ok){toast(d.erreur||'Envoi raté.',true);return false}fait++;pr.firstElementChild.style.width=Math.round(fait/n*100)+'%';return true}).catch(function(){toast('Cette image ne s\'ouvre pas. Essayez une autre photo.',true);return false})})});
  return ch.then(function(){bt.disabled=false;setTimeout(function(){pr.classList.remove('vis')},600);m.textContent='';return charger()}).then(function(){rendre(dossier==='photos'?'vie':dossier);if(fait)toast(fait===n?(dossier==='carte'?'Nouvelle carte en ligne.':dossier==='logo'?'Logo changé.':fait+' photo'+(fait>1?'s':'')+' ajoutée'+(fait>1?'s':'')+'.'):fait+' sur '+n+' envoyées.')})}
 $('#f-carte').onchange=function(){envoyerImages('carte',this.files,true);this.value=''};
@@ -553,7 +595,7 @@ function rendreSection(){$('#sec-titre').textContent=SEC;var z=$('#sec-slots');z
 /* Remplacer une photo d'emplacement (sections du site, équipe et plats du jeu, réactions) */
 var APRES_SLOT=null;
 function choisirSlot(nom,apres){SLOT_CIBLE=nom;APRES_SLOT=apres||null;$('#f-slot').click()}
-$('#f-slot').onchange=function(){var f=this.files[0],nom=SLOT_CIBLE,apres=APRES_SLOT;this.value='';if(!f||!nom)return;
+$('#f-slot').onchange=function(){var f=this.files[0],nom=SLOT_CIBLE,apres=APRES_SLOT;this.value='';if(!f||!nom)return;var pp=pasPhoto(f);if(pp){toast(pp,true);return}
  var fig=document.querySelector('[data-slot="'+nom+'"]');if(fig)fig.classList.add('envoi');var bts=fig?fig.querySelectorAll('button'):[];Array.prototype.forEach.call(bts,function(b){b.disabled=true});
  reduire(f,2000).then(function(r){return appel({op:'image',dossier:'emplacement',emplacement:nom,b64:r.b64,mime:r.mime})}).then(function(d){
   if(fig)fig.classList.remove('envoi');Array.prototype.forEach.call(bts,function(b){b.disabled=false});
@@ -572,13 +614,14 @@ $('#sec-slots').addEventListener('click',function(e){var b=e.target.closest('[da
 function compteur(id){var c=document.querySelector('[data-compte="'+id+'"]');if(!c)return;var i=document.getElementById(id),n=i.value.length,max=+c.dataset.max,conseil=+(c.dataset.conseil||0);c.textContent=n+(conseil?' / '+conseil+' signes conseillés':' / '+max);c.classList.toggle('trop',conseil?n>conseil:n>=max)}
 function rendreExpl(){var r=D.reglages,h='';for(var i=1;i<=4;i++)h+='<div class="expl"><b>Explication '+i+'</b><label class="ch">Titre<input id="n'+i+'-t" maxlength="60" value="'+esc(r['carte_n'+i+'_titre'])+'"></label><label class="ch">Texte<textarea id="n'+i+'-x" maxlength="400" rows="3">'+esc(r['carte_n'+i+'_texte'])+'</textarea></label><p class="compte" data-compte="n'+i+'-x" data-max="400" data-conseil="220"></p></div>';
  $('#expl').innerHTML=h;$('#regime').value=r.regime||'';['n1-x','n2-x','n3-x','n4-x','regime'].forEach(compteur);hauteurs($('#p-carte'))}
-document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')hauteur(e.target);if(e.target.id&&document.querySelector('[data-compte="'+e.target.id+'"]'))compteur(e.target.id)});
+document.addEventListener('input',function(e){if(e.target.removeAttribute)e.target.removeAttribute('aria-invalid');compteAuto(e.target);if(e.target.tagName==='TEXTAREA')hauteur(e.target);if(e.target.id&&document.querySelector('[data-compte="'+e.target.id+'"]'))compteur(e.target.id)});
 function hauteur(t){t.style.height='auto';t.style.height=(t.scrollHeight+3)+'px'}
 function hauteurs(z){Array.prototype.forEach.call((z||document).querySelectorAll('textarea'),function(t){if(t.offsetParent)hauteur(t)})}
 document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.matches('details'))hauteurs(e.target)},true);
 $('#expl-ok').onclick=function(){var o={};for(var i=1;i<=4;i++){o['carte_n'+i+'_titre']=$('#n'+i+'-t').value.trim();o['carte_n'+i+'_texte']=$('#n'+i+'-x').value.trim()}o.regime=$('#regime').value.trim();
  for(i=1;i<=4;i++)if(!o['carte_n'+i+'_titre']!==!o['carte_n'+i+'_texte']){toast('Explication '+i+' : mettez un titre et un texte (ou videz les deux pour la cacher).',true);return}
- enregistrer(this,o,'Explications enregistrées. Le site est à jour.')};
+ if(!textesOk('#p-carte'))return;
+ enregistrer(this,o,'Explications enregistrées. Le site est à jour.').then(function(ok){if(ok)rendreExpl()})};
 
 /* ===== Le jeu : cadeaux, équipe, plats, réactions (même logique que la page du jeu) ===== */
 var J_DEF={c:['Un tapas offert','−10 % sur l\'addition','−5 % sur l\'addition'],
@@ -600,16 +643,16 @@ function photoPl(p){var em=D.emplacements||{},e=em['jeu-plat-'+p.id];if(e)return
 function vign(src,nom,ini,rond){return '<button type="button" class="vign'+(rond?' rond':'')+'" data-slot="'+nom+'" aria-label="Changer la photo">'+(src?'<img src="'+esc(src)+'" alt="">':'<span class="ini">'+esc(ini||'?')+'</span>')+'<span>'+(src?'Changer':'Photo')+'</span></button>'}
 function optionsPlats(sel){return JE.plats.map(function(p){return '<option value="'+esc(p.id)+'"'+(p.id===sel?' selected':'')+'>'+esc(p.nom||p.court||'Plat sans nom')+'</option>'}).join('')}
 function dessinerEquipe(){var z=$('#j-equipe');$('#j-neq').textContent='· '+JE.equipe.length+' sur 6';
- z.innerHTML=JE.equipe.map(function(p,i){return '<div class="membre" data-i="'+i+'"><div class="m-g">'+vign(photoEq(i),'jeu-equipe-'+(i+1),(p.nom||'?').charAt(0).toUpperCase())+(JE.equipe.length>2?'<button type="button" class="suppr" data-suppr-eq="'+i+'" aria-label="Retirer '+esc(p.nom)+'">Retirer</button>':'')+'</div><div><label class="ch">Prénom<input data-eq="nom" maxlength="24" value="'+esc(p.nom)+'" placeholder="ex. Maria"></label><label class="ch">Son rôle<input data-eq="role" maxlength="34" value="'+esc(p.role)+'" placeholder="ex. en salle"></label><label class="ch" style="margin-bottom:0">Son plat préféré<select data-eq="plat">'+optionsPlats(p.plat)+'</select></label></div></div>'}).join('');
- $('#j-plus-eq').hidden=JE.equipe.length>=6}
+ z.innerHTML=JE.equipe.map(function(p,i){return '<div class="membre" data-i="'+i+'"><div class="m-g">'+vign(photoEq(i),'jeu-equipe-'+(i+1),(Array.from(p.nom||'?')[0]||'?').toUpperCase())+(JE.equipe.length>2?'<button type="button" class="suppr" data-suppr-eq="'+i+'" aria-label="Retirer '+esc(p.nom)+'">Retirer</button>':'')+'</div><div><label class="ch">Prénom<input data-eq="nom" maxlength="24" value="'+esc(p.nom)+'" placeholder="ex. Maria"></label><label class="ch">Son rôle<input data-eq="role" maxlength="34" value="'+esc(p.role)+'" placeholder="ex. en salle"></label><label class="ch" style="margin-bottom:0">Son plat préféré<select data-eq="plat">'+optionsPlats(p.plat)+'</select></label></div></div>'}).join('');
+ $('#j-plus-eq').hidden=JE.equipe.length>=6;comptes(z)}
 function dessinerPlats(){var z=$('#j-plats');$('#j-npl').textContent='· '+JE.plats.length+' sur 8';
- z.innerHTML=JE.plats.map(function(p,i){var ph=photoPl(p);return '<details class="pl" data-i="'+i+'"'+(JE.ouvert[p.id]?' open':'')+'><summary>'+(ph?'<img src="'+esc(ph)+'" alt="">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%23fbebc6%22/%3E%3C/svg%3E">')+'<b>'+esc(p.nom||'Nouveau plat')+'<small>'+esc(p.court?'« '+p.court+' » dans le jeu':'à compléter')+'</small></b><i aria-hidden="true">›</i></summary><div class="corps"><div class="tete-pl">'+vign(ph,'jeu-plat-'+p.id,(p.nom||'?').charAt(0).toUpperCase(),true)+'<div><label class="ch">Nom du plat<input data-pl="nom" maxlength="60" value="'+esc(p.nom)+'" placeholder="ex. Muchín de manioc"></label></div></div>'
+ z.innerHTML=JE.plats.map(function(p,i){var ph=photoPl(p);return '<details class="pl" data-i="'+i+'"'+(JE.ouvert[p.id]?' open':'')+'><summary>'+(ph?'<img src="'+esc(ph)+'" alt="">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%23fbebc6%22/%3E%3C/svg%3E">')+'<b>'+esc(p.nom||'Nouveau plat')+'<small>'+esc(p.court?'« '+p.court+' » dans le jeu':'à compléter')+'</small></b><i aria-hidden="true">›</i></summary><div class="corps"><div class="tete-pl">'+vign(ph,'jeu-plat-'+p.id,(Array.from(p.nom||'?')[0]||'?').toUpperCase(),true)+'<div><label class="ch">Nom du plat<input data-pl="nom" maxlength="60" value="'+esc(p.nom)+'" placeholder="ex. Muchín de manioc"></label></div></div>'
   +'<label class="ch">Nom court<small>12 lettres environ, sous la photo</small><input data-pl="court" maxlength="18" value="'+esc(p.court)+'" placeholder="ex. Manioc"></label>'
   +'<label class="ch">Indice après une erreur<small>« … préfère <i>votre indice</i> »</small><input data-pl="indice" maxlength="120" value="'+esc(p.indice)+'" placeholder="ex. quelque chose de doré, fourré au fromage"></label>'
   +'<label class="ch">Le saviez-vous&nbsp;?<textarea data-pl="fait" maxlength="300" rows="3" placeholder="Une phrase sur l\'origine du produit">'+esc(p.fait)+'</textarea></label>'
   +'<label class="ch">Chez Equilibrio<textarea data-pl="ici" maxlength="300" rows="2" placeholder="Comment vous le servez">'+esc(p.ici)+'</textarea></label>'
   +(JE.plats.length>2?'<button type="button" class="btn-s creux" data-suppr-pl="'+i+'">Retirer ce plat</button>':'')+'</div></details>'}).join('');
- $('#j-plus-pl').hidden=JE.plats.length>=8}
+ $('#j-plus-pl').hidden=JE.plats.length>=8;comptes(z)}
 function dessinerReacs(){var em=D.emplacements||{};
  $('#j-reacs').innerHTML=[['jeu-bravo','Quand c\'est juste',J_DEF.bravo],['jeu-rate','Quand c\'est raté','']].map(function(x){var e=em[x[0]],src=e?img(e,400):x[2];
   return '<figure class="slot" data-slot="'+x[0]+'"><div class="sv">'+(src?'<img src="'+esc(src)+'" alt="">':'<span style="position:absolute;inset:0;display:grid;place-items:center;background:var(--indigo);color:var(--jaune);font:400 34px/1 \'Instrument Serif\',Georgia,serif;font-style:italic">¡Ay!</span>')+(e?'<span class="etq">Votre photo</span>':'')+'<span class="att">Envoi…</span></div><figcaption>'+x[1]+'</figcaption><button type="button" class="btn-s" data-remplacer-r="'+x[0]+'">'+(src&&e?'Changer':'Choisir une photo')+'</button>'+(e?'<button type="button" class="btn-s creux" data-originale-r="'+x[0]+'">Remettre l\'origine</button>':'')+'</figure>'}).join('')}
@@ -635,9 +678,10 @@ $('#j-plats').addEventListener('click',function(e){var v=e.target.closest('.vign
 $('#j-plus-pl').onclick=function(){if(JE.plats.length>=8)return;var id;do{id='plat-'+Math.random().toString(36).slice(2,6)}while(JE.plats.some(function(p){return p.id===id}));
  JE.plats.push({id:id,nom:'',court:'',indice:'',fait:'',ici:''});JE.ouvert[id]=true;dessinerPlats();dessinerEquipe();var l=$$('#j-plats details.pl'),d=l[l.length-1];d.scrollIntoView({block:'start',behavior:'smooth'});d.querySelector('input[data-pl=nom]').focus({preventScroll:true})};
 $('#j-reacs').addEventListener('click',function(e){var b=e.target.closest('[data-remplacer-r]');if(b){choisirSlot(b.dataset.remplacerR,dessinerReacs);return}b=e.target.closest('[data-originale-r]');if(b)remettreOriginale(b,b.dataset.originaleR,dessinerReacs)});
-$('#j-enr').onclick=function(){
+$('#j-enr').onclick=function(){if(!textesOk('#p-jeu'))return;
  var eq=propreEq(JE.equipe).map(function(p){return {nom:p.nom.trim(),role:p.role.trim(),plat:p.plat}}),pl=proprePl(JE.plats).map(function(p){var o={};for(var k in p)o[k]=String(p[k]).trim();if(!o.court)o.court=o.nom.slice(0,18);return o});
  var sansNom=eq.filter(function(p){return !p.nom}).length;if(sansNom){toast('Donnez un prénom à chaque personne de l\'équipe.',true);return}
+ var malNom=eq.filter(function(p){return !/^[\p{L}\p{N}]/u.test(p.nom)})[0];if(malNom){toast('« '+malNom.nom.slice(0,20)+' » : commencez le prénom par une lettre (l\'initiale s\'affiche quand il n\'y a pas de photo).',true);return}
  var platSansNom=pl.filter(function(p){return !p.nom})[0];if(platSansNom){toast('Donnez un nom à chaque plat (ou retirez le plat vide).',true);return}
  var ids=pl.map(function(p){return p.id});if(eq.some(function(p){return ids.indexOf(p.plat)<0})){toast('Choisissez le plat préféré de chaque personne.',true);return}
  var differents=eq.map(function(p){return p.plat}).filter(function(k,i,a){return a.indexOf(k)===i}).length;if(differents<2){toast('Il faut au moins 2 plats différents dans l\'équipe, sinon le jeu est trop facile.',true);return}
@@ -645,7 +689,7 @@ $('#j-enr').onclick=function(){
  var jEq=JSON.stringify(eq),jPl=JSON.stringify(pl);
  o.jeu_equipe=jEq===JSON.stringify(propreEq(J_DEF.equipe))?'':jEq;o.jeu_plats=jPl===JSON.stringify(proprePl(J_DEF.plats))?'':jPl;
  if(o.jeu_equipe.length>6000||o.jeu_plats.length>6000){toast('Textes trop longs : raccourcissez « Le saviez-vous » de quelques plats.',true);return}
- enregistrer(this,o,'Jeu enregistré. Il est à jour sur le site.').then(function(ok){if(ok){$('#j-c1').value=o.jeu_c1;$('#j-c2').value=o.jeu_c2;$('#j-c3').value=o.jeu_c3}})};
+ enregistrer(this,o,'Jeu enregistré. Il est à jour sur le site.').then(function(ok){if(ok){JE=null;rendreJeu()}})};
 $('#j-origine').onclick=function(){var b=this;if(!b.classList.contains('sur')){b.classList.add('sur');b.dataset.t=b.textContent;b.textContent='Toucher encore : l\'équipe et les plats d\'exemple reviennent';setTimeout(function(){if(b.isConnected){b.classList.remove('sur');b.textContent=b.dataset.t}},4000);return}
  b.classList.remove('sur');b.textContent=b.dataset.t;enregistrer(null,{jeu_equipe:'',jeu_plats:''},'Équipe et plats d\'exemple remis.').then(function(ok){if(ok){JE=null;rendreJeu()}})};
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
