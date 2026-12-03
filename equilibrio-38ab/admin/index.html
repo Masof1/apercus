@@ -330,7 +330,7 @@ details.pl .tete-pl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12
    <button type="button" class="lien-mini" id="r-voir">Voir le mail</button>
    <div class="apercu-mail" id="r-apercu"><p><b>Merci pour hier soir, Julie</b></p><p>Bonjour Julie,<br>Merci d'être venus hier soir chez Equilibrio. J'espère que le voyage vous a plu&nbsp;!</p><p>Si vous avez passé un bon moment, un petit avis sur Google nous aide énormément&nbsp;: c'est comme ça que d'autres gens découvrent notre cuisine. Ça prend 30&nbsp;secondes.</p><p><span class="faux-btn">Laisser mon avis sur Google</span></p><p>Et si quelque chose ne vous a pas plu, répondez simplement à ce mail&nbsp;: je le lis moi-même.</p><p>À bientôt,<br>Hirwin et toute l'équipe d'Equilibrio</p></div>
   </div>
-  <div class="carte"><div class="reglage"><div><b>Tables dans la salle</b><span>Pour calculer les tables libres (une table pour 4 personnes).</span></div><div class="nb"><button type="button" id="r-moins" aria-label="Une table de moins">−</button><output id="r-tables">15</output><button type="button" id="r-plus" aria-label="Une table de plus">+</button></div></div></div>
+  <div class="carte"><div class="reglage"><div><b>Tables dans la salle</b><span>Pour calculer les tables libres (une table pour 4 personnes).</span></div><div class="nb"><button type="button" id="r-moins" aria-label="Une table de moins">−</button><output id="r-tables">15</output><button type="button" id="r-plus" aria-label="Une table de plus">+</button></div></div><div class="reglage" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--trait,rgba(28,26,55,.14))"><div><b>Réservation en ligne</b><span id="r-max-txt">Jusqu'à 8 personnes. Au-delà, le site invite à vous appeler.</span></div><div class="nb"><button type="button" id="r-mmoins" aria-label="Une personne de moins">−</button><output id="r-max">8</output><button type="button" id="r-mplus" aria-label="Une personne de plus">+</button></div></div></div>
  </section>
 
  <!-- Logo -->
@@ -477,7 +477,7 @@ function dessinerResas(){var z=$('#r-liste');if(!RS){z.innerHTML='<div class="sq
  z.innerHTML=h}
 function chargerResas(){return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;RS=d;badgeResas();return d})}
 function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;$('#t-resas-txt').textContent=n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):'Accepter, refuser, tables libres'}
-function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();
+function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();afficherMax();
  dessinerResas();chargerResas().then(dessinerResas).catch(function(e){$('#r-liste').innerHTML='<div class="vide">'+esc((e&&e.erreur)||'Pas de connexion.')+'<br><button type="button" class="lien-mini" id="r-re">Réessayer</button></div>';var b=$('#r-re');if(b)b.onclick=rendreResas})}
 $('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;var f=b.closest('.fiche'),n=+f.dataset.n,st=b.dataset.st,x=RS.resas.filter(function(y){return y.n===n})[0];if(!x)return;
  if(st!=='confirmée'&&!b.classList.contains('sur')){var t0=b.textContent;b.classList.add('sur');b.textContent=st==='refusée'?'Toucher pour refuser':'Toucher pour confirmer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=t0}},3500);return}
@@ -489,6 +489,10 @@ $('#j-toujours').onclick=function(){var b=this,on=b.getAttribute('aria-checked')
 $('#r-voir').onclick=function(){var a=$('#r-apercu'),v=!a.classList.contains('vis');a.classList.toggle('vis',v);this.textContent=v?'Cacher le mail':'Voir le mail'};
 var tTab;function changerTables(k){var v=Math.max(1,Math.min(80,nbTables()+k));D.reglages.tables=String(v);$('#r-tables').textContent=v;dessinerResas();clearTimeout(tTab);tTab=setTimeout(function(){enregistrer(null,{tables:String(v)},'Nombre de tables enregistré.')},900)}
 $('#r-moins').onclick=function(){changerTables(-1)};$('#r-plus').onclick=function(){changerTables(1)};
+function maxEnLigne(){return Math.max(2,Math.min(20,parseInt(D&&D.reglages.max_couverts,10)||16))}
+function afficherMax(){var m=maxEnLigne();$('#r-max').textContent=m;$('#r-max-txt').textContent='Jusqu\'à '+m+' personnes. Au-delà, le site invite à vous appeler.';$('#r-mmoins').disabled=m<=2;$('#r-mplus').disabled=m>=20}
+var tMax;function changerMax(k){var v=Math.max(2,Math.min(20,maxEnLigne()+k));D.reglages.max_couverts=String(v);afficherMax();clearTimeout(tMax);tMax=setTimeout(function(){enregistrer(null,{max_couverts:String(v)},'Réservation en ligne : jusqu\'à '+v+' personnes.')},900)}
+$('#r-mmoins').onclick=function(){changerMax(-1)};$('#r-mplus').onclick=function(){changerMax(1)};
 function choix(v,lab){var o='';for(var m=6*60;m<=24*60;m+=15){var h=('0'+Math.floor(m/60)%24).slice(-2)+':'+('0'+m%60).slice(-2);if(m===24*60)h='00:00';o+='<option value="'+h+'"'+(h===v?' selected':'')+'>'+(+h.slice(0,2))+' h '+h.slice(3)+'</option>'}return '<select aria-label="'+lab+'">'+o+'</select>'}
 function pad(h){var p=h.split(':');return ('0'+p[0]).slice(-2)+':'+p[1]}
 function majEtatJours(){ORDRE.forEach(function(j){var o=['midi','soir'].filter(function(s){return $('[data-bascule="'+s+'_'+j+'"]').getAttribute('aria-checked')==='true'});var e=$('[data-etat="'+j+'"]');e.textContent=o.length?(o.length===2?'midi et soir':o[0]):'fermé'})}
