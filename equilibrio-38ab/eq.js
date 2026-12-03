@@ -86,7 +86,7 @@ function photos(d){
  var z=$('#eq-photos');if(!z||!d.photos||!d.photos.length)return;
  var reel=z.querySelector('.reel');z.innerHTML=d.photos.map(function(id){return '<figure><img src="'+img(id,900)+'" alt="Chez Equilibrio" loading="lazy"></figure>'}).join('');if(reel)z.insertBefore(reel,z.firstChild);
 }
-function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img.logo');if(d.logo){if(!i){i=document.createElement('img');i.className='logo';i.alt='Equilibrio';a.prepend(i)}i.src=img(d.logo,400);a.classList.add('a-logo')}else if(i){i.remove();a.classList.remove('a-logo')}})}
+function logo(d){$$('.eq-marque').forEach(function(a){var i=a.querySelector('img.logo');if(d.logo){if(!i){i=document.createElement('img');i.className='logo';i.alt='Equilibrio';a.prepend(i)}i.src=(d.logo==='1BjIy2NkAz3pVpoP5Yh8-62xMsEhXv-Jj'?'img/logo-equilibrio.png':img(d.logo,400));a.classList.add('a-logo')}else if(i){i.remove();a.classList.remove('a-logo')}})}
 
 function appliquer(d){
  R={};for(var k in DEF.reglages)R[k]=DEF.reglages[k];for(k in (d.reglages||{}))if(d.reglages[k]!==undefined)R[k]=d.reglages[k];
