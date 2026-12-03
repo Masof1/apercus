@@ -72,7 +72,7 @@ function jeu(){
   var fin=$('#infos');if(fin&&fin.nextElementSibling!==z)fin.parentNode.insertBefore(z,fin.nextSibling);
  }
  var an=$('#eq-annonce');if(cg&&an&&!an.querySelector('.a-jeu')){var l=document.createElement('a');l.className='a-jeu';l.href='#eq-jeu';l.textContent='Jouez avec nous →';an.appendChild(document.createTextNode(' · '));an.appendChild(l)}
- var u='../jeu/'+(DEMO_CG?'?demo=1':DEMO_JT?'?toujours=demo':'');$$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){a.href=u});
+ var u='jeu/'+(DEMO_CG?'?demo=1':DEMO_JT?'?toujours=demo':'');$$('#eq-jeu-lien,[data-jeu-lien]').forEach(function(a){a.href=u});
 }
 
 /* ---------- Carte du moment, photos, logo ---------- */
@@ -99,7 +99,7 @@ function textes(){
 function slots(d){var em=d.emplacements||{};$$('img[data-slot]').forEach(function(i){var k=i.getAttribute('data-slot');if(!i.hasAttribute('data-orig')){i.setAttribute('data-orig',i.getAttribute('src'));i.setAttribute('data-orig-set',i.getAttribute('srcset')||'')}
  if(em[k]){if(!i.dataset.repli){i.dataset.repli=1;i.addEventListener('error',function(){if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}i.setAttribute('srcset',img(em[k],1400)+' 1400w');i.src=img(em[k],1400)}else if(i.getAttribute('src')!==i.getAttribute('data-orig')){i.src=i.getAttribute('data-orig');i.setAttribute('srcset',i.getAttribute('data-orig-set')||i.getAttribute('data-orig')+' 700w')}})}
 function appliquer(d){
- R={};for(var k in DEF.reglages)R[k]=DEF.reglages[k];for(k in (d.reglages||{}))if(d.reglages[k]!==undefined)R[k]=d.reglages[k];
+ R={};for(var k in DEF.reglages)R[k]=DEF.reglages[k];for(k in (d.reglages||{}))if(d.reglages[k]!==undefined)R[k]=d.reglages[k];if(window.EQ_PREVU)for(k in EQ_PREVU)R[k]=EQ_PREVU[k];
  var a=lit(R.conges_debut),b=lit(R.conges_fin);CONGES=a&&b&&b>=a?{a:a,b:b}:null;
  if(DEMO_CG){var t0=jour0(new Date());CONGES={a:t0,b:new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+13)}}
  horaires();statut();bandeau();liens();textes();slots(d);carte(d);photos(d);logo(d);jeu();if(window.EQ_RESA)window.EQ_RESA.maj();
