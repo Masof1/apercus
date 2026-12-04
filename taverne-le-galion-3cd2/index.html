@@ -5,9 +5,88 @@
 <title>Le Galion · Taverne à Chimay</title>
 <meta name="description" content="Taverne et brasserie rue des Ormeaux à Chimay : lasagnes et burger maison, omelettes, croques, pâtes et salades, terrasse, billards et parking privé. Ouvert six jours sur sept dès 11 h.">
 <meta name="theme-color" content="#13233b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Figtree:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/salle.webp">
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/77a588fc9eee.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/f96cbbc03519.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/acb6475b6dce.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/9e5095030bfc.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/99c2dd387f11.woff2" crossorigin><style>@font-face {
+  font-family: 'Figtree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/a50d869b33e9.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/77a588fc9eee.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/7471c0c20c13.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/f96cbbc03519.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/ea6119fa7f96.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/acb6475b6dce.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/ed6f8e85806d.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/9e5095030bfc.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Uncial Antiqua';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/5dad933ad863.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Uncial Antiqua';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/99c2dd387f11.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+<link rel="preload" as="image" href="img/o/salle-720.webp" imagesrcset="img/o/salle-360.webp 360w, img/o/salle-540.webp 540w, img/o/salle-720.webp 720w, img/o/salle-960.webp 960w, img/o/salle-1280.webp 1280w, img/o/salle-1600.webp 1600w, img/salle.webp 2000w" imagesizes="(max-width: 600px) 80vw, (max-width: 1100px) 94vw, 616px">
 <link rel="stylesheet" href="../_kit/v2.css">
 <!-- Photos : fiche Google de la Taverne Le Galion (photos publiées de l'établissement et des plats), relevées le 19/11/2026. Faits du lieu : enseignes de la façade (brasserie, petite restauration, billards, fléchettes, kicker, parking privé pour la clientèle) et avis Google. Plan : © OpenStreetMap. -->
 <style>
@@ -289,7 +368,7 @@ img{display:block;max-width:100%}
 
 <main>
 <section class="gl-hero">
- <div class="gl-fond"><img src="img/salle.webp" alt="La salle de la Taverne Le Galion : chaises en cuir cognac, tables en marbre sombre, appliques en laiton" width="2000" height="1334" fetchpriority="high"></div>
+ <div class="gl-fond"><img src="img/o/salle-720.webp" alt="La salle de la Taverne Le Galion : chaises en cuir cognac, tables en marbre sombre, appliques en laiton" width="2000" height="1334" fetchpriority="high" srcset="img/o/salle-360.webp 360w, img/o/salle-540.webp 540w, img/o/salle-720.webp 720w, img/o/salle-960.webp 960w, img/o/salle-1280.webp 1280w, img/o/salle-1600.webp 1600w, img/salle.webp 2000w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 100vw, 1440px"></div>
  <div class="env gl-hero-in">
   <div>
    <p class="caps">Taverne · brasserie · Chimay</p>
@@ -301,7 +380,7 @@ img{display:block;max-width:100%}
   </div>
   <div class="gl-scene" data-profond>
    <svg class="gl-rose" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".7"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="88" stroke-dasharray="1.5 3.2"/><circle cx="100" cy="100" r="62"/><path d="M100 4v192M4 100h192M32 32l136 136M168 32 32 168"/><path d="M100 10l7 83-7 7-7-7zM100 190l7-83-7-7-7 7zM10 100l83-7 7 7-7 7zM190 100l-83-7-7 7 7 7z" fill="currentColor" fill-opacity=".18"/><text x="100" y="27" text-anchor="middle" font-family="Fraunces,serif" font-size="11" fill="currentColor" stroke="none">N</text></svg>
-   <div class="hublot" data-p="-12"><div class="vitre"><img src="img/chimay.webp" alt="Une Chimay servie dans son verre à pied, sur une table en marbre" width="1000" height="1173"></div>
+   <div class="hublot" data-p="-12"><div class="vitre"><img src="img/o/chimay-726.webp" alt="Une Chimay servie dans son verre à pied, sur une table en marbre" width="1000" height="1173" srcset="img/o/chimay-360.webp 360w, img/o/chimay-540.webp 540w, img/o/chimay-726.webp 726w" sizes="(max-width: 600px) 34vw, (max-width: 1100px) 34vw, 363px"></div>
     <i></i></div>
    <div class="gl-etiq" data-p="22"><small>Au comptoir</small><b>Une Chimay, dans son verre</b></div>
    <div class="gl-ruban" data-p="30"><svg><use href="#i-lune"/></svg>Jusqu'à 1&nbsp;h vendredi et samedi</div>
@@ -317,15 +396,15 @@ img{display:block;max-width:100%}
 <section class="gl-sec" id="assiettes"><div class="env">
  <div class="titre"><span class="avant">dans l'assiette</span><h2 class="serif">Des assiettes copieuses, lasagnes et burger maison</h2><p>Un arrêt lunch pendant une sortie à vélo, un dimanche midi en famille ou une planche avec une bière en fin de journée : voici ce qui sort de la cuisine du Galion, photographié par ses clients.</p></div>
  <div class="gl-plats">
-  <article class="gl-plat une"><div class="ph"><img src="img/bolognaise.webp" alt="Spaghetti bolognaise couverts de fromage râpé, dans une grande assiette décorée" width="1200" height="1160" style="object-position:50% 45%"></div><div class="tx"><span class="marque">Les pâtes</span><h3>Spaghetti bolognaise</h3><p>Sauce tomate à la viande, sous une belle couche de fromage râpé. Pâtes, omelettes, croques et salades : c'est la carte que citent les clients.</p></div></article>
-  <article class="gl-plat"><div class="ph"><img src="img/burger.webp" alt="Burger servi sur pain toasté, salade frisée et carottes râpées" width="1200" height="844"></div><div class="tx"><h3>Le burger</h3><p>Sur pain toasté, avec salade et carottes râpées.</p></div></article>
-  <article class="gl-plat"><div class="ph"><img src="img/poisson.webp" alt="Filets de poisson grillés sur farfalle, légumes en sauce crémeuse et persil" width="1400" height="1050"></div><div class="tx"><h3>Filets de poisson, farfalle</h3><p>Courgettes, brocoli et légumes en sauce crémeuse, persil frais.</p></div></article>
-  <article class="gl-plat"><div class="ph"><img src="img/panini.webp" alt="Panini grillé au jambon, potatoes et salade" width="1200" height="630"></div><div class="tx"><h3>Panini grillé</h3><p>Au jambon, avec potatoes et salade.</p></div></article>
-  <article class="gl-plat"><div class="ph"><img src="img/planche.webp" alt="Assiette de salami, dés de fromage et olives noires à piquer" width="1000" height="826"></div><div class="tx"><h3>L'assiette à l'apéro</h3><p>Salami, dés de fromage et olives noires, à piquer entre amis.</p></div></article>
+  <article class="gl-plat une"><div class="ph"><img src="img/o/bolognaise-720.webp" alt="Spaghetti bolognaise couverts de fromage râpé, dans une grande assiette décorée" width="1200" height="1160" style="object-position:50% 45%" srcset="img/o/bolognaise-360.webp 360w, img/o/bolognaise-540.webp 540w, img/o/bolognaise-720.webp 720w, img/o/bolognaise-960.webp 960w, img/bolognaise.webp 1200w" sizes="(max-width: 600px) 73vw, (max-width: 1100px) 94vw, 407px" loading="lazy" decoding="async"></div><div class="tx"><span class="marque">Les pâtes</span><h3>Spaghetti bolognaise</h3><p>Sauce tomate à la viande, sous une belle couche de fromage râpé. Pâtes, omelettes, croques et salades : c'est la carte que citent les clients.</p></div></article>
+  <article class="gl-plat"><div class="ph"><img src="img/o/burger-720.webp" alt="Burger servi sur pain toasté, salade frisée et carottes râpées" width="1200" height="844" srcset="img/o/burger-360.webp 360w, img/o/burger-540.webp 540w, img/o/burger-720.webp 720w, img/o/burger-843.webp 843w" sizes="(max-width: 600px) 73vw, (max-width: 1100px) 46vw, 354px" loading="lazy" decoding="async"></div><div class="tx"><h3>Le burger</h3><p>Sur pain toasté, avec salade et carottes râpées.</p></div></article>
+  <article class="gl-plat"><div class="ph"><img src="img/o/poisson-720.webp" alt="Filets de poisson grillés sur farfalle, légumes en sauce crémeuse et persil" width="1400" height="1050" srcset="img/o/poisson-360.webp 360w, img/o/poisson-540.webp 540w, img/o/poisson-720.webp 720w, img/o/poisson-843.webp 843w" sizes="(max-width: 600px) 73vw, (max-width: 1100px) 46vw, 354px" loading="lazy" decoding="async"></div><div class="tx"><h3>Filets de poisson, farfalle</h3><p>Courgettes, brocoli et légumes en sauce crémeuse, persil frais.</p></div></article>
+  <article class="gl-plat"><div class="ph"><img src="img/o/panini-720.webp" alt="Panini grillé au jambon, potatoes et salade" width="1200" height="630" srcset="img/o/panini-360.webp 360w, img/o/panini-540.webp 540w, img/o/panini-720.webp 720w, img/o/panini-843.webp 843w" sizes="(max-width: 600px) 73vw, (max-width: 1100px) 46vw, 354px" loading="lazy" decoding="async"></div><div class="tx"><h3>Panini grillé</h3><p>Au jambon, avec potatoes et salade.</p></div></article>
+  <article class="gl-plat"><div class="ph"><img src="img/o/planche-720.webp" alt="Assiette de salami, dés de fromage et olives noires à piquer" width="1000" height="826" srcset="img/o/planche-360.webp 360w, img/o/planche-540.webp 540w, img/o/planche-720.webp 720w, img/o/planche-843.webp 843w" sizes="(max-width: 600px) 73vw, (max-width: 1100px) 46vw, 354px" loading="lazy" decoding="async"></div><div class="tx"><h3>L'assiette à l'apéro</h3><p>Salami, dés de fromage et olives noires, à piquer entre amis.</p></div></article>
  </div>
  <p class="gl-glisse" aria-hidden="true">Glissez pour voir les assiettes →</p>
  <div class="gl-cite">
-  <div class="hb"><img src="img/burger.webp" alt="" width="1200" height="844" style="object-position:40% 50%"></div>
+  <div class="hb"><img src="img/o/burger-720.webp" alt="" width="1200" height="844" style="object-position:40% 50%" srcset="img/o/burger-360.webp 360w, img/o/burger-540.webp 540w, img/o/burger-720.webp 720w, img/o/burger-843.webp 843w" sizes="(max-width: 600px) 19vw, (max-width: 1100px) 9vw, 74px" loading="lazy" decoding="async"></div>
   <div><h3>« Les plats sont copieux et de bonne qualité (Lasagnes et Burger maison) et les prix corrects. »</h3>
    <div class="gl-mots"><span>Omelettes</span><span>Croques</span><span>Pâtes</span><span>Salades</span><span>Lasagnes maison</span><span>Burger maison</span></div>
    <small>Citation et plats tirés des avis Google (Edith A., Arnaud T.). Carte complète et prix sur place ou au 0472 86 38 99.</small></div>
@@ -342,10 +421,10 @@ img{display:block;max-width:100%}
  <div class="titre"><span class="avant">le lieu</span><h2 class="serif">Deux salles, une terrasse et des billards</h2><p>Cuir cognac, marbre sombre et lumière chaude en salle, un long comptoir pour la bière, et la grande façade de brique rouge où le galion bleu tient la proue.</p></div>
  <div class="gl-lieu-g">
   <div class="gl-collage">
-   <figure class="f1"><img src="img/salle.webp" alt="La salle : banquettes, chaises en cuir cognac et tables en marbre" width="2000" height="1334"><figcaption>La salle</figcaption></figure>
-   <figure class="f2"><img src="img/bar.webp" alt="Le comptoir en bois sombre et ses tabourets hauts" width="960" height="960"><figcaption>Le comptoir</figcaption></figure>
-   <figure class="f3"><img src="img/chimay.webp" alt="Une Chimay dans son verre, sur une table en marbre" width="1000" height="1173"><figcaption>Une Chimay</figcaption></figure>
-   <figure class="f4"><img src="img/facade-enseigne.webp" alt="La façade de brique de la Taverne Le Galion, son enseigne au galion bleu et son auvent bordeaux" width="1400" height="547"><figcaption>Rue des Ormeaux 30</figcaption></figure>
+   <figure class="f1"><img src="img/o/salle-720.webp" alt="La salle : banquettes, chaises en cuir cognac et tables en marbre" width="2000" height="1334" srcset="img/o/salle-360.webp 360w, img/o/salle-540.webp 540w, img/o/salle-720.webp 720w, img/o/salle-960.webp 960w, img/o/salle-1280.webp 1280w, img/o/salle-1600.webp 1600w, img/salle.webp 2000w" sizes="(max-width: 600px) 80vw, (max-width: 1100px) 94vw, 616px" loading="lazy" decoding="async"><figcaption>La salle</figcaption></figure>
+   <figure class="f2"><img src="img/o/bar-720.webp" alt="Le comptoir en bois sombre et ses tabourets hauts" width="960" height="960" srcset="img/o/bar-360.webp 360w, img/o/bar-540.webp 540w, img/o/bar-720.webp 720w, img/o/bar-830.webp 830w" sizes="(max-width: 600px) 71vw, (max-width: 1100px) 47vw, 301px" loading="lazy" decoding="async"><figcaption>Le comptoir</figcaption></figure>
+   <figure class="f3"><img src="img/o/chimay-726.webp" alt="Une Chimay dans son verre, sur une table en marbre" width="1000" height="1173" srcset="img/o/chimay-360.webp 360w, img/o/chimay-540.webp 540w, img/o/chimay-726.webp 726w" sizes="(max-width: 600px) 71vw, (max-width: 1100px) 47vw, 301px" loading="lazy" decoding="async"><figcaption>Une Chimay</figcaption></figure>
+   <figure class="f4"><img src="img/o/facade-enseigne-720.webp" alt="La façade de brique de la Taverne Le Galion, son enseigne au galion bleu et son auvent bordeaux" width="1400" height="547" srcset="img/o/facade-enseigne-360.webp 360w, img/o/facade-enseigne-540.webp 540w, img/o/facade-enseigne-720.webp 720w, img/o/facade-enseigne-960.webp 960w, img/facade-enseigne.webp 1400w" sizes="(max-width: 600px) 71vw, (max-width: 1100px) 94vw, 616px" loading="lazy" decoding="async"><figcaption>Rue des Ormeaux 30</figcaption></figure>
   </div>
   <div>
    <div class="gl-faits">
@@ -355,7 +434,7 @@ img{display:block;max-width:100%}
     <div class="gl-fait"><span class="ic"><svg><use href="#i-fauteuil"/></svg></span><div><h3>Accessible en fauteuil roulant</h3><p>L'entrée est accessible aux fauteuils roulants.</p></div></div>
     <div class="gl-fait"><span class="ic"><svg><use href="#i-velo"/></svg></span><div><h3>Une halte pour les cyclistes</h3><p>Omelette, croque ou salade pendant une sortie à vélo.</p></div></div>
    </div>
-   <div class="gl-terrasse"><img src="img/terrasse.webp" alt="La terrasse sous les parasols, devant la façade de la taverne" width="900" height="1280"><div><b>Une terrasse spacieuse</b><span>Sous les parasols, devant la façade : la place des beaux jours.</span></div></div>
+   <div class="gl-terrasse"><img src="img/o/terrasse-360.webp" alt="La terrasse sous les parasols, devant la façade de la taverne" width="900" height="1280" srcset="img/o/terrasse-360.webp 360w" sizes="(max-width: 600px) 25vw, (max-width: 1100px) 15vw, 132px" loading="lazy" decoding="async"><div><b>Une terrasse spacieuse</b><span>Sous les parasols, devant la façade : la place des beaux jours.</span></div></div>
   </div>
  </div>
 </div></section>
@@ -385,8 +464,8 @@ img{display:block;max-width:100%}
   </div>
  </div>
  <div class="gl-plan">
-  <img src="img/plan.webp" alt="Plan : la Taverne Le Galion, rue des Ormeaux à Chimay" width="1200" height="1000">
-  <figure class="vue"><img src="img/facade.webp" alt="La façade de la taverne vue de la rue" width="1800" height="1200"></figure>
+  <img src="img/o/plan-720.webp" alt="Plan : la Taverne Le Galion, rue des Ormeaux à Chimay" width="1200" height="1000" srcset="img/o/plan-360.webp 360w, img/o/plan-540.webp 540w, img/o/plan-720.webp 720w, img/o/plan-960.webp 960w, img/plan.webp 1200w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 94vw, 563px" loading="lazy" decoding="async">
+  <figure class="vue"><img src="img/o/facade-692.webp" alt="La façade de la taverne vue de la rue" width="1800" height="1200" srcset="img/o/facade-360.webp 360w, img/o/facade-540.webp 540w, img/o/facade-692.webp 692w" sizes="(max-width: 600px) 41vw, (max-width: 1100px) 39vw, 229px" loading="lazy" decoding="async"></figure>
   <span class="pin" aria-hidden="true"><svg viewBox="0 0 44 56"><path d="M22 0C10 0 0 9.6 0 21.5 0 37.6 22 56 22 56s22-18.4 22-34.5C44 9.6 34 0 22 0z" fill="#7d2234"/><circle cx="22" cy="21" r="8" fill="#fff"/></svg></span>
   <span class="etiq">Le Galion</span>
   <a class="btn marine itin" href="https://www.google.com/maps/search/?api=1&query=Taverne%20Le%20Galion%2C%20Rue%20des%20Ormeaux%2030%2C%206460%20Chimay" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>

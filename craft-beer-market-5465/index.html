@@ -5,9 +5,94 @@
 <title>Craft Beer Market · Bières artisanales à Namur</title>
 <meta name="description" content="Cave à bières artisanales au Marché Saint-Remy, à Namur : des centaines de bières belges et du monde, des frigos de canettes, et du conseil au comptoir. Faites préparer votre carton à retirer.">
 <meta name="theme-color" content="#121a2c">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Instrument+Sans:wght@400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/facade.webp">
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/9af1a7a50614.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/ad60be9c2782.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/11aa495c85f8.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/5ddd4a62f6a9.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/a32e02d81b95.woff2" crossorigin><style>@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(fonts/4e590bdd068f.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(fonts/9af1a7a50614.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(fonts/8ec073407e49.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(fonts/ad60be9c2782.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/a53201c81110.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/11aa495c85f8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/45cbe05a4155.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/5ddd4a62f6a9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/a92bcf81a10a.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/a32e02d81b95.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+<link rel="preload" as="image" href="img/o/facade-716.webp" imagesrcset="img/o/facade-360.webp 360w, img/o/facade-540.webp 540w, img/o/facade-716.webp 716w" imagesizes="(max-width: 600px) 53vw, (max-width: 1100px) 40vw, 313px">
 <link rel="stylesheet" href="../_kit/v2.css">
 <!-- Photos : fiche Google de Craft Beer Market (photos publiées de la boutique), relevée le 19/11/2026.
      Bières nommées : lues sur les étiquettes visibles dans ces photos, et sur Untappd (lieu « Craft Beer Market Namur », check-ins du 19/11/2026).
@@ -362,8 +447,8 @@ img{display:block;max-width:100%}
    <p class="cb-plus"><span><svg><use href="#i-globe"/></svg>Belgique et bières du monde</span><span><svg><use href="#i-cadeau"/></svg>Conseil pour offrir</span><span><svg><use href="#i-fauteuil"/></svg>Accessible en fauteuil</span></p>
   </div>
   <div class="scene" data-profond>
-   <div class="canette" data-p="-10"><img src="img/facade.webp" alt="La façade de Craft Beer Market le soir : enseigne lumineuse Beer Market, vitrine éclairée et sapin" width="1100" height="1375" fetchpriority="high"><span class="reflet" aria-hidden="true"></span><span class="etiq"><b>La vitrine</b>Marché Saint-Remy 12/14, au pied de la place d'Armes</span></div>
-   <figure class="polar" data-p="16"><img src="img/canettes.webp" alt="Trois canettes trinquent dans la boutique : une NEIPA Turbulence, une IPA Épervier et la Fât'Grisou de la Brasserie du Borinage" width="800" height="999"><figcaption>Santé, devant les rayons</figcaption></figure>
+   <div class="canette" data-p="-10"><img src="img/o/facade-716.webp" alt="La façade de Craft Beer Market le soir : enseigne lumineuse Beer Market, vitrine éclairée et sapin" width="1100" height="1375" fetchpriority="high" srcset="img/o/facade-360.webp 360w, img/o/facade-540.webp 540w, img/o/facade-716.webp 716w" sizes="(max-width: 600px) 53vw, (max-width: 1100px) 40vw, 313px"><span class="reflet" aria-hidden="true"></span><span class="etiq"><b>La vitrine</b>Marché Saint-Remy 12/14, au pied de la place d'Armes</span></div>
+   <figure class="polar" data-p="16"><img src="img/o/canettes-486.webp" alt="Trois canettes trinquent dans la boutique : une NEIPA Turbulence, une IPA Épervier et la Fât'Grisou de la Brasserie du Borinage" width="800" height="999" srcset="img/o/canettes-360.webp 360w, img/o/canettes-486.webp 486w" sizes="(max-width: 600px) 42vw, (max-width: 1100px) 27vw, 204px"><figcaption>Santé, devant les rayons</figcaption></figure>
    <div class="sticker" data-p="24"><b>4,8</b><span class="et" aria-hidden="true"><svg><use href="#i-et"/></svg><svg><use href="#i-et"/></svg><svg><use href="#i-et"/></svg><svg><use href="#i-et"/></svg><svg><use href="#i-et"/></svg></span><small>232 avis<br>Google</small></div>
    <div class="tampon" data-p="30">World Beer<b>Paradise</b>Namur · 5000</div>
   </div>
@@ -380,12 +465,12 @@ img{display:block;max-width:100%}
 <section class="cb-sec" id="conseil"><div class="env">
  <div class="titre"><p class="kick mono">Le conseil</p><h2 class="disp">On entre pour un cadeau, <em>on ressort avec le sourire.</em></h2><p>Pas besoin de s'y connaître. Dites pour qui c'est, ce que vous aimez, ce que vous voulez découvrir : au comptoir, on vous compose la sélection, bouteille par bouteille.</p></div>
  <div class="cb-conseil">
-  <figure class="grand"><img src="img/boutique.webp" alt="L'intérieur de la boutique : étagères de bouteilles du sol au plafond, paniers emballés sur la table" width="1600" height="1200"><figcaption>La boutique, entre les étagères et les paniers emballés</figcaption></figure>
+  <figure class="grand"><img src="img/o/boutique-720.webp" alt="L'intérieur de la boutique : étagères de bouteilles du sol au plafond, paniers emballés sur la table" width="1600" height="1200" srcset="img/o/boutique-360.webp 360w, img/o/boutique-540.webp 540w, img/o/boutique-720.webp 720w, img/o/boutique-960.webp 960w, img/o/boutique-1280.webp 1280w, img/boutique.webp 1600w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 94vw, 556px" loading="lazy" decoding="async"><figcaption>La boutique, entre les étagères et les paniers emballés</figcaption></figure>
   <div class="cas">
-   <div class="ticket"><span class="mono"><svg><use href="#i-cadeau"/></svg>Pour offrir</span><q>le monsieur m'a très bien conseillé, il était très gentil et souriant, la passion de son métier se faisait ressentir.</q><cite><img src="img/avis/louise-hucorne.webp" alt="" width="30" height="30">Louise H., avis Google 5 étoiles</cite></div>
+   <div class="ticket"><span class="mono"><svg><use href="#i-cadeau"/></svg>Pour offrir</span><q>le monsieur m'a très bien conseillé, il était très gentil et souriant, la passion de son métier se faisait ressentir.</q><cite><img src="img/avis/louise-hucorne.webp" alt="" width="30" height="30" srcset="img/avis/louise-hucorne.webp 96w" sizes="(max-width: 600px) 8vw, (max-width: 1100px) 4vw, 30px" loading="lazy" decoding="async">Louise H., avis Google 5 étoiles</cite></div>
    <div class="ticket chiffre"><span class="mono">Le carton de Gregory</span><b>16</b><p>bières toutes différentes, choisies avec lui au comptoir, avant de rentrer en France.</p><cite>D'après l'avis Google de Gregory C.</cite></div>
-   <div class="ticket"><span class="mono"><svg><use href="#i-epi"/></svg>Pour boire local</span><q>De très bons conseils pour quelqu'un comme moi qui recherchait concrètement de la bière locale.</q><cite><img src="img/avis/gregory-chartier.webp" alt="" width="30" height="30">Gregory C., avis Google 5 étoiles</cite></div>
-   <div class="ticket lime"><span class="mono"><svg><use href="#i-globe"/></svg>Pour voyager</span><q>Des bières qu'on ne trouve pas facilement ailleurs, un grand choix, des bières de différents pays 'inhabituels' (Pologne, Finlande, Suède, Danemark...)</q><cite><img src="img/avis/vincent-frasnes.webp" alt="" width="30" height="30">vincent F., avis Google 5 étoiles</cite></div>
+   <div class="ticket"><span class="mono"><svg><use href="#i-epi"/></svg>Pour boire local</span><q>De très bons conseils pour quelqu'un comme moi qui recherchait concrètement de la bière locale.</q><cite><img src="img/avis/gregory-chartier.webp" alt="" width="30" height="30" srcset="img/avis/gregory-chartier.webp 96w" sizes="(max-width: 600px) 8vw, (max-width: 1100px) 4vw, 30px" loading="lazy" decoding="async">Gregory C., avis Google 5 étoiles</cite></div>
+   <div class="ticket lime"><span class="mono"><svg><use href="#i-globe"/></svg>Pour voyager</span><q>Des bières qu'on ne trouve pas facilement ailleurs, un grand choix, des bières de différents pays 'inhabituels' (Pologne, Finlande, Suède, Danemark...)</q><cite><img src="img/avis/vincent-frasnes.webp" alt="" width="30" height="30" srcset="img/avis/vincent-frasnes.webp 96w" sizes="(max-width: 600px) 8vw, (max-width: 1100px) 4vw, 30px" loading="lazy" decoding="async">vincent F., avis Google 5 étoiles</cite></div>
   </div>
  </div>
 </div></section>
@@ -393,10 +478,10 @@ img{display:block;max-width:100%}
 <section class="cb-sec" id="rayons"><div class="env">
  <div class="titre"><p class="kick mono">Les rayons</p><h2 class="disp">Du sol au plafond, des bouteilles. <em>Et quatre frigos de canettes.</em></h2><p>Bouteilles rangées par casiers, canettes au frais, verres et affiches de brasseries au fond : on fait le tour comme on feuillette un catalogue.</p></div>
  <div class="mosaique">
-  <figure class="m1"><img src="img/frigos.webp" alt="Quatre frigos vitrés remplis de canettes colorées" width="1400" height="1050" style="object-position:60% 50%"><figcaption>Quatre frigos de canettes</figcaption></figure>
-  <figure class="m2"><img src="img/etageres.webp" alt="Étagères en bois remplies de bouteilles de bière, du sol au plafond" width="1600" height="900"><figcaption>Les casiers de bouteilles</figcaption></figure>
-  <figure><img src="img/vitrine.webp" alt="La vitrine de jour : logo Craft Beer Market, « World Beer Paradise » et un grand verre de bière ambrée" width="1400" height="927" style="object-position:62% 50%"><figcaption>La vitrine, de jour</figcaption></figure>
-  <figure><img src="img/fond.webp" alt="Le fond de la boutique : étagères de verres, affiches et plaques de brasseries" width="1400" height="1050"><figcaption>Verres et affiches, au fond</figcaption></figure>
+  <figure class="m1"><img src="img/o/frigos-720.webp" alt="Quatre frigos vitrés remplis de canettes colorées" width="1400" height="1050" style="object-position:60% 50%" srcset="img/o/frigos-360.webp 360w, img/o/frigos-540.webp 540w, img/o/frigos-720.webp 720w, img/o/frigos-1062.webp 1062w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 37vw, 464px" loading="lazy" decoding="async"><figcaption>Quatre frigos de canettes</figcaption></figure>
+  <figure class="m2"><img src="img/o/etageres-720.webp" alt="Étagères en bois remplies de bouteilles de bière, du sol au plafond" width="1600" height="900" srcset="img/o/etageres-360.webp 360w, img/o/etageres-540.webp 540w, img/o/etageres-720.webp 720w, img/o/etageres-960.webp 960w, img/o/etageres-1368.webp 1368w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 56vw, 684px" loading="lazy" decoding="async"><figcaption>Les casiers de bouteilles</figcaption></figure>
+  <figure><img src="img/o/vitrine-668.webp" alt="La vitrine de jour : logo Craft Beer Market, « World Beer Paradise » et un grand verre de bière ambrée" width="1400" height="927" style="object-position:62% 50%" srcset="img/o/vitrine-360.webp 360w, img/o/vitrine-540.webp 540w, img/o/vitrine-668.webp 668w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 27vw, 334px" loading="lazy" decoding="async"><figcaption>La vitrine, de jour</figcaption></figure>
+  <figure><img src="img/o/fond-668.webp" alt="Le fond de la boutique : étagères de verres, affiches et plaques de brasseries" width="1400" height="1050" srcset="img/o/fond-360.webp 360w, img/o/fond-540.webp 540w, img/o/fond-668.webp 668w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 27vw, 334px" loading="lazy" decoding="async"><figcaption>Verres et affiches, au fond</figcaption></figure>
  </div>
  <div class="faits">
   <div class="cb-fait"><b><em>600+</em> bières</b><p>Plus de 600 bières spéciales, belges et étrangères, en boutique.</p><small>La DH, mai 2023</small></div>
@@ -409,9 +494,9 @@ img{display:block;max-width:100%}
 <section class="cb-sec cb-comptoir" id="comptoir"><div class="env">
  <div class="titre"><p class="kick mono">Sur le comptoir</p><h2 class="disp">Stouts cirés, IPA en canette, <em>bières d'ici et d'ailleurs.</em></h2><p>Quelques bouteilles et canettes photographiées dans la boutique, étiquette lisible. La sélection tourne avec les arrivages.</p></div>
  <div class="etals">
-  <figure class="etal e1"><div class="img"><img src="img/stouts.webp" alt="Canettes Moersleutel Motor Oil, Willy Tonka, Macaroon Machine et Yule Log, entourées de bouteilles cirées Põhjala Cellar Series" width="1400" height="788" style="object-position:45% 50%"></div><figcaption><h3>Le coin des stouts</h3><p>Moersleutel Motor Oil, Macaroon Machine, Willy Tonka et Yule Log en canette, bouteilles cirées Põhjala Cellar Series autour.</p><span class="pays-tag">Pays-Bas</span><span class="pays-tag">Estonie</span></figcaption></figure>
-  <figure class="etal"><div class="img"><img src="img/baby-sharks.webp" alt="Une canette Verdant Baby Sharks pale ale à côté d'un verre Craft Beer Market rempli" width="1000" height="1331" style="object-position:50% 45%"></div><figcaption><h3>Baby Sharks</h3><p>Pale ale de Verdant, servie dans le verre maison.</p><span class="pays-tag">Angleterre</span></figcaption></figure>
-  <figure class="etal"><div class="img"><img src="img/houppe.webp" alt="Une bouteille de Houppe posée sur une table, à côté d'un verre Craft Beer Market" width="1000" height="1333" style="object-position:55% 50%"></div><figcaption><h3>La Houppe</h3><p>Sur la table, à côté du verre au logo Craft.</p><span class="pays-tag">Belgique</span></figcaption></figure>
+  <figure class="etal e1"><div class="img"><img src="img/o/stouts-720.webp" alt="Canettes Moersleutel Motor Oil, Willy Tonka, Macaroon Machine et Yule Log, entourées de bouteilles cirées Põhjala Cellar Series" width="1400" height="788" style="object-position:45% 50%" srcset="img/o/stouts-360.webp 360w, img/o/stouts-540.webp 540w, img/o/stouts-720.webp 720w, img/o/stouts-960.webp 960w, img/stouts.webp 1400w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 94vw, 501px" loading="lazy" decoding="async"></div><figcaption><h3>Le coin des stouts</h3><p>Moersleutel Motor Oil, Macaroon Machine, Willy Tonka et Yule Log en canette, bouteilles cirées Põhjala Cellar Series autour.</p><span class="pays-tag">Pays-Bas</span><span class="pays-tag">Estonie</span></figcaption></figure>
+  <figure class="etal"><div class="img"><img src="img/o/baby-sharks-824.webp" alt="Une canette Verdant Baby Sharks pale ale à côté d'un verre Craft Beer Market rempli" width="1000" height="1331" style="object-position:50% 45%" srcset="img/o/baby-sharks-360.webp 360w, img/o/baby-sharks-540.webp 540w, img/o/baby-sharks-824.webp 824w" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 46vw, 312px" loading="lazy" decoding="async"></div><figcaption><h3>Baby Sharks</h3><p>Pale ale de Verdant, servie dans le verre maison.</p><span class="pays-tag">Angleterre</span></figcaption></figure>
+  <figure class="etal"><div class="img"><img src="img/o/houppe-824.webp" alt="Une bouteille de Houppe posée sur une table, à côté d'un verre Craft Beer Market" width="1000" height="1333" style="object-position:55% 50%" srcset="img/o/houppe-360.webp 360w, img/o/houppe-540.webp 540w, img/o/houppe-824.webp 824w" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 46vw, 312px" loading="lazy" decoding="async"></div><figcaption><h3>La Houppe</h3><p>Sur la table, à côté du verre au logo Craft.</p><span class="pays-tag">Belgique</span></figcaption></figure>
  </div>
  <div class="untappd">
   <div><h3>Le 19 novembre, <em>on a coché ici…</em></h3><p class="src">Bières enregistrées au Craft Beer Market sur Untappd, l'appli des amateurs de bière : check-ins du jeudi 19 novembre 2026 et « boissons populaires » du lieu.</p></div>
@@ -429,7 +514,7 @@ img{display:block;max-width:100%}
 
 <section class="cb-sec" id="carton"><div class="env">
  <div class="titre centre"><p class="kick mono">À retirer en boutique</p><h2 class="disp">Votre carton, <em>prêt au comptoir.</em></h2><p>Dites ce que vous cherchez et quand vous passez : la sélection est faite avant votre arrivée. Pour offrir, pour découvrir, pour remplir la cave.</p></div>
- <div class="cb-gregory"><img src="img/avis/gregory-chartier.webp" alt="" width="44" height="44"><p><b>« Merci à notre hôte du jour qui m'a permis de repartir avec un carton de 16 bières toutes différentes. »</b><span>Gregory C., avis Google 5 étoiles</span></p></div>
+ <div class="cb-gregory"><img src="img/avis/gregory-chartier.webp" alt="" width="44" height="44" srcset="img/avis/gregory-chartier.webp 96w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 5vw, 44px" loading="lazy" decoding="async"><p><b>« Merci à notre hôte du jour qui m'a permis de repartir avec un carton de 16 bières toutes différentes. »</b><span>Gregory C., avis Google 5 étoiles</span></p></div>
  <div id="k-resa" class="k-resa"></div>
  <p class="cb-cote"><span><svg><use href="#i-horloge"/></svg>Retrait du mardi au samedi</span><span><svg><use href="#i-tel"/></svg>Plutôt par téléphone ?&nbsp;<a href="tel:+3281215823">081 21 58 23</a></span></p>
 </div></section>
@@ -458,7 +543,7 @@ img{display:block;max-width:100%}
   </div>
  </div>
  <div class="cb-plan">
-  <img src="img/plan.webp" alt="Plan : Craft Beer Market, Marché Saint-Remy, près de la place d'Armes à Namur" width="1200" height="1000">
+  <img src="img/o/plan-720.webp" alt="Plan : Craft Beer Market, Marché Saint-Remy, près de la place d'Armes à Namur" width="1200" height="1000" srcset="img/o/plan-360.webp 360w, img/o/plan-540.webp 540w, img/o/plan-720.webp 720w, img/o/plan-960.webp 960w, img/plan.webp 1200w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 94vw, 563px" loading="lazy" decoding="async">
   <span class="pin" aria-hidden="true"><svg viewBox="0 0 44 56"><path d="M22 0C10 0 0 9.6 0 21.5 0 37.6 22 56 22 56s22-18.4 22-34.5C44 9.6 34 0 22 0z" fill="#ff5a36"/><circle cx="22" cy="21" r="8" fill="#fff"/></svg></span>
   <span class="etiq">Craft Beer Market</span>
   <a class="btn nuit itin" href="https://www.google.com/maps/dir/?api=1&destination=50.4628083,4.8680721" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>

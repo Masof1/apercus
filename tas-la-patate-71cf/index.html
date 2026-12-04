@@ -5,9 +5,42 @@
 <title>T'as la Patate · Friterie à Saint-Symphorien</title>
 <meta name="description" content="Friterie à Saint-Symphorien (Mons) : frites, burgers maison, mitraillettes et pittas. Sur place ou à emporter, tous les soirs dès 18 h, le midi du mercredi au vendredi.">
 <meta name="theme-color" content="#0d2340">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/facade.webp">
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/4c16a17f93f5.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/4fafeee938d7.woff2" crossorigin><style>@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(fonts/e55cbc2207ee.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(fonts/4c16a17f93f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Luckiest Guy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/e4f61605cdf7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Luckiest Guy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/4fafeee938d7.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+<link rel="preload" as="image" href="img/o/facade-720.webp" imagesrcset="img/o/facade-360.webp 360w, img/o/facade-540.webp 540w, img/o/facade-720.webp 720w, img/facade.webp 1080w" imagesizes="(max-width: 600px) 100vw, (max-width: 1100px) 64vw, 922px">
 <link rel="stylesheet" href="../_kit/v2.css">
 <!-- Sources : fiche Google de T'as la patate (photos publiées, avis cités mot pour mot, description de l'établissement, horaires et services), relevée les 19 et 20/11/2026.
      Carte et prix : lus sur la photo du tableau en salle publiée sur la fiche Google (img/tableau.webp). Plan : © OpenStreetMap. -->
@@ -382,7 +415,7 @@ img{display:block;max-width:100%}
 
 <main>
 <section class="tp-hero" data-profond>
- <div class="tp-fond"><img src="img/facade.webp" alt="La façade de la friterie T'as la Patate à la tombée de la nuit, enseigne bleue et jaune allumée" width="1080" height="899" fetchpriority="high"></div>
+ <div class="tp-fond"><img src="img/o/facade-720.webp" alt="La façade de la friterie T'as la Patate à la tombée de la nuit, enseigne bleue et jaune allumée" width="1080" height="899" fetchpriority="high" srcset="img/o/facade-360.webp 360w, img/o/facade-540.webp 540w, img/o/facade-720.webp 720w, img/facade.webp 1080w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 64vw, 922px"></div>
  <div class="env">
   <div>
    <p class="caps"><i></i>Friterie · Saint-Symphorien</p>
@@ -393,8 +426,8 @@ img{display:block;max-width:100%}
    <p class="tp-plus"><span><svg><use href="#i-etoile"/></svg><b>4,6</b> sur Google · 61 avis</span><span><svg><use href="#i-feuille"/></svg>Vegan et halal possibles</span><span><svg><use href="#i-fauteuil"/></svg>Accessible en fauteuil</span></p>
   </div>
   <div class="tp-scene" aria-hidden="true">
-   <div class="bulle" data-p="18"><img src="img/avis/fanny-meseguer.webp" alt="" width="42" height="42"><p>« […] c’est treeeeez copieux. »<span>Fanny M., avis Google 5 étoiles</span></p></div>
-   <div class="rond" data-p="-14"><img src="img/frites-vol.webp" alt="" width="1076" height="992"></div>
+   <div class="bulle" data-p="18"><img src="img/avis/fanny-meseguer.webp" alt="" width="42" height="42" srcset="img/avis/fanny-meseguer.webp 96w" sizes="(max-width: 600px) 11vw, (max-width: 1100px) 5vw, 42px"><p>« […] c’est treeeeez copieux. »<span>Fanny M., avis Google 5 étoiles</span></p></div>
+   <div class="rond" data-p="-14"><img src="img/o/frites-vol-360.webp" alt="" width="1076" height="992" srcset="img/o/frites-vol-360.webp 360w" sizes="(max-width: 600px) 43vw, (max-width: 1100px) 19vw, 166px"></div>
    <div class="cartouche" data-p="10"><h2>Frites</h2><p>Petit <b>2,90&nbsp;€</b></p><p>Moyen <b>3,50&nbsp;€</b></p><p>Grand <b>4,20&nbsp;€</b></p><small>Au tableau du comptoir</small></div>
   </div>
  </div>
@@ -408,12 +441,12 @@ img{display:block;max-width:100%}
 <section class="tp-sec" id="burgers"><div class="env">
  <div class="titre"><p class="kick caps">Les burgers de la maison</p><h2 class="lg">Pain noir, deux steaks, <em>copeaux de parmesan</em></h2><p>Trois burgers spéciaux au tableau. Le plus chargé porte le nom de la friterie ; un autre, celui du village.</p></div>
  <div class="tp-burgers">
-  <figure><img src="img/burgers.webp" alt="Trois burgers sur des plateaux rouges et du papier journal, dont un au pain noir sésame" width="1600" height="1069"><figcaption><span>Pain rond, brioché ou noir</span></figcaption></figure>
+  <figure><img src="img/o/burgers-720.webp" alt="Trois burgers sur des plateaux rouges et du papier journal, dont un au pain noir sésame" width="1600" height="1069" srcset="img/o/burgers-360.webp 360w, img/o/burgers-540.webp 540w, img/o/burgers-720.webp 720w, img/o/burgers-960.webp 960w, img/o/burgers-1280.webp 1280w, img/burgers.webp 1600w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 94vw, 625px" loading="lazy" decoding="async"><figcaption><span>Pain rond, brioché ou noir</span></figcaption></figure>
   <div class="liste-b">
    <article class="burger vedette"><div><span class="pain">Pain noir</span><h3>T'as la patate</h3></div><span class="prix"><span class="eur">8,50&nbsp;€</span></span><p>2 pur bœuf 100 g, mozza, roquette, tomate, oignons rouges, copeaux de parmesan, sauce Rolling Ross.</p></article>
    <article class="burger"><div><span class="pain">Pain brioché</span><h3>Saint-Symphorien</h3></div><span class="prix"><span class="eur">8,00&nbsp;€</span></span><p>1 black angus 100 g, cheddar, bacon, salade, oignons cuits, sauce Rolling Ross.</p></article>
    <article class="burger"><div><span class="pain">Pain rond</span><h3>Rigolo</h3></div><span class="prix"><span class="eur">6,80&nbsp;€</span></span><p>1 pur bœuf 100 g, mozzarella, salade, tomate, oignons secs, cornichon, sauce Rolling Ross.</p></article>
-   <div class="tp-mot"><img src="img/avis/emmie-godart.webp" alt="" width="44" height="44"><p>« […] frites délicieuses, hamburger extra, accueil + que chaleureux… »<cite>Emmie G., avis Google 5 étoiles</cite></p></div>
+   <div class="tp-mot"><img src="img/avis/emmie-godart.webp" alt="" width="44" height="44" srcset="img/avis/emmie-godart.webp 96w" sizes="(max-width: 600px) 12vw, (max-width: 1100px) 5vw, 44px" loading="lazy" decoding="async"><p>« […] frites délicieuses, hamburger extra, accueil + que chaleureux… »<cite>Emmie G., avis Google 5 étoiles</cite></p></div>
   </div>
  </div>
 </div></section>
@@ -421,11 +454,11 @@ img{display:block;max-width:100%}
 <section class="tp-sec" id="cuisine"><div class="env">
  <div class="titre"><p class="kick caps">De la plaque à la barquette</p><h2 class="lg">Le poulet mariné maison, <em>et des frites en quantité</em></h2><p>Ce qui sort de la cuisine, tel que servi en salle ou emballé pour la route.</p></div>
  <div class="tp-mosaique">
-  <figure class="m1"><img src="img/poulet.webp" alt="Morceaux de poulet mariné, dorés, qui grillent sur la plaque" width="930" height="620"><figcaption><b>Le poulet mariné</b><q>Bon snack leur marinade poulet maison est excellent.</q><cite><img src="img/avis/haso6060.webp" alt="" width="26" height="26">Haso6060, avis Google 4 étoiles</cite></figcaption></figure>
-  <figure><img src="img/mitraillette.webp" alt="Demi-baguette garnie de poulet grillé et de frites, en barquette, avec trois pots de sauce" width="1100" height="1375"><figcaption>Poulet et frites dans la baguette</figcaption></figure>
-  <figure><img src="img/frites-vol.webp" alt="Des frites dorées qu'on fait sauter dans un grand bol en inox" width="1076" height="992" style="object-position:50% 30%"><figcaption>Les frites, à la sortie du bain</figcaption></figure>
-  <figure><img src="img/baguette.webp" alt="Baguette garnie de viande grillée et de salade, en barquette sur du papier journal" width="1600" height="1069"><figcaption>Viande grillée en baguette</figcaption></figure>
-  <figure><img src="img/burger-frites.webp" alt="Burger au pain sésame, frites et pot de sauce blanche, à table" width="1100" height="1375" style="object-position:50% 70%"><figcaption>Burger, frites, sauce</figcaption></figure>
+  <figure class="m1"><img src="img/o/poulet-720.webp" alt="Morceaux de poulet mariné, dorés, qui grillent sur la plaque" width="930" height="620" srcset="img/o/poulet-360.webp 360w, img/o/poulet-540.webp 540w, img/o/poulet-720.webp 720w, img/poulet.webp 930w" sizes="(max-width: 600px) 80vw, (max-width: 1100px) 94vw, 573px" loading="lazy" decoding="async"><figcaption><b>Le poulet mariné</b><q>Bon snack leur marinade poulet maison est excellent.</q><cite><img src="img/avis/haso6060.webp" alt="" width="26" height="26" srcset="img/avis/haso6060.webp 96w" sizes="(max-width: 600px) 7vw, (max-width: 1100px) 3vw, 26px" loading="lazy" decoding="async">Haso6060, avis Google 4 étoiles</cite></figcaption></figure>
+  <figure><img src="img/o/mitraillette-720.webp" alt="Demi-baguette garnie de poulet grillé et de frites, en barquette, avec trois pots de sauce" width="1100" height="1375" srcset="img/o/mitraillette-360.webp 360w, img/o/mitraillette-540.webp 540w, img/o/mitraillette-720.webp 720w, img/o/mitraillette-828.webp 828w" sizes="(max-width: 600px) 71vw, (max-width: 1100px) 46vw, 278px" loading="lazy" decoding="async"><figcaption>Poulet et frites dans la baguette</figcaption></figure>
+  <figure><img src="img/o/frites-vol-360.webp" alt="Des frites dorées qu'on fait sauter dans un grand bol en inox" width="1076" height="992" style="object-position:50% 30%" srcset="img/o/frites-vol-360.webp 360w" sizes="(max-width: 600px) 71vw, (max-width: 1100px) 46vw, 278px" loading="lazy" decoding="async"><figcaption>Les frites, à la sortie du bain</figcaption></figure>
+  <figure><img src="img/o/baguette-720.webp" alt="Baguette garnie de viande grillée et de salade, en barquette sur du papier journal" width="1600" height="1069" srcset="img/o/baguette-360.webp 360w, img/o/baguette-540.webp 540w, img/o/baguette-720.webp 720w, img/o/baguette-828.webp 828w" sizes="(max-width: 600px) 71vw, (max-width: 1100px) 46vw, 278px" loading="lazy" decoding="async"><figcaption>Viande grillée en baguette</figcaption></figure>
+  <figure><img src="img/o/burger-frites-720.webp" alt="Burger au pain sésame, frites et pot de sauce blanche, à table" width="1100" height="1375" style="object-position:50% 70%" srcset="img/o/burger-frites-360.webp 360w, img/o/burger-frites-540.webp 540w, img/o/burger-frites-720.webp 720w, img/o/burger-frites-828.webp 828w" sizes="(max-width: 600px) 71vw, (max-width: 1100px) 46vw, 278px" loading="lazy" decoding="async"><figcaption>Burger, frites, sauce</figcaption></figure>
  </div>
  <p class="tp-glisse"><svg width="18" height="18"><use href="#i-doigt"/></svg>Glissez pour voir les photos</p>
 </div></section>
@@ -439,7 +472,7 @@ img{display:block;max-width:100%}
   </div>
   <aside class="tp-panier" aria-live="polite" id="panier"></aside>
  </div>
- <div class="tp-preuve"><img src="img/tableau.webp" alt="Le tableau des prix accroché au-dessus du comptoir" width="2000" height="819"><p>Prix relevés sur le tableau accroché au-dessus du comptoir (photo publiée sur la fiche Google de la friterie). Au comptoir, c'est le tableau qui fait foi.</p></div>
+ <div class="tp-preuve"><img src="img/o/tableau-720.webp" alt="Le tableau des prix accroché au-dessus du comptoir" width="2000" height="819" srcset="img/o/tableau-360.webp 360w, img/o/tableau-540.webp 540w, img/o/tableau-720.webp 720w, img/o/tableau-1062.webp 1062w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 17vw, 150px" loading="lazy" decoding="async"><p>Prix relevés sur le tableau accroché au-dessus du comptoir (photo publiée sur la fiche Google de la friterie). Au comptoir, c'est le tableau qui fait foi.</p></div>
 </div></section>
 
 <section class="tp-sec" id="commander"><div class="env">
@@ -452,9 +485,9 @@ img{display:block;max-width:100%}
 <section class="tp-sec" id="salle"><div class="env">
  <div class="titre"><p class="kick caps">Sur place</p><h2 class="lg">Une friterie de famille, <em>une salle pour s'attabler</em></h2><p>Derrière l'enseigne bleue, un comptoir carrelé, une vitrine bien garnie et une salle aux tables en bois, sous une palissade de planches.</p></div>
  <div class="tp-salle">
-  <figure class="s1"><img src="img/salle.webp" alt="La salle : tables et chaises en bois, mur de planches de bois brut, sol carrelé" width="1080" height="801"><figcaption>La salle</figcaption></figure>
-  <figure class="s2"><img src="img/comptoir.webp" alt="Le comptoir, la vitrine réfrigérée et le tableau des prix au-dessus" width="1080" height="1140" style="object-position:40% 50%"><figcaption>Le comptoir</figcaption></figure>
-  <figure class="s3"><img src="img/vitrine.webp" alt="La vitrine du comptoir : fricandelles, croquettes, brochettes et pots de sauce" width="1012" height="1012" style="object-position:62% 60%"><figcaption>La vitrine</figcaption></figure>
+  <figure class="s1"><img src="img/o/salle-720.webp" alt="La salle : tables et chaises en bois, mur de planches de bois brut, sol carrelé" width="1080" height="801" srcset="img/o/salle-360.webp 360w, img/o/salle-540.webp 540w, img/o/salle-720.webp 720w, img/salle.webp 1080w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 58vw, 716px" loading="lazy" decoding="async"><figcaption>La salle</figcaption></figure>
+  <figure class="s2"><img src="img/o/comptoir-720.webp" alt="Le comptoir, la vitrine réfrigérée et le tableau des prix au-dessus" width="1080" height="1140" style="object-position:40% 50%" srcset="img/o/comptoir-360.webp 360w, img/o/comptoir-540.webp 540w, img/o/comptoir-720.webp 720w, img/o/comptoir-860.webp 860w" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 35vw, 430px" loading="lazy" decoding="async"><figcaption>Le comptoir</figcaption></figure>
+  <figure class="s3"><img src="img/o/vitrine-720.webp" alt="La vitrine du comptoir : fricandelles, croquettes, brochettes et pots de sauce" width="1012" height="1012" style="object-position:62% 60%" srcset="img/o/vitrine-360.webp 360w, img/o/vitrine-540.webp 540w, img/o/vitrine-720.webp 720w, img/o/vitrine-860.webp 860w" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 35vw, 430px" loading="lazy" decoding="async"><figcaption>La vitrine</figcaption></figure>
  </div>
  <div class="faits">
   <div class="tp-fait jaune"><svg><use href="#i-coeur"/></svg><h3>Tenue en famille</h3><p>« Friterie tenue par une famille charmante […] », écrit Emmie G. sur Google.</p></div>
@@ -491,7 +524,7 @@ img{display:block;max-width:100%}
   </div>
  </div>
  <div class="tp-plan">
-  <img src="img/plan.webp" alt="Plan : T'as la Patate, chaussée du Roi Baudouin à Saint-Symphorien" width="1200" height="900">
+  <img src="img/o/plan-720.webp" alt="Plan : T'as la Patate, chaussée du Roi Baudouin à Saint-Symphorien" width="1200" height="900" srcset="img/o/plan-360.webp 360w, img/o/plan-540.webp 540w, img/o/plan-720.webp 720w, img/o/plan-960.webp 960w, img/plan.webp 1200w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 94vw, 563px" loading="lazy" decoding="async">
   <span class="pin" aria-hidden="true"><svg viewBox="0 0 44 56"><path d="M22 0C10 0 0 9.6 0 21.5 0 37.6 22 56 22 56s22-18.4 22-34.5C44 9.6 34 0 22 0z" fill="#0d2340"/><circle cx="22" cy="21" r="9" fill="#ffd02e"/></svg></span>
   <span class="etiq">T'as la Patate</span>
   <a class="btn nuit itin" href="https://www.google.com/maps/dir/?api=1&destination=50.4407574,4.0094147" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>

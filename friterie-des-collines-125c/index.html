@@ -5,9 +5,90 @@
 <title>Friterie des Collines · Lahamaide, Ellezelles</title>
 <meta name="description" content="Friterie et brasserie à Lahamaide (Ellezelles) : frites, mitraillettes, burger pur bœuf maison et assiettes garnies servies à table. Midi et soir, du mercredi au dimanche.">
 <meta name="theme-color" content="#d9431a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/burger-maison.webp">
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/4c16a17f93f5.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/ccbc1a150a2c.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/7579623a5e0e.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/416828665678.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/03435c642a47.woff2" crossorigin><style>@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(fonts/e55cbc2207ee.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(fonts/4c16a17f93f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(fonts/f1c76bf4395f.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(fonts/ccbc1a150a2c.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/c95efb8735e6.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/7579623a5e0e.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/59d106aa7a68.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/416828665678.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/7cd6b87146dc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/03435c642a47.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+<link rel="preload" as="image" href="img/o/burger-maison-720.webp" imagesrcset="img/o/burger-maison-360.webp 360w, img/o/burger-maison-540.webp 540w, img/o/burger-maison-720.webp 720w, img/o/burger-maison-960.webp 960w, img/burger-maison.webp 1200w" imagesizes="(max-width: 600px) 75vw, (max-width: 1100px) 78vw, 433px">
 <link rel="stylesheet" href="../_kit/v2.css">
 <!-- Sources : fiche Google « La Friterie des Collines » relevée le 19/11/2026 (photos publiées, horaires, téléphone, avis cités mot pour mot).
      Carte et prix : lus sur les photos de la carte imprimée publiées sur la fiche Google (frites, croquettes, mitraillettes, sauces, assiettes garnies).
@@ -281,10 +362,10 @@ svg{flex:none}
    <div class="actions"><a class="btn creme" href="#commander"><svg><use href="#i-sac"/></svg>Commander à emporter</a><a class="btn creux" href="tel:+32499600257"><svg><use href="#i-tel"/></svg>0499 60 02 57</a></div>
   </div>
   <div class="fc-scene">
-   <figure class="p1" data-p="-14"><img src="img/burger-maison.webp" alt="Burger maison au pain fariné, crudités, frites en bol et bière blonde en terrasse" width="1400" height="1750" fetchpriority="high"></figure>
-   <figure class="p2" data-p="18"><img src="img/barquette.webp" alt="Frites en barquette sur un plateau, deux sauces en pot" width="1400" height="1050"></figure>
+   <figure class="p1" data-p="-14"><img src="img/o/burger-maison-720.webp" alt="Burger maison au pain fariné, crudités, frites en bol et bière blonde en terrasse" width="1400" height="1750" fetchpriority="high" srcset="img/o/burger-maison-360.webp 360w, img/o/burger-maison-540.webp 540w, img/o/burger-maison-720.webp 720w, img/o/burger-maison-960.webp 960w, img/burger-maison.webp 1200w" sizes="(max-width: 600px) 75vw, (max-width: 1100px) 78vw, 433px"></figure>
+   <figure class="p2" data-p="18"><img src="img/o/barquette-412.webp" alt="Frites en barquette sur un plateau, deux sauces en pot" width="1400" height="1050" srcset="img/o/barquette-412.webp 412w" sizes="(max-width: 600px) 33vw, (max-width: 1100px) 15vw, 206px"></figure>
    <div class="fc-note" data-p="24"><svg><use href="#i-etoile"/></svg>4,3 <span>· 284 avis Google</span></div>
-   <blockquote class="fc-ticket" data-p="30"><p>« Un appel, et la commande est prête à être emportée 15 minutes plus tard. »</p><cite><img src="img/avis/saskia-l.webp" alt="" width="26" height="26">Saskia L., avis Google</cite></blockquote>
+   <blockquote class="fc-ticket" data-p="30"><p>« Un appel, et la commande est prête à être emportée 15 minutes plus tard. »</p><cite><img src="img/avis/saskia-l.webp" alt="" width="26" height="26" srcset="img/avis/saskia-l.webp 96w" sizes="(max-width: 600px) 7vw, (max-width: 1100px) 3vw, 27px">Saskia L., avis Google</cite></blockquote>
   </div>
  </div>
  <svg class="fc-frites" viewBox="0 0 420 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
@@ -302,13 +383,13 @@ svg{flex:none}
 <section class="fc-sec" id="cuisine"><div class="env">
  <div class="fc-titre"><p class="caps">Comptoir &amp; brasserie</p><h2>Une friterie et une brasserie, <span class="serif">réunies au même endroit</span></h2><p>Au comptoir, le cornet, la barquette et les snacks pour la route. En salle, des assiettes dressées avec frites et crudités, servies à table.</p></div>
  <div class="fc-mosaique">
-  <figure class="m1"><img src="img/burger-large.webp" alt="Burger maison au pain fariné sur une assiette de crudités, bol de frites et bière à côté" width="1600" height="1067"><figcaption>Le burger maison, crudités et frites en bol</figcaption></figure>
-  <figure class="m2"><img src="img/brochettes.webp" alt="Grande brochette grillée, frites et ramequin de sauce" width="1400" height="1050"><figcaption>La brochette grillée, frites et sauce</figcaption></figure>
-  <div class="fc-mot"><p>« Les hamburgers pur bœuf maison sont très bon. »</p><cite><img src="img/avis/stephane-v.webp" alt="" width="26" height="26">Stephane V., avis Google 5 étoiles</cite></div>
-  <figure class="m3"><img src="img/burger-brioche.webp" alt="Burger en pain brioché et salade composée sur une assiette blanche" width="1400" height="875"><figcaption>En pain brioché, salade composée</figcaption></figure>
-  <figure class="m4"><img src="img/plat-sauce.webp" alt="Plat en sauce crémeuse aux champignons, crudités de chou rouge et salade" width="1400" height="788"><figcaption>En sauce crémeuse, crudités à côté</figcaption></figure>
-  <figure class="m5"><img src="img/barquette.webp" alt="Frites en barquette, deux pots de sauce et snacks sur un plateau" width="1400" height="1050"><figcaption>La barquette et ses sauces</figcaption></figure>
-  <figure class="m6"><img src="img/assiette-garnie.webp" alt="Burger garni de salade et d'oignons frits, crudités et sauce en pot" width="1000" height="1000" style="object-position:50% 40%"><figcaption>Burger garni, oignons frits</figcaption></figure>
+  <figure class="m1"><img src="img/o/burger-large-720.webp" alt="Burger maison au pain fariné sur une assiette de crudités, bol de frites et bière à côté" width="1600" height="1067" srcset="img/o/burger-large-360.webp 360w, img/o/burger-large-540.webp 540w, img/o/burger-large-720.webp 720w, img/o/burger-large-960.webp 960w, img/o/burger-large-1280.webp 1280w, img/burger-large.webp 1600w" sizes="(max-width: 600px) 90vw, (max-width: 1100px) 96vw, 694px" loading="lazy" decoding="async"><figcaption>Le burger maison, crudités et frites en bol</figcaption></figure>
+  <figure class="m2"><img src="img/o/brochettes-720.webp" alt="Grande brochette grillée, frites et ramequin de sauce" width="1400" height="1050" srcset="img/o/brochettes-360.webp 360w, img/o/brochettes-540.webp 540w, img/o/brochettes-720.webp 720w, img/o/brochettes-984.webp 984w" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 48vw, 492px" loading="lazy" decoding="async"><figcaption>La brochette grillée, frites et sauce</figcaption></figure>
+  <div class="fc-mot"><p>« Les hamburgers pur bœuf maison sont très bon. »</p><cite><img src="img/avis/stephane-v.webp" alt="" width="26" height="26" srcset="img/avis/stephane-v.webp 96w" sizes="(max-width: 600px) 7vw, (max-width: 1100px) 3vw, 26px" loading="lazy" decoding="async">Stephane V., avis Google 5 étoiles</cite></div>
+  <figure class="m3"><img src="img/o/burger-brioche-720.webp" alt="Burger en pain brioché et salade composée sur une assiette blanche" width="1400" height="875" srcset="img/o/burger-brioche-360.webp 360w, img/o/burger-brioche-540.webp 540w, img/o/burger-brioche-720.webp 720w, img/o/burger-brioche-850.webp 850w" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 48vw, 290px" loading="lazy" decoding="async"><figcaption>En pain brioché, salade composée</figcaption></figure>
+  <figure class="m4"><img src="img/o/plat-sauce-720.webp" alt="Plat en sauce crémeuse aux champignons, crudités de chou rouge et salade" width="1400" height="788" srcset="img/o/plat-sauce-360.webp 360w, img/o/plat-sauce-540.webp 540w, img/o/plat-sauce-720.webp 720w, img/o/plat-sauce-850.webp 850w" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 48vw, 290px" loading="lazy" decoding="async"><figcaption>En sauce crémeuse, crudités à côté</figcaption></figure>
+  <figure class="m5"><img src="img/o/barquette-412.webp" alt="Frites en barquette, deux pots de sauce et snacks sur un plateau" width="1400" height="1050" srcset="img/o/barquette-412.webp 412w" sizes="(max-width: 600px) 44vw, (max-width: 1100px) 48vw, 290px" loading="lazy" decoding="async"><figcaption>La barquette et ses sauces</figcaption></figure>
+  <figure class="m6"><img src="img/o/assiette-garnie-720.webp" alt="Burger garni de salade et d'oignons frits, crudités et sauce en pot" width="1000" height="1000" style="object-position:50% 40%" srcset="img/o/assiette-garnie-360.webp 360w, img/o/assiette-garnie-540.webp 540w, img/o/assiette-garnie-720.webp 720w, img/assiette-garnie.webp 1000w" sizes="(max-width: 600px) 90vw, (max-width: 1100px) 96vw, 290px" loading="lazy" decoding="async"><figcaption>Burger garni, oignons frits</figcaption></figure>
  </div>
 </div></section>
 
@@ -354,7 +435,7 @@ svg{flex:none}
 <section class="fc-sec" id="commander"><div class="env">
  <div class="fc-cmd-tete">
   <div class="fc-titre"><p class="caps">À emporter</p><h2>Commandez avant, <span class="serif">c'est prêt à l'heure dite</span></h2><p>Choisissez ce qui vous fait envie, le jour et l'heure de retrait, midi ou soir. Vous passez sur la place, c'est emballé.</p></div>
-  <blockquote class="fc-habitue"><span class="guill" aria-hidden="true">“</span><p>« Une facilité bien appréciable à quelques kilomètres de la maison, surtout quand on habite en pleine campagne. »</p><cite><img src="img/avis/saskia-l.webp" alt="" width="34" height="34">Saskia L., adepte du à emporter, sur Google</cite></blockquote>
+  <blockquote class="fc-habitue"><span class="guill" aria-hidden="true">“</span><p>« Une facilité bien appréciable à quelques kilomètres de la maison, surtout quand on habite en pleine campagne. »</p><cite><img src="img/avis/saskia-l.webp" alt="" width="34" height="34" srcset="img/avis/saskia-l.webp 96w" sizes="(max-width: 600px) 9vw, (max-width: 1100px) 4vw, 34px" loading="lazy" decoding="async">Saskia L., adepte du à emporter, sur Google</cite></blockquote>
  </div>
  <div id="k-resa" class="k-resa"></div>
  <div class="fc-table">
@@ -366,7 +447,7 @@ svg{flex:none}
 
 <section class="fc-sec" id="sur-place" style="padding-top:0"><div class="env">
  <div class="fc-place">
-  <figure><img src="img/terrasse.webp" alt="La façade blanche au toit de tuiles orange, la longue terrasse de chaises blanches sous les parasols rouges et jaunes" width="1800" height="1013" style="object-position:50% 60%"><figcaption>La terrasse, sur la place de Lahamaide</figcaption></figure>
+  <figure><img src="img/o/terrasse-720.webp" alt="La façade blanche au toit de tuiles orange, la longue terrasse de chaises blanches sous les parasols rouges et jaunes" width="1800" height="1013" style="object-position:50% 60%" srcset="img/o/terrasse-360.webp 360w, img/o/terrasse-540.webp 540w, img/o/terrasse-720.webp 720w, img/o/terrasse-960.webp 960w, img/o/terrasse-1280.webp 1280w, img/o/terrasse-1720.webp 1720w" sizes="(max-width: 600px) 90vw, (max-width: 1100px) 96vw, 739px" loading="lazy" decoding="async"><figcaption>La terrasse, sur la place de Lahamaide</figcaption></figure>
   <div class="carte-nuit">
    <h3>Une longue terrasse, <span class="serif">et le service à table</span></h3>
    <ul>
@@ -405,7 +486,7 @@ svg{flex:none}
   </div>
  </div>
  <div class="fc-plan">
-  <img src="img/plan.webp" alt="Plan : la Friterie des Collines sur la place de Lahamaide, à Ellezelles" width="1200" height="900">
+  <img src="img/o/plan-720.webp" alt="Plan : la Friterie des Collines sur la place de Lahamaide, à Ellezelles" width="1200" height="900" srcset="img/o/plan-360.webp 360w, img/o/plan-540.webp 540w, img/o/plan-720.webp 720w, img/o/plan-960.webp 960w, img/plan.webp 1200w" sizes="(max-width: 600px) 90vw, (max-width: 1100px) 96vw, 607px" loading="lazy" decoding="async">
   <span class="pin" aria-hidden="true"><svg viewBox="0 0 44 56"><path d="M22 0C10 0 0 9.6 0 21.5 0 37.6 22 56 22 56s22-18.4 22-34.5C44 9.6 34 0 22 0z" fill="#d9431a"/><circle cx="22" cy="21" r="8" fill="#fffaf2"/></svg></span>
   <span class="etiq">Friterie des Collines</span>
   <a class="btn nuit itin" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.6947824,3.7228062" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>

@@ -5,9 +5,88 @@
 <title>Chez Jo · Pizzeria à Walcourt</title>
 <meta name="description" content="Vingt-six pizzas, des foccacias à partager et les bières de la région, rue de la Station 123 à Walcourt. À emporter ou sur place, du jeudi au lundi le soir, le midi vendredi et dimanche.">
 <meta name="theme-color" content="#161110">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/pizza-burrata.webp">
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/f45be765e093.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/81102a44f92c.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/918fdbd6c201.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/fc88c23021fa.woff2" crossorigin><style>@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/0cd44f081f1a.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/f45be765e093.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/e4402a057c3f.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/81102a44f92c.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/e4402a057c3f.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/81102a44f92c.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/d98229012ac6.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/918fdbd6c201.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/a18ee4a68cd6.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/fc88c23021fa.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+<link rel="preload" as="image" href="img/pizza-burrata.webp" imagesrcset="img/o/pizza-burrata-360.webp 360w, img/o/pizza-burrata-540.webp 540w, img/pizza-burrata.webp 790w" imagesizes="(max-width: 600px) 71vw, (max-width: 1100px) 44vw, 435px">
 <link rel="stylesheet" href="../_kit/v2.css">
 <!-- Photos : fiche Google de Chez Jo (photos publiées de l'établissement et des plats). Carte et prix : pizzy.be/chez-jo, relevés le 19/11/2026. Plan : © OpenStreetMap. -->
 <style>
@@ -291,9 +370,9 @@ img{display:block;max-width:100%}
   </div>
   <div class="scene" data-profond>
    <svg class="anneau" viewBox="0 0 500 500" aria-hidden="true"><defs><path id="cercle" d="M250 250m-236 0a236 236 0 1 1 472 0a236 236 0 1 1-472 0"/></defs><text><textPath href="#cercle">Pizzeria Chez Jo · Rue de la Station 123 · Walcourt · Pizzeria Chez Jo · Rue de la Station 123 · Walcourt ·</textPath></text></svg>
-   <div class="plateau"><div class="rond" data-p="-10"><img src="img/pizza-burrata.webp" alt="La burrata de Chez Jo : jambon de Parme, roquette, copeaux de parmesan, tomates cerises et burrata" width="790" height="790" fetchpriority="high"></div></div>
+   <div class="plateau"><div class="rond" data-p="-10"><img src="img/pizza-burrata.webp" alt="La burrata de Chez Jo : jambon de Parme, roquette, copeaux de parmesan, tomates cerises et burrata" width="790" height="790" fetchpriority="high" srcset="img/o/pizza-burrata-360.webp 360w, img/o/pizza-burrata-540.webp 540w, img/pizza-burrata.webp 790w" sizes="(max-width: 600px) 71vw, (max-width: 1100px) 44vw, 435px"></div></div>
    <div class="cj-prix" data-p="26"><small>La burrata</small><b>19,50&nbsp;€</b><span>pizza premium</span></div>
-   <figure class="cj-vitrine" data-p="18"><img src="img/facade.webp" alt="La vitrine éclairée de la Pizzeria Chez Jo, le soir, rue de la Station" width="1600" height="900"><figcaption>Rue de la Station 123</figcaption></figure>
+   <figure class="cj-vitrine" data-p="18"><img src="img/o/facade-474.webp" alt="La vitrine éclairée de la Pizzeria Chez Jo, le soir, rue de la Station" width="1600" height="900" srcset="img/o/facade-360.webp 360w, img/o/facade-474.webp 474w" sizes="(max-width: 600px) 41vw, (max-width: 1100px) 23vw, 223px"><figcaption>Rue de la Station 123</figcaption></figure>
   </div>
  </div>
 </section>
@@ -306,9 +385,9 @@ img{display:block;max-width:100%}
 <section class="cj-sec" id="pizzas"><div class="env">
  <div class="titre"><span class="craie">tout droit de la carte</span><h2 class="dalle">Les pizzas de Jo</h2><p>Quatre pizzas de la carte, photographiées telles qu'elles sortent de chez Jo, en salle ou dans leur boîte.</p></div>
  <div class="cj-sign">
-  <article class="cj-pz"><div class="rond"><img src="img/sicilienne.webp" alt="Pizza Sicilienne : anchois, câpres et olives noires" width="900" height="900"></div><h3>Sicilienne</h3><p>Sauce tomate, mozzarella, anchois, câpres, olives noires.</p><div class="px"><span>Classique</span><b>13,50&nbsp;€</b></div></article>
-  <article class="cj-pz"><div class="rond"><img src="img/vegetarienne.webp" alt="Pizza Végétarienne : poivron, oignon, artichaut et olives noires" width="900" height="900"></div><h3>Végétarienne</h3><p>Sauce tomate, mozzarella, poivron, oignon, artichaut, olives noires.</p><div class="px"><span>Classique</span><b>13,50&nbsp;€</b></div></article>
-  <article class="cj-pz"><div class="rond"><img src="img/burrata-boite.webp" alt="La burrata dans sa boîte à emporter" width="800" height="1000" style="object-position:50% 55%"></div><h3>La burrata <span class="cj-ico" title="Pizza premium"><svg><use href="#i-couronne"/></svg></span></h3><p>Après cuisson : jambon de Parme, roquette, parmesan, tomates cerises, huile d'olive, burrata.</p><div class="px"><span>Premium</span><b>19,50&nbsp;€</b></div></article>
+  <article class="cj-pz"><div class="rond"><img src="img/o/sicilienne-570.webp" alt="Pizza Sicilienne : anchois, câpres et olives noires" width="900" height="900" srcset="img/o/sicilienne-360.webp 360w, img/o/sicilienne-570.webp 570w" sizes="(max-width: 600px) 29vw, (max-width: 1100px) 32vw, 174px" loading="lazy" decoding="async"></div><h3>Sicilienne</h3><p>Sauce tomate, mozzarella, anchois, câpres, olives noires.</p><div class="px"><span>Classique</span><b>13,50&nbsp;€</b></div></article>
+  <article class="cj-pz"><div class="rond"><img src="img/o/vegetarienne-570.webp" alt="Pizza Végétarienne : poivron, oignon, artichaut et olives noires" width="900" height="900" srcset="img/o/vegetarienne-360.webp 360w, img/o/vegetarienne-570.webp 570w" sizes="(max-width: 600px) 29vw, (max-width: 1100px) 32vw, 174px" loading="lazy" decoding="async"></div><h3>Végétarienne</h3><p>Sauce tomate, mozzarella, poivron, oignon, artichaut, olives noires.</p><div class="px"><span>Classique</span><b>13,50&nbsp;€</b></div></article>
+  <article class="cj-pz"><div class="rond"><img src="img/o/burrata-boite-570.webp" alt="La burrata dans sa boîte à emporter" width="800" height="1000" style="object-position:50% 55%" srcset="img/o/burrata-boite-360.webp 360w, img/o/burrata-boite-570.webp 570w" sizes="(max-width: 600px) 29vw, (max-width: 1100px) 32vw, 174px" loading="lazy" decoding="async"></div><h3>La burrata <span class="cj-ico" title="Pizza premium"><svg><use href="#i-couronne"/></svg></span></h3><p>Après cuisson : jambon de Parme, roquette, parmesan, tomates cerises, huile d'olive, burrata.</p><div class="px"><span>Premium</span><b>19,50&nbsp;€</b></div></article>
   <article class="cj-pz maison"><svg class="couronne" aria-hidden="true"><use href="#i-couronne"/></svg><span class="craie">celle qui porte son nom</span><p class="grand">Chez Jo</p><p>Chèvre, roquette, tranches de pomme, miel et sirop de Liège, sur sauce tomate et mozzarella.</p><div class="px"><span>Premium</span><b>17,00&nbsp;€</b></div></article>
  </div>
  <div class="cj-moment"><span class="craie">en ce moment</span><div><h3>Savoyarde hivernale</h3><p>Base crème, mozzarella, pomme de terre, oignons, lardons et raclette de Chimay.</p></div><b class="px">17,50&nbsp;€</b></div>
@@ -381,13 +460,13 @@ img{display:block;max-width:100%}
 <section class="cj-sec" id="photos"><div class="env">
  <div class="titre"><span class="craie">en salle et en boîte</span><h2 class="dalle">Chez Jo, en images</h2></div>
  <div class="cj-galerie">
-  <figure class="large"><img src="img/facade.webp" alt="L'enseigne « Pizzeria Chez Jo » allumée, le soir, rue de la Station" width="1600" height="900"><figcaption>L'enseigne, le soir</figcaption></figure>
-  <figure><img src="img/crevettes.webp" alt="Pizza aux crevettes servie à table" width="900" height="900"><figcaption>Aux crevettes</figcaption></figure>
-  <figure><img src="img/charcuterie.webp" alt="Assiette de jambon cru, tomates cerises et olives, avec une Forge triple" width="900" height="1124"><figcaption>Avec une Forge triple</figcaption></figure>
-  <figure><img src="img/desserts.webp" alt="Trois desserts artisanaux en pot, à côté de la carte" width="900" height="1125"><figcaption>Desserts en pot</figcaption></figure>
-  <figure><img src="img/jambon.webp" alt="Pizza au jambon dans sa boîte à emporter" width="900" height="1125"><figcaption>À emporter</figcaption></figure>
-  <figure><img src="img/ardoise.webp" alt="Jambon cru et pain plat servis sur une ardoise" width="800" height="1001"><figcaption>Sur l'ardoise</figcaption></figure>
-  <figure><img src="img/blanche.webp" alt="Pizza blanche gratinée, sous la lumière chaude de la salle" width="576" height="720"><figcaption>En salle</figcaption></figure>
+  <figure class="large"><img src="img/o/facade-474.webp" alt="L'enseigne « Pizzeria Chez Jo » allumée, le soir, rue de la Station" width="1600" height="900" srcset="img/o/facade-360.webp 360w, img/o/facade-474.webp 474w" sizes="(max-width: 600px) 66vw, (max-width: 1100px) 94vw, 564px" loading="lazy" decoding="async"><figcaption>L'enseigne, le soir</figcaption></figure>
+  <figure><img src="img/o/crevettes-720.webp" alt="Pizza aux crevettes servie à table" width="900" height="900" srcset="img/o/crevettes-360.webp 360w, img/o/crevettes-540.webp 540w, img/o/crevettes-720.webp 720w, img/o/crevettes-828.webp 828w" sizes="(max-width: 600px) 66vw, (max-width: 1100px) 46vw, 274px" loading="lazy" decoding="async"><figcaption>Aux crevettes</figcaption></figure>
+  <figure><img src="img/o/charcuterie-720.webp" alt="Assiette de jambon cru, tomates cerises et olives, avec une Forge triple" width="900" height="1124" srcset="img/o/charcuterie-360.webp 360w, img/o/charcuterie-540.webp 540w, img/o/charcuterie-720.webp 720w, img/o/charcuterie-828.webp 828w" sizes="(max-width: 600px) 66vw, (max-width: 1100px) 46vw, 274px" loading="lazy" decoding="async"><figcaption>Avec une Forge triple</figcaption></figure>
+  <figure><img src="img/o/desserts-720.webp" alt="Trois desserts artisanaux en pot, à côté de la carte" width="900" height="1125" srcset="img/o/desserts-360.webp 360w, img/o/desserts-540.webp 540w, img/o/desserts-720.webp 720w, img/o/desserts-828.webp 828w" sizes="(max-width: 600px) 66vw, (max-width: 1100px) 46vw, 274px" loading="lazy" decoding="async"><figcaption>Desserts en pot</figcaption></figure>
+  <figure><img src="img/o/jambon-720.webp" alt="Pizza au jambon dans sa boîte à emporter" width="900" height="1125" srcset="img/o/jambon-360.webp 360w, img/o/jambon-540.webp 540w, img/o/jambon-720.webp 720w, img/o/jambon-828.webp 828w" sizes="(max-width: 600px) 66vw, (max-width: 1100px) 46vw, 274px" loading="lazy" decoding="async"><figcaption>À emporter</figcaption></figure>
+  <figure><img src="img/ardoise.webp" alt="Jambon cru et pain plat servis sur une ardoise" width="800" height="1001" srcset="img/o/ardoise-360.webp 360w, img/o/ardoise-540.webp 540w, img/ardoise.webp 800w" sizes="(max-width: 600px) 66vw, (max-width: 1100px) 46vw, 274px" loading="lazy" decoding="async"><figcaption>Sur l'ardoise</figcaption></figure>
+  <figure><img src="img/blanche.webp" alt="Pizza blanche gratinée, sous la lumière chaude de la salle" width="576" height="720" srcset="img/o/blanche-360.webp 360w, img/blanche.webp 576w" sizes="(max-width: 600px) 66vw, (max-width: 1100px) 46vw, 274px" loading="lazy" decoding="async"><figcaption>En salle</figcaption></figure>
  </div>
 </div></section>
 
@@ -411,7 +490,7 @@ img{display:block;max-width:100%}
   </div>
  </div>
  <div class="cj-plan">
-  <img src="img/carte.webp" alt="Plan : Chez Jo, rue de la Station à Walcourt" width="1200" height="900">
+  <img src="img/o/carte-720.webp" alt="Plan : Chez Jo, rue de la Station à Walcourt" width="1200" height="900" srcset="img/o/carte-360.webp 360w, img/o/carte-540.webp 540w, img/o/carte-720.webp 720w, img/o/carte-960.webp 960w, img/carte.webp 1200w" sizes="(max-width: 600px) 91vw, (max-width: 1100px) 94vw, 553px" loading="lazy" decoding="async">
   <span class="pin" aria-hidden="true"><svg viewBox="0 0 44 56"><path d="M22 0C10 0 0 9.6 0 21.5 0 37.6 22 56 22 56s22-18.4 22-34.5C44 9.6 34 0 22 0z" fill="#d23c2a"/><circle cx="22" cy="21" r="8" fill="#fff"/></svg></span>
   <span class="etiq">Chez Jo</span>
   <a class="btn sombre itin" href="https://www.google.com/maps/search/?api=1&query=Chez%20Jo%20Pizzeria%2C%20Rue%20de%20la%20Station%20123%2C%205650%20Walcourt" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>
