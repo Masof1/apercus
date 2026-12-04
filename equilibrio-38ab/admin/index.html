@@ -520,17 +520,22 @@ var MOT_MAX=25,CHAMP_DE={annonce:'#l-annonce',video_ig_texte:'#l-video-txt',inst
 for(var i_=1;i_<=4;i_++){CHAMP_DE['carte_n'+i_+'_titre']='#n'+i_+'-t';CHAMP_DE['carte_n'+i_+'_texte']='#n'+i_+'-x'}
 function montrerChamp(k){var e=CHAMP_DE[k]&&$(CHAMP_DE[k]);if(!e||!e.offsetParent)return;e.setAttribute('aria-invalid','true');e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'smooth'})}
 function motLong(v){var l=String(v).split(/[\s\-\u2010-\u2014\/]+/);for(var i=0;i<l.length;i++)if(!/^https?:\/\//i.test(l[i])&&Array.from(l[i]).length>MOT_MAX)return l[i];return ''}
-function nomChamp(el){var l=el.closest('label'),t='';if(!l)return 'Ce texte';for(var n=l.firstChild;n;n=n.nextSibling){if(n.nodeType===3)t+=n.textContent;else if(/^(SMALL|INPUT|TEXTAREA|SELECT|SPAN)$/.test(n.tagName))break;else t+=n.textContent}return t.trim()||'Ce texte'}
-function textesOk(z){var l=$$(z+' input[maxlength]:not(#pin):not(#j-code),'+z+' textarea');for(var i=0;i<l.length;i++){var el=l[i],m=motLong(el.value);
+function nomChamp(el){var l=el.closest('label'),t='';if(!l)return 'Ce texte';for(var n=l.firstChild;n;n=n.nextSibling){if(n.nodeType===3)t+=n.textContent;else if(/^(SMALL|INPUT|TEXTAREA|SELECT|SPAN)$/.test(n.tagName))break;else t+=n.textContent}return t.replace(/[\s\u00a0]*\?\s*$/,'').trim()||'Ce texte'}
+function textesOk(z){var l=$$(z+' input[data-max],'+z+' textarea');for(var i=0;i<l.length;i++){var el=l[i],m=motLong(el.value),n=el.value.trim().length,mx=+el.dataset.max||0;
+ if(mx&&n>mx){var dt0=el.closest('details');if(dt0)dt0.open=true;el.setAttribute('aria-invalid','true');el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'smooth'});
+  toast(nomChamp(el)+' : '+mx+' signes au plus (il y en a '+n+'). Raccourcissez un peu, rien n\'est perdu.',true);return false}
  if(m){var dt=el.closest('details');if(dt)dt.open=true;el.setAttribute('aria-invalid','true');el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'smooth'});
   toast(nomChamp(el)+' : « '+Array.from(m).slice(0,18).join('')+'… » fait '+Array.from(m).length+' lettres sans espace, il dépasserait de l\'écran d\'un téléphone. Ajoutez des espaces.',true);return false}}return true}
 function aujIso(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function mn(h){var p=String(h).split(':');return +p[0]*60+(+p[1]||0)}
 function hFr(x){return x>=1440?'minuit':Math.floor(x/60)+' h'+(x%60?' '+('0'+x%60).slice(-2):'')}
-function compteAuto(el){if(!el||!el.hasAttribute||!el.hasAttribute('maxlength')||el.id==='pin'||el.id==='j-code'||(el.id&&document.querySelector('[data-compte="'+el.id+'"]')))return;
+/* Pas de maxlength (il coupe un texte collé en plein mot, sans rien dire) : la limite passe dans data-max, le compteur rougit et Enregistrer explique */
+function compteAuto(el){if(!el||!el.hasAttribute||!/^(INPUT|TEXTAREA)$/.test(el.tagName)||el.id==='pin'||el.id==='j-code')return;
+ if(el.hasAttribute('maxlength')){el.dataset.max=el.getAttribute('maxlength');el.removeAttribute('maxlength')}
+ if(!el.dataset.max||(el.id&&document.querySelector('[data-compte="'+el.id+'"]')))return;
  var c=el.nextElementSibling;if(!c||!c.classList.contains('compte-auto')){c=document.createElement('span');c.className='compte-auto';c.setAttribute('aria-hidden','true');el.insertAdjacentElement('afterend',c)}
- var n=el.value.length,m=+el.getAttribute('maxlength');c.textContent=n+' / '+m;c.classList.toggle('pres',n>=m*.85&&n<m);c.classList.toggle('plein',n>=m)}
-function comptes(z){Array.prototype.forEach.call((z||document).querySelectorAll('input[maxlength],textarea[maxlength]'),compteAuto)}
+ var n=el.value.length,m=+el.dataset.max;c.textContent=n+' / '+m+(n>m?' · trop long':'');c.classList.toggle('pres',n>=m*.85&&n<=m);c.classList.toggle('plein',n>m)}
+function comptes(z){Array.prototype.forEach.call((z||document).querySelectorAll('input[maxlength],textarea[maxlength],[data-max]'),compteAuto)}
 $('#h-ok').onclick=function(){var o={},pb='',ouverts=0;ORDRE.forEach(function(j){var p={},J=JL[j].charAt(0).toUpperCase()+JL[j].slice(1);['midi','soir'].forEach(function(s){var k=s+'_'+j,on=$('[data-bascule="'+k+'"]').getAttribute('aria-checked')==='true',i=document.querySelectorAll('[data-h="'+k+'"] select');o[k]=on&&i[0].value&&i[1].value?i[0].value+'-'+i[1].value:'';
   if(!o[k])return;ouverts++;var a=mn(i[0].value),b=mn(i[1].value);p[s]=[a,b];
   if(!pb&&b<=a)pb=J+' '+s+' : la fermeture ('+hFr(b)+') doit venir après l\'ouverture ('+hFr(a)+').';else if(!pb&&b-a<60)pb=J+' '+s+' : ouvrez au moins 1 h, sinon aucune table ne peut être réservée.'});
@@ -611,7 +616,7 @@ function remettreOriginale(b,nom,apres){
 $('#sec-slots').addEventListener('click',function(e){var b=e.target.closest('[data-remplacer]');if(b){choisirSlot(b.dataset.remplacer);return}b=e.target.closest('[data-originale]');if(b)remettreOriginale(b,b.dataset.originale)});
 
 /* ===== Carte du moment : 4 petites explications + végétarien / sans gluten ===== */
-function compteur(id){var c=document.querySelector('[data-compte="'+id+'"]');if(!c)return;var i=document.getElementById(id),n=i.value.length,max=+c.dataset.max,conseil=+(c.dataset.conseil||0);c.textContent=n+(conseil?' / '+conseil+' signes conseillés':' / '+max);c.classList.toggle('trop',conseil?n>conseil:n>=max)}
+function compteur(id){var c=document.querySelector('[data-compte="'+id+'"]');if(!c)return;var i=document.getElementById(id),n=i.value.length,max=+c.dataset.max,conseil=+(c.dataset.conseil||0);c.textContent=n+(conseil?' / '+conseil+' signes conseillés':' / '+max);c.classList.toggle('trop',conseil?n>conseil:n>max);if(n>max)c.textContent=n+' / '+max+' · trop long'}
 function rendreExpl(){var r=D.reglages,h='';for(var i=1;i<=4;i++)h+='<div class="expl"><b>Explication '+i+'</b><label class="ch">Titre<input id="n'+i+'-t" maxlength="60" value="'+esc(r['carte_n'+i+'_titre'])+'"></label><label class="ch">Texte<textarea id="n'+i+'-x" maxlength="400" rows="3">'+esc(r['carte_n'+i+'_texte'])+'</textarea></label><p class="compte" data-compte="n'+i+'-x" data-max="400" data-conseil="220"></p></div>';
  $('#expl').innerHTML=h;$('#regime').value=r.regime||'';['n1-x','n2-x','n3-x','n4-x','regime'].forEach(compteur);hauteurs($('#p-carte'))}
 document.addEventListener('input',function(e){if(e.target.removeAttribute)e.target.removeAttribute('aria-invalid');compteAuto(e.target);if(e.target.tagName==='TEXTAREA')hauteur(e.target);if(e.target.id&&document.querySelector('[data-compte="'+e.target.id+'"]'))compteur(e.target.id)});
