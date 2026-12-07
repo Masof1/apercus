@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>pile et face… · Crêperie bretonne à Huy</title>
+<meta name="description" content="Crêperie bretonne dans le vieux Huy, rue des Fouarges 8 : galettes La Pile, La Face, La Brie au sirop de Liège, cidre et café. Du mardi au samedi. 4,6 sur Google (138 avis).">
+<meta name="theme-color" content="#F6F1E4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Fanwood+Text:ital@0;1&family=Radio+Canada:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/v2.css">
+<!-- Photos et avis : fiche Google de l'établissement (15 photos relevées le 07/12/2026, dont 4 doublons). Galettes et garnitures : lues sur les trois ardoises de la salle (photo 02). Prix des boissons : carte des boissons photographiée (photo 10), non affichée. Logo : redessiné d'après le disque de la vitrine (photo 13). -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Crêperie pile et face","servesCuisine":"Crêpes et galettes bretonnes","telephone":"+32476722388","address":{"@type":"PostalAddress","streetAddress":"Rue des Fouarges 8","postalCode":"4500","addressLocality":"Huy","addressCountry":"BE"},"geo":{"@type":"GeoCoordinates","latitude":50.5185792,"longitude":5.2410246},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"138"}}
+</script>
+<style>
+:root{--farine:#F6F1E4;--sable:#ECE3CA;--carte:#FFFCF3;--ardoise:#263033;--ardoise-2:#3D4A4B;--ardoise-3:#1D2527;--beurre:#E8D49A;--beurre-f:#CFB46E;--beurre-c:#F4EBCB;--bois:#C9A878;--kraft:#D7BE8C;--craie:#F3EEE2;--doux:#5A6365;--trait:rgba(38,48,51,.14);--ease:cubic-bezier(.16,1,.3,1);--r:18px;
+ --k-fond:#F6F1E4;--k-carte:#FFFCF3;--k-encre:#263033;--k-doux:#5A6365;--k-accent:#263033;--k-accent-f:#1D2527;--k-sur-accent:#F4EBCB;--k-trait:rgba(38,48,51,.14);--k-r:18px;--k-titre:"Fanwood Text",Georgia,serif;--k-ombre:0 34px 70px -46px rgba(29,37,39,.55)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--farine);color:var(--ardoise);font:17px/1.65 "Radio Canada",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--beurre);color:var(--ardoise)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ardoise);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+svg.i{width:20px;height:20px;flex:none}
+.maquette{background:var(--ardoise-3);color:#e9e4d6;font-size:13px;text-align:center;padding:8px 16px;line-height:1.4}
+.maquette b{color:var(--beurre)}
+.env{width:min(1180px,100% - 48px);margin-inline:auto}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 24px;border-radius:999px;background:var(--ardoise);color:var(--beurre-c);font:600 16px/1.2 "Radio Canada",system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ardoise);transition:background .2s,color .2s,border-color .2s,transform .16s var(--ease)}
+.btn:hover{background:var(--ardoise-3);border-color:var(--ardoise-3)}
+.btn:active{transform:scale(.97)}
+.btn.contour{background:transparent;color:var(--ardoise)}
+.btn.contour:hover{background:rgba(38,48,51,.07)}
+.btn.beurre{background:var(--beurre);border-color:var(--beurre);color:var(--ardoise)}
+.btn.beurre:hover{background:var(--beurre-c);border-color:var(--beurre-c)}
+
+/* signature : le petit billig et son rozell */
+.billig-mini{width:34px;height:34px;flex:none}
+.repere{display:inline-flex;align-items:center;gap:12px;font:italic 400 18px/1.2 "Fanwood Text",Georgia,serif;color:var(--doux)}
+.repere.clair{color:rgba(243,238,226,.78)}
+.h2{font:400 clamp(34px,4.2vw,58px)/1.05 "Fanwood Text",Georgia,serif;letter-spacing:-.01em;margin-top:14px;text-wrap:balance}
+.h2 em{font-style:italic}
+.h2 .qui{display:block;font:500 15px/1.4 "Radio Canada",system-ui,sans-serif;letter-spacing:0;color:var(--doux);margin-top:14px}
+
+/* en-tête */
+.tete-site{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--farine) 90%,transparent);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border-bottom:1px solid var(--trait)}
+.tete-site .barre{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ardoise)}
+.logo svg{width:44px;height:44px}
+.logo span{font:400 32px/1 "Alex Brush",cursive;padding-top:4px;white-space:nowrap}
+.liens{display:flex;align-items:center;gap:26px;font-size:15.5px;font-weight:500}
+.liens a{text-decoration:none;padding:6px 0;position:relative}
+.liens a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.liens a:not(.btn):hover::after{transform:none}
+.liens .btn{min-height:46px;padding:10px 20px;font-size:15px}
+.appel-rond{display:none;width:48px;height:48px;border-radius:50%;background:var(--ardoise);color:var(--beurre-c);align-items:center;justify-content:center}
+.appel-rond svg{width:21px;height:21px}
+
+/* héros */
+.heros{padding:clamp(36px,6vw,84px) 0 clamp(56px,7vw,104px)}
+.heros .grille{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,5vw,72px);align-items:center}
+.heros h1{font:400 clamp(42px,6vw,84px)/1.02 "Fanwood Text",Georgia,serif;letter-spacing:-.012em;margin:20px 0 22px;text-wrap:balance}
+.heros h1 em{font-style:italic}
+.heros .lead{font-size:18.5px;max-width:34em;color:#3a4447}
+.statut{display:inline-flex;align-items:center;gap:10px;margin:26px 0 0;font-size:15.5px;font-weight:500;background:var(--carte);border:1px solid var(--trait);border-radius:999px;padding:8px 16px 8px 10px}
+.statut .billig-mini{width:24px;height:24px}
+.statut.ouvert{background:#EEF3E6;border-color:rgba(76,110,60,.28)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.preuve{display:flex;align-items:center;gap:12px;margin-top:26px;text-decoration:none;color:var(--ardoise);font-size:15px;width:max-content;max-width:100%}
+.preuve .g{width:30px;height:30px;background:#fff;border-radius:50%;padding:6px;box-shadow:0 0 0 1px var(--trait)}
+.preuve b{font:600 22px/1 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.preuve .et{color:#e9a400;letter-spacing:1px;font-size:15px}
+.preuve span.n{color:var(--doux);border-bottom:1px solid var(--trait)}
+.entre>*{animation:monte .7s var(--ease) both}
+.entre>*:nth-child(2){animation-delay:.08s}.entre>*:nth-child(3){animation-delay:.16s}.entre>*:nth-child(4){animation-delay:.24s}.entre>*:nth-child(5){animation-delay:.32s}.entre>*:nth-child(6){animation-delay:.4s}
+@keyframes monte{from{opacity:0;transform:translateY(16px)}}
+
+.scene{position:relative;justify-self:center;width:min(540px,100%)}
+.billig{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 44%,#4a5859 0,var(--ardoise-2) 58%,#323d3e 100%);box-shadow:0 50px 90px -50px rgba(29,37,39,.75),inset 0 0 0 1px rgba(255,255,255,.06)}
+.billig .galette{position:absolute;inset:9.5%;width:81%;height:81%;border-radius:50%;object-fit:cover;object-position:36% 50%;box-shadow:0 0 0 6px rgba(232,212,154,.22)}
+.billig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.billig .anneau text{font:italic 400 9.6px "Fanwood Text",Georgia,serif;letter-spacing:.9px;fill:var(--beurre)}
+.billig .trace circle{fill:none;stroke:var(--beurre);stroke-width:.8;opacity:.55;stroke-dasharray:553;stroke-dashoffset:0;animation:trace 1.6s .35s var(--ease) both}
+@keyframes trace{from{stroke-dashoffset:553}}
+.rozell{position:absolute;inset:0;transform:rotate(34deg);animation:etale 1.6s .35s var(--ease) both}
+@keyframes etale{from{transform:rotate(-326deg)}}
+.rozell svg{filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.medaillon{position:absolute;left:-4%;bottom:-2%;width:31%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--farine);box-shadow:0 24px 40px -24px rgba(29,37,39,.6);animation:monte .8s .6s var(--ease) both}
+.medaillon img{width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.etiquette{position:absolute;right:-2%;bottom:7%;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:10px 14px;font:italic 400 17px/1.25 "Fanwood Text",Georgia,serif;box-shadow:0 18px 36px -24px rgba(29,37,39,.5);animation:monte .8s .75s var(--ease) both;max-width:52%}
+.etiquette small{display:block;font:500 12.5px/1.3 "Radio Canada",system-ui,sans-serif;color:var(--doux);font-style:normal;margin-top:2px}
+
+/* apparitions */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .rv.vu{opacity:1;transform:none}
+
+section{scroll-margin-top:84px}
+
+/* l'ardoise */
+.ardoise-zone{background:var(--ardoise);color:var(--craie);padding:clamp(68px,9vw,112px) 0}
+.ardoise-zone .tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px 56px;align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.ardoise-zone .tete p{color:rgba(243,238,226,.8);max-width:36em}
+.ardoise-zone .grille{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,3vw,40px);align-items:start}
+.tableau{background:#1E2628;border:10px solid var(--bois);border-radius:8px;padding:clamp(24px,3.4vw,44px);box-shadow:inset 0 0 60px rgba(0,0,0,.35),0 40px 70px -40px rgba(0,0,0,.6);min-width:0}
+.tableau h3{font:italic 400 clamp(28px,3vw,38px)/1.1 "Fanwood Text",Georgia,serif;color:var(--craie);padding-bottom:14px;border-bottom:1.5px solid rgba(243,238,226,.35);margin-bottom:8px}
+.galettes{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}
+.galettes li{padding:16px 0 14px;border-bottom:1px dashed rgba(243,238,226,.2);min-width:0}
+.galettes b{display:flex;align-items:center;gap:10px;font:italic 400 26px/1.15 "Fanwood Text",Georgia,serif;color:var(--craie)}
+.galettes b svg{width:18px;height:18px;color:var(--beurre)}
+.galettes span{display:block;font-size:16px;line-height:1.5;color:rgba(243,238,226,.74);margin-top:4px}
+.galettes .maison{grid-column:auto}
+.galettes .maison b{color:var(--beurre)}
+.galettes .maison i{font:500 12.5px/1 "Radio Canada",system-ui,sans-serif;font-style:normal;color:var(--ardoise);background:var(--beurre);border-radius:999px;padding:5px 9px;margin-left:4px;white-space:nowrap}
+.tableau .note{font-size:14px;color:rgba(243,238,226,.6);margin-top:18px}
+.photos-col{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
+.photos-col figure{min-width:0}
+.photos-col img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.photos-col figcaption{font:italic 400 17px/1.3 "Fanwood Text",Georgia,serif;color:rgba(243,238,226,.75);margin-top:10px}
+
+/* la salle */
+.salle{padding:clamp(68px,9vw,120px) 0}
+.salle .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(36px,6vw,88px);align-items:center}
+.collage{position:relative;padding:0 0 18% 0;min-width:0}
+.collage .grand{width:88%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 40px 70px -46px rgba(29,37,39,.6)}
+.collage .petit{position:absolute;right:0;bottom:0;width:50%;aspect-ratio:1;object-fit:cover;object-position:46% 50%;border-radius:50%;border:8px solid var(--farine);box-shadow:0 28px 50px -30px rgba(29,37,39,.6)}
+.salle p.txt{margin-top:22px;max-width:32em;color:#3a4447}
+.puces{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px}
+.puces li{display:flex;align-items:center;gap:12px;font-weight:500}
+.puces .billig-mini{width:28px;height:28px}
+
+/* boissons */
+.boissons{background:var(--sable);padding:clamp(68px,9vw,112px) 0}
+.boissons .grille{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:start}
+.boissons .photo{position:sticky;top:100px;min-width:0}
+.boissons .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;border-radius:200px 200px var(--r) var(--r)}
+.boissons .photo figcaption{font:italic 400 17px/1.3 "Fanwood Text",Georgia,serif;color:var(--doux);margin-top:12px}
+.boissons .intro{margin-top:18px;color:#3a4447;max-width:34em}
+.carte-b{--kr:156px;margin-top:34px;border-radius:var(--r);border:1px solid var(--trait);background:linear-gradient(90deg,transparent calc(100% - var(--kr)),rgba(0,0,0,.06) calc(100% - var(--kr)),transparent calc(100% - var(--kr) + 18px)),linear-gradient(90deg,var(--carte) calc(100% - var(--kr)),var(--kraft) 0);padding:6px 0 18px;box-shadow:0 30px 60px -44px rgba(29,37,39,.5);overflow:hidden}
+.carte-b h3{font:italic 400 23px/1.1 "Fanwood Text",Georgia,serif;margin:0 var(--kr) 0 0;padding:22px 24px 10px;border-bottom:1px solid var(--trait)}
+.carte-b p{display:flex;align-items:center;min-height:46px;font-size:16px;line-height:1.35}
+.carte-b p span{flex:1;min-width:0;padding:8px 18px 8px 24px}
+.carte-b p small{color:var(--doux);font-size:14px;margin-left:4px;white-space:nowrap}
+.carte-b p b{flex:none;width:var(--kr);padding:0 18px;text-align:right;font:italic 400 20px/1 "Fanwood Text",Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.boissons .note{font-size:14px;color:var(--doux);margin-top:14px}
+
+/* avis */
+#avis{padding:clamp(68px,9vw,112px) 0 clamp(48px,6vw,80px)}
+#avis .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px;margin-bottom:34px}
+#avis .tete p{max-width:26em;color:var(--doux)}
+#avis .k-avis-tete,#avis .k-rail{width:min(1180px,100% - 48px);margin-inline:auto}
+#avis .k-avis-tete{margin-bottom:26px}
+#avis .k-avis-fixe .k-piste{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+
+/* horaires et accès */
+.acces{background:var(--sable);padding:clamp(68px,9vw,112px) 0}
+.acces .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(36px,6vw,80px);align-items:start}
+.hor{width:100%;border-collapse:collapse;margin-top:30px;font-size:16.5px;max-width:460px}
+.hor tr{border-bottom:1px solid var(--trait)}
+.hor th{text-align:left;font-weight:500;padding:12px 10px 12px 0;text-transform:capitalize}
+.hor td{text-align:right;padding:12px 0;font-variant-numeric:tabular-nums}
+.hor td.ferme{color:var(--doux)}
+.hor tr.auj{background:var(--carte);border-color:transparent}
+.hor tr.auj th{padding-left:14px;font-weight:600;border-radius:12px 0 0 12px}
+.hor tr.auj td{padding-right:14px;font-weight:600;border-radius:0 12px 12px 0}
+.hor tr.auj th::after{content:" · aujourd'hui";font-weight:400;color:var(--doux);text-transform:none}
+.vitrine-note{margin-top:20px;font-size:15.5px;color:var(--doux);max-width:30em}
+.vitrine-note q{font:italic 400 18px "Fanwood Text",Georgia,serif;color:var(--ardoise)}
+.coord{margin-top:28px;display:grid;gap:12px;font-size:17px}
+.coord p{display:flex;gap:12px;align-items:flex-start}
+.coord svg{margin-top:3px;color:var(--doux)}
+.coord a{font-weight:600}
+.acces .actions{margin-top:26px}
+.facade{position:relative;min-width:0;padding-bottom:12%}
+.facade .f{width:84%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);box-shadow:0 40px 70px -46px rgba(29,37,39,.6)}
+.facade .disque{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 46%;border:8px solid var(--sable);box-shadow:0 28px 50px -30px rgba(29,37,39,.6)}
+.facade figcaption{position:absolute;left:0;bottom:0;max-width:46%;font:italic 400 17px/1.3 "Fanwood Text",Georgia,serif;color:var(--doux)}
+
+/* pied */
+.pied{background:var(--ardoise-3);color:rgba(243,238,226,.78);padding:54px 0 44px;font-size:15px;line-height:1.7}
+.pied .barre{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 40px;align-items:flex-start}
+.pied .logo{color:var(--craie)}
+.pied a{color:var(--craie)}
+.pied .credit{margin-top:30px;padding-top:20px;border-top:1px solid rgba(243,238,226,.14);font-size:13.5px;color:rgba(243,238,226,.6)}
+
+/* barre du kit */
+.k-barre .k-b1 small{font-weight:500;font-size:13.5px;opacity:.82}
+.k-barre .k-b1 span{display:flex;align-items:baseline;gap:6px}
+
+@media (max-width:980px){
+ .liens a:not(.btn){display:none}
+}
+@media (max-width:900px){
+ .liens{display:none}
+ .appel-rond{display:inline-flex}
+ .heros .grille,.ardoise-zone .tete,.ardoise-zone .grille,.salle .grille,.boissons .grille,.acces .grille{grid-template-columns:minmax(0,1fr)}
+ .scene{width:min(440px,100%)}
+ .photos-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .boissons .photo{position:static}
+ .boissons .photo img{aspect-ratio:4/3;border-radius:160px 160px var(--r) var(--r)}
+ .facade{max-width:520px}
+}
+@media (max-width:640px){
+ body{font-size:16.5px;padding-bottom:104px}
+ .env{width:calc(100% - 36px)}
+ .tete-site .barre{min-height:64px}
+ .logo svg{width:38px;height:38px}
+ .logo span{font-size:28px}
+ .heros{padding:28px 0 56px}
+ .heros h1{margin:16px 0 16px}
+ .heros .lead{font-size:17px}
+ .actions .btn{flex:1 1 auto}
+ .scene{width:min(360px,94%);margin-top:6px}
+ .etiquette{font-size:15.5px;padding:8px 12px;right:-3%;bottom:4%}
+ .galettes{grid-template-columns:minmax(0,1fr)}
+ .tableau{border-width:8px;padding:22px 18px}
+ .galettes b{font-size:24px}
+ .photos-col{grid-template-columns:minmax(0,1fr)}
+ .carte-b{--kr:132px}
+ .carte-b h3{padding:20px 16px 8px}
+ .carte-b p span{padding:8px 12px 8px 16px}
+ .carte-b p small{white-space:normal;display:block;margin:2px 0 0}
+ .carte-b p b{font-size:18px;padding:0 12px}
+ #avis .k-avis-tete,#avis .k-rail{width:calc(100% - 36px)}
+ .hor{max-width:none}
+ .facade figcaption{position:static;max-width:none;margin-top:14px}
+ .facade{padding-bottom:0}
+ .facade .disque{width:40%;bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}
+}
+</style></head>
+<body>
+<div class="maquette">Maquette proposée par <b>Mathys Fanuel</b> à la Crêperie pile et face · ce n'est pas le site officiel</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="billig" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#3D4A4B"/><circle cx="24" cy="24" r="15.5" fill="#E8D49A"/><circle cx="24" cy="24" r="11" fill="#DCC688"/><path d="M15.5 20.5 31 15.2" stroke="#3D4A4B" stroke-width="2.4" stroke-linecap="round"/><path d="M23.2 17.9 28.6 32" stroke="#3D4A4B" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="rozell-t" viewBox="0 0 24 24"><path d="M4 6h16M12 6v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-lieu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ </defs>
+</svg>
+
+<header class="tete-site"><div class="env barre">
+ <a class="logo" href="#" aria-label="pile et face…, crêperie bretonne"><svg aria-hidden="true"><use href="#billig"/></svg><span>pile et face…</span></a>
+ <nav class="liens" aria-label="Sections"><a href="#ardoise">L'ardoise</a><a href="#salle">La salle</a><a href="#boissons">Boissons</a><a href="#avis">Avis</a><a href="#infos">Horaires</a><a class="btn" href="tel:+32476722388"><svg class="i"><use href="#i-tel"/></svg>0476 72 23 88</a></nav>
+ <a class="appel-rond" href="tel:+32476722388" aria-label="Appeler la crêperie au 0476 72 23 88"><svg><use href="#i-tel"/></svg></a>
+</div></header>
+
+<main>
+<div class="heros"><div class="env grille">
+ <div class="entre">
+  <h1>Des galettes bretonnes, et l'on s'y sent <em>comme à la maison.</em></h1>
+  <p class="lead">Rue des Fouarges, derrière la vitrine au disque ardoise : des galettes pliées en carré et servies avec leur salade, un verre de cidre, un café, et une patronne qui prend le temps avec chacun.</p>
+  <p class="statut" id="statut"><svg class="billig-mini" aria-hidden="true"><use href="#billig"/></svg><span>Du mardi au samedi · 10 h – 17 h</span></p>
+  <div class="actions"><a class="btn" href="tel:+32476722388"><svg class="i"><use href="#i-tel"/></svg>Appeler la crêperie</a><a class="btn contour" href="https://www.google.com/maps/search/?api=1&amp;query=Cr%C3%AAperie%20pile%20et%20face%2C%20Rue%20des%20Fouarges%208%2C%204500%20Huy" target="_blank" rel="noopener"><svg class="i"><use href="#i-lieu"/></svg>Itinéraire</a></div>
+  <a class="preuve" href="https://www.google.com/maps/place/Cr%C3%AAperie+pile+et+face/@50.5185589,5.241025,16z/data=!4m6!3m5!1s0x47c1a99d6a78405f:0x542f2799d20dbf4b!8m2!3d50.5185792!4d5.2410246!16s%2Fg%2F11c6v6qr_v" target="_blank" rel="noopener"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><b>4,6</b><span class="et" aria-label="4,6 étoiles sur 5">★★★★★</span><span class="n">138 avis Google</span></a>
+ </div>
+ <div class="scene">
+  <div class="billig">
+   <img class="galette" src="img/11.jpg" alt="Une galette bretonne pliée en carré, l'œuf au centre, servie avec sa salade et ses légumes" width="900" height="623" fetchpriority="high">
+   <svg class="anneau" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cercle" d="M100 100m-90.5 0a90.5 90.5 0 1 1 181 0a90.5 90.5 0 1 1-181 0"/></defs><text><textPath href="#cercle" startOffset="0" textLength="566" lengthAdjust="spacing">Crêperie bretonne · rue des Fouarges · Huy · Crêperie bretonne · rue des Fouarges · Huy ·</textPath></text></svg>
+   <svg class="trace" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" transform="rotate(-90 100 100)"/></svg>
+   <div class="rozell" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M73 13.5 127 13.5" stroke="#EBDCAA" stroke-width="5.5" stroke-linecap="round"/><path d="M100 13.5 100 60" stroke="#EBDCAA" stroke-width="5" stroke-linecap="round"/><path d="M100 16 100 58" stroke="#C9B37A" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></svg></div>
+  </div>
+  <div class="medaillon"><img src="img/09.jpg" alt="Un café sur sa soucoupe, un sucre et un petit pot à lait vert" width="900" height="675"></div>
+  <p class="etiquette">«&nbsp;y prendre un bon café&nbsp;!&nbsp;»<small>Natacha, sur Google</small></p>
+ </div>
+</div></div>
+
+<section id="ardoise" class="ardoise-zone"><div class="env">
+ <div class="tete rv">
+  <div><p class="repere clair"><svg class="billig-mini" aria-hidden="true"><use href="#billig"/></svg>L'ardoise</p><h2 class="h2">Pile ou face&nbsp;? <em>Les deux sont sur l'ardoise.</em></h2></div>
+  <p>Au mur de la salle, trois ardoises écrites à la craie. Les galettes bretonnes y ont chacune leur nom, et les deux premières portent celui de la maison. Elles arrivent pliées en carré, avec leur salade.</p>
+ </div>
+ <div class="grille">
+  <div class="tableau rv">
+   <h3>Galettes bretonnes</h3>
+   <ul class="galettes">
+    <li class="maison"><b><svg><use href="#rozell-t"/></svg>La Pile <i>la maison</i></b><span>Œuf, fromage, lardons, épinards</span></li>
+    <li class="maison"><b><svg><use href="#rozell-t"/></svg>La Face <i>la maison</i></b><span>Fromage, bacon, tomates séchées, pignons de pin, roquette</span></li>
+    <li><b><svg><use href="#rozell-t"/></svg>La Brie</b><span>Brie, sirop de Liège, pignons de pin, roquette</span></li>
+    <li><b><svg><use href="#rozell-t"/></svg>L'Originale</b><span>Fromage bleu, artichauts, bacon, roquette</span></li>
+    <li><b><svg><use href="#rozell-t"/></svg>La Campagnarde</b><span>Champignons, oignons, jambon, fromage</span></li>
+    <li><b><svg><use href="#rozell-t"/></svg>L'Alsacienne</b><span>Poireaux à la crème, jambon, fromage</span></li>
+    <li><b><svg><use href="#rozell-t"/></svg>La Complète</b><span>Œuf, fromage, jambon</span></li>
+    <li><b><svg><use href="#rozell-t"/></svg>La Lorraine</b><span>Œuf, fromage, lardons, oignons</span></li>
+   </ul>
+   <p class="note">Extrait des ardoises de la salle. Toute la carte, et les crêpes, sont à découvrir sur place.</p>
+  </div>
+  <div class="photos-col">
+   <figure class="rv"><img src="img/08.jpg" alt="Une galette pliée sur une grande assiette blanche, avec salade verte, concombre et carottes râpées" width="900" height="675"><figcaption>Pliée en carré, avec ses crudités</figcaption></figure>
+   <figure class="rv"><img src="img/02.jpg" alt="La salle : mur de pierre grise, trois ardoises écrites à la craie, tables claires et chaises de bois" width="900" height="675"><figcaption>Les ardoises, au mur de la salle</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section id="salle" class="salle"><div class="env grille">
+ <div class="collage rv">
+  <img class="grand" src="img/05.jpg" alt="La salle vue d'une table : un café sur un set vert, des chaises de bois découpées d'un losange, des vaisseliers blancs et des ardoises" width="900" height="675">
+  <img class="petit" src="img/01.jpg" alt="La vitrine de la crêperie, le disque pile et face et l'ardoise « La Crêperie ouvre à 12 h 00 »" width="900" height="675">
+ </div>
+ <div class="rv">
+  <p class="repere"><svg class="billig-mini" aria-hidden="true"><use href="#billig"/></svg>La salle</p>
+  <h2 class="h2">«&nbsp;Patronne souriante et <em>lieux cosy.</em>&nbsp;»<span class="qui">John L., sur Google</span></h2>
+  <p class="txt">Un mur de pierre grise, des ardoises à la craie, des chaises de bois découpées d'un losange, des coussins rouges et des vaisseliers blancs. Derrière la grande vitrine de la rue des Fouarges, on s'installe pour une galette, un goûter ou un café.</p>
+  <ul class="puces">
+   <li><svg class="billig-mini" aria-hidden="true"><use href="#billig"/></svg>Une crêperie bretonne dans le vieux Huy</li>
+   <li><svg class="billig-mini" aria-hidden="true"><use href="#billig"/></svg>Galettes, crêpes, cidre et café</li>
+   <li><svg class="billig-mini" aria-hidden="true"><use href="#billig"/></svg>Ouvert du mardi au samedi, en journée</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="boissons" class="boissons"><div class="env grille">
+ <figure class="photo rv"><img src="img/09.jpg" alt="Un café crème sur sa soucoupe, un sucre roux, un biscuit et un pot à lait vert, sur un set de table vert" width="900" height="675"><figcaption>Le café, servi avec son petit pot à lait</figcaption></figure>
+ <div class="rv">
+  <h2 class="h2">«&nbsp;De bons produits <em>et un excellent cidre.</em>&nbsp;»<span class="qui">Stéphanie H., sur Google</span></h2>
+  <p class="intro">Le cidre se prend au verre ou à la bouteille, brut ou doux. Pour le goûter, les spécialités de la maison : chocolat chaud, lait russe, café frappé, café liégeois.</p>
+  <div class="carte-b" aria-label="Carte des boissons et prix">
+   <h3>Cidre</h3>
+   <p><span>Cidre brut <small>le verre / la bouteille</small></span><b>4,00 / 12,00&nbsp;€</b></p>
+   <p><span>Cidre doux <small>le verre / la bouteille</small></span><b>4,50 / 13,50&nbsp;€</b></p>
+   <h3>Les spécialités maison</h3>
+   <p><span>Chocolat chaud</span><b>4,30&nbsp;€</b></p>
+   <p><span>Lait russe</span><b>4,30&nbsp;€</b></p>
+   <p><span>Café frappé</span><b>4,30&nbsp;€</b></p>
+   <p><span>Café liégeois</span><b>7,00&nbsp;€</b></p>
+   <h3>Boissons chaudes</h3>
+   <p><span>Café / petit café</span><b>2,90&nbsp;€</b></p>
+   <p><span>Cappuccino</span><b>4,30&nbsp;€</b></p>
+   <p><span>Thé ou infusion</span><b>4,00&nbsp;€</b></p>
+   <h3>Jus</h3>
+   <p><span>Jus «&nbsp;bio&nbsp;» pomme ou orange</span><b>3,00&nbsp;€</b></p>
+  </div>
+  <p class="note">Prix en euros, tels qu'affichés sur la carte des boissons de la crêperie.</p>
+ </div>
+</div></section>
+
+<section id="avis">
+ <div class="env tete rv">
+  <div><p class="repere"><svg class="billig-mini" aria-hidden="true"><use href="#billig"/></svg>Avis</p><h2 class="h2">«&nbsp;Le sourire éclaire <em>de l'extérieur.</em>&nbsp;»</h2></div>
+  <p>4,6 sur 5 et 138 avis sur Google. Voici ce qu'écrivent les clients, mot pour mot.</p>
+ </div>
+ <div id="k-avis"></div>
+</section>
+
+<section id="infos" class="acces"><div class="env grille">
+ <div class="rv">
+  <p class="repere"><svg class="billig-mini" aria-hidden="true"><use href="#billig"/></svg>Horaires et accès</p>
+  <h2 class="h2">Dans le vieux Huy, <em>cherchez le disque dans la vitrine.</em></h2>
+  <table class="hor" aria-label="Horaires d'ouverture">
+   <tr data-j="1"><th>lundi</th><td class="ferme">fermé</td></tr>
+   <tr data-j="2"><th>mardi</th><td>10 h – 17 h</td></tr>
+   <tr data-j="3"><th>mercredi</th><td>9 h – 17 h</td></tr>
+   <tr data-j="4"><th>jeudi</th><td>10 h – 17 h</td></tr>
+   <tr data-j="5"><th>vendredi</th><td>10 h – 17 h</td></tr>
+   <tr data-j="6"><th>samedi</th><td>10 h – 17 h</td></tr>
+   <tr data-j="0"><th>dimanche</th><td class="ferme">fermé</td></tr>
+  </table>
+  <p class="vitrine-note">Sur l'ardoise devant la vitrine&nbsp;: <q>La Crêperie ouvre à 12 h 00</q>. Une question&nbsp;? Un coup de fil suffit.</p>
+  <div class="coord">
+   <p><svg class="i"><use href="#i-lieu"/></svg><span>Rue des Fouarges 8<br>4500 Huy</span></p>
+   <p><svg class="i"><use href="#i-tel"/></svg><a href="tel:+32476722388">0476 72 23 88</a></p>
+  </div>
+  <div class="actions"><a class="btn" href="tel:+32476722388"><svg class="i"><use href="#i-tel"/></svg>Appeler</a><a class="btn contour" href="https://www.google.com/maps/search/?api=1&amp;query=Cr%C3%AAperie%20pile%20et%20face%2C%20Rue%20des%20Fouarges%208%2C%204500%20Huy" target="_blank" rel="noopener"><svg class="i"><use href="#i-lieu"/></svg>Ouvrir dans Google Maps</a></div>
+ </div>
+ <figure class="facade rv">
+  <img class="f" src="img/15.jpg" alt="La façade de la crêperie rue des Fouarges : l'enseigne « pile et face… Petite restauration » et la vitrine arrondie" width="675" height="900">
+  <img class="disque" src="img/13.jpg" alt="Le disque de la vitrine : « pile et face… Crêperie Bretonne » et le rozell en T" width="675" height="900">
+  <figcaption>L'enseigne et la vitrine arrondie, rue des Fouarges</figcaption>
+ </figure>
+</div></section>
+</main>
+
+<footer class="pied"><div class="env">
+ <div class="barre">
+  <div><a class="logo" href="#"><svg aria-hidden="true" style="width:42px;height:42px"><use href="#billig"/></svg><span>pile et face…</span></a><p style="margin-top:10px">Crêperie bretonne · petite restauration</p></div>
+  <div>Rue des Fouarges 8, 4500&nbsp;Huy<br><a href="tel:+32476722388">0476&nbsp;72&nbsp;23&nbsp;88</a><br>Du mardi au samedi, 10&nbsp;h – 17&nbsp;h (le mercredi dès 9&nbsp;h)</div>
+ </div>
+ <p class="credit">Maquette réalisée par Mathys Fanuel · photos et avis repris de la fiche Google de l'établissement (relevés le 7 décembre 2026) · galettes lues sur les ardoises de la salle, prix sur la carte des boissons</p>
+</div></footer>
+
+<div class="k-barre" role="navigation" aria-label="Actions rapides"><a class="k-b1" href="tel:+32476722388"><svg><use href="#i-tel"/></svg><span>Appeler <small id="barre-etat"></small></span></a><a class="k-b2" href="https://www.google.com/maps/search/?api=1&amp;query=Cr%C3%AAperie%20pile%20et%20face%2C%20Rue%20des%20Fouarges%208%2C%204500%20Huy" target="_blank" rel="noopener" aria-label="Itinéraire vers la crêperie"><svg><use href="#i-lieu"/></svg></a></div>
+
+<script>
+(function(){
+ document.documentElement.classList.add('js');
+ var d=new Date(),j=d.getDay(),m=d.getHours()*60+d.getMinutes();
+ var H={2:[600,1020],3:[540,1020],4:[600,1020],5:[600,1020],6:[600,1020]};
+ var jl=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ var txt=function(x){var h=Math.floor(x/60),mi=x%60;return h+' h'+(mi?' '+(mi<10?'0':'')+mi:'')};
+ var r=document.querySelector('.hor tr[data-j="'+j+'"]');if(r)r.classList.add('auj');
+ function prochain(){for(var k=1;k<8;k++){var x=(j+k)%7;if(H[x])return (k===1?'demain':jl[x])+' à '+txt(H[x][0])}}
+ var s=document.getElementById('statut'),t=s.querySelector('span'),b=document.getElementById('barre-etat'),h=H[j],court;
+ if(h&&m>=h[0]&&m<h[1]){s.classList.add('ouvert');t.textContent="Ouvert maintenant · jusqu'à "+txt(h[1]);court='· ouvert'}
+ else if(h&&m<h[0]){t.textContent="Ouvre aujourd'hui à "+txt(h[0]);court='· ouvre à '+txt(h[0])}
+ else{t.textContent='Fermé · rouvre '+prochain();court='· fermé'}
+ if(b)b.textContent=court;
+ var els=[].slice.call(document.querySelectorAll('.rv'));
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})}
+ setTimeout(function(){els.forEach(function(e){e.classList.add('vu')})},2200);
+})();
+</script>
+<script>
+window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Cr%C3%AAperie+pile+et+face/@50.5185589,5.241025,16z/data=!4m6!3m5!1s0x47c1a99d6a78405f:0x542f2799d20dbf4b!8m2!3d50.5185792!4d5.2410246!16s%2Fg%2F11c6v6qr_v',note:'4,6',nombre:138,
+ source:'Avis publiés sur Google, cités mot pour mot ([…] = passage coupé). Relevés le 7 décembre 2026.',avis:[
+ {n:'Natacha C.',img:'img/avis/natacha-cloots.jpg',s:5,d:'il y a 11 mois',t:'Première fois que nous allions boire un café sur place et honnêtement pas déçu ! La patronne très sympathique, elle prends le temps avec ses clients même quand il y a pas mal de monde. On s\'y sent comme à la maison 😃. Et le sourire éclaire de l\'extérieur. Nous y reviendrons pour goûter les fameuses crêpes bretonnes qui apparement sont excellentes et évidement y prendre un bon café ! A bientôt.'},
+ {n:'John L.',img:'img/avis/john-le.jpg',s:4,d:'il y a 2 semaines',t:'Sympathique découverte, patronne souriante et lieux cosy. Merci'},
+ {n:'Stéphanie H.',img:'img/avis/stephanie-hugo.jpg',s:4,d:'il y a 5 ans',t:'Chouette crêperie bretonne dans le vieux Huy. De bons produits et un excellent cidre. […]'}]};
+</script>
+<script src="../_kit/v2.js" defer></script>
+</body></html>
