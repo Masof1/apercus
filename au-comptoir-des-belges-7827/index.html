@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Au Comptoir des Belges · Épicerie fine 100 % belge à Charleroi</title>
+<meta name="description" content="Épicerie fine 100 % belge à Charleroi : bières, alcools, douceurs, produits frais et paniers cadeaux. Av. Eugène Mascaux 507. Ouvert du mardi au samedi. Note Google 4,8 sur 286 avis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/v2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Au Comptoir Des Belges","description":"Épicerie fine 100 % belge à Charleroi","telephone":"+32472712626","email":"info@aucomptoirdesbelges.be","address":{"@type":"PostalAddress","streetAddress":"Av. Eugène Mascaux 507","postalCode":"6001","addressLocality":"Charleroi","addressCountry":"BE"},"geo":{"@type":"GeoCoordinates","latitude":50.3887607,"longitude":4.4354016},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"286"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"16:00","closes":"17:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday"],"opens":"10:00","closes":"17:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"10:00","closes":"18:00"}],"sameAs":["https://www.facebook.com/aucomptoirdesbelges"]}</script>
+<style>
+:root{
+ --fond:#F6F3EC;--carte:#fff;--encre:#171512;--doux:#5E574C;--jaune:#F4C21E;--rouge:#B5271F;--trait:rgba(23,21,18,.16);
+ --ruban:linear-gradient(90deg,#171512 0 33.3%,#F4C21E 33.3% 66.6%,#B5271F 66.6% 100%);
+ --titre:'Antonio','Arial Narrow',Impact,sans-serif;--texte:'Albert Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --ease:cubic-bezier(.16,1,.3,1);--mx:max(24px,calc((100vw - 1240px)/2 + 24px));
+ --k-fond:#F6F3EC;--k-carte:#fff;--k-encre:#171512;--k-doux:#5E574C;--k-accent:#171512;--k-accent-f:#000;--k-sur-accent:#F4C21E;--k-trait:rgba(23,21,18,.16);--k-r:2px;--k-titre:var(--titre);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+.sombre :focus-visible,.pied :focus-visible{outline-color:var(--jaune)}
+.saut{position:absolute;left:-999px;top:8px;background:#fff;color:var(--encre);padding:10px 16px;z-index:100;font-weight:700}
+.saut:focus{left:8px}
+.maquette{background:#0b0805;color:#eee;font-size:13px;text-align:center;padding:8px 16px;line-height:1.4}
+.maquette b{color:#ffd43b}
+.env{max-width:1240px;margin:0 auto;padding-inline:24px}
+
+/* en-tête */
+.entete{position:sticky;top:0;z-index:30;background:rgba(246,243,236,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--encre)}
+.entete .barre{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.logo{--w:116px;display:block;width:var(--w);aspect-ratio:690/390;overflow:hidden;position:relative;flex:none}
+.logo img{position:absolute;max-width:none;width:calc(var(--w)*1.3043);height:auto;left:calc(var(--w)*-.1522);top:calc(var(--w)*-.3695);mix-blend-mode:multiply}
+.liens{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);font-weight:600;font-size:15.5px}
+.liens a{text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent}
+.liens a:hover{border-bottom-color:var(--jaune)}
+.appel-mobile{display:none;width:50px;height:50px;border-radius:50%;background:var(--encre);color:var(--jaune);align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:3px 3px 0 var(--jaune)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;background:var(--encre);color:#fff;border:2px solid var(--encre);font:700 16px/1 var(--texte);text-decoration:none;box-shadow:4px 4px 0 var(--jaune);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s;cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--jaune)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--jaune)}
+.btn svg{font-size:19px}
+.btn.clair{background:transparent;color:var(--encre);box-shadow:4px 4px 0 var(--encre)}
+.btn.clair:hover{box-shadow:2px 2px 0 var(--encre)}
+.btn.sur-jaune{box-shadow:4px 4px 0 #fff}
+.btn.sur-jaune:hover{box-shadow:2px 2px 0 #fff}
+
+/* étiquette de section */
+.tag{display:inline-block;position:relative;padding:9px 15px 13px;background:#fff;color:var(--encre);border:1.5px solid var(--encre);font:700 12.5px/1 var(--texte);text-transform:uppercase;letter-spacing:.14em}
+.tag::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-1.5px;height:5px;background:var(--ruban)}
+h1,h2,h3{font-family:var(--titre);font-weight:700;text-transform:uppercase;margin:0}
+h2{font-size:clamp(38px,5vw,66px);line-height:.96;letter-spacing:.005em}
+.sec{padding-block:clamp(64px,9vw,128px)}
+.sec-tete{display:grid;gap:18px;margin-bottom:clamp(30px,4vw,52px);max-width:760px}
+.sec-tete p{margin:0;font-size:18px;color:var(--doux)}
+
+/* héros */
+.heros{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+.h-texte{padding:clamp(40px,6vw,88px) clamp(24px,4vw,64px) clamp(48px,6vw,88px) var(--mx);align-self:center}
+.h-texte h1{font-size:clamp(54px,7.6vw,108px);line-height:.92;letter-spacing:.005em;margin:22px 0 0}
+.h-texte h1 span{display:block}
+.ruban-h{height:10px;width:min(360px,72%);background:var(--ruban);margin:22px 0 26px;transform-origin:left;animation:deroule 1.1s .25s var(--ease) both}
+@keyframes deroule{from{transform:scaleX(0)}}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:34em;margin:0 0 22px}
+.statut{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin:0 0 24px}
+.statut i{width:10px;height:10px;border-radius:50%;background:#9b948a;flex:none}
+.statut.ouvert i{background:#2E8B57;box-shadow:0 0 0 4px rgba(46,139,87,.2)}
+.actions{display:flex;flex-wrap:wrap;gap:14px 16px}
+.preuve{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:10px 16px 10px 12px;background:#fff;border:1.5px solid var(--encre);text-decoration:none;font-size:14.5px;font-weight:500}
+.preuve b{font:700 30px/1 var(--titre);letter-spacing:.01em}
+.preuve .et{display:inline-flex;color:#E5A800;font-size:15px}
+.preuve strong{display:block;font-weight:700}
+.h-scene{background:var(--jaune);display:grid;place-items:center;padding:clamp(40px,5vw,76px) var(--mx) clamp(40px,5vw,76px) clamp(24px,4vw,56px)}
+.h-photo{position:relative;margin:0;width:min(100%,430px);aspect-ratio:3/4;border:10px solid #fff;background:#fff;box-shadow:0 34px 60px -34px rgba(23,21,18,.6)}
+.h-photo img{width:100%;height:100%;object-fit:cover}
+.h-photo::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-10px;height:12px;background:var(--ruban)}
+.etiquette{position:absolute;top:-24px;left:-30px;rotate:-5deg;background:#fff;border:1.5px solid var(--encre);padding:14px 18px 19px 30px;font:700 22px/1.05 var(--titre);text-transform:uppercase;letter-spacing:.02em;box-shadow:3px 4px 0 rgba(23,21,18,.18)}
+.etiquette::before{content:"";position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-5px;border:1.5px solid var(--encre);border-radius:50%;background:var(--jaune)}
+.etiquette::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-1.5px;height:5px;background:var(--ruban)}
+
+/* avis */
+.sombre{background:var(--encre);color:#fff}
+.sombre .sec-tete p{color:#cfc8ba}
+.sombre h2{color:#fff}
+#avis{--k-encre:#fff;--k-doux:#cfc8ba;--k-trait:rgba(255,255,255,.22)}
+#avis .k-badge{color:#202124}
+#avis .k-avis{border-color:transparent}
+#avis .k-avis-tete{margin-bottom:26px}
+#avis .k-source{color:#cfc8ba}
+
+/* rayons */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.carte{margin:0;background:#fff;border:1.5px solid var(--encre);position:relative;display:flex;flex-direction:column}
+.carte .photo{position:relative;aspect-ratio:3/4;overflow:hidden}
+.carte .photo::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--ruban);z-index:2}
+.carte img{width:100%;height:100%;object-fit:cover}
+.carte figcaption{padding:16px 18px 20px;border-top:1.5px solid var(--encre);flex:1}
+.carte b{display:block;font:700 27px/1.02 var(--titre);text-transform:uppercase;letter-spacing:.01em;margin-bottom:6px}
+.carte span{font-size:15px;color:var(--doux);line-height:1.5;display:block}
+.carte.large{margin-top:clamp(14px,1.8vw,24px);flex-direction:row;align-items:stretch}
+.carte.large .pano{flex:1 1 62%;min-width:0;position:relative;border-right:1.5px solid var(--encre);display:flex;align-items:center;background:#171512}
+.carte.large .pano::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--ruban);z-index:2}
+.carte.large .pano img{width:100%;height:auto;object-fit:initial}
+.carte.large figcaption{flex:1 1 38%;border-top:0;display:flex;flex-direction:column;justify-content:center;padding:24px 26px}
+.citations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(34px,4vw,56px);padding:0;list-style:none}
+.citations li{padding-top:16px;border-top:5px solid var(--encre);font-size:19px;line-height:1.4;font-weight:600}
+.citations cite{display:block;margin-top:10px;font:500 14px/1.3 var(--texte);color:var(--doux);font-style:normal}
+.mot-fort{margin:0 0 clamp(28px,3vw,40px);max-width:880px;font:700 clamp(26px,3vw,40px)/1.12 var(--titre);text-transform:uppercase;letter-spacing:.005em}
+.mot-fort cite{display:block;margin-top:12px;font:500 14px/1.3 var(--texte);text-transform:none;letter-spacing:0;color:var(--doux);font-style:normal}
+
+/* cadeaux */
+.cadeaux{background:var(--jaune);color:var(--encre)}
+.cadeaux .grille{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,80px);align-items:center}
+.cadeaux .photo{position:relative;margin:0;border:10px solid #fff;background:#fff;aspect-ratio:1/1;box-shadow:0 34px 60px -34px rgba(23,21,18,.55)}
+.cadeaux .photo img{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.cadeaux .photo::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-10px;height:12px;background:var(--ruban)}
+.cadeaux h2{margin:18px 0 20px}
+.cadeaux p{margin:0 0 20px;max-width:34em;font-size:18px}
+.cadeaux blockquote{margin:0 0 18px;padding:18px 20px 16px;background:#fff;border:1.5px solid var(--encre);font-size:18px;line-height:1.45;font-weight:500;max-width:36em}
+.cadeaux blockquote cite{display:block;margin-top:8px;font:600 14px/1.3 var(--texte);color:var(--doux);font-style:normal}
+.cadeaux .wallon{background:var(--encre);color:#fff;border-color:var(--encre)}
+.cadeaux .wallon cite{color:#cfc8ba}
+.cadeaux .actions{margin-top:26px}
+
+/* boutique */
+.boutique .grille{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.boutique h2{margin:18px 0 22px}
+.boutique blockquote.grand{margin:0;font-size:clamp(19px,1.7vw,22px);line-height:1.5;font-weight:500;padding-left:22px;border-left:6px solid var(--jaune)}
+.boutique blockquote.grand cite{display:block;margin-top:12px;font:600 14.5px/1.3 var(--texte);color:var(--doux);font-style:normal}
+.boutique .petit{margin:26px 0 0;padding:16px 18px;background:#fff;border:1.5px solid var(--encre);font-size:16.5px}
+.boutique .petit cite{display:block;margin-top:6px;font:600 14px/1.3 var(--texte);color:var(--doux);font-style:normal}
+.panos{grid-template-columns:minmax(0,1fr);display:grid;gap:clamp(14px,1.8vw,24px)}
+.panos figure{min-width:0;margin:0;border:1.5px solid var(--encre);background:#fff;position:relative}
+.panos figure::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--ruban);z-index:2}
+.panos .def{overflow:hidden}
+.panos img{width:100%;height:auto}
+.panos figcaption{padding:12px 16px 14px;font-size:14.5px;border-top:1.5px solid var(--encre);color:var(--doux)}
+.glisser{display:none;align-items:center;gap:8px;font-size:13.5px;color:var(--doux);margin:10px 0 0}
+
+/* infos */
+.infos{background:#ECE6D8;border-top:1.5px solid var(--encre)}
+.infos .grille{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
+.infos h2{margin:18px 0 26px}
+.horaires{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--encre)}
+.horaires th,.horaires td{padding:13px 18px;text-align:left;font-size:17px;border-bottom:1px solid var(--trait)}
+.horaires th{font-weight:600;text-transform:capitalize;width:42%}
+.horaires td{font-variant-numeric:tabular-nums}
+.horaires tr:last-child th,.horaires tr:last-child td{border-bottom:0}
+.horaires .ferme{color:var(--doux)}
+.horaires tr.auj th,.horaires tr.auj td{background:var(--jaune);font-weight:700;color:var(--encre)}
+.coord{display:grid;gap:14px;margin-top:26px}
+.coord p{margin:0;display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.coord svg{font-size:22px;margin-top:3px}
+.coord a{font-weight:600;text-underline-offset:3px}
+.plan{margin:0;border:1.5px solid var(--encre);background:#fff;position:relative}
+.plan::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--ruban);z-index:2}
+.plan iframe{display:block;width:100%;aspect-ratio:4/3;border:0}
+.infos .actions{margin-top:22px}
+
+/* pied */
+.pied{background:var(--encre);color:#d9d2c4;padding:56px 0 48px;font-size:15px;line-height:1.7}
+.pied .mot{font:700 34px/1 var(--titre);text-transform:uppercase;color:#fff;letter-spacing:.01em;display:inline-block;margin-bottom:6px}
+.pied .rub{display:block;height:6px;width:150px;background:var(--ruban);margin:10px 0 16px}
+.pied a{color:#fff;text-underline-offset:3px}
+.pied small{display:block;margin-top:16px;color:#a39b8d;font-size:13.5px;line-height:1.6}
+
+@media (max-width:900px){
+ .liens{display:none}
+ .appel-mobile{display:inline-flex}
+ .logo{--w:104px}
+ .entete .barre{min-height:68px}
+ .heros{grid-template-columns:minmax(0,1fr)}
+ .h-texte{padding:30px 20px 34px}
+ .h-texte h1{font-size:clamp(54px,16vw,84px)}
+ .h-scene{padding:40px 24px 48px}
+ .h-photo{width:min(100%,340px)}
+ .etiquette{left:-12px;top:-22px;font-size:19px}
+ .env{padding-inline:20px}
+ .trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none;scroll-padding-inline:20px}
+ .trio::-webkit-scrollbar{display:none}
+ .trio .carte{flex:0 0 76%;scroll-snap-align:start}
+ .carte.large{flex-direction:column}
+ .carte.large .pano{border-right:0;border-bottom:1.5px solid var(--encre);overflow-x:auto;display:block;background:#171512}
+ .carte.large .pano img{height:190px;width:auto;max-width:none}
+ .glisser{display:flex}
+ .citations{grid-template-columns:1fr}
+ .cadeaux .grille,.boutique .grille,.infos .grille{grid-template-columns:minmax(0,1fr)}
+ .cadeaux .photo{max-width:420px}
+ .panos .def{overflow-x:auto}
+ .panos .def img{height:190px;width:auto;max-width:none}
+ .horaires th,.horaires td{padding:12px 14px;font-size:16px}
+ .pied{padding-bottom:120px}
+ #avis .k-avis-tete{padding-inline:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="maquette">Maquette proposée par <b>Mathys Fanuel</b> à Au Comptoir des Belges · ce n'est pas le site officiel · non publiée</div>
+<a class="saut" href="#avis">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-lieu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="i-horloge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8z"/></symbol>
+ <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-etoile" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+</svg>
+
+<header class="entete"><div class="env barre">
+ <a class="logo" href="#top" aria-label="Au Comptoir des Belges, épicerie fine 100 % belge, accueil"><img src="img/14.jpg" alt="Au Comptoir des Belges, épicerie fine 100 % belge" width="900" height="900"></a>
+ <nav class="liens" aria-label="Principal"><a href="#avis">Avis</a><a href="#rayons">Les rayons</a><a href="#cadeaux">Cadeaux</a><a href="#infos">Horaires</a><a class="btn" href="tel:+32472712626"><svg><use href="#i-tel"/></svg>0472 71 26 26</a></nav>
+ <a class="appel-mobile" href="tel:+32472712626" aria-label="Appeler Au Comptoir des Belges au 0472 71 26 26"><svg><use href="#i-tel"/></svg></a>
+</div></header>
+
+<main>
+<div class="heros" id="top">
+ <div class="h-texte">
+  <span class="tag">Épicerie fine 100&nbsp;% belge · Charleroi</span>
+  <h1><span>Tout le</span><span>meilleur de</span><span>notre pays.</span></h1>
+  <div class="ruban-h" aria-hidden="true"></div>
+  <p class="lead">Bières, alcools, douceurs, produits frais : une épicerie fine où tout est belge, à offrir ou à s'offrir. Poussez la porte, on vous conseille.</p>
+  <p class="statut" id="statut"><i></i><span>Du mardi au samedi</span></p>
+  <div class="actions"><a class="btn" href="tel:+32472712626"><svg><use href="#i-tel"/></svg>Appeler la boutique</a><a class="btn clair" href="https://www.google.com/maps/dir/?api=1&amp;destination=Au+Comptoir+Des+Belges%2C+Av.+Eug%C3%A8ne+Mascaux+507%2C+6001+Charleroi" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a></div>
+  <a class="preuve" href="https://www.google.com/maps/place/Au+Comptoir+Des+Belges/@50.3887394,4.4354344,16z/data=!4m6!3m5!1s0x47c225d55eabc00b:0xa1bd29d1a779da9d!8m2!3d50.3887607!4d4.4354016!16s%2Fg%2F11ddzhtkn3" target="_blank" rel="noopener" aria-label="Note Google 4,8 sur 5, 286 avis"><b>4,8</b><span><span class="et" aria-hidden="true"><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg></span><strong>286 avis sur Google</strong></span></a>
+ </div>
+ <div class="h-scene">
+  <figure class="h-photo">
+   <img src="img/08.jpg" alt="Les étagères de la boutique : bocaux de bonbons de la Confiserie du Chaudron, bouteilles et le livre Astérix chez les Belges" width="675" height="900" fetchpriority="high">
+   <div class="etiquette">Épicerie fine<br>100&nbsp;% belge</div>
+  </figure>
+ </div>
+</div>
+
+<section id="avis" class="sec sombre"><div class="env">
+ <div class="sec-tete"><span class="tag">Avis Google</span><h2>«&nbsp;Épicerie incroyable&nbsp;»</h2><p>Ce que les clients écrivent sur Google après être passés au comptoir.</p></div>
+</div>
+<div id="k-avis"></div>
+</section>
+
+<section id="rayons" class="sec"><div class="env">
+ <div class="sec-tete"><span class="tag">Les rayons</span><h2>Sucré, salé, avec ou sans alcool</h2></div>
+ <p class="mot-fort">«&nbsp;Sucrés, salés, alcoolisés, non Alcoolisés chacun y trouvera son compte&nbsp;»<cite>Rachid L., avis Google</cite></p>
+ <div class="trio">
+  <figure class="carte"><div class="photo"><img src="img/02.jpg" alt="Des pots de confiture alignés sur des caisses en bois, à côté de paquets de cafés d'exception" width="675" height="900"></div><figcaption><b>Confitures et cafés</b><span>Les pots sont alignés sur des caisses en bois, à côté des cafés d'exception.</span></figcaption></figure>
+  <figure class="carte"><div class="photo"><img src="img/07.jpg" alt="Une étagère de pots et de bouteilles, avec des figurines de bande dessinée au sommet" width="675" height="900"></div><figcaption><b>Pots, bouteilles et BD</b><span>Une étagère de pots et de bouteilles, avec des figurines de bande dessinée en haut.</span></figcaption></figure>
+  <figure class="carte"><div class="photo"><img src="img/12.jpg" alt="Un saucisson, un sachet de pop-corn, des pots et des fruits secs posés sur le comptoir" width="675" height="900"></div><figcaption><b>Saucisson et pop-corn</b><span>Du salé et du sucré, posés sur le comptoir.</span></figcaption></figure>
+ </div>
+ <p class="glisser"><svg><use href="#i-fleche"/></svg>Faites glisser pour voir les rayons</p>
+ <figure class="carte large">
+  <div class="pano"><img src="img/01.jpg" alt="Vue panoramique de la boutique : bouteilles sur les murs, un tonneau, une pyramide de bières et des paniers" width="900" height="198"></div>
+  <figcaption><b>Bières et alcools</b><span>Des bouteilles sur les murs, un tonneau au milieu et une pyramide de bières près de l'entrée.</span></figcaption>
+ </figure>
+ <ul class="citations">
+  <li>«&nbsp;beau choix de bières et alcools&nbsp;»<cite>Wallifornian D., avis Google</cite></li>
+  <li>«&nbsp;ils ont même des produits frais&nbsp;»<cite>Wallifornian D., avis Google</cite></li>
+  <li>«&nbsp;des produits d’une qualité qu’on ne trouve vraiment pas partout&nbsp;»<cite>Téo F., avis Google</cite></li>
+ </ul>
+</div></section>
+
+<section id="cadeaux" class="sec cadeaux"><div class="env grille">
+ <figure class="photo"><img src="img/03.jpg" alt="Un panier cellophané et un sac en papier kraft, tous deux noués de rubans noir, jaune et rouge et marqués Au Comptoir des Belges" width="900" height="506"></figure>
+ <div>
+  <span class="tag">Cadeaux</span>
+  <h2>Un panier à offrir, noué aux couleurs du pays</h2>
+  <p>Ici, on vient composer un panier pour quelqu'un et on repart avec le tout emballé, ruban noir, jaune, rouge compris.</p>
+  <blockquote>«&nbsp;J’ai été aujourd’hui faire un panier pour mon compagnon […] les produits sont d’une qualité incroyable!!!&nbsp;»<cite>Lucie C., avis Google</cite></blockquote>
+  <blockquote>«&nbsp;Idéal pour faire des cadeaux ou pour faire des découvertes incroyables !&nbsp;»<cite>Téo F., avis Google</cite></blockquote>
+  <blockquote class="wallon">«&nbsp;[…] n'oubliez pas de demander l'étiquette du merci beaucoup en Wallon […]&nbsp;»<cite>Rachid L., avis Google</cite></blockquote>
+  <div class="actions"><a class="btn sur-jaune" href="tel:+32472712626"><svg><use href="#i-tel"/></svg>Appeler pour un panier</a><a class="btn clair" href="#infos">Passer à la boutique<svg><use href="#i-fleche"/></svg></a></div>
+ </div>
+</div></section>
+
+<section id="boutique" class="sec boutique"><div class="env grille">
+ <div>
+  <span class="tag">La boutique</span>
+  <h2>L'ambiance géniale du magasin</h2>
+  <blockquote class="grand">«&nbsp;Épicerie incroyable, de nombreux choix avec des produits d’une qualité qu’on ne trouve vraiment pas partout&nbsp;! Idéal pour faire des cadeaux ou pour faire des découvertes incroyables&nbsp;! Je recommande vivement au vu de l’ambiance géniale du magasin et de la gentillesse du personnel (et du patron&nbsp;!)&nbsp;»<cite>Téo F., avis Google</cite></blockquote>
+  <p class="petit">«&nbsp;Suite a une erreur de ma part, ils ont acceptés de faire un échange sans même rechigner.&nbsp;»<cite>Valentin C., avis Google</cite></p>
+ </div>
+ <div>
+  <div class="panos">
+   <figure><div class="def"><img src="img/11.jpg" alt="L'intérieur de la boutique, de la lumière par la porte, des cadres au mur, des étagères de bouteilles et un tonneau" width="900" height="198"></div><figcaption>En entrant : la lumière de la rue, les cadres au mur, les bouteilles.</figcaption></figure>
+   <figure><div class="def"><img src="img/10.jpg" alt="Les rayons de la boutique : étagères de bières, pyramide de bouteilles, paquets de café et caisses en bois" width="900" height="198"></div><figcaption>Les rayons : bières, cafés et caisses en bois.</figcaption></figure>
+  </div>
+  <p class="glisser"><svg><use href="#i-fleche"/></svg>Faites glisser pour voir toute la boutique</p>
+ </div>
+</div></section>
+
+<section id="infos" class="sec infos"><div class="env grille">
+ <div>
+  <span class="tag">Horaires et accès</span>
+  <h2>Ouvert du mardi au samedi</h2>
+  <table class="horaires" aria-label="Horaires d'ouverture">
+   <tr data-j="1"><th scope="row">lundi</th><td class="ferme">fermé</td></tr>
+   <tr data-j="2"><th scope="row">mardi</th><td>16&nbsp;h – 17&nbsp;h&nbsp;30</td></tr>
+   <tr data-j="3"><th scope="row">mercredi</th><td>10&nbsp;h – 17&nbsp;h&nbsp;30</td></tr>
+   <tr data-j="4"><th scope="row">jeudi</th><td>10&nbsp;h – 17&nbsp;h&nbsp;30</td></tr>
+   <tr data-j="5"><th scope="row">vendredi</th><td>10&nbsp;h – 18&nbsp;h</td></tr>
+   <tr data-j="6"><th scope="row">samedi</th><td>10&nbsp;h – 18&nbsp;h</td></tr>
+   <tr data-j="0"><th scope="row">dimanche</th><td class="ferme">fermé</td></tr>
+  </table>
+  <div class="coord">
+   <p><svg><use href="#i-lieu"/></svg><span>Av. Eugène Mascaux 507<br>6001 Charleroi</span></p>
+   <p><svg><use href="#i-tel"/></svg><a href="tel:+32472712626">0472 71 26 26</a></p>
+   <p><svg><use href="#i-mail"/></svg><a href="mailto:info@aucomptoirdesbelges.be">info@aucomptoirdesbelges.be</a></p>
+   <p><svg><use href="#i-fb"/></svg><a href="https://www.facebook.com/aucomptoirdesbelges" target="_blank" rel="noopener">Leur page Facebook</a></p>
+  </div>
+ </div>
+ <div>
+  <figure class="plan"><iframe title="Plan : Au Comptoir des Belges, Avenue Eugène Mascaux 507 à Charleroi" src="https://www.google.com/maps?q=Au+Comptoir+Des+Belges%2C+Av.+Eug%C3%A8ne+Mascaux+507%2C+6001+Charleroi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></figure>
+  <div class="actions"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Au+Comptoir+Des+Belges%2C+Av.+Eug%C3%A8ne+Mascaux+507%2C+6001+Charleroi" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a><a class="btn clair" href="tel:+32472712626"><svg><use href="#i-tel"/></svg>Appeler</a></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="pied"><div class="env">
+ <span class="mot">Au Comptoir des Belges</span>
+ <span class="rub" aria-hidden="true"></span>
+ Épicerie fine 100&nbsp;% belge · Av. Eugène Mascaux 507, 6001&nbsp;Charleroi · <a href="tel:+32472712626">0472&nbsp;71&nbsp;26&nbsp;26</a> · <a href="mailto:info@aucomptoirdesbelges.be">info@aucomptoirdesbelges.be</a> · <a href="https://www.facebook.com/aucomptoirdesbelges" target="_blank" rel="noopener">Facebook</a>
+ <small>Maquette réalisée par Mathys Fanuel · photos et avis repris de la fiche Google de l'établissement (relevés le 7 décembre 2026).</small>
+</div></footer>
+
+<div class="k-barre" data-cache="#infos" role="group" aria-label="Actions rapides"><a class="k-b1" href="tel:+32472712626"><svg><use href="#i-tel"/></svg>Appeler la boutique</a><a class="k-b2" href="https://www.google.com/maps/dir/?api=1&amp;destination=Au+Comptoir+Des+Belges%2C+Av.+Eug%C3%A8ne+Mascaux+507%2C+6001+Charleroi" target="_blank" rel="noopener" aria-label="Itinéraire vers la boutique"><svg><use href="#i-lieu"/></svg></a></div>
+
+<script>
+(function(){
+ var d=new Date(),j=d.getDay(),m=d.getHours()*60+d.getMinutes();
+ var H={2:[960,1050],3:[600,1050],4:[600,1050],5:[600,1080],6:[600,1080]};
+ var txt=function(x){var h=Math.floor(x/60),mi=x%60;return h+' h'+(mi?' '+mi:'')};
+ var r=document.querySelector('.horaires tr[data-j="'+j+'"]');if(r)r.classList.add('auj');
+ var s=document.getElementById('statut'),t=s.querySelector('span'),jl=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ function prochain(){for(var k=1;k<8;k++){var x=(j+k)%7;if(H[x])return (k===1?'demain':jl[x])+' à '+txt(H[x][0])}}
+ var h=H[j];
+ if(h&&m>=h[0]&&m<h[1]){s.classList.add('ouvert');t.textContent="Ouvert maintenant · jusqu'à "+txt(h[1])}
+ else if(h&&m<h[0]){t.textContent="Ouvre aujourd'hui à "+txt(h[0])}
+ else{t.textContent='Rouvre '+prochain()}
+})();
+</script>
+<script>
+window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Au+Comptoir+Des+Belges/@50.3887394,4.4354344,16z/data=!4m6!3m5!1s0x47c225d55eabc00b:0xa1bd29d1a779da9d!8m2!3d50.3887607!4d4.4354016!16s%2Fg%2F11ddzhtkn3',note:'4,8',nombre:286,
+ source:'Avis publiés sur Google, cités mot pour mot ([…] = passage coupé). Relevés le 7 décembre 2026.',avis:[
+ {n:'Rachid L.',img:'img/avis/nickel-rachid-liwandi.jpg',s:5,d:'il y a 2 mois',t:"J’ai eu l'agréable surprise de pousser les portes d’une magnifique boutique ou les tenancies m’ont accueilli avec beaucoup de chaleur et de bons conseils... La diversité des produits typiquement Belge qu'on y trouve est juste incroyable... Sucrés,  salés, alcoolisés, non Alcoolisés chacun y trouvera son compte ... Ideal pour des cadeaux detonant et surprenant et surtout n'oubliez pas de demander l'étiquette du merci beaucoup en Wallon... Je recommande fortement"},
+ {n:'Wallifornian D.',img:'img/avis/wallifornian-degeneration.jpg',s:5,d:'il y a une semaine',t:"Quel choix de fou dans ce magasin, y'a de tout, beau choix de bières et alcools, d'office y'a un truc que vous voudrez goûter, ils ont même des produits frais. Personnel très agréable également 👌 […]"},
+ {n:'Téo F.',img:'img/avis/teo-franco.jpg',s:5,d:'il y a 5 mois',t:"Épicerie incroyable, de nombreux choix avec des produits d’une qualité qu’on ne trouve vraiment pas partout ! Idéal pour faire des cadeaux ou pour faire des découvertes incroyables ! Je recommande vivement au vu de l’ambiance géniale du magasin et de la gentillesse du personnel (et du patron !)"},
+ {n:'Lucie C.',img:'img/avis/lucie-charles.jpg',s:5,d:'il y a 7 mois',t:"J’ai été aujourd’hui faire un panier pour mon compagnon et comment dire la jeune fille était plus que super elle connais vraiment bien le magasin ma super bien conseillé et les produits sont d’une qualité incroyable!!! On ce régale tellement encore merci 🥹🤩 […]"},
+ {n:'Valentin C.',img:'img/avis/valentin-cohard.jpg',s:5,d:'il y a 11 mois',t:"Super boutique!\nSuite a une erreur de ma part, ils ont acceptés de faire un échange sans même rechigner. Je conseille fortement de vous y rendre et de vous aussi, profiter de leur sympathie!"}]};
+</script>
+<script src="../_kit/v2.js" defer></script>
+</body></html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#1F1030">
+<title>Chez Piou · Sandwicherie et crêperie à Trooz</title>
+<meta name="description" content="Sandwichs au pain croustillant, gaufres, crêpes et plats du jour, Grand'Rue 250 à Trooz. Ouvert du lundi au samedi de 10 h à 18 h, une terrasse pour les beaux jours. 4,9 sur Google pour 80 avis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/v2.css">
+<!-- Photos : fiche Google de Chez Piou (relevées le 7 décembre 2026). Prix lu sur l'ardoise de la photo des lacquemants (8 € les 6 pièces). Avis : même fiche. Aucune image externe. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Chez Piou","description":"Sandwicherie et crêperie : sandwichs, gaufres, crêpes et plats du jour.","telephone":"+32468363785","address":{"@type":"PostalAddress","streetAddress":"Grand'Rue 250","postalCode":"4870","addressLocality":"Trooz","addressCountry":"BE"},"geo":{"@type":"GeoCoordinates","latitude":50.5746096,"longitude":5.6876722},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"18:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"80"}}
+</script>
+<style>
+:root{--lait:#FBF8F4;--beurre:#F7E9C4;--lilas:#EEE6F3;--carte:#fff;--nuit:#1F1030;--nuit2:#160A24;--encre:#26173A;--doux:#5E5470;--prune:#6B2D7B;--prune-f:#4F1F5D;--prune-c:#E3C6EE;--trait:rgba(38,23,58,.14);--r:16px;--ease:cubic-bezier(.16,1,.3,1);
+ --k-fond:#FBF8F4;--k-carte:#fff;--k-encre:#26173A;--k-doux:#5E5470;--k-accent:#6B2D7B;--k-accent-f:#4F1F5D;--k-sur-accent:#fff;--k-trait:rgba(38,23,58,.14);--k-r:16px;--k-titre:"Caprasimo",Georgia,serif;--k-ombre:0 30px 60px -40px rgba(31,16,48,.5)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scrollbar-color:var(--prune) var(--lait)}
+body{background:var(--lait);color:var(--encre);font:400 17px/1.65 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;caret-color:var(--prune)}
+::selection{background:var(--prune);color:#fff}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--prune);outline-offset:3px;border-radius:4px}
+.sombre :focus-visible,.pied :focus-visible{outline-color:var(--prune-c)}
+img{display:block;max-width:100%}
+svg{flex:none}
+.env{max-width:1240px;margin:auto;padding:0 28px}
+.maquette{background:var(--nuit2);color:#eee;font-size:13px;text-align:center;padding:8px 16px;line-height:1.4}
+.maquette b{color:var(--prune-c)}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:30;background:var(--lait);border-bottom:1px solid var(--trait)}
+.entete .barre{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.marque{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 "Caprasimo",Georgia,serif;color:var(--encre);letter-spacing:-.005em}
+.marque svg{width:26px;height:26px;color:var(--prune)}
+.liens{display:flex;align-items:center;gap:30px}
+.liens a:not(.btn){text-decoration:none;font-size:15.5px;font-weight:500;color:var(--doux);padding:6px 0;background:linear-gradient(var(--prune),var(--prune)) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--ease),color .2s}
+.liens a:not(.btn):hover{color:var(--encre);background-size:100% 1.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 26px;border-radius:999px;border:0;background:var(--prune);color:#fff;font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;transition:background .2s,transform .16s var(--ease),box-shadow .2s;cursor:pointer}
+.btn:hover{background:var(--prune-f)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px}
+.btn.fantome{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px rgba(38,23,58,.3)}
+.btn.fantome:hover{background:transparent;box-shadow:inset 0 0 0 1.5px var(--encre)}
+.btn.clair{background:var(--prune-c);color:var(--nuit)}
+.btn.clair:hover{background:#fff}
+.liens .btn{min-height:46px;padding:9px 22px;font-size:15px}
+.appel-rond{display:none;width:48px;height:48px;border-radius:50%;background:var(--prune);color:#fff;align-items:center;justify-content:center;text-decoration:none}
+.appel-rond svg{width:22px;height:22px}
+
+/* Héros */
+.heros{position:relative;overflow:hidden;background:var(--lait)}
+.heros .grille{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:48px;align-items:center;padding-block:58px 84px}
+.heros .texte{position:relative;z-index:1}
+h1{font:400 clamp(44px,6vw,80px)/1 "Caprasimo",Georgia,serif;letter-spacing:-.01em;color:var(--encre);text-wrap:balance}
+h1 em{font-style:normal;color:var(--prune)}
+.lead{font-size:clamp(18px,1.4vw,20px);line-height:1.6;max-width:44ch;color:var(--doux);margin:26px 0 26px}
+.statut{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--trait);border-radius:999px;padding:8px 18px 8px 14px;font-size:15px;font-weight:500;margin-bottom:24px}
+.statut i{width:9px;height:9px;border-radius:50%;background:#9a90a8;box-shadow:0 0 0 4px rgba(154,144,168,.22)}
+.statut.ouvert i{background:#2f9e6a;box-shadow:0 0 0 4px rgba(47,158,106,.2)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.preuve{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:30px;font-size:15px;color:var(--doux)}
+.preuve .etoiles{display:inline-flex;gap:1px;color:#e8a90c}
+.preuve .etoiles svg{width:17px;height:17px}
+.preuve b{font:400 24px/1 "Caprasimo",Georgia,serif;color:var(--encre)}
+.preuve a{text-decoration-color:rgba(38,23,58,.35)}
+
+.scene{position:relative;display:flex;flex-direction:column;align-items:center;--w:min(100%,372px)}
+.anneau-fond{position:absolute;left:50%;top:56%;width:min(125%,640px);aspect-ratio:1;translate:-50% -50%;color:var(--prune);opacity:.2;pointer-events:none}
+.acier{position:relative;z-index:2;width:min(100%,500px);height:12px;border-radius:6px;background:linear-gradient(180deg,#ece7f1,#a79eb5 55%,#cbc4d6);box-shadow:0 8px 12px -8px rgba(31,16,48,.45)}
+.acier .platine{position:absolute;right:-8px;top:-16px;width:16px;height:44px;border-radius:4px;background:linear-gradient(90deg,#d5cfdf,#9e95ad);box-shadow:0 8px 12px -8px rgba(31,16,48,.5)}
+.pendule{position:relative;z-index:1;width:var(--w);margin-top:-6px;transform-origin:50% 0;animation:balance 3.4s .35s cubic-bezier(.3,.55,.3,1) both}
+.oeil{position:absolute;z-index:3;top:-2px;width:16px;height:34px;border:3px solid #9e95ad;border-radius:9px}
+.oeil.g{left:16%}.oeil.d{right:16%}
+.calicot{position:relative;margin:24px 0 0;background:var(--nuit);color:#fff;padding:12px 14px 20px;border-radius:3px 3px 8px 8px;filter:drop-shadow(0 30px 28px rgba(31,16,48,.28))}
+.calicot::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.24);border-radius:2px;pointer-events:none}
+.calicot .logo{display:flex;justify-content:center;padding:12px 0 14px}
+.calicot .logo svg{width:92px;height:92px}
+.calicot .ph{position:relative;overflow:hidden;border-radius:2px;aspect-ratio:1/1.06;background:#3a2a4c}
+.calicot .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.calicot ul{list-style:none;padding:0;margin:16px 4px 0;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.94)}
+@keyframes balance{0%{transform:rotate(-7deg)}22%{transform:rotate(5deg)}44%{transform:rotate(-3deg)}64%{transform:rotate(1.6deg)}82%{transform:rotate(-.6deg)}100%{transform:rotate(0)}}
+
+/* Sections */
+.sec{position:relative;padding:clamp(76px,9vw,120px) 0;--fan:var(--nuit);--ring:#fff;--ligne:var(--trait);--cd:var(--doux)}
+.sombre{background:var(--nuit);color:#F6EFFA;--fan:var(--lait);--ring:var(--nuit);--ligne:rgba(255,255,255,.2);--cd:rgba(246,239,250,.76)}
+.rail{position:relative;height:1px;background:var(--ligne)}
+.fanion{position:absolute;left:0;top:0;width:32px;height:88px;background:var(--fan);border-radius:0 0 3px 3px;display:flex;justify-content:center;padding-top:15px}
+.fanion svg{width:18px;height:18px;color:var(--ring)}
+.tete{padding:30px 0 0 66px;max-width:900px}
+h2{font:400 clamp(34px,4.2vw,56px)/1.04 "Caprasimo",Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+h2 em{font-style:normal;color:var(--prune)}
+.sombre h2 em{color:var(--prune-c)}
+.tete p{color:var(--cd);max-width:56ch;margin-top:20px;font-size:18px}
+figure{margin:0}
+.ph{position:relative;overflow:hidden;border-radius:14px;background:#d8cfdf}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.ph:hover img{transform:scale(1.045)}
+.etiq{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(31,16,48,.9);color:#fff;font-size:13.5px;font-weight:500;line-height:1.35;padding:7px 14px;border-radius:999px}
+.puce{width:17px;height:17px;color:var(--prune);flex:none}
+.sombre .puce{color:var(--prune-c)}
+
+/* Salé */
+.sale-grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:28px 40px;margin-top:56px;align-items:start}
+.sale-grille>div{min-width:0}
+.sale-g1 .ph{aspect-ratio:4/3}
+.sale-g2 .ph{aspect-ratio:4/5}
+.noms{list-style:none;padding:0;margin:26px 0 0}
+.noms li{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--ligne)}
+.noms li:last-child{border-bottom:1px solid var(--ligne)}
+.noms b{font:400 22px/1.2 "Caprasimo",Georgia,serif}
+.noms span{margin-left:auto;text-align:right;color:var(--cd);font-size:15.5px}
+.parole{margin:28px 0 0}
+.parole q{display:block;quotes:none;font:400 clamp(22px,2.1vw,28px)/1.3 "Caprasimo",Georgia,serif;color:var(--prune-c)}
+.parole cite{display:block;margin-top:14px;font-style:normal;font-size:14.5px;color:var(--cd)}
+
+/* Sucré */
+.sucre{background:var(--beurre)}
+.mosaique{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px;padding-bottom:44px}
+.mosaique figure{min-width:0}
+.mosaique figure:nth-child(even){margin-top:44px;margin-bottom:-44px}
+.mosaique .ph{aspect-ratio:3/4}
+.crepe{max-width:900px;margin:36px auto 0;text-align:center}
+.crepe svg{width:30px;height:30px;color:var(--prune);margin:0 auto 18px;display:block}
+.crepe q{display:block;quotes:none;font:400 clamp(24px,2.9vw,36px)/1.22 "Caprasimo",Georgia,serif;text-wrap:balance}
+.crepe cite{display:block;margin-top:16px;font-style:normal;font-size:15px;color:var(--doux)}
+
+/* La maison */
+.maison-grille{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:72px;align-items:start}
+.maison-grille>div{min-width:0}
+.paroles{margin:36px 0 0 66px}
+.paroles blockquote{margin:0;padding:22px 0;border-top:1px solid var(--trait)}
+.paroles blockquote:last-child{border-bottom:1px solid var(--trait)}
+.paroles q{display:block;quotes:none;font:italic 400 clamp(19px,1.6vw,22px)/1.45 "Instrument Sans",system-ui,sans-serif}
+.paroles cite{display:block;margin-top:8px;font-style:normal;font-size:14.5px;color:var(--doux)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;padding-top:30px}
+.duo figure:nth-child(2){margin-top:64px}
+.duo .ph{aspect-ratio:3/4}
+
+/* Avis */
+#avis{background:var(--lilas);overflow:hidden}
+#avis .tete{margin-bottom:44px}
+#avis .k-avis-tete,#avis .k-rail{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:28px;padding-right:28px}
+#avis .k-voir{color:var(--prune-f)}
+#avis .k-source{text-align:center}
+
+/* Infos */
+.infos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:start;margin-top:0}
+.infos>div{min-width:0}
+.tel-grand{display:inline-block;font:400 clamp(38px,5vw,60px)/1 "Caprasimo",Georgia,serif;color:var(--prune-c);text-decoration:none;margin:26px 0 6px;letter-spacing:-.01em}
+.tel-grand:hover{color:#fff}
+.tel-note{color:var(--cd);font-size:16px}
+.hor{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:30px}
+.hor th,.hor td{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.15);text-align:left;font-weight:400;font-size:17px}
+.hor th{text-transform:capitalize;width:40%}
+.hor td{text-align:right}
+.hor td.ferme{color:rgba(246,239,250,.55)}
+.hor tr.auj th,.hor tr.auj td{color:var(--prune-c);font-weight:600}
+.hor tr.auj th::after{content:" · aujourd'hui";text-transform:none;font-weight:500;font-size:14px}
+.coord{margin-top:28px;display:grid;gap:12px}
+.coord p{display:flex;gap:12px;align-items:flex-start}
+.coord svg{width:20px;height:20px;color:var(--prune-c);margin-top:4px}
+.coord .actions{margin-top:10px}
+.carte{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#2a1b3d}
+.carte iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.72) contrast(1.02)}
+.repere{margin-top:18px;padding:22px 24px;border:1px solid rgba(255,255,255,.18);border-radius:var(--r)}
+.repere h3{font:400 23px/1.2 "Caprasimo",Georgia,serif;margin-bottom:8px;color:#fff}
+.repere p{color:var(--cd);font-size:16px}
+
+/* Pied */
+.pied{background:var(--nuit2);color:rgba(246,239,250,.7);text-align:center;padding:56px 0 64px;font-size:14.5px;line-height:1.75}
+.pied .marque{color:#fff;margin-bottom:16px}
+.pied .marque svg{color:var(--prune-c)}
+
+/* Barre mobile (kit) */
+.k-barre .k-b1{flex-direction:row;gap:8px;white-space:nowrap}
+.k-barre .k-b1 small{font-size:14.5px;font-weight:500;opacity:.88}
+
+@media (max-width:1020px){
+ .liens a:not(.btn){display:none}
+ .heros .grille{grid-template-columns:minmax(0,1fr);gap:44px;padding-block:44px 80px}
+ .scene{order:-1;justify-self:center}
+ .sale-grille,.maison-grille,.infos{grid-template-columns:minmax(0,1fr);gap:44px}
+ .sale-grille{margin-top:44px}
+ .mosaique{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:0}
+ .mosaique figure:nth-child(even){margin-top:0;margin-bottom:0}
+ .paroles{margin-left:66px}
+}
+@media (max-width:900px){
+ .liens{display:none}
+ .appel-rond{display:inline-flex}
+}
+@media (max-width:560px){
+ body{font-size:16.5px}
+ .env{padding:0 18px}
+ .entete{position:relative}
+ .entete .barre{height:64px}
+ .marque{font-size:25px}
+ .heros .grille{padding-block:26px 64px;gap:30px}
+ .scene{--w:min(74vw,292px)}
+ .calicot{padding:10px 10px 14px;margin-top:20px}
+ .calicot .logo{padding:6px 0 10px}
+ .calicot .logo svg{width:64px;height:64px}
+ .calicot .ph{aspect-ratio:1/1}
+ .calicot ul{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;font-size:13px;margin:12px 4px 0}
+ h1{font-size:clamp(40px,12.4vw,56px)}
+ .lead{font-size:17px;margin:20px 0 22px}
+ .actions .btn{flex:1 1 100%}
+ .preuve{margin-top:24px}
+ .tete{padding:26px 0 0 50px}
+ .fanion{width:28px;height:74px;padding-top:13px}
+ .tete p{font-size:17px}
+ .sale-grille{gap:30px}
+ .sale-g2 .ph{aspect-ratio:1/1}
+ .noms li{padding:13px 0;gap:10px;flex-wrap:wrap}
+ .noms b{font-size:20px}
+ .noms span{font-size:14.5px}
+ .mosaique{gap:12px;margin-top:40px}
+ .mosaique .ph{aspect-ratio:4/5}
+ .etiq{left:8px;bottom:8px;font-size:12.5px;padding:6px 11px;max-width:calc(100% - 16px)}
+ .paroles{margin-left:0;margin-top:28px}
+ .duo{gap:12px;padding-top:0}
+ .duo figure:nth-child(2){margin-top:34px}
+ #avis .k-avis-tete,#avis .k-rail{padding-left:18px;padding-right:18px}
+ #avis .tete{margin-bottom:30px}
+ .infos{gap:36px}
+ .hor th,.hor td{font-size:16px;padding:11px 0}
+ .carte{aspect-ratio:1/1}
+ .repere{padding:18px 18px}
+ .pied{padding-bottom:128px}
+ .k-barre{transform:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="maquette">Maquette proposée par <b>Mathys Fanuel</b> à Chez Piou · ce n'est pas le site officiel · non publiée</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-lieu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="i-horloge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-etoile" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+ <symbol id="i-ring" viewBox="0 0 100 100"><path d="M50 6a44 44 0 1 1-38 22" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="entete"><div class="env barre">
+ <a class="marque" href="#"><svg aria-hidden="true"><use href="#i-ring"/></svg>Chez Piou</a>
+ <nav class="liens" aria-label="Navigation"><a href="#sale">Le salé</a><a href="#sucre">Le sucré</a><a href="#maison">La maison</a><a href="#avis">Avis</a><a href="#infos">Horaires</a><a class="btn" href="tel:+32468363785"><svg aria-hidden="true"><use href="#i-tel"/></svg>0468 36 37 85</a></nav>
+ <a class="appel-rond" href="tel:+32468363785" aria-label="Appeler Chez Piou au 0468 36 37 85"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
+</div></header>
+
+<main>
+<div class="heros"><div class="env grille">
+ <div class="texte">
+  <h1>Sucré, salé, et <em>tout de suite à l'aise.</em></h1>
+  <p class="lead">Sandwichs au pain croustillant, gaufres, crêpes et plats du jour. Piou et son épouse vous accueillent à Trooz, du lundi au samedi.</p>
+  <p class="statut" id="statut"><i></i><span>Du lundi au samedi · 10 h – 18 h</span></p>
+  <div class="actions"><a class="btn" href="tel:+32468363785"><svg aria-hidden="true"><use href="#i-tel"/></svg>Commander au 0468 36 37 85</a><a class="btn fantome" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chez+Piou%2C+Rue+Grand%27Rue+250%2C+4870+Trooz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg>Itinéraire</a></div>
+  <p class="preuve"><span class="etoiles" aria-hidden="true"><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg></span><b>4,9</b><a href="https://www.google.com/maps/place/Chez+Piou/@50.5746096,5.67866,16z/data=!4m10!1m2!2m1!1sChez+Piou!3m6!1s0x47c0f5572e3796ff:0x5352a6c601b641a4!8m2!3d50.5746096!4d5.6876722!15sCglDaGV6IFBpb3VaCyIJY2hleiBwaW91kgENc2FuZHdpY2hfc2hvcJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSS05rcFBSME5CRUFF4AEA-gEFCIQBEEM!16s%2Fg%2F11s41bg501" target="_blank" rel="noopener">80 avis sur Google</a></p>
+ </div>
+ <div class="scene">
+  <svg class="anneau-fond" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6a44 44 0 1 1-38 22" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+  <div class="acier" aria-hidden="true"><span class="platine"></span></div>
+  <div class="pendule">
+   <i class="oeil g" aria-hidden="true"></i><i class="oeil d" aria-hidden="true"></i>
+   <figure class="calicot">
+    <div class="logo"><svg viewBox="0 0 100 100" role="img" aria-label="Chez Piou, sandwicherie et crêperie"><path d="M50 6a44 44 0 1 1-38 22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><text x="50" y="47" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="16" fill="#fff">Chez</text><text x="50" y="68" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="21" fill="#fff">Piou</text></svg></div>
+    <div class="ph"><img src="img/12.jpg" alt="Une gaufre garnie de rondelles de banane, de filets de chocolat et de chantilly, tenue à la main devant le comptoir" width="675" height="900" fetchpriority="high"></div>
+    <ul aria-label="Chez Piou, c'est"><li>Sandwicherie</li><li>Crêperie</li><li>Gaufres</li><li>Plats du jour</li></ul>
+   </figure>
+  </div>
+ </div>
+</div></div>
+
+<section class="sec sombre" id="sale"><div class="env">
+ <div class="rail" aria-hidden="true"><i class="fanion"><svg><use href="#i-ring"/></svg></i></div>
+ <div class="tete"><h2>Des sandwichs qu'on dévore <em>malgré la taille</em></h2>
+  <p>Pain croustillant, ingrédients de qualité : les clients parlent de l'Italien, du poulet croustillant et du Grand sandwich, et il y a aussi des plus petits.</p></div>
+ <div class="sale-grille">
+  <div class="sale-g1">
+   <figure class="ph"><img src="img/06.jpg" alt="Un sandwich au poulet croustillant et à la salade verte, coupé en deux dans un pain croustillant, posé sur une table en bois" width="900" height="675"><figcaption class="etiq">Poulet croustillant, salade, pain croustillant</figcaption></figure>
+   <ul class="noms">
+    <li><svg class="puce" aria-hidden="true"><use href="#i-ring"/></svg><b>L'Italien</b><span>« un régal »</span></li>
+    <li><svg class="puce" aria-hidden="true"><use href="#i-ring"/></svg><b>Le poulet croustillant</b><span>cité dans les avis</span></li>
+    <li><svg class="puce" aria-hidden="true"><use href="#i-ring"/></svg><b>Le Grand sandwich</b><span>« énorme »</span></li>
+    <li><svg class="puce" aria-hidden="true"><use href="#i-ring"/></svg><b>Les plus petits</b><span>aussi possibles</span></li>
+   </ul>
+  </div>
+  <div class="sale-g2">
+   <figure class="ph"><img src="img/11.jpg" alt="Un sandwich au poulet croustillant, cornichons, oignons grelots et carottes râpées, servi sur une assiette grise" width="675" height="900"><figcaption class="etiq">Cornichons, oignons grelots, carottes</figcaption></figure>
+   <blockquote class="parole"><q>« […] le pain et les ingrédients de qualité les rendent addictif […] »</q><cite>Makita, avis Google · 5 étoiles</cite></blockquote>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec sucre" id="sucre"><div class="env">
+ <div class="rail" aria-hidden="true"><i class="fanion"><svg><use href="#i-ring"/></svg></i></div>
+ <div class="tete"><h2>Côté sucré, on ne lésine pas sur la <em>chantilly</em></h2>
+  <p>Gaufres, crêpes, tranches dorées à la boule de glace, coupes fraises et banane : « portions généreuses », écrit un client.</p></div>
+ <div class="mosaique">
+  <figure class="ph"><img src="img/05.jpg" alt="Une gaufre aux rondelles de banane, boule de glace, chantilly et filets de chocolat sur une assiette blanche" width="675" height="900"><figcaption class="etiq">Gaufre, banane, glace, chocolat, chantilly</figcaption></figure>
+  <figure class="ph"><img src="img/07.jpg" alt="Des tranches dorées saupoudrées de sucre glace, de la chantilly et une boule de glace sur une assiette grise" width="658" height="900"><figcaption class="etiq">Tranches dorées, chantilly, boule de glace</figcaption></figure>
+  <figure class="ph"><img src="img/02.jpg" alt="Deux coupes de crème avec fraises, banane et éclats croustillants, devant une corbeille de cornets gaufrés" width="675" height="900"><figcaption class="etiq">Coupes fraises, banane, chantilly</figcaption></figure>
+  <figure class="ph"><img src="img/09.jpg" alt="Deux barquettes de lacquemants maison devant une ardoise : Nouveau, lacquemants maison, 8 euros les 6 pièces" width="675" height="900"><figcaption class="etiq">Nouveau : lacquemants maison, 8&nbsp;€ les 6 pièces</figcaption></figure>
+ </div>
+ <blockquote class="crepe"><svg aria-hidden="true"><use href="#i-ring"/></svg><q>« La crêpe apporte cette petite touche de gourmandise et de douceur qui fait toujours plaisir. »</q><cite>Underground Belgium, avis Google · 5 étoiles</cite></blockquote>
+</div></section>
+
+<section class="sec" id="maison"><div class="env">
+ <div class="rail" aria-hidden="true"><i class="fanion"><svg><use href="#i-ring"/></svg></i></div>
+ <div class="maison-grille">
+  <div>
+   <div class="tete"><h2>On vous reçoit <em>comme à la maison</em></h2>
+    <p>Une salle claire, des fauteuils en rotin, les plats du jour à l'ardoise devant la porte et une terrasse pour les beaux jours. Les habitués y ont leur place.</p></div>
+   <div class="paroles">
+    <blockquote><q>« Dés votre entrée, vous vous sentez comme à la maison […] »</q><cite>Bernard H., avis Google · 5 étoiles</cite></blockquote>
+    <blockquote><q>« service pétillant et attentionné ... portions généreuses ... ambiance détendue et clientèle d'habitués. »</q><cite>Pierre L., avis Google · 5 étoiles</cite></blockquote>
+    <blockquote><q>« Une belle petite halte gourmande, avec le plaisir supplémentaire de profiter de la terrasse. »</q><cite>Underground Belgium, avis Google · 5 étoiles</cite></blockquote>
+   </div>
+  </div>
+  <div class="duo">
+   <figure class="ph"><img src="img/01.jpg" alt="La façade de brique : le calicot noir Chez Piou, sandwicherie et crêperie, une boule de glace géante en carton et l'ardoise Plats du jour" width="675" height="900"><figcaption class="etiq">La façade et son calicot noir</figcaption></figure>
+   <figure class="ph"><img src="img/10.jpg" alt="La salle claire : comptoir vitré, tables et fauteuils en rotin, grande baie sur la rue" width="675" height="900"><figcaption class="etiq">La salle claire</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="avis">
+ <div class="env"><div class="rail" aria-hidden="true"><i class="fanion"><svg><use href="#i-ring"/></svg></i></div>
+ <div class="tete"><h2>Ceux qui reviennent <em>en parlent mieux que nous</em></h2>
+  <p>Ce que les clients écrivent sur Google, mot pour mot.</p></div></div>
+ <div id="k-avis"></div>
+</section>
+
+<section class="sec sombre" id="infos"><div class="env">
+ <div class="rail" aria-hidden="true"><i class="fanion"><svg><use href="#i-ring"/></svg></i></div>
+ <div class="tete"><h2>Passez au comptoir, <em>ou appelez</em></h2></div>
+ <div class="infos" style="margin-top:34px">
+  <div>
+   <a class="tel-grand" href="tel:+32468363785">0468 36 37 85</a>
+   <p class="tel-note">Pour commander ou poser une question, un coup de fil suffit.</p>
+   <table class="hor">
+    <tr data-j="1"><th>lundi</th><td>10 h – 18 h</td></tr>
+    <tr data-j="2"><th>mardi</th><td>10 h – 18 h</td></tr>
+    <tr data-j="3"><th>mercredi</th><td>10 h – 18 h</td></tr>
+    <tr data-j="4"><th>jeudi</th><td>10 h – 18 h</td></tr>
+    <tr data-j="5"><th>vendredi</th><td>10 h – 18 h</td></tr>
+    <tr data-j="6"><th>samedi</th><td>10 h – 18 h</td></tr>
+    <tr data-j="0"><th>dimanche</th><td class="ferme">fermé</td></tr>
+   </table>
+   <div class="coord">
+    <p><svg aria-hidden="true"><use href="#i-lieu"/></svg><span>Grand'Rue 250<br>4870 Trooz</span></p>
+    <p class="actions"><a class="btn clair" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chez+Piou%2C+Rue+Grand%27Rue+250%2C+4870+Trooz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg>Itinéraire</a></p>
+   </div>
+  </div>
+  <div>
+   <div class="carte"><iframe title="Plan : Chez Piou, Grand'Rue 250 à Trooz" src="https://www.google.com/maps?q=50.5746096,5.6876722&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+   <div class="repere"><h3>Pour nous trouver</h3><p>Cherchez le calicot noir au-dessus de la porte, la boule de glace géante en carton sur le trottoir et l'ardoise « Plats du jour ».</p></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="pied"><div class="env">
+ <a class="marque" href="#"><svg aria-hidden="true"><use href="#i-ring"/></svg>Chez Piou</a><br>
+ Sandwicherie et crêperie · Grand'Rue 250, 4870&nbsp;Trooz · 0468&nbsp;36&nbsp;37&nbsp;85<br>
+ Maquette réalisée par Mathys Fanuel · photos et avis repris de la fiche Google de Chez Piou (relevés le 7 décembre 2026)
+</div></footer>
+
+<div class="k-barre" role="navigation" aria-label="Actions rapides"><a class="k-b1" href="tel:+32468363785"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler <small id="barre-statut"></small></a><a class="k-b2" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chez+Piou%2C+Rue+Grand%27Rue+250%2C+4870+Trooz" target="_blank" rel="noopener" aria-label="Itinéraire vers Chez Piou"><svg aria-hidden="true"><use href="#i-lieu"/></svg></a></div>
+
+<script>
+(function(){
+ var H={1:[600,1080],2:[600,1080],3:[600,1080],4:[600,1080],5:[600,1080],6:[600,1080]};
+ var JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ var d=new Date(),j=d.getDay(),m=d.getHours()*60+d.getMinutes();
+ var r=document.querySelector('.hor tr[data-j="'+j+'"]');if(r)r.classList.add('auj');
+ function t(x){var h=Math.floor(x/60),mi=x%60;return h+' h'+(mi?' '+(mi<10?'0'+mi:mi):'')}
+ function prochain(){for(var k=1;k<=7;k++){var x=(j+k)%7;if(H[x])return (k===1?'demain':JL[x])+' à '+t(H[x][0])}}
+ var h=H[j],lg,ct,ouvert=false;
+ if(h&&m>=h[0]&&m<h[1]){ouvert=true;lg="Ouvert · jusqu'à "+t(h[1]);ct="· ouvert jusqu'à "+t(h[1])}
+ else if(h&&m<h[0]){lg="Ouvre aujourd'hui à "+t(h[0]);ct="· ouvre à "+t(h[0])}
+ else{var p=prochain();lg="Fermé · rouvre "+p;ct="· fermé, rouvre "+p}
+ var s=document.getElementById('statut');
+ if(s){s.querySelector('span').textContent=lg;if(ouvert)s.classList.add('ouvert')}
+ var b=document.getElementById('barre-statut');if(b)b.textContent=ct;
+})();
+</script>
+<script>
+window.KIT_AVIS={fiche:"https://www.google.com/maps/place/Chez+Piou/@50.5746096,5.67866,16z/data=!4m10!1m2!2m1!1sChez+Piou!3m6!1s0x47c0f5572e3796ff:0x5352a6c601b641a4!8m2!3d50.5746096!4d5.6876722!15sCglDaGV6IFBpb3VaCyIJY2hleiBwaW91kgENc2FuZHdpY2hfc2hvcJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSS05rcFBSME5CRUFF4AEA-gEFCIQBEEM!16s%2Fg%2F11s41bg501",note:"4,9",nombre:80,
+ source:"Avis publiés sur Google, cités mot pour mot ([…] = passage coupé). Relevés le 7 décembre 2026.",avis:[
+ {n:"Pierre L.",img:"img/avis/pierre-leblanc.jpg",s:5,d:"il y a 2 mois",t:"Petit snack (sucré et salé) sympa où on est tout de suite à l'aise ... service pétillant et attentionné ... portions généreuses ... ambiance détendue et clientèle d'habitués."},
+ {n:"Makita",img:"img/avis/makita.jpg",s:5,d:"il y a 5 mois",t:"Très bon acceuil et sandwichs délicieux\nNous avons pris l’italien qui est un régal et le poulet croustillant le Grand sandwich est énorme mais le pain et les ingrédients de qualité les rendent addictif j’ai tout dévorer malgré la taille. Il y a aussi possibilité de prendre des plus petits :3"},
+ {n:"Bernard H.",img:"img/avis/bernard-hiroux.jpg",s:5,d:"il y a 4 mois",t:"Dés votre entrée, vous vous sentez comme à la maison .\nPiou et son épouse sont des personnes très sympathique .\nCuisine simple mais de qualité et les plats du moment toujours frais et goutus ."},
+ {n:"Underground Belgium",img:"img/avis/underground-belgium.jpg",s:5,d:"il y a un mois",t:"Chez Piou : une adresse pleine de charme où la simplicité devient un véritable plaisir gourmand ! […] Au menu de notre dégustation : une crêpe et un sandwich. […] Une belle petite halte gourmande, avec le plaisir supplémentaire de profiter de la terrasse."},
+ {n:"Hugo R.",img:"img/avis/hugo-rmy.jpg",s:5,d:"il y a un an",t:"Vraiment parfait,  qualité, prix, sympathie,  tout ce qu'il faut pour vous faire passer un bon moment.\nJe recommande fortement !\nMerci."}]};
+</script>
+<script src="../_kit/v2.js" defer></script>
+</body></html>
