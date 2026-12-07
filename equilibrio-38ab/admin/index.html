@@ -222,7 +222,30 @@ body{overflow-wrap:anywhere}
 .ch input[aria-invalid=true],.ch textarea[aria-invalid=true]{border-color:#c2185b;box-shadow:0 0 0 3px rgba(194,24,91,.16)}
 .compte-auto{display:block;text-align:right;font-size:12.5px;font-weight:700;color:var(--doux);margin-top:4px}
 .compte-auto.pres{color:#8a5a00}.compte-auto.plein{color:#8a0b3c}
-</style></head>
+</style><style id="clients-css">/* Vos clients (04/12/2026) */
+.tuile.large.clients{background:var(--papier);border:1px solid var(--trait)}.tuile.large.clients svg{color:var(--magenta)}.tuile.large.clients .badge{background:var(--indigo)}
+.cl-chiffres{margin:-6px 0 14px;font-size:15px;color:var(--doux);font-weight:600}
+.cl-chiffres b{color:var(--indigo);font-weight:800;font-variant-numeric:tabular-nums}
+.cl-filtres{display:flex;gap:8px;margin-bottom:12px}
+.cl-f{flex:1;min-height:44px;border-radius:999px;border:0;box-shadow:inset 0 0 0 2px var(--trait);background:transparent;color:var(--indigo);font-weight:800;font-size:14.5px;transition:background .15s,color .15s}
+.cl-f[aria-pressed=true]{background:var(--indigo);color:#fff;box-shadow:none}
+.cl-cherche input{margin-top:6px}
+.fiche.cl{gap:4px}
+.fiche.cl .l1 b{font:800 15.5px/1.3 Manrope,system-ui,sans-serif;overflow-wrap:anywhere;min-width:0}
+.pastille.oui{background:#dff3e6;color:#0e5a35}.pastille.non{background:rgba(28,26,55,.07);color:var(--doux)}
+.cl-code{color:var(--indigo);font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.cl-suppr{justify-self:start;background:none;border:0;padding:6px 0 0;min-height:40px;color:var(--magenta-f);font-weight:800;font-size:14px}
+.cl-suppr.sur{background:var(--magenta-f);color:#fff;border-radius:10px;padding:6px 14px}
+.cl-suppr[disabled]{opacity:.6}
+.cl-plus{display:block;width:100%;min-height:44px;margin:2px 0 14px;border-radius:12px;border:0;box-shadow:inset 0 0 0 2px var(--trait);background:transparent;color:var(--indigo);font-weight:800}
+.cl-sk{height:78px;border-radius:16px;margin-bottom:10px;background:linear-gradient(90deg,rgba(28,26,55,.05),rgba(28,26,55,.1),rgba(28,26,55,.05));background-size:200% 100%;animation:cl-sk 1.2s ease-in-out infinite}
+@keyframes cl-sk{to{background-position:-200% 0}}
+.cl-err{background:#fde8ee;color:#8a0b3c;border-radius:16px;padding:14px;font-weight:700;margin-bottom:14px}
+.cl-err button{display:block;margin-top:8px;background:none;border:0;padding:0;min-height:36px;color:#8a0b3c;font-weight:800;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.cl-sk{animation:none}}
+</style>
+<style id="suivi-css">/* Suivi des réservations (05/12/2026) */.sv-chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.sv-c{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:12px 14px}.sv-c b{display:block;font:800 26px/1.1 Manrope,system-ui,sans-serif;color:var(--indigo);font-variant-numeric:tabular-nums}.sv-c span{font-size:13px;color:var(--doux);font-weight:600}.sv-c em{display:inline-block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:rgba(28,26,55,.07);color:var(--doux)}.sv-c em.haut{background:#dff3e6;color:#0e5a35}.sv-c em.bas{background:#fde8ee;color:#8a0b3c}.sv-graphe{background:var(--papier);border:1px solid var(--trait);border-radius:16px;padding:14px 14px 10px;margin-bottom:12px}.sv-graphe p{font-size:13px;color:var(--doux);font-weight:700;margin-bottom:10px}.sv-barres{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:132px}.sv-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}.sv-b i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:var(--sable);min-height:3px}.sv-b.ce i{background:var(--magenta)}.sv-b b{font-size:12.5px;font-weight:800;color:var(--indigo);font-variant-numeric:tabular-nums}.sv-b span{font-size:12px;color:var(--doux);font-weight:600;white-space:nowrap}.sv-h{font:800 15px/1.3 Manrope,system-ui,sans-serif;color:var(--indigo);margin:4px 0 8px}.fiche.sv-cl .l1 b{overflow-wrap:anywhere;min-width:0}</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-carte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
@@ -259,10 +282,11 @@ body{overflow-wrap:anywhere}
    <button class="tuile" data-ouvre="photos" type="button"><svg><use href="#i-photo"/></svg><b>Photos</b><span>Section par section</span></button>
    <button class="tuile" data-ouvre="horaires" type="button"><svg><use href="#i-horloge"/></svg><b>Horaires</b><span>Midi et soir</span></button>
    <button class="tuile" data-ouvre="conges" type="button" id="t-conges"><svg><use href="#i-soleil"/></svg><b>Congés</b><span id="t-conges-txt">Fermer le resto et les réservations</span></button>
-   <button class="tuile" data-ouvre="resas" type="button"><svg><use href="#i-table"/></svg><b>Réservations<span class="badge" id="t-resas-n" hidden></span></b><span id="t-resas-txt">Accepter, refuser, tables libres</span></button>
+   <button class="tuile" data-ouvre="resas" type="button"><svg><use href="#i-table"/></svg><b>Réservations<span class="badge" id="t-resas-n" hidden></span></b><span id="t-resas-txt">Accepter, refuser, votre suivi</span></button>
    <button class="tuile" data-ouvre="logo" type="button"><svg><use href="#i-logo"/></svg><b>Logo</b><span>En haut du site</span></button>
    <button class="tuile" data-ouvre="liens" type="button"><svg><use href="#i-lien"/></svg><b>Liens et annonce</b><span>Réseaux, vidéos, message</span></button>
    <button class="tuile large jeu" data-ouvre="jeu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><div><b>Le jeu</b><span style="display:block;color:#3b3550">Vérifier un code, cadeaux, équipe</span></div></button>
+   <button class="tuile large clients" data-ouvre="clients" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg><div><b>Vos clients<span class="badge" id="t-cl-n" hidden></span></b><span id="t-cl-txt" style="display:block;color:#3b3550">Les e-mails laissés pour jouer</span></div></button>
   </div>
  </section>
 
@@ -332,11 +356,16 @@ body{overflow-wrap:anywhere}
   <h1>Réservations</h1>
   <p class="aide">Chaque demande attend votre réponse&nbsp;: le client n'a encore rien reçu. Touchez «&nbsp;Confirmer&nbsp;» et il reçoit son mail de confirmation&nbsp;; «&nbsp;Refuser&nbsp;», un mail qui dit que c'est complet. Les demandes arrivent aussi sur equilibriobe@gmail.com.</p>
   <div id="r-liste"></div>
+  <!-- formulaire-0512 -->
+  <h2 class="sous">Votre suivi</h2>
+  <div id="r-suivi" aria-live="polite"></div>
+  <button class="btn mag" type="button" id="r-csv" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Télécharger les réservations</button>
+  <p class="note-s" style="margin:10px 0 0">Un fichier qui s'ouvre dans Excel ou Google Sheets&nbsp;: toutes les réservations des 12 derniers mois.</p>
   <h2 class="sous">Réglages</h2>
-  <div class="carte">
-   <div class="reglage"><div><b>Mail «&nbsp;votre avis Google&nbsp;»</b><span>Le lendemain du repas, dans la journée, le client reçoit un merci et le lien pour laisser un avis. Jamais pour une demande refusée ou annulée.</span></div><button type="button" class="bascule" role="switch" aria-checked="true" aria-label="Mail d'avis Google le lendemain" id="r-avis"></button></div>
+  <div class="carte" id="r-merci">
+   <div class="reglage"><div><b>Mail «&nbsp;merci&nbsp;» du lendemain</b><span>Le lendemain du repas, le client dont vous avez confirmé la table reçoit un merci et le lien pour votre avis Google (jamais s'il a écrit «&nbsp;pas de merci&nbsp;»). Même chose pour le client inscrit au jeu dont vous avez marqué le code «&nbsp;utilisé&nbsp;». Un seul interrupteur pour les deux.</span></div><button type="button" class="bascule" role="switch" aria-checked="true" aria-label="Mail merci du lendemain, réservations et jeu" id="r-avis"></button></div>
    <button type="button" class="lien-mini" id="r-voir">Voir le mail</button>
-   <div class="apercu-mail" id="r-apercu"><p><b>Merci pour hier soir, Julie</b></p><p>Bonjour Julie,<br>Merci d'être venus hier soir chez Equilibrio. J'espère que le voyage vous a plu&nbsp;!</p><p>Si vous avez passé un bon moment, un petit avis sur Google nous aide énormément&nbsp;: c'est comme ça que d'autres gens découvrent notre cuisine. Ça prend 30&nbsp;secondes.</p><p><span class="faux-btn">Laisser mon avis sur Google</span></p><p>Et si quelque chose ne vous a pas plu, répondez simplement à ce mail&nbsp;: je le lis moi-même.</p><p>À bientôt,<br>Hirwin et toute l'équipe d'Equilibrio</p></div>
+   <div class="apercu-mail" id="r-apercu"><p><b>Merci d'être venus hier</b></p><p>Bonjour,<br>Merci d'être venus hier chez Equilibrio. J'espère que le voyage vous a plu&nbsp;!</p><p>Votre avis sur Google nous aide énormément&nbsp;: c'est comme ça que d'autres gens découvrent notre cuisine. Ça prend 30&nbsp;secondes.</p><p><span class="faux-btn">Laisser mon avis sur Google</span></p><p>Une remarque, une idée&nbsp;? Répondez simplement à ce mail&nbsp;: je le lis moi-même.</p><p>À bientôt,<br>Hirwin et toute l'équipe d'Equilibrio</p></div>
   </div>
   <div class="carte"><div class="reglage"><div><b>Tables dans la salle</b><span>Pour calculer les tables libres (une table pour 4 personnes).</span></div><div class="nb"><button type="button" id="r-moins" aria-label="Une table de moins">−</button><output id="r-tables">15</output><button type="button" id="r-plus" aria-label="Une table de plus">+</button></div></div><div class="reglage" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--trait,rgba(28,26,55,.14))"><div><b>Groupe max. en ligne</b><span id="r-max-txt">Au-delà, le site invite le client à vous appeler.</span></div><div class="nb"><button type="button" id="r-mmoins" aria-label="Une personne de moins">−</button><output id="r-max">8</output><button type="button" id="r-mplus" aria-label="Une personne de plus">+</button></div></div></div>
  </section>
@@ -360,7 +389,7 @@ body{overflow-wrap:anywhere}
    <button class="btn mag" type="button" id="j-ok">Vérifier le code</button>
    <div class="j-res" id="j-res" role="status" hidden></div>
    <div class="j-act" id="j-act" hidden><button class="btn-s" type="button" id="j-utilise">Marquer comme utilisé</button></div>
-   <p class="note-s" style="margin:12px 0 0">Les codes marqués «&nbsp;utilisé&nbsp;» sont retenus sur ce téléphone.</p>
+   <p class="note-s" style="margin:12px 0 0">Les codes marqués «&nbsp;utilisé&nbsp;» sont retenus sur ce téléphone. Le lendemain, le client inscrit au jeu reçoit un petit merci avec le lien pour votre avis Google (interrupteur dans Réservations, en bas).</p>
   </div>
   <div class="carte"><div class="reglage"><div><b>Le jeu toute l'année</b><span id="j-toujours-txt">Éteint&nbsp;: le jeu ne s'affiche que pendant vos congés.</span></div><button type="button" class="bascule" role="switch" aria-checked="false" aria-label="Le jeu toute l'année" id="j-toujours"></button></div></div>
 
@@ -385,6 +414,18 @@ body{overflow-wrap:anywhere}
   <button class="btn mag collant" type="button" id="j-enr">Enregistrer le jeu</button>
   <a class="btn ind" href="../jeu/?toujours=demo" target="_blank" rel="noopener" style="margin-top:10px">Voir le jeu (aperçu)</a>
   <button type="button" class="lien-mini bas" id="j-origine">Remettre l'équipe et les plats d'exemple</button>
+ </section>
+
+ <!-- Vos clients : les e-mails laissés pour jouer (04/12/2026) -->
+ <section class="panneau" id="p-clients">
+  <h1>Vos clients</h1>
+  <p class="aide">Chaque personne qui joue laisse son e-mail. Ceux qui disent «&nbsp;oui&nbsp;» aux nouvelles acceptent de recevoir vos soirées et vos nouveaux plats. Aux autres, n'écrivez pas de publicité.</p>
+  <div class="cl-chiffres" id="cl-chiffres" aria-live="polite"></div>
+  <div class="cl-filtres" role="group" aria-label="Filtrer la liste"><button type="button" class="cl-f" data-f="tous" aria-pressed="true">Tous</button><button type="button" class="cl-f" data-f="oui" aria-pressed="false">Oui aux nouvelles</button></div>
+  <label class="ch cl-cherche">Chercher une adresse<input id="cl-q" type="search" inputmode="email" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="ex. julie@"></label>
+  <div id="cl-liste"></div>
+  <button class="btn mag" type="button" id="cl-csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Télécharger la liste (Excel)</button>
+  <p class="note-s" style="margin:10px 0 0">Un fichier qui s'ouvre dans Excel ou Google Sheets. Il suit le filtre et la recherche.</p>
  </section>
 
  <!-- Liens -->
@@ -442,7 +483,7 @@ function entrer(){var b=$('#entrer'),v=$('#pin').value.replace(/\D/g,'');if(v.le
 $('#entrer').onclick=entrer;$('#pin').addEventListener('keydown',function(e){if(e.key==='Enter')entrer()});
 $('#pin').addEventListener('input',function(){$('#pin-err').textContent='';if(this.value.replace(/\D/g,'').length===6)entrer()});
 document.querySelectorAll('[data-ouvre]').forEach(function(b){b.onclick=function(){montre(b.dataset.ouvre)}});
-function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
+function etatTuiles(){if(!RS)chargerResas().catch(function(){});else badgeResas();if(!CL&&!CLC)chargerCl().catch(function(){});else badgeCl();var r=D.reglages,t=$('#t-conges'),x=$('#t-conges-txt'),auj=aujIso();
  var actif=r.conges_debut&&r.conges_fin&&r.conges_fin>=auj;t.classList.toggle('etat',!!actif);x.textContent=actif?'Actifs : '+fr(r.conges_debut)+' → '+fr(r.conges_fin):'Fermer le resto et les réservations'}
 function fr(k){var p=String(k).split('-');return p.length===3?(+p[2])+'/'+(+p[1]):k}
 
@@ -460,6 +501,7 @@ function rendre(id){if(!D)return;var r=D.reglages;
  if(id==='liens'){$('#l-ig').value=r.instagram||'https://www.instagram.com/equilibrionamur/';$('#l-fb').value=r.facebook||'';$('#l-annonce').value=r.annonce||'';$('#l-reel').value=r.reel_url||'';$('#l-video').value=r.video_ig||'';$('#l-video-txt').value=r.video_ig_texte||'';hauteurs($('#p-liens'))}
  if(id==='resas')rendreResas();
  if(id==='jeu')rendreJeu();
+ if(id==='clients')rendreClients();
  comptes($('#p-'+id));
 }
 /* Réservations : à venir par jour, remplissage des tables, confirmer / refuser */
@@ -491,15 +533,15 @@ function dessinerResas(){var z=$('#r-liste');if(!RS){z.innerHTML='<div class="sq
  if(passees.length)h+='<h2 class="sous">Déjà passées</h2>'+passees.map(function(x){return '<div class="fiche passee '+classe(x.statut)+'"><div class="l1"><b>'+esc(titreJour(x.jour,auj)+(ecart(x.jour,auj)===-1?' · '+nomJour(x.jour):''))+'<small>'+esc(heureH(x.heure))+' · '+x.couverts+' pers.</small></b><span class="pastille '+classe(x.statut)+'">'+esc(x.statut)+'</span></div><div class="qui">'+esc(x.prenom+' '+x.nom)+'</div>'+(x.avis?'<div class="petit">Mail d\'avis envoyé ✓</div>':'')+'</div>'}).join('');
  z.innerHTML=h}
 function chargerResas(){return appel({op:'resas'}).then(function(d){if(!d.ok)throw d;RS=d;badgeResas();return d})}
-function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;$('#t-resas-txt').textContent=n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):'Accepter, refuser, tables libres'}
-function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();afficherMax();
+function badgeResas(){if(!RS)return;var n=RS.resas.filter(function(x){return x.jour>=RS.auj&&x.statut==='à confirmer'}).length,b=$('#t-resas-n');b.hidden=!n;b.textContent=n;$('#t-resas-txt').textContent=n?(n>1?n+' demandes à confirmer':'1 demande à confirmer'):'Accepter, refuser, votre suivi'}
+function rendreResas(){var r=D.reglages;$('#r-avis').setAttribute('aria-checked',r.avis_auto!=='non');$('#r-tables').textContent=nbTables();afficherMax();rendreSuivi();
  dessinerResas();chargerResas().then(dessinerResas).catch(function(e){$('#r-liste').innerHTML='<div class="vide">'+esc((e&&e.erreur)||'Pas de connexion.')+'<br><button type="button" class="lien-mini" id="r-re">Réessayer</button></div>';var b=$('#r-re');if(b)b.onclick=rendreResas})}
 $('#r-liste').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;var f=b.closest('.fiche'),n=+f.dataset.n,st=b.dataset.st,x=RS.resas.filter(function(y){return y.n===n})[0];if(!x)return;
  if(st!=='confirmée'&&!b.classList.contains('sur')){var t0=b.textContent;b.classList.add('sur');b.textContent=st==='refusée'?'Toucher pour refuser':'Toucher pour confirmer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent=t0}},3500);return}
  f.querySelectorAll('button').forEach(function(y){y.disabled=true});b.innerHTML='<span class="tourne" style="border-color:rgba(0,0,0,.2);border-top-color:currentColor;display:inline-block;vertical-align:-3px"></span>';
  appel({op:'statut',ligne:n,statut:st,recue:x.recue}).then(function(d){if(!d.ok){toast(d.erreur||'Pas enregistré, réessayez.',true);dessinerResas();return}
   x.statut=st;dessinerResas();badgeResas();toast(st==='confirmée'?(d.mail?'Confirmée. '+x.prenom+' a reçu un mail.':'Confirmée.'):st==='refusée'?(d.mail?'Refusée. Un mail est parti chez '+x.prenom+'.':'Refusée.'):'Annulée : la table est libérée.')})});
-$('#r-avis').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);enregistrer(null,{avis_auto:on?'oui':'non'},on?'Mail d\'avis activé.':'Mail d\'avis arrêté.').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
+$('#r-avis').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);enregistrer(null,{avis_auto:on?'oui':'non'},on?'Mail merci du lendemain activé (réservations et jeu).':'Mail merci du lendemain arrêté (réservations et jeu).').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
 $('#j-toujours').onclick=function(){var b=this,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);txtToujours(on);enregistrer(null,{jeu_toujours:on?'oui':'non'},on?'Le jeu est en ligne toute l\'année.':'Le jeu revient aux congés seulement.').then(function(ok){if(!ok)b.setAttribute('aria-checked',!on)})};
 $('#r-voir').onclick=function(){var a=$('#r-apercu'),v=!a.classList.contains('vis');a.classList.toggle('vis',v);this.textContent=v?'Cacher le mail':'Voir le mail'};
 var tTab;function changerTables(k){var v=Math.max(1,Math.min(80,nbTables()+k));D.reglages.tables=String(v);$('#r-tables').textContent=v;dessinerResas();clearTimeout(tTab);tTab=setTimeout(function(){enregistrer(null,{tables:String(v)},'Nombre de tables enregistré.')},900)}
@@ -698,7 +740,87 @@ $('#j-enr').onclick=function(){if(!textesOk('#p-jeu'))return;
 $('#j-origine').onclick=function(){var b=this;if(!b.classList.contains('sur')){b.classList.add('sur');b.dataset.t=b.textContent;b.textContent='Toucher encore : l\'équipe et les plats d\'exemple reviennent';setTimeout(function(){if(b.isConnected){b.classList.remove('sur');b.textContent=b.dataset.t}},4000);return}
  b.classList.remove('sur');b.textContent=b.dataset.t;enregistrer(null,{jeu_equipe:'',jeu_plats:''},'Équipe et plats d\'exemple remis.').then(function(ok){if(ok){JE=null;rendreJeu()}})};
 function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
-window.EQ_ADMIN={reglages:function(){return D&&D.reglages}};
+window.EQ_ADMIN={reglages:function(){return D&&D.reglages},appel:appel};
+/* Suivi des réservations (05/12/2026, demande d'Hirwin : « suivi personnalisé, voir leur évolution ») : chiffres du mois, 6 mois, habitués, export */
+var SV=null,SVA='';
+var MOSV=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function svJour(s){var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+' '+MOSV[+m[2]-1]+(m[1]!==String(new Date().getFullYear())?' '+m[1]:''):''}
+function svValides(){return (SV||[]).filter(function(x){return x.statut!=='refusée'&&x.statut!=='annulée'})}
+var MOSL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function svAvant(v,m){return '<em>'+MOSL[+m.k.slice(5,7)-1]+'&nbsp;: '+v+'</em>'}
+function dessinerSuivi(){var z=$('#r-suivi');if(!z)return;
+ if(!SV){z.innerHTML='<div class="cl-sk"></div><div class="cl-sk"></div>';$('#r-csv').disabled=true;return}
+ $('#r-csv').disabled=!SV.length;
+ if(!SV.length){z.innerHTML='<div class="vide">Votre suivi se remplit dès la première réservation&nbsp;: les mois, les couverts, vos habitués.</div>';return}
+ var v=svValides(),base=SVA?new Date(+SVA.slice(0,4),+SVA.slice(5,7)-1,1):new Date(),mois=[];
+ for(var i=5;i>=0;i--){var d=new Date(base.getFullYear(),base.getMonth()-i,1);mois.push({k:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2),nom:MOSV[d.getMonth()],r:0,c:0})}
+ v.forEach(function(x){var k=String(x.jour).slice(0,7);for(var i=0;i<mois.length;i++)if(mois[i].k===k){mois[i].r++;mois[i].c+=+x.couverts||0}});
+ var ce=mois[5],av=mois[4],max=1;mois.forEach(function(m){if(m.c>max)max=m.c});
+ var h='<div class="sv-chiffres"><div class="sv-c"><b>'+ce.r+'</b><span>réservation'+(ce.r>1?'s':'')+' en '+MOSL[+ce.k.slice(5,7)-1]+'</span><br>'+svAvant(av.r,av)+'</div>'
+  +'<div class="sv-c"><b>'+ce.c+'</b><span>couvert'+(ce.c>1?'s':'')+' en '+MOSL[+ce.k.slice(5,7)-1]+'</span><br>'+svAvant(av.c,av)+'</div></div>';
+ h+='<div class="sv-graphe"><p>Couverts par mois (réservations du site, sans les refusées ni les annulées)</p><div class="sv-barres" role="img" aria-label="'+esc(mois.map(function(m){return m.nom+' '+m.c+' couverts'}).join(', '))+'">'
+  +mois.map(function(m,i){return '<div class="sv-b'+(i===5?' ce':'')+'"><b>'+m.c+'</b><i style="height:'+Math.max(3,Math.round(m.c/max*92))+'px"></i><span>'+m.nom+'</span></div>'}).join('')+'</div></div>';
+ var g={},auj=SVA||'';v.forEach(function(x){var k=(x.email||'').toLowerCase()||String(x.tel||'').replace(/\D/g,'');if(!k)return;var c=g[k]||(g[k]={nom:'',n:0,c:0,der:'',pro:''});
+  c.nom=(x.prenom+' '+x.nom).trim()||c.nom;c.n++;c.c+=+x.couverts||0;if(x.jour<auj){if(x.jour>c.der)c.der=x.jour}else if(!c.pro||x.jour<c.pro)c.pro=x.jour});
+ var hab=Object.keys(g).map(function(k){return g[k]}).filter(function(c){return c.n>1}).sort(function(a,b){return b.n-a.n||(b.der>a.der?1:-1)}).slice(0,8);
+ h+='<p class="sv-h">Vos habitués</p>'+(hab.length?hab.map(function(c){return '<div class="fiche sv-cl"><div class="l1"><b>'+esc(c.nom)+'</b><span class="pastille oui">'+c.n+' réservations</span></div><div class="petit">'
+  +(c.der?'Dernière venue&nbsp;: '+esc(svJour(c.der)):'Pas encore venu')+(c.pro?' · prochaine&nbsp;: '+esc(svJour(c.pro)):'')+' · '+c.c+' couverts en tout</div></div>'}).join('')
+  :'<div class="vide">Pas encore d\'habitué&nbsp;: un client qui réserve deux fois apparaîtra ici.</div>');
+ z.innerHTML=h}
+function rendreSuivi(){dessinerSuivi();appel({op:'resas-suivi'}).then(function(d){if(!d.ok)throw d;SV=d.resas||[];SVA=d.auj||'';dessinerSuivi()}).catch(function(e){if(SV){dessinerSuivi();return}
+ $('#r-suivi').innerHTML='<div class="cl-err">Le suivi n\'a pas pu s\'ouvrir. Vérifiez la connexion.<button type="button" id="r-suivi-re">Réessayer</button></div>';var b=$('#r-suivi-re');if(b)b.onclick=rendreSuivi})}
+$('#r-csv').addEventListener('click',function(){if(!SV||!SV.length)return;
+ var cel=function(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ var l=SV.slice().sort(function(a,b){return a.jour<b.jour?1:a.jour>b.jour?-1:(a.heure<b.heure?1:-1)});
+ var lignes=[['jour','heure','personnes','prénom','nom','téléphone','e-mail','statut','mot pour l\'équipe','reçue le']].concat(l.map(function(x){return [x.jour,x.heure,x.couverts,x.prenom,x.nom,x.tel,x.email,x.statut,x.note,x.recue]}));
+ var csv='﻿'+lignes.map(function(r){return r.map(cel).join(';')}).join('\r\n')+'\r\n';
+ var a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.href=u;a.download='equilibrio-reservations-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+ toast(l.length+' réservation'+(l.length>1?'s':'')+' téléchargée'+(l.length>1?'s':'')+'.')});
+
+
+/* Vos clients : les e-mails laissés pour jouer (04/12/2026) — liste, filtre, recherche, export CSV, suppression */
+var CL=null,CLF='tous',CLN=100,CLC=false;
+var MOC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function jourCl(s){var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+' '+MOC[+m[2]-1]+(m[1]!==String(new Date().getFullYear())?' '+m[1]:''):''}
+function filtresCl(){var q=($('#cl-q').value||'').trim().toLowerCase();return (CL||[]).filter(function(x){return (CLF==='tous'||x.nouvelles)&&(!q||x.email.indexOf(q)>=0)})}
+function badgeCl(){var b=$('#t-cl-n');if(!b||!CL)return;b.hidden=!CL.length;b.textContent=CL.length;$('#t-cl-txt').textContent=CL.length?CL.filter(function(x){return x.nouvelles}).length+' oui aux nouvelles · à télécharger':'Les e-mails laissés pour jouer'}
+function dessinerCl(){
+ var z=$('#cl-liste');if(!CL){z.innerHTML='<div class="cl-sk"></div><div class="cl-sk"></div><div class="cl-sk"></div>';$('#cl-chiffres').innerHTML='';return}
+ var oui=CL.filter(function(x){return x.nouvelles}).length,l=filtresCl(),q=($('#cl-q').value||'').trim();
+ $('#cl-chiffres').innerHTML=CL.length?'<b>'+CL.length+'</b> adresse'+(CL.length>1?'s':'')+' · <b>'+oui+'</b> oui aux nouvelles':'';
+ $('#cl-csv').disabled=!l.length;
+ if(!CL.length){z.innerHTML='<div class="vide">Personne pour l\'instant.<br>Dès qu\'un client joue, son adresse arrive ici.</div>';return}
+ if(!l.length){z.innerHTML='<div class="vide">'+(q?'Aucune adresse ne contient «&nbsp;'+esc(q)+'&nbsp;».':'Personne n\'a encore dit «&nbsp;oui&nbsp;» aux nouvelles.')+'</div>';return}
+ z.innerHTML=l.slice(0,CLN).map(function(x){
+  var cad=x.cadeau?'Cadeau&nbsp;: '+esc(x.cadeau)+(x.lim?', jusqu\'au '+esc(jourCl(x.lim)):'')+(x.code?' · code <b class="cl-code">'+esc(x.code)+'</b>':''):'Pas encore de cadeau';
+  return '<div class="fiche cl"><div class="l1"><b>'+esc(x.email)+'</b><span class="pastille '+(x.nouvelles?'oui':'non')+'">Nouvelles&nbsp;: '+(x.nouvelles?'oui':'non')+'</span></div>'
+   +'<div class="petit">Inscrit le '+esc(jourCl(x.le))+' · '+cad+(x.desinscrit?' · désinscrit le '+esc(jourCl(x.desinscrit)):'')+'</div>'
+   +'<button type="button" class="cl-suppr" data-mail="'+esc(x.email)+'">Supprimer</button></div>'}).join('')
+  +(l.length>CLN?'<button type="button" class="cl-plus" id="cl-plus">Afficher '+Math.min(100,l.length-CLN)+' de plus ('+(l.length-CLN)+' restant'+(l.length-CLN>1?'s':'')+')</button>':'');
+}
+function chargerCl(){CLC=true;return appel({op:'inscrits'}).then(function(d){CLC=false;if(!d.ok)throw d;CL=d.inscrits||[];badgeCl();return d}).catch(function(e){CLC=false;throw e})}
+function rendreClients(){CLN=100;dessinerCl();chargerCl().then(dessinerCl).catch(function(e){if(CL){dessinerCl();toast((e&&e.erreur)||'Liste pas à jour : vérifiez la connexion.',true);return}
+ $('#cl-liste').innerHTML='<div class="cl-err">La liste n\'a pas pu s\'ouvrir. Vérifiez la connexion.<button type="button" id="cl-re">Réessayer</button></div>'})}
+$('#p-clients').addEventListener('click',function(e){
+ var f=e.target.closest('.cl-f');if(f){CLF=f.dataset.f;$$('.cl-f').forEach(function(b){b.setAttribute('aria-pressed',b===f?'true':'false')});CLN=100;dessinerCl();return}
+ if(e.target.id==='cl-plus'){CLN+=100;dessinerCl();return}
+ if(e.target.id==='cl-re'){rendreClients();return}
+ var b=e.target.closest('.cl-suppr');if(!b||b.disabled)return;
+ if(!b.classList.contains('sur')){b.classList.add('sur');b.textContent='Toucher pour supprimer';setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sur');b.textContent='Supprimer'}},4000);return}
+ var m=b.dataset.mail;b.disabled=true;b.textContent='Suppression…';
+ appel({op:'inscrit-suppr',email:m}).then(function(d){if(!d.ok){toast(d.erreur||'Pas supprimée, réessayez.',true);b.disabled=false;b.classList.remove('sur');b.textContent='Supprimer';return}
+  CL=CL.filter(function(x){return x.email!==m});badgeCl();dessinerCl();toast('Adresse supprimée : '+m)})
+ .catch(function(){toast('Pas supprimée : vérifiez la connexion et réessayez.',true);b.disabled=false;b.classList.remove('sur');b.textContent='Supprimer'});
+});
+$('#cl-q').addEventListener('input',function(){CLN=100;dessinerCl()});
+$('#cl-csv').addEventListener('click',function(){var l=filtresCl();if(!l.length)return;
+ var cel=function(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ var lignes=[['e-mail','inscrit le','nouvelles','cadeau','valable jusqu\'au']].concat(l.map(function(x){return [x.email,x.le,x.nouvelles?'oui':'non',x.cadeau||'',x.lim||'']}));
+ var csv='﻿'+lignes.map(function(r){return r.map(cel).join(';')}).join('\r\n')+'\r\n';
+ var a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.href=u;a.download='equilibrio-clients-'+(CLF==='oui'?'nouvelles-':'')+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+ toast(l.length+' adresse'+(l.length>1?'s':'')+' téléchargée'+(l.length>1?'s':'')+'.')});
 
 /* Démarrage */
 if(PIN||JETON){montre('connexion',false);$('#pin').value=PIN;occupe($('#entrer'),true,'Ouverture…');charger().then(function(){occupe($('#entrer'),false);montre('accueil',false);etatTuiles()}).catch(function(e){occupe($('#entrer'),false);if(e&&e.erreur)$('#pin-err').textContent=e.erreur;if(e&&e.code){PIN='';$('#pin').value='';localStorage.removeItem('eq-pin')}})}
@@ -736,7 +858,7 @@ if(PIN||JETON){montre('connexion',false);$('#pin').value=PIN;occupe($('#entrer')
  document.getElementById('j-code').addEventListener('keydown',function(e){if(e.key==='Enter')go()});
  document.getElementById('j-code').addEventListener('input',function(){document.getElementById('j-res').hidden=true;document.getElementById('j-act').hidden=true});
  document.getElementById('j-utilise').addEventListener('click',function(){if(!dernier||!dernier.code)return;var o=utilises();
-  if(dernier.annuler)delete o[dernier.code];else o[dernier.code]={le:new Date().toISOString(),lim:dernier.lim};garder(o);go()});
+  var an=!!dernier.annuler,cd=dernier.code;if(an)delete o[cd];else o[cd]={le:new Date().toISOString(),lim:dernier.lim};garder(o);go();var A=window.EQ_ADMIN&&window.EQ_ADMIN.appel;if(A)A({op:'code-utilise',code:cd,annuler:an}).then(function(d){var z=document.getElementById('j-res');if(d&&d.ok&&d.inscrit&&!an&&z&&!z.hidden)z.insertAdjacentHTML('beforeend','<span class="petit-l">'+(d.merci==='demain'?'Demain, ce client reçoit un petit merci avec le lien pour votre avis Google.':d.merci==='déjà envoyé'?'Ce client a déjà reçu son petit merci.':'Ce client ne reçoit plus de mails.')+'</span>')}).catch(function(){})});
 })();
 </script>
 </body></html>

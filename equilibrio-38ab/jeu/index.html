@@ -241,6 +241,7 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 .produits img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .fin,main,.tete{position:relative;z-index:1}
+body.porte #chrono{visibility:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:10px;rotate:45deg;border-radius:2px;animation:tombe linear forwards}
 @keyframes tombe{to{transform:translateY(110vh) rotate(540deg)}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -249,7 +250,46 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 @media (max-width:374px){.paliers{gap:6px}.paliers li{padding:9px 8px 10px;border-radius:14px}.paliers small{font-size:9.5px;letter-spacing:.04em}.paliers li>b{font-size:13px}}
 @media (max-width:359px){.equipe{gap:10px}.plat img{width:50px;height:50px}.plat span{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reac.vis,.reac{transition:opacity .2s ease!important;transform:translate(-50%,0)!important}}
-</style></head>
+</style><style id="roles-longs">/* phrases des personnages (Word d'Hirwin) : cartes plus hautes, phrase entière */.equipe:not(.n3) .carte{aspect-ratio:3/4.6}.equipe:not(.n3) .nom span{font-size:12.5px;line-height:1.3}@media (min-width:560px){.equipe:not(.n3) .carte{aspect-ratio:3/5.9}.equipe:not(.n3) .nom span{font-size:11.5px}}</style>
+<style id="inscr-css">/* Inscription par e-mail avant de jouer (04/12/2026) */
+.inscr{display:none;max-width:620px;margin:0 auto;padding:18px 16px calc(36px + env(safe-area-inset-bottom));position:relative;z-index:1}
+body.porte .inscr{display:block}
+body.porte #jeu,body.porte #plateau{display:none!important}
+.inscr form{background:var(--papier);border-radius:24px;padding:22px 18px 18px;box-shadow:0 24px 44px -30px rgba(80,40,0,.75),0 0 0 1px var(--trait)}
+.inscr h2{margin:0;font:700 clamp(21px,5.6vw,25px)/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;color:var(--indigo);text-wrap:balance}
+.inscr-sous{margin:6px 0 18px;font-size:15px;color:var(--doux);line-height:1.45}
+.inscr-ch{display:block;font-weight:800;font-size:14px;margin:0 0 7px;color:var(--indigo)}
+.inscr input[type=email]{display:block;width:100%;min-height:56px;padding:0 16px;border-radius:16px;border:2px solid rgba(28,26,55,.22);background:#fff;color:var(--indigo);font-weight:600;font-size:16.5px;line-height:1.2;font-family:inherit;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.inscr input[type=email]::placeholder{color:rgba(28,26,55,.6);font-weight:500}
+.inscr input[type=email]:focus{outline:0;border-color:var(--magenta);box-shadow:0 0 0 4px rgba(200,23,93,.16)}
+.inscr input[aria-invalid=true]{border-color:var(--magenta-f);background:#fff8fa}
+.inscr-msg{margin:8px 2px 0;font-size:14px;line-height:1.45;font-weight:600;color:var(--magenta-f);min-height:0}
+.inscr-msg:empty{display:none}
+.inscr-msg.info{color:var(--indigo);background:var(--sable);border-radius:14px;padding:12px 14px;font-weight:600}
+.inscr-msg.info b{color:var(--magenta-f)}
+.inscr-msg button{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;font-weight:800;color:var(--magenta-f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.inscr-case{display:flex;gap:12px;align-items:flex-start;margin:14px -8px 0;padding:10px 8px;border-radius:14px;cursor:pointer;font-size:14.5px;line-height:1.4;color:var(--indigo);transition:background .15s}
+.inscr-case:active{background:rgba(28,26,55,.05)}
+.inscr-case input{flex:none;width:24px;height:24px;margin:0;border-radius:7px;border:2px solid rgba(28,26,55,.35);background:#fff;-webkit-appearance:none;appearance:none;display:grid;place-items:center;transition:background .15s,border-color .15s;cursor:pointer}
+.inscr-case input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.6px 2.6px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+.inscr-case input:checked{background:var(--magenta);border-color:var(--magenta)}
+.inscr-case input:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
+.inscr-case input:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.inscr-case b{font-weight:800}
+.inscr-case small{display:block;margin-top:2px;font-size:13px;color:var(--doux)}
+.inscr .gros{margin-top:16px}
+.inscr .gros svg{width:20px;height:20px}
+.inscr .gros[disabled]{opacity:.75;cursor:progress}
+.inscr-tourne{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;animation:inscr-t .7s linear infinite}
+@keyframes inscr-t{to{transform:rotate(360deg)}}
+.inscr-mention{margin:14px 2px 0;font-size:12.5px;line-height:1.5;color:var(--doux);text-align:center}
+.inscr-mention a{color:var(--indigo);font-weight:700;text-underline-offset:2px}
+.inscr .pot{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.inscr-pour{display:block;margin-top:6px;font-size:13px}
+.inscr-pour b{color:var(--indigo);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.inscr-tourne{animation-duration:2s}.inscr-case input::after{transition:none}}
+</style>
+</head>
 <body>
 <header class="tete">
  <div class="barre-h">
@@ -261,11 +301,24 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
   <h1>Qui aime <em>quoi</em>&nbsp;?</h1>
   <p id="intro-txt">Glissez chaque plat sur la personne qui le préfère. On ne perd jamais&nbsp;: moins vous faites d'erreurs, plus le cadeau est beau.</p>
   <ul class="paliers" id="paliers" aria-label="Les cadeaux à gagner"></ul>
-  <p class="p-def" id="p-def">Chaque mauvaise réponse compte comme un essai de plus&nbsp;: sans aucune erreur, c'est du 1er coup. Au-delà de 3&nbsp;essais, le 3e cadeau reste à vous.</p>
   <span class="demo" id="demo" hidden>Aperçu : le jeu tel qu'il s'affiche pendant les congés</span>
  </div>
 </header>
 <div class="tissage" aria-hidden="true"></div>
+
+<section class="inscr" id="inscr" aria-labelledby="inscr-t">
+ <form id="inscr-f" novalidate>
+  <h2 id="inscr-t" tabindex="-1">Votre e-mail, et c'est parti</h2>
+  <p class="inscr-sous">Votre cadeau sera gardé à votre nom.</p>
+  <label class="inscr-ch" for="inscr-mail">Votre e-mail</label>
+  <input id="inscr-mail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" placeholder="prenom@gmail.com" enterkeyhint="go" aria-describedby="inscr-msg">
+  <p class="inscr-msg" id="inscr-msg" role="alert" aria-live="assertive"></p>
+  <label class="inscr-case"><input type="checkbox" id="inscr-nouv" name="nouvelles"><span><b>Recevoir les nouvelles d'Equilibrio</b>&nbsp;: soirées, nouveaux plats.<small>Un mail de temps en temps, désinscription à tout moment.</small></span></label>
+  <input class="pot" name="site" id="inscr-pot" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="gros" type="submit" id="inscr-ok"><span>Jouer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <p class="inscr-mention">Une adresse, un cadeau tous les 30&nbsp;jours. Le lendemain de votre visite, on vous écrit un petit merci. Votre adresse reste chez Equilibrio, jamais revendue. <a href="../confidentialite.html#jeu">Confidentialité</a></p>
+ </form>
+</section>
 
 <main id="jeu">
  <div class="consigne"><h2 id="consigne">Le plat préféré de chacun</h2><div class="score" id="score" aria-hidden="true"></div></div>
@@ -311,10 +364,10 @@ main{max-width:620px;margin:0 auto;padding:18px 16px calc(var(--plateau-h) + 30p
 /* ======== Exemples du jeu (utilisés tant qu'Hirwin n'a rien réglé dans son espace) ======== */
 var JEU={
  equipe:[
-  {nom:'Hirwin',role:'le chef',plat:'manioc',photo:'../img/jeu/hirwin.webp'},
-  {nom:'En salle',qui:'La salle',de:'de la salle',role:'toujours le sourire',plat:'ceviche',photo:'../img/jeu/salle.webp'},
-  {nom:'En cuisine',qui:'La cuisine',de:'de la cuisine',role:'aux fourneaux',plat:'pisco',photo:'../img/jeu/cuisine.webp'},
-  {nom:'La brigade',qui:'La brigade',de:'de la brigade',role:'la mise en place',plat:'plantain',photo:'../img/jeu/cuisine2.webp'}
+  {nom:'Hirwini',role:'Le cuisinier éternel, vibrant d\'une passion inébranlable.',plat:'manioc',photo:'../img/jeu/hirwin.webp'},
+  {nom:'Deniz',role:'Avec une voix envoûtante, prêt à captiver vos âmes.',plat:'ceviche',photo:'../img/jeu/salle.webp'},
+  {nom:'Anthony',role:'Celui qui éveille même les cœurs les plus endurcis.',plat:'pisco',photo:'../img/jeu/cuisine.webp'},
+  {nom:'La Majo',de:'de la Majo',role:'La patronne, souveraine qui inspire le respect sans prononcer un mot.',plat:'plantain',photo:'../img/jeu/cuisine2.webp'}
  ],
  plats:[
   {id:'manioc',nom:'Muchín de manioc',court:'Manioc',img:'../img/v2/croquettes-fleur-700.webp',indice:'quelque chose de doré, fourré au fromage',
@@ -441,7 +494,7 @@ function paliers(){
  var c=CFG.cadeaux,on=actif();
  $('#paliers').innerHTML=c.map(function(x,i){var d=['<i><b></b><b></b><b></b></i>','<i><b></b><b></b><b class="x"></b></i>','<i><b></b><b class="x"></b><b class="x"></b></i>'][i];
   return '<li><small>'+d+LIB_PALIER[i]+'</small><b>'+esc(x.titre)+'</b></li>'}).join('');
- $('#paliers').hidden=$('#p-def').hidden=!on;
+ $('#paliers').hidden=!on;
  $('#intro-txt').textContent=on?(enConges()?'Profitez qu\'on ne soit pas là pour jouer avec nous : glissez chaque plat sur la personne qui le préfère. On ne perd jamais, et moins vous faites d\'erreurs, plus le cadeau est beau.':'Glissez chaque plat sur la personne qui le préfère. On ne perd jamais : moins vous faites d\'erreurs, plus le cadeau est beau.'):'Glissez chaque plat sur la personne qui le préfère, et découvrez d\'où viennent nos produits.';
  majPalier();
 }
@@ -573,7 +626,8 @@ function finir(){
   if(reouv&&plus(reouv,7)>lim)lim=plus(reouv,7); // congés longs : le cadeau reste utilisable au moins 7 jours après la réouverture
   var t={code:fabriquerCode(rang,lim,!!CG.demo),rang:rang,titre:C.titre,img:C.img,mot:C.mot,gagne:auj.toISOString(),lim:lim.toISOString(),reouv:reouv?reouv.toISOString():null,conges:enConges(),resume:resume,demo:!!CG.demo};
   try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}
-  ticket(t,true);
+  if(INS){t.email=INS.email;try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}}
+  ticket(t,true);envoyerTicket(t);
  }else{
   $('#fin-titre').textContent='Bravo !';$('#resume').textContent=resume;
   var cad=$('#cadeau');cad.hidden=true;$('#agenda').hidden=true;
@@ -590,7 +644,7 @@ function ticket(t,nouveau){
  $('#c-sous').textContent=['Gagné du 1er coup','Gagné au 2e essai','Gagné au 3e essai ou plus'][t.rang]+', le '+dateCourte(G)+'.';
  $('#c-img').src=t.img||CFG.bravo;$('#c-mot').textContent=t.mot||'';$('#c-code').textContent=t.code;
  $('#c-date').innerHTML='Valable jusqu\'au<br><strong>'+esc(dateCourte(L)+' '+L.getFullYear())+'</strong>';
- $('#regle').innerHTML='Montrez ce code '+(t.conges?'à notre retour':'à votre prochaine visite')+', avant le <b>'+esc(dateLongue(L))+'</b>. Une fois par table, une capture d\'écran suffit.'+(t.demo?' (Aperçu : code d\'essai.)':'');
+ $('#regle').innerHTML='Montrez ce code '+(t.conges?'à notre retour':'à votre prochaine visite')+', avant le <b>'+esc(dateLongue(L))+'</b>. Une fois par table, une capture d\'écran suffit.'+(t.demo?' (Aperçu : code d\'essai.)':'')+(t.email?'<span class="inscr-pour">Enregistré pour <b>'+esc(t.email)+'</b>.</span>':'');
  cad.hidden=false;cad.classList.toggle('ouvert',!nouveau);
  cad.setAttribute('aria-label',nouveau?'Retourner la carte cadeau':'Votre cadeau : '+t.titre+', code '+t.code);
  var ag=$('#agenda');
@@ -612,7 +666,7 @@ function montrerFin(defiler){
 $('#cadeau').addEventListener('click',function(){var c=this;if(c.classList.contains('ouvert'))return;c.classList.add('ouvert');c.setAttribute('aria-label','Votre cadeau : '+$('#c-titre').textContent+', code '+$('#c-code').textContent);confettis()});
 function nouvellePartie(){neuf();document.body.classList.remove('revu-page');clearInterval(minuteur);$('#temps').textContent='0:00';$('#chrono').hidden=false;$('#fin').classList.remove('vis','revu');$('#cadeau').classList.remove('ouvert');$('#jeu').hidden=false;$('#plateau').classList.remove('parti');paliers();construire();scrollTo({top:0,behavior:reduit?'auto':'smooth'})}
 $('#rejouer').addEventListener('click',nouvellePartie);
-$('#rejouer-demo').addEventListener('click',function(){try{localStorage.removeItem(CLE_TICKET)}catch(e){}nouvellePartie()});
+$('#rejouer-demo').addEventListener('click',function(){try{localStorage.removeItem(CLE_TICKET);sessionStorage.removeItem(CLE_INS)}catch(e){}INS=null;nouvellePartie();majPorte()});
 $('#partager').addEventListener('click',function(){
  var u=location.origin+location.pathname,t=enConges()?'Equilibrio est en congés : saurais-tu trouver le plat préféré de chacun ? Un cadeau à la clé.':'Saurais-tu trouver le plat préféré de chacun chez Equilibrio ? Un cadeau à la clé.';
  if(navigator.share){navigator.share({title:'Qui aime quoi ? · Equilibrio',text:t,url:u}).catch(function(){})}
@@ -705,14 +759,71 @@ $('#plats').addEventListener('click',function(e){if(e.detail===0){var b=e.target
 $('#plats').addEventListener('contextmenu',function(e){e.preventDefault()});
 $('#equipe').addEventListener('click',function(e){var c=e.target.closest('.carte');if(c)choisirCarte(c.dataset.id)});
 
+/* ---------- Inscription par e-mail avant de jouer (04/12/2026) ----------
+   Pas de cadeau en jeu = pas de formulaire. Serveur lent ou absent = on joue quand même : l'adresse part avec le cadeau. */
+var CLE_INS=APERCU?'eq-jeu-inscrit-apercu':'eq-jeu-inscrit',CLE_ATT='eq-jeu-attente',INS=null,suggere='';
+try{INS=JSON.parse(sessionStorage.getItem(CLE_INS)||'null')}catch(e){}
+var FAUTES={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmal.com':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmail.fr':'gmail.com','gmail.be':'gmail.com','gmaill.com':'gmail.com','gnail.com':'gmail.com','gmail.con':'gmail.com',
+ 'hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.co':'hotmail.com','hotnail.com':'hotmail.com','hotmail.con':'hotmail.com','hotmial.fr':'hotmail.fr','hotmal.fr':'hotmail.fr','hotmial.be':'hotmail.be',
+ 'outlok.com':'outlook.com','outloo.com':'outlook.com','outlook.co':'outlook.com','outlook.con':'outlook.com','yaho.fr':'yahoo.fr','yahou.fr':'yahoo.fr','yahoo.co':'yahoo.com','yaho.com':'yahoo.com',
+ 'iclod.com':'icloud.com','icloud.co':'icloud.com','icoud.com':'icloud.com','icloud.con':'icloud.com','skynet.b':'skynet.be','live.b':'live.be','telenet.b':'telenet.be'};
+function mailOk(s){return s.length<=120&&/^[^\s@<>"',;:()\[\]\\]+@[^\s@<>"',;:()\[\]\\]+\.[a-z]{2,}$/i.test(s)&&!/\.\./.test(s)}
+function memoIns(){try{return JSON.parse(localStorage.getItem(CLE_INS)||'null')||{}}catch(e){return {}}}
+function faut(){return actif()&&!INS&&!lireTicket()&&!E.t0&&!E.fini}
+function majPorte(){var on=faut(),m=$('#inscr-mail');document.body.classList.toggle('porte',on);if(on&&!m.value&&memoIns().email)m.value=memoIns().email}
+function msgIns(h,info){var z=$('#inscr-msg');z.className='inscr-msg'+(info?' info':'');z.innerHTML=h||'';$('#inscr-mail').setAttribute('aria-invalid',h&&!info?'true':'false')}
+var BTN_INS=null;
+function attenteIns(oui){var b=$('#inscr-ok');if(!BTN_INS)BTN_INS=b.innerHTML;b.disabled=oui;b.setAttribute('aria-busy',oui?'true':'false');b.innerHTML=oui?'<span class="inscr-tourne" aria-hidden="true"></span><span>Un instant…</span>':BTN_INS}
+function ouvrirJeu(o){INS=o;try{sessionStorage.setItem(CLE_INS,JSON.stringify(o));localStorage.setItem(CLE_INS,JSON.stringify({email:o.email}))}catch(e){}
+ document.body.classList.remove('porte');msgIns('');
+ requestAnimationFrame(function(){hauteurPlateau();var j=$('#jeu').getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+j.top-8),behavior:reduit?'auto':'smooth'});annonce('C\'est parti : glissez chaque plat sur la personne qui le préfère.')})}
+function dejaIns(d){var L=lit(d.lim);if(!L)return esc(d.erreur||'Cette adresse a déjà son cadeau.');
+ return 'Cette adresse a déjà son cadeau, valable jusqu\'au <b>'+esc(dateCourte(L))+'</b>. Il est sur le téléphone où vous avez joué&nbsp;: montrez-le à votre prochaine visite. Nouvelle partie possible dès le '+esc(dateCourte(plus(L,1)))+'.'}
+$('#inscr-f').addEventListener('submit',function(ev){ev.preventDefault();
+ var m=$('#inscr-mail'),v=m.value.trim().toLowerCase(),nouv=$('#inscr-nouv').checked;m.value=v;
+ if(!v){msgIns('Écrivez votre e-mail pour jouer.');m.focus();return}
+ if(!mailOk(v)){msgIns('Cette adresse semble incomplète. Vérifiez-la, par exemple prenom@gmail.com.');m.focus();return}
+ var dom=v.split('@')[1];
+ if(FAUTES[dom]&&suggere!==v){suggere=v;var bon=v.split('@')[0]+'@'+FAUTES[dom];
+  msgIns('Vouliez-vous dire <b>'+esc(bon)+'</b>&nbsp;? <button type="button" id="inscr-corr">Oui, corriger</button>',true);
+  $('#inscr-corr').onclick=function(){m.value=bon;suggere=bon;msgIns('');m.focus()};return}
+ if(APERCU){ouvrirJeu({email:v,nouvelles:nouv,partie:'',demo:true});return}
+ attenteIns(true);
+ var fini=false,secours=function(){if(fini)return;fini=true;attenteIns(false);ouvrirJeu({email:v,nouvelles:nouv,partie:''})},tm=setTimeout(secours,8000);
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'inscription',email:v,nouvelles:nouv,site:$('#inscr-pot').value})})
+ .then(function(r){return r.json()}).then(function(d){if(fini)return;
+  if(d&&d.deja){fini=true;clearTimeout(tm);attenteIns(false);msgIns(dejaIns(d),true);return}
+  if(d&&d.champ){fini=true;clearTimeout(tm);attenteIns(false);msgIns(esc(d.erreur));m.focus();return}
+  fini=true;clearTimeout(tm);attenteIns(false);ouvrirJeu({email:v,nouvelles:nouv,partie:(d&&d.ok&&d.partie)||''});   // serveur occupé : on joue, l'adresse part avec le cadeau
+ }).catch(secours);
+});
+$('#inscr-mail').addEventListener('input',function(){if($('#inscr-msg').innerHTML){msgIns('');suggere=''}});
+function sauverTicket(t){try{localStorage.setItem(CLE_TICKET,JSON.stringify(t))}catch(e){}}
+function posterTicket(corps){
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()}).then(function(d){
+  if(!d||!(d.ok||d.deja||d.definitif))return;   // serveur occupé : on réessaiera à la prochaine visite
+  try{localStorage.removeItem(CLE_ATT)}catch(e){}
+  var t=lireTicket();
+  if(d.ok&&d.code&&t&&t.code===corps.code&&d.code!==t.code){t.code=d.code;sauverTicket(t);$('#c-code').textContent=d.code;var c=$('#cadeau');if(c.classList.contains('ouvert'))c.setAttribute('aria-label','Votre cadeau : '+t.titre+', code '+t.code)}
+ }).catch(function(){});
+}
+function envoyerTicket(t){
+ if(!INS)return;var o=INS;INS=null;try{sessionStorage.removeItem(CLE_INS)}catch(e){}
+ if(o.demo||t.demo||APERCU)return;
+ var corps={type:'ticket',partie:o.partie||'',email:o.email,nouvelles:!!o.nouvelles,code:t.code};
+ try{localStorage.setItem(CLE_ATT,JSON.stringify(corps))}catch(e){}
+ posterTicket(corps);
+}
+
 /* ---------- Départ : ticket déjà gagné = on le montre, sinon une partie ---------- */
 CFG=lireConfig(SITE);lireConges();paliers();
 var T=lireTicket();
 if(T){$('#chrono').hidden=true;ticket(T,false);$('#jeu').hidden=true}
-else construire();
+else{construire();majPorte()}
+try{var ATT=JSON.parse(localStorage.getItem(CLE_ATT)||'null');if(ATT&&!APERCU)posterTicket(ATT)}catch(e){}
 fetch(API).then(function(r){return r.json()}).then(function(d){
  if(!d||!d.ok)return;try{localStorage.setItem('eq-site-v2',JSON.stringify(d))}catch(e){}
- SITE=d;var avant=CFG.cle,c2=lireConfig(d);lireConges();
+ SITE=d;var avant=CFG.cle,c2=lireConfig(d);lireConges();majPorte();
  if(c2.cle!==avant&&!E.t0&&!E.fini){CFG=c2;paliers();if(!T)construire()}else{CFG.cadeaux.forEach(function(x,i){x.titre=c2.cadeaux[i].titre});if(!E.t0)paliers()}
 }).catch(function(){});
 })();
