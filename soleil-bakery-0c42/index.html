@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Soleil Bakery · boulangerie place Colignon, Schaerbeek</title>
+<meta name="description" content="Soleil Bakery, boulangerie de la place Colignon à Schaerbeek : croissants pur beurre AOP, cardamom buns, cinnamon rolls, pains de campagne. Du mercredi au samedi dès 8 h 30, jusqu'à 17 h ou jusqu'à ce que tout soit vendu.">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/v2.css">
+<!-- Photos et avis : fiche Google de Soleil Bakery (relevée le 10/12/2026). Noms des produits lus sur les étiquettes à la craie des photos (02, 03, 06, 07, 17), sur la vitrine (« Ingrédients bio », « Gaufre de soleil + chocolat chaud ») et dans les thèmes d'avis de la fiche (cookies, focaccia, cardamome). Carte du café lue sur le mur (photos 07, 08). Horaires : fiche Google + ardoise du trottoir (photos 05, 10). Aucun numéro de téléphone sur la fiche. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Soleil Bakery","image":"img/02.jpg","address":{"@type":"PostalAddress","streetAddress":"Place Colignon 32","postalCode":"1030","addressLocality":"Schaerbeek","addressRegion":"Bruxelles","addressCountry":"BE"},"geo":{"@type":"GeoCoordinates","latitude":50.8673663,"longitude":4.3743075},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday"],"opens":"08:30","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"217"},"sameAs":["https://www.instagram.com/soleil.bakery/"],"hasMap":"https://www.google.com/maps/place/Soleil+Bakery/@50.8673633,4.3742729,16z/data=!4m6!3m5!1s0x47c3c31a937e643d:0xb86e29f401bee012!8m2!3d50.8673663!4d4.3743075!16s%2Fg%2F11r_q2qxj7"}</script>
+<style>
+:root{--farine:#F7F2EA;--lin:#EFE7DA;--carte:#FFFCF7;--encre:#23201C;--doux:#625A50;--vitrine:#8EAEDC;--vitrine-pale:#DCE6F5;--vitrine-f:#5F84C2;--ardoise:#1F1E1B;--craie:#F4F1EA;--rose:#F2A3B3;--bois:#D7A469;--scotch:#EADBB8;--trait:rgba(35,32,28,.14);--ease:cubic-bezier(.16,1,.3,1);
+ --k-fond:#F7F2EA;--k-carte:#FFFCF7;--k-encre:#23201C;--k-doux:#625A50;--k-accent:#1F1E1B;--k-accent-f:#000;--k-sur-accent:#F7F2EA;--k-trait:rgba(35,32,28,.14);--k-r:10px;--k-titre:"Epilogue",system-ui,sans-serif;--k-ombre:none}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--farine);color:var(--encre);font:400 17px/1.62 "Nunito",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--vitrine);color:var(--encre)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2.5px solid var(--vitrine-f);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%;height:auto}
+.maquette{background:var(--ardoise);color:var(--craie);font-size:13px;text-align:center;padding:8px 16px;line-height:1.45}
+.maquette b{color:var(--vitrine)}
+.env{max-width:1180px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:"Epilogue",system-ui,sans-serif;color:var(--encre)}
+h2{font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.intro{font-size:18.5px;color:var(--doux);max-width:46ch;margin-top:20px}
+.intro b{color:var(--encre);font-weight:700}
+.trace path{fill:none;stroke:var(--vitrine-f);stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4}
+.fil .trace path{stroke-width:2.2;vector-effect:non-scaling-stroke}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 24px;border-radius:10px;border:0;background:var(--ardoise);color:var(--farine);font:700 16px/1.2 "Nunito",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .16s var(--ease)}
+.btn:hover{background:#000}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.filet{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+.btn.filet:hover{background:var(--encre);color:var(--farine)}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:30;background:rgba(247,242,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--trait)}
+.entete .barre{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:inline-flex;align-items:flex-end;gap:10px;min-height:44px;padding-bottom:6px;text-decoration:none;color:var(--encre)}
+.logo svg{width:50px;height:36px;flex:none;margin-bottom:2px}
+.logo span{display:flex;align-items:baseline;gap:7px;font:700 22px/1 "Nunito",system-ui,sans-serif;letter-spacing:.01em}
+.logo small{font:700 12px/1 "Nunito",system-ui,sans-serif;letter-spacing:.08em;color:var(--doux)}
+.liens{display:flex;align-items:center;gap:28px}
+.liens a{font-size:15.5px;font-weight:600;text-decoration:none;color:var(--doux);transition:color .2s}
+.liens a:hover{color:var(--encre)}
+.liens .btn{min-height:46px;padding:10px 20px;font-size:15px;color:var(--farine)}
+.liens .btn:hover{color:var(--farine)}
+.rond{display:none}
+
+/* Héros */
+.heros{padding:64px 0 56px}
+.heros .grille{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.12fr);gap:60px;align-items:center}
+.heros h1{font-weight:800;font-size:clamp(40px,4.9vw,68px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.heros h1 .vendu{color:var(--vitrine-f)}
+.boucle{display:block;width:min(232px,56%);height:auto;margin:16px 0 0 -6px;overflow:visible}
+.boucle path{stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:0}
+.heros .lead{font-size:19px;line-height:1.6;color:var(--doux);max-width:40ch;margin-top:18px}
+.heros .lead b{color:var(--encre);font-weight:700}
+.etat{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:16px;font-weight:700;color:var(--encre)}
+.etat i{width:10px;height:10px;border-radius:50%;background:var(--rose);flex:none}
+.etat.ouvert i{background:#5FA35A}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.preuve{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;font-size:15.5px;color:var(--doux);text-decoration:none}
+.preuve b{color:var(--encre);font-weight:800}
+.preuve .et{display:inline-flex;gap:1px;color:#E9A93A}
+.preuve .et svg{width:16px;height:16px}
+.preuve:hover span{text-decoration:underline}
+.cadre{position:relative;margin:0;background:var(--vitrine);padding:14px;border-radius:6px}
+.cadre::after{content:"";position:absolute;inset:14px;box-shadow:inset 0 0 0 1px rgba(35,32,28,.18);pointer-events:none}
+.cadre img{width:100%;aspect-ratio:900/683;object-fit:cover}
+.scotch{display:inline-block;background:var(--scotch);color:var(--encre);font:700 15px/1.25 "Nunito",system-ui,sans-serif;padding:7px 14px 8px;clip-path:polygon(0 8%,3% 0,7% 9%,11% 1%,89% 0,93% 8%,97% 1%,100% 9%,100% 92%,97% 100%,93% 91%,89% 100%,11% 100%,7% 92%,3% 100%,0 91%)}
+.cadre .scotch{position:absolute;left:34px;bottom:-15px;rotate:-1.5deg}
+@media (prefers-reduced-motion:no-preference){
+ .heros h1{animation:monte .8s .05s var(--ease) both}
+ .boucle path{stroke-dashoffset:1;animation:trace 1.6s .35s var(--ease) forwards}
+ .heros .lead{animation:monte .7s .5s var(--ease) both}
+ .heros .etat{animation:monte .7s .58s var(--ease) both}
+ .heros .actions{animation:monte .7s .66s var(--ease) both}
+ .heros .preuve{animation:monte .7s .74s var(--ease) both}
+ .heros .cadre{animation:pose 1s .15s var(--ease) both}
+}
+@keyframes monte{from{opacity:0;transform:translateY(16px)}}
+@keyframes pose{from{opacity:0;transform:translateY(24px) scale(.98)}}
+@keyframes trace{to{stroke-dashoffset:0}}
+
+/* Fil (séparateur signature) */
+.fil{display:flex;align-items:center;gap:0;max-width:1180px;margin:0 auto;padding:0 32px}
+.fil::before,.fil::after{content:"";flex:1;height:2.2px;background:var(--vitrine-f);border-radius:2px;opacity:.55}
+.fil svg{width:132px;height:40px;flex:none;margin:0 -2px}
+.fil svg path{opacity:.55}
+
+section{padding:104px 0}
+.fil+section:not(.horaires){padding-top:56px}
+.place{padding-bottom:56px}
+
+/* Comptoir */
+.comptoir .grille{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:64px;align-items:start}
+.photo{position:relative;margin:0;overflow:hidden;border-radius:6px;background:var(--lin)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.photo .scotch{position:absolute;left:14px;bottom:14px;rotate:-1deg;max-width:calc(100% - 28px)}
+@media (hover:hover){.photo:hover img{transform:scale(1.03)}}
+.comptoir .haute{aspect-ratio:3/4;position:sticky;top:96px}
+.produits{list-style:none;padding:0;margin-top:34px;border-top:1px solid var(--trait)}
+.produits li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:22px;align-items:center;padding:16px 0;border-bottom:1px solid var(--trait)}
+.produits .scotch{justify-self:start}
+.produits li:nth-child(even) .scotch{rotate:1deg}
+.produits li:nth-child(odd) .scotch{rotate:-1deg}
+.produits p{font-size:16.5px;color:var(--doux);line-height:1.5}
+.produits q{color:var(--encre);font-weight:600;quotes:"« " " »"}
+.produits cite{font-style:normal;font-size:14.5px;color:var(--doux)}
+.aussi{margin-top:18px;font-size:16px;color:var(--doux)}
+.rangee{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:64px}
+.rangee .photo{aspect-ratio:3/4}
+
+/* Pains */
+.pains{background:var(--lin)}
+.pains .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:64px;align-items:center}
+.bandes{display:flex;flex-wrap:wrap;gap:12px 10px;list-style:none;padding:0;margin-top:28px}
+.bandes li:nth-child(3n+1) .scotch{rotate:-1.2deg}
+.bandes li:nth-child(3n+2) .scotch{rotate:.8deg}
+.citation{margin-top:34px;padding-left:22px;border-left:3px solid var(--vitrine);font:600 21px/1.45 "Nunito",system-ui,sans-serif;color:var(--encre);max-width:40ch}
+.citation cite{display:block;margin-top:8px;font:400 15px/1.4 "Nunito",system-ui,sans-serif;font-style:normal;color:var(--doux)}
+.duo-photos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.duo-photos .photo{aspect-ratio:3/4}
+.duo-photos .photo:nth-child(2){margin-top:56px}
+
+/* Avis */
+#avis{background:var(--carte)}
+#avis .tete{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
+#avis .tete p{color:var(--doux);max-width:38ch}
+#avis .k-avis-tete{max-width:1180px;margin:0 auto 30px;padding:0 32px}
+#avis .k-rail{max-width:1180px;margin:0 auto;padding:6px 32px 22px}
+#avis .k-voir{color:var(--encre)}
+#avis .k-avis{box-shadow:none}
+#avis .k-badge{box-shadow:none}
+
+/* La place */
+.place .grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.mosaique{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;aspect-ratio:1/1}
+.mosaique .photo:first-child{grid-row:span 2}
+.mosaique .photo{min-width:0;min-height:0}
+.cafe{margin-top:28px;padding:20px 22px;background:var(--carte);border:1px solid var(--trait);border-radius:10px;font-size:16.5px;color:var(--doux)}
+.cafe b{color:var(--encre)}
+.place .actions{margin-top:26px}
+
+/* Horaires */
+.horaires{background:var(--lin)}
+.horaires .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.ardoise{background:var(--ardoise);color:var(--craie);border:16px solid var(--bois);border-radius:6px;padding:34px 34px 30px;font-family:"Kalam",cursive}
+.ardoise .titre{display:flex;align-items:center;justify-content:center;gap:16px;font:700 clamp(32px,3.4vw,44px)/1 "Kalam",cursive;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.ardoise .titre svg{width:46px;height:46px;flex:none}
+.ardoise .titre svg *{fill:none;stroke:var(--craie);stroke-width:2;stroke-linecap:round}
+.ardoise table{width:100%;border-collapse:collapse;margin-top:26px;font-size:clamp(19px,1.8vw,23px)}
+.ardoise th,.ardoise td{padding:7px 8px;text-align:left;font-weight:400;border:0;background:none}
+.ardoise th{width:34%;white-space:nowrap}
+.ardoise td.ferme{color:var(--rose);font-weight:700}
+.ardoise tr.auj th,.ardoise tr.auj td{background:rgba(244,241,234,.1)}
+.ardoise tr.auj th{border-radius:6px 0 0 6px}
+.ardoise tr.auj td{border-radius:0 6px 6px 0}
+.ardoise tr.auj td::after{content:" ← aujourd'hui";color:var(--vitrine);font-size:.72em;white-space:nowrap}
+.ardoise .mot{margin-top:22px;font-size:17px;line-height:1.45;text-align:center;color:var(--craie)}
+.acces h2{margin-bottom:0}
+.adresse{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center;margin-top:30px}
+.adresse .photo{aspect-ratio:3/4;border:7px solid var(--vitrine);border-radius:6px}
+.adresse p{font-size:18px;line-height:1.5}
+.adresse p span{display:block;color:var(--doux);font-size:16px;margin-top:6px}
+.acces .actions{margin-top:28px}
+.acces .note{margin-top:18px;font-size:15.5px;color:var(--doux);max-width:46ch}
+
+/* Pied */
+.pied{background:var(--ardoise);color:var(--craie);padding:64px 0 70px;text-align:center;font-size:15px;line-height:1.75}
+.pied .logo{color:var(--craie);margin-bottom:18px}
+.pied .logo small{color:rgba(244,241,234,.8)}
+.pied .logo svg{color:var(--vitrine)}
+.pied a{color:var(--craie)}
+.pied p a{display:inline-block;padding:10px 4px;margin:-10px 0}
+.pied .credit{margin-top:14px;font-size:13.5px;color:rgba(244,241,234,.82)}
+
+/* Barre mobile (kit) : état du jour + itinéraire + Instagram */
+.k-barre .etat-b{display:none}
+
+@media (max-width:1020px){
+ .liens a:not(.btn){display:none}
+ .heros .grille,.comptoir .grille,.pains .grille,.place .grille,.horaires .grille{grid-template-columns:minmax(0,1fr);gap:48px}
+ .comptoir .haute{position:relative;top:auto;aspect-ratio:4/5;max-width:560px}
+ .rangee{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #avis .tete{flex-direction:column;align-items:flex-start;gap:14px}
+}
+@media (max-width:900px){
+ .liens{display:none}
+ .rond{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--ardoise);color:var(--farine);text-decoration:none;font-weight:700;font-size:15px}
+ .rond svg{width:19px;height:19px}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .pied{padding-bottom:150px}
+ .env,.fil{padding:0 20px}
+ .entete .barre{height:64px}
+ .logo svg{width:42px;height:30px}
+ .logo span{font-size:19px}
+ .heros{padding:30px 0 40px}
+ .heros h1{font-size:clamp(36px,10.4vw,44px)}
+ .boucle{width:158px;margin-top:10px}
+ .heros .lead{font-size:17px;margin-top:14px}
+ .etat{margin-top:18px}
+ .actions{margin-top:18px}
+ .actions .btn{flex:1 1 calc(50% - 6px);padding:13px 14px}
+ .cadre{padding:10px}
+ .cadre::after{inset:10px}
+ .cadre .scotch{left:20px;font-size:14px}
+ section{padding:68px 0}
+ .fil+section:not(.horaires){padding-top:40px}
+ .place{padding-bottom:40px}
+ .intro{font-size:17px}
+ .produits li{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0}
+ .rangee{gap:10px;margin-top:40px}
+ .photo .scotch{left:10px;bottom:10px;font-size:13.5px;padding:6px 11px 7px}
+ .duo-photos{gap:10px}
+ .duo-photos .photo:nth-child(2){margin-top:32px}
+ .citation{font-size:18.5px;padding-left:16px}
+ #avis .k-avis-tete,#avis .k-rail{padding-left:20px;padding-right:20px}
+ .mosaique{gap:10px}
+ .ardoise{border-width:11px;padding:24px 16px 22px}
+ .ardoise .titre{font-size:27px;gap:10px;letter-spacing:.02em}
+ .ardoise .titre svg{width:36px;height:36px}
+ .ardoise table{font-size:18px}
+ .ardoise th,.ardoise td{padding:6px 6px}
+ .ardoise tr.auj td::after{content:" ←"}
+ .ardoise .mot{font-size:16px}
+ .adresse{grid-template-columns:104px minmax(0,1fr);gap:16px}
+ .adresse .photo{border-width:5px}
+ .k-barre{align-items:center}
+ .k-barre .etat-b{display:flex;align-items:center;gap:7px;flex:none;padding:0 6px 0 10px;font:700 14px/1.15 "Nunito",system-ui,sans-serif;color:var(--encre);white-space:nowrap}
+ .k-barre .etat-b i{width:9px;height:9px;border-radius:50%;background:var(--rose);flex:none}
+ .k-barre .etat-b.ouvert i{background:#5FA35A}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.boucle path{stroke-dashoffset:0}}
+</style></head>
+<body>
+<div class="maquette">Maquette proposée par <b>Mathys Fanuel</b> à Soleil Bakery · ce n'est pas le site officiel</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-lieu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></symbol>
+ <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+ <symbol id="i-et" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+ <symbol id="i-mini" viewBox="0 0 140 100"><path d="M0,96 C6,96 10,94 14,90 C26,86.1 31,74 23,74 C15,74 13,86.1 19,90 C21,94 25,96 30,93 C45,73.5 50,46 42,46 C34,46 32,73.5 38,90 C40,94 44,96 49,93 C64,63.6 69,24 61,24 C53,24 51,63.6 57,90 C59,94 63,96 68,93 C83,69 88,36 80,36 C72,36 70,69 76,90 C78,94 82,96 87,93 C102,80.7 107,62 99,62 C91,62 89,80.7 95,90 C97,94 101,96 106,93 C117,88 125,92 137,90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+ <symbol id="i-boucle" viewBox="0 0 205 100"><path d="M0,96 C6,96 10,94 14,90 C24,88.8 28,80 21,80 C14,80 13,88.8 18,90 C20,94 24,96 28,93 C38.9,80.7 42.9,62 35.9,62 C28.9,62 27.9,80.7 32.9,90 C34.9,94 38.9,96 42.9,93 C53.8,71.7 57.8,42 50.8,42 C43.8,42 42.8,71.7 47.8,90 C49.8,94 53.8,96 57.8,93 C68.7,63.6 72.7,24 65.7,24 C58.7,24 57.7,63.6 62.7,90 C64.7,94 68.7,96 72.7,93 C83.6,58.2 87.6,12 80.6,12 C73.6,12 72.6,58.2 77.6,90 C79.6,94 83.6,96 87.6,93 C98.5,57.3 102.5,10 95.5,10 C88.5,10 87.5,57.3 92.5,90 C94.5,94 98.5,96 102.5,93 C113.4,61.8 117.4,20 110.4,20 C103.4,20 102.4,61.8 107.4,90 C109.4,94 113.4,96 117.4,93 C128.3,69.9 132.3,38 125.3,38 C118.3,38 117.3,69.9 122.3,90 C124.3,94 128.3,96 132.3,93 C143.2,78.9 147.2,58 140.2,58 C133.2,58 132.2,78.9 137.2,90 C139.2,94 143.2,96 147.2,93 C158.1,86.1 162.1,74 155.1,74 C148.1,74 147.1,86.1 152.1,90 C154.1,94 158.1,96 162.1,93 C175,88 185,92 201,90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+</defs></svg>
+
+<header class="entete"><div class="env barre">
+ <a class="logo" href="#" aria-label="Soleil Bakery, accueil"><svg aria-hidden="true" style="color:var(--vitrine-f)"><use href="#i-mini"/></svg><span>soleil bakery<small>1030</small></span></a>
+ <nav class="liens" aria-label="Sections"><a href="#comptoir">Le comptoir</a><a href="#pains">Les pains</a><a href="#avis">Avis</a><a href="#horaires">Horaires</a><a class="btn" href="https://www.google.com/maps/place/Soleil+Bakery/@50.8673633,4.3742729,16z/data=!4m6!3m5!1s0x47c3c31a937e643d:0xb86e29f401bee012!8m2!3d50.8673663!4d4.3743075!16s%2Fg%2F11r_q2qxj7" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a></nav>
+ <a class="rond" href="https://www.google.com/maps/place/Soleil+Bakery/@50.8673633,4.3742729,16z/data=!4m6!3m5!1s0x47c3c31a937e643d:0xb86e29f401bee012!8m2!3d50.8673663!4d4.3743075!16s%2Fg%2F11r_q2qxj7" target="_blank" rel="noopener" aria-label="Itinéraire vers Soleil Bakery, place Colignon 32"><svg><use href="#i-lieu"/></svg>Y aller</a>
+</div></header>
+
+<main>
+<section class="heros" aria-labelledby="titre"><div class="env grille">
+ <div>
+  <h1 id="titre">Ouvert à 8&nbsp;h&nbsp;30. Fermé quand <span class="vendu">tout est vendu.</span></h1>
+  <svg class="boucle trace" viewBox="0 0 205 100" aria-hidden="true"><path pathLength="1" d="M0,96 C6,96 10,94 14,90 C24,88.8 28,80 21,80 C14,80 13,88.8 18,90 C20,94 24,96 28,93 C38.9,80.7 42.9,62 35.9,62 C28.9,62 27.9,80.7 32.9,90 C34.9,94 38.9,96 42.9,93 C53.8,71.7 57.8,42 50.8,42 C43.8,42 42.8,71.7 47.8,90 C49.8,94 53.8,96 57.8,93 C68.7,63.6 72.7,24 65.7,24 C58.7,24 57.7,63.6 62.7,90 C64.7,94 68.7,96 72.7,93 C83.6,58.2 87.6,12 80.6,12 C73.6,12 72.6,58.2 77.6,90 C79.6,94 83.6,96 87.6,93 C98.5,57.3 102.5,10 95.5,10 C88.5,10 87.5,57.3 92.5,90 C94.5,94 98.5,96 102.5,93 C113.4,61.8 117.4,20 110.4,20 C103.4,20 102.4,61.8 107.4,90 C109.4,94 113.4,96 117.4,93 C128.3,69.9 132.3,38 125.3,38 C118.3,38 117.3,69.9 122.3,90 C124.3,94 128.3,96 132.3,93 C143.2,78.9 147.2,58 140.2,58 C133.2,58 132.2,78.9 137.2,90 C139.2,94 143.2,96 147.2,93 C158.1,86.1 162.1,74 155.1,74 C148.1,74 147.1,86.1 152.1,90 C154.1,94 158.1,96 162.1,93 C175,88 185,92 201,90"/></svg>
+  <p class="lead"><b>Soleil Bakery</b>, c'est la boulangerie de la place Colignon, à Schaerbeek. Croissants pur beurre AOP, cardamom buns et cinnamon rolls sur le comptoir, pains de campagne en piles sur les étagères, ingrédients bio. Du mercredi au samedi.</p>
+  <p class="etat" id="etat"><i aria-hidden="true"></i><span>Du mercredi au samedi, dès 8&nbsp;h&nbsp;30</span></p>
+  <div class="actions">
+   <a class="btn" href="https://www.google.com/maps/place/Soleil+Bakery/@50.8673633,4.3742729,16z/data=!4m6!3m5!1s0x47c3c31a937e643d:0xb86e29f401bee012!8m2!3d50.8673663!4d4.3743075!16s%2Fg%2F11r_q2qxj7" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>
+   <a class="btn filet" href="https://www.instagram.com/soleil.bakery/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>Instagram</a>
+  </div>
+  <a class="preuve" href="#avis"><span class="et" aria-hidden="true"><svg><use href="#i-et"/></svg><svg><use href="#i-et"/></svg><svg><use href="#i-et"/></svg><svg><use href="#i-et"/></svg><svg><use href="#i-et"/></svg></span><span><b>4,6</b> sur 5 · 217 avis Google</span></a>
+ </div>
+ <figure class="cadre">
+  <img src="img/02.jpg" alt="Le comptoir de Soleil Bakery : trois plaques de cinnamon buns, cardamom buns et bressanes, et derrière, les pains en piles sur trois étagères en bois clair" width="900" height="683" fetchpriority="high">
+  <figcaption class="scotch">Le comptoir et les étagères à pain</figcaption>
+ </figure>
+</div></section>
+
+<div class="fil" aria-hidden="true"><svg class="trace" viewBox="536 8 154 44"><path d="M540,40 C546,40 550,40 554,40 C564,39.7 568,32 561,32 C554,32 553,39.7 558,40 C560,44 564,46 568,43 C578.9,35.2 582.9,22 575.9,22 C568.9,22 567.9,35.2 572.9,40 C574.9,44 578.9,46 582.9,43 C593.8,32.5 597.8,16 590.8,16 C583.8,16 582.8,32.5 587.8,40 C589.8,44 593.8,46 597.8,43 C608.7,37.9 612.7,28 605.7,28 C598.7,28 597.7,37.9 602.7,40 C604.7,44 608.7,46 612.7,43 C625.6,43 645.6,40 686,40"/></svg></div>
+
+<section id="comptoir" class="comptoir"><div class="env">
+ <div class="grille">
+  <figure class="photo haute"><img src="img/03.jpg" alt="Des cardamome buns et des cinnamon rolls tressés, saupoudrés de sucre, sur une plaque derrière la vitrine, avec leurs étiquettes à la craie" width="675" height="900"><figcaption class="scotch">Cardamome bun et cinnamon roll</figcaption></figure>
+  <div>
+   <h2>Cardamome, cannelle et beurre AOP, sur le comptoir dès l'ouverture</h2>
+   <p class="intro">Les viennoiseries sortent sur de grandes plaques, chacune avec son étiquette à la craie. Ce que les clients citent en premier, <b>dans leurs mots</b>&nbsp;:</p>
+   <ul class="produits">
+    <li><span class="scotch">Croissant pur beurre AOP</span><p><q>le croissant est STRATOSPHÉRIQUE&nbsp;!</q> <cite>Hodeyfa</cite></p></li>
+    <li><span class="scotch">Pain au chocolat</span><p><q>Le pain au chocolat est majestueux</q> <cite>Hodeyfa</cite></p></li>
+    <li><span class="scotch">Cardamom bun</span><p><q>brioche à la cannelle et à la cardamome</q> <cite>Marie</cite></p></li>
+    <li><span class="scotch">Cinnamon roll</span><p>Roulé et tressé, cité dans 15 avis sur la fiche Google.</p></li>
+    <li><span class="scotch">Brioche choco</span><p>Ronde, dorée, piquée de pépites de chocolat.</p></li>
+    <li><span class="scotch">Gaufre de soleil</span><p>La gaufre de la maison, avec un chocolat chaud, à la craie sur la vitrine.</p></li>
+   </ul>
+   <p class="aussi">Et aussi&nbsp;: bressanes, cookies, brioches sucrées.</p>
+  </div>
+ </div>
+ <div class="rangee">
+  <figure class="photo"><img src="img/07.jpg" alt="Croissants pur beurre AOP, bressanes, gaufres de soleil et brioches sous la vitrine du comptoir, devant les étagères à pain" width="675" height="900"><figcaption class="scotch">Croissants pur beurre AOP</figcaption></figure>
+  <figure class="photo"><img src="img/06.jpg" alt="Des brioches rondes aux pépites de chocolat, un croissant et des bressanes dorées sur le comptoir" width="675" height="900"><figcaption class="scotch">Brioches choco</figcaption></figure>
+  <figure class="photo"><img src="img/18.jpg" alt="Un pain au chocolat caramélisé et un cardamom bun sur une assiette bleue" width="675" height="900"><figcaption class="scotch">Pain au chocolat</figcaption></figure>
+  <figure class="photo"><img src="img/15.jpg" alt="Un cardamom bun sucré tenu en main devant un massif de fleurs violettes" width="675" height="900"><figcaption class="scotch">Cardamom bun, à emporter</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="pains" class="pains"><div class="env grille">
+ <div>
+  <h2>Des miches en piles, du complet au pavot-sésame</h2>
+  <p class="intro">Sur les étagères en bois clair, les pains montent en pyramides et les baguettes attendent debout dans leur panier. Chaque pile a son ardoise&nbsp;:</p>
+  <ul class="bandes">
+   <li><span class="scotch">Campagne</span></li><li><span class="scotch">Country white</span></li><li><span class="scotch">Complet</span></li><li><span class="scotch">Raisins et noix</span></li><li><span class="scotch">Pavot et sésame</span></li><li><span class="scotch">Pain aux olives</span></li><li><span class="scotch">Baguette</span></li><li><span class="scotch">Focaccia</span></li>
+  </ul>
+  <blockquote class="citation">«&nbsp;J’aime notre petite boulangerie de quartier, le pain est excellent!&nbsp;»<cite>Eloise, avis Google</cite></blockquote>
+ </div>
+ <div class="duo-photos">
+  <figure class="photo"><img src="img/17.jpg" alt="Les étagères à pain près de la fenêtre : miches de campagne, pains complets, baguettes dans un panier, et des plaques de cinnamon buns sur le comptoir" width="675" height="900"><figcaption class="scotch">Les étagères, côté fenêtre</figcaption></figure>
+  <figure class="photo"><img src="img/01.jpg" alt="Le chariot du fournil chargé de miches dorées, de pains aux graines, de brioches tressées et de buns" width="675" height="900"><figcaption class="scotch">Le chariot du fournil</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="avis">
+ <div class="env tete">
+  <h2>«&nbsp;Cette boulangerie est tout simplement merveilleuse.&nbsp;»</h2>
+  <p>4,6 sur 5 sur Google, après 217 avis. Trois d'entre eux, mot pour mot.</p>
+ </div>
+ <div id="k-avis"></div>
+</section>
+
+<section id="place" class="place"><div class="env grille">
+ <div class="mosaique">
+  <figure class="photo"><img src="img/04.jpg" alt="La vitrine de Soleil Bakery, son lettrage blanc en boucles, et les façades de la place Colignon qui s'y reflètent" width="675" height="900"><figcaption class="scotch">La place, dans la vitrine</figcaption></figure>
+  <figure class="photo"><img src="img/16.jpg" alt="Une brioche à la cannelle croquée, tenue en main sur la place Colignon pavée" width="675" height="900"></figure>
+  <figure class="photo"><img src="img/14.jpg" alt="La vitrine au cadre bleu et l'ardoise « Gaufre de soleil + chocolat chaud » posée devant" width="675" height="900"></figure>
+ </div>
+ <div>
+  <h2>La boulangerie du quartier, sur la place Colignon</h2>
+  <p class="intro">Les façades de la place se reflètent dans la grande vitrine bleue. On repart avec une brioche à la main, ou un pain pour un pique-nique au parc Josaphat.</p>
+  <blockquote class="citation">«&nbsp;J’habite le quartier depuis 35 ans cela fait vraiment plaisir d’avoir une boulangerie de cette qualité.&nbsp;»<cite>Hodeyfa, avis Google</cite></blockquote>
+  <p class="cafe"><b>Au comptoir, aussi&nbsp;:</b> expresso, double expresso, latte, chocolat chaud. Et sur l'ardoise de la vitrine, la gaufre de soleil avec son chocolat chaud.</p>
+  <div class="actions"><a class="btn filet" href="https://www.instagram.com/soleil.bakery/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>Suivre @soleil.bakery</a></div>
+ </div>
+</div></section>
+
+<div class="fil" aria-hidden="true" style="background:var(--farine)"><svg class="trace" viewBox="536 8 154 44"><path d="M540,40 C546,40 550,40 554,40 C564,39.7 568,32 561,32 C554,32 553,39.7 558,40 C560,44 564,46 568,43 C578.9,35.2 582.9,22 575.9,22 C568.9,22 567.9,35.2 572.9,40 C574.9,44 578.9,46 582.9,43 C593.8,32.5 597.8,16 590.8,16 C583.8,16 582.8,32.5 587.8,40 C589.8,44 593.8,46 597.8,43 C608.7,37.9 612.7,28 605.7,28 C598.7,28 597.7,37.9 602.7,40 C604.7,44 608.7,46 612.7,43 C625.6,43 645.6,40 686,40"/></svg></div>
+
+<section id="horaires" class="horaires"><div class="env grille">
+ <div class="ardoise" role="group" aria-label="Les horaires, comme sur l'ardoise du trottoir">
+  <p class="titre">Soleil Bakery<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.5 10.5l5 5M32.5 32.5l5 5M37.5 10.5l-5 5M15.5 32.5l-5 5"/></svg></p>
+  <table>
+   <tr data-j="1"><th>Lundi</th><td class="ferme">Fermé&nbsp;!</td></tr>
+   <tr data-j="2"><th>Mardi</th><td class="ferme">Fermé&nbsp;!</td></tr>
+   <tr data-j="3"><th>Mercredi</th><td>8 h 30 → sold out</td></tr>
+   <tr data-j="4"><th>Jeudi</th><td>8 h 30 → sold out</td></tr>
+   <tr data-j="5"><th>Vendredi</th><td>8 h 30 → sold out</td></tr>
+   <tr data-j="6"><th>Samedi</th><td>8 h 30 → sold out</td></tr>
+   <tr data-j="0"><th>Dimanche</th><td class="ferme">Fermé&nbsp;!</td></tr>
+  </table>
+  <p class="mot">La boulangerie ferme à 17&nbsp;h ou quand tout est vendu&nbsp;! Merci ♥<br>Sold out = tout est vendu&nbsp;!</p>
+ </div>
+ <div class="acces">
+  <h2>«&nbsp;Il vaut mieux arriver tôt&nbsp;!&nbsp;»</h2>
+  <p class="intro">Le conseil vient de Marie, dans son avis. La porte s'ouvre à 8&nbsp;h&nbsp;30, du mercredi au samedi, et se ferme à 17&nbsp;h, ou plus tôt quand tout est vendu.</p>
+  <div class="adresse">
+   <figure class="photo"><img src="img/09.jpg" alt="La façade de Soleil Bakery : la grande vitrine au cadre bleu et son lettrage soleil bakery 1030" width="675" height="900"></figure>
+   <p>Place Colignon 32<br>1030 Schaerbeek<span>Cherchez la vitrine au cadre bleu et son lettrage blanc en boucles.</span></p>
+  </div>
+  <div class="actions">
+   <a class="btn" href="https://www.google.com/maps/place/Soleil+Bakery/@50.8673633,4.3742729,16z/data=!4m6!3m5!1s0x47c3c31a937e643d:0xb86e29f401bee012!8m2!3d50.8673663!4d4.3743075!16s%2Fg%2F11r_q2qxj7" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a>
+   <a class="btn filet" href="https://www.instagram.com/soleil.bakery/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg>Instagram</a>
+  </div>
+  <p class="note">Une question sur une fournée&nbsp;? Le plus simple est de passer au comptoir, ou d'écrire à @soleil.bakery sur Instagram.</p>
+ </div>
+</div></section>
+</main>
+
+<footer class="pied"><div class="env">
+ <a class="logo" href="#"><svg aria-hidden="true"><use href="#i-mini"/></svg><span>soleil bakery<small>1030</small></span></a>
+ <p>Boulangerie · Place Colignon 32, 1030&nbsp;Schaerbeek · du mercredi au samedi, 8&nbsp;h&nbsp;30 – 17&nbsp;h · <a href="https://www.instagram.com/soleil.bakery/" target="_blank" rel="noopener">@soleil.bakery</a></p>
+ <p class="credit">Maquette réalisée par Mathys Fanuel · photos et avis repris de la fiche Google de Soleil Bakery (relevés le 10 décembre 2026)</p>
+</div></footer>
+
+<div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#horaires"><span class="etat-b" id="etat-b"><i aria-hidden="true"></i><span>Mer. → sam.</span></span><a class="k-b1" href="https://www.google.com/maps/place/Soleil+Bakery/@50.8673633,4.3742729,16z/data=!4m6!3m5!1s0x47c3c31a937e643d:0xb86e29f401bee012!8m2!3d50.8673663!4d4.3743075!16s%2Fg%2F11r_q2qxj7" target="_blank" rel="noopener"><svg><use href="#i-lieu"/></svg>Itinéraire</a><a class="k-b2" href="https://www.instagram.com/soleil.bakery/" target="_blank" rel="noopener" aria-label="Instagram de Soleil Bakery"><svg><use href="#i-insta"/></svg></a></div>
+
+<script>
+(function(){
+ var d=new Date(),j=d.getDay(),m=d.getHours()*60+d.getMinutes(),O=510,F=1020,ouv=[3,4,5,6];
+ var jl=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ var r=document.querySelector('.ardoise tr[data-j="'+j+'"]');if(r)r.classList.add('auj');
+ function prochain(){for(var k=1;k<8;k++){var x=(j+k)%7;if(ouv.indexOf(x)>-1)return k===1?'demain':jl[x]}}
+ var long,court,ouvert=false;
+ if(ouv.indexOf(j)>-1&&m>=O&&m<F){ouvert=true;long="Ouvert · jusqu'à 17 h, ou jusqu'au sold out";court="Ouvert · 17 h"}
+ else if(ouv.indexOf(j)>-1&&m<O){long="Ouvre aujourd'hui à 8 h 30";court="Ouvre 8 h 30"}
+ else{var p=prochain();long='Fermé · rouvre '+p+' à 8 h 30';court=p==='demain'?'Rouvre demain':'Fermé'}
+ [['etat',long],['etat-b',court]].forEach(function(e){var el=document.getElementById(e[0]);if(!el)return;el.classList.toggle('ouvert',ouvert);el.querySelector('span').textContent=e[1]});
+})();
+window.KIT_AVIS={fiche:"https://www.google.com/maps/place/Soleil+Bakery/@50.8673633,4.3742729,16z/data=!4m6!3m5!1s0x47c3c31a937e643d:0xb86e29f401bee012!8m2!3d50.8673663!4d4.3743075!16s%2Fg%2F11r_q2qxj7",note:"4,6",nombre:217,
+ source:"Avis publiés sur Google, cités mot pour mot ([…] = passage coupé). Relevés le 10 décembre 2026.",avis:[
+ {n:"Marie van L.",img:"img/avis/marie-van-licht.jpg",s:5,d:"il y a 4 mois",t:"Cette boulangerie est tout simplement merveilleuse. […] Cette boulangerie a apporté une ambiance chaleureuse et gourmande au quartier. J'ai déjà goûté quelques pâtisseries et elles sont toutes divines : pain au chocolat, brioche à la cannelle et à la cardamome, croissant, entre autres.\n\nBref… je vous recommande vivement d'y faire un tour, mais attention, il vaut mieux arriver tôt ! ✨🥐☕️"},
+ {n:"Hodeyfa",img:"img/avis/hodeyfa.jpg",s:5,d:"il y a une semaine",t:"Un seul mot : EXCEPTIONNEL ! Le pain aux olives est un délice. Le pain au chocolat est majestueux, mais le croissant est STRATOSPHÉRIQUE ! Un morceaux de beurre croustillant . J’habite le quartier depuis 35 ans cela fait vraiment plaisir d’avoir une boulangerie de cette qualité. Les prix sont justifiés. Le responsable est très sympas à toujours vouloir servir des fournées toute chaude voir brulante ! Les quantités sont très bien maitrisés. L’offre est restreinte, très bon marketing !"},
+ {n:"Eloise",img:"img/avis/eloise.jpg",s:4,d:"il y a un an",t:"J’aime notre petite boulangerie de quartier, le pain est excellent! Parfait pour des piques niques dans le parc Josaphat! Ça sent bon […]"}]};
+</script>
+<script src="../_kit/v2.js" defer></script>
+</body></html>
