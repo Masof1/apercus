@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Brood · Boulangerie artisanale à Ixelles</title>
+<meta name="description" content="Brood, boulangerie artisanale à l'angle de la rue Darwin et de la rue Franz Merjay, à Ixelles : pain au levain, viennoiseries et café. Du mercredi au dimanche, de 8 h à 18 h. 4,7 sur Google, 796 avis.">
+<meta name="theme-color" content="#F1EFEA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Ysabeau+Office:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/v2.css">
+<!-- Photos et avis : fiche Google de Brood (relevés le 11/12/2026). Prix : lus sur les cartons de la table visibles sur les photos 11 et 16 ; aucun autre prix affiché. Mots « pain au levain, viennoiseries & café » : chevalet du trottoir (photo 01). Café MOK : avis de Freddy. Aucun téléphone ni e-mail sur la fiche : itinéraire à la place de l'appel. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Brood","description":"Boulangerie artisanale : pain au levain, viennoiseries et café.","image":"img/11.jpg","address":{"@type":"PostalAddress","streetAddress":"Rue Darwin 38","postalCode":"1050","addressLocality":"Ixelles","addressRegion":"Bruxelles","addressCountry":"BE"},"geo":{"@type":"GeoCoordinates","latitude":50.818036,"longitude":4.3529407},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"18:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"796","bestRating":"5"},"sameAs":["https://www.instagram.com/broodboulangerie/"]}</script>
+<style>
+:root{--enduit:#F1EFEA;--blanc:#FBFAF7;--carton:#DCD3C3;--carton-c:#E8E2D7;--chene:#B98A55;--encre:#1C1A17;--doux:#5B554C;--pistache:#8C9A3C;--pistache-h:#7E8B33;--pistache-f:#55601F;--nuit:#1C1A17;--clair:#F1EDE5;--clair-doux:#D3CCC0;--trait:rgba(28,26,23,.14);--ease:cubic-bezier(.16,1,.3,1);
+ --k-fond:#F1EFEA;--k-carte:#FBFAF7;--k-encre:#1C1A17;--k-doux:#5B554C;--k-accent:#8C9A3C;--k-accent-f:#7E8B33;--k-sur-accent:#1C1A17;--k-trait:rgba(28,26,23,.14);--k-r:6px;--k-titre:"EB Garamond",Georgia,serif;--k-ombre:none}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--enduit);color:var(--encre);font:400 18px/1.6 "Ysabeau Office",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--pistache-f);outline-offset:3px;border-radius:3px}
+::selection{background:var(--pistache);color:var(--encre)}
+.maquette{background:var(--nuit);color:#ECE7DE;font-size:14px;text-align:center;padding:8px 16px;line-height:1.45}
+.maquette b{color:#fff;font-weight:600}
+.env{max-width:1200px;margin:0 auto;padding:0 32px}
+.g{font-family:"EB Garamond",Georgia,serif}
+.h2{font:500 clamp(38px,4.6vw,64px)/1.02 "EB Garamond",Georgia,serif;letter-spacing:-.015em;text-wrap:balance}
+.h3{font:500 clamp(28px,2.6vw,36px)/1.1 "EB Garamond",Georgia,serif;letter-spacing:-.01em}
+
+/* Le carton-prix de la table (signature) */
+.carton{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:150px;padding:12px 20px 10px;background:var(--carton);color:var(--encre);font-family:"EB Garamond",Georgia,serif;text-align:center;line-height:1.15;border-radius:3px;border-bottom:7px solid var(--chene);rotate:var(--r,0deg)}
+.carton .n{font-size:21px;font-weight:400}
+.carton .p{font-size:19px;font-weight:500;font-variant-numeric:oldstyle-nums tabular-nums}
+.point{display:inline-block;width:9px;height:9px;border-radius:50%;background:#A39C90;flex:none;vertical-align:middle;margin-right:7px;position:relative;top:-1px}
+.ouvert .point{background:var(--pistache-f)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;background:var(--pistache);color:var(--encre);font:600 17px/1 "Ysabeau Office",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s,transform .16s var(--ease)}
+.btn:hover{background:var(--pistache-h)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.ligne{background:transparent;box-shadow:inset 0 0 0 1.5px var(--encre)}
+.btn.ligne:hover{background:var(--encre);color:var(--enduit)}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:30;background:var(--enduit);border-bottom:1px solid var(--trait)}
+.entete .rang{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
+.logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;color:inherit}
+.logo-mot{font:400 38px/.85 "EB Garamond",Georgia,serif;letter-spacing:-.01em}
+.logo-sous{font:400 13px/1 "EB Garamond",Georgia,serif;margin-top:6px;letter-spacing:.01em}
+.liens{display:flex;align-items:center;gap:30px}
+.liens a{text-decoration:none;font-size:16px;font-weight:500;color:var(--doux);transition:color .15s}
+.liens a:hover{color:var(--encre)}
+.liens .btn{min-height:46px;padding:10px 20px;font-size:16px;color:var(--encre)}
+.y-mobile{display:none}
+
+/* Héros */
+.heros{padding:76px 0 108px}
+.heros-grille{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:80px;align-items:center}
+.heros h1{margin:0;font-weight:inherit}
+.h1-grand{display:block;font:500 clamp(72px,9.6vw,140px)/.9 "EB Garamond",Georgia,serif;letter-spacing:-.035em}
+.h1-sous{display:block;font:600 19px/1.35 "Ysabeau Office",system-ui,sans-serif;color:var(--pistache-f);margin-top:28px}
+.lead{font-size:20px;line-height:1.6;max-width:37ch;margin:14px 0 32px;color:#36322C}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.jour{margin:18px 0 0;font-size:17px;line-height:1.45;color:var(--encre)}.jour b{font-weight:600}.jour a{color:var(--encre);text-underline-offset:3px}.jour .sep{color:var(--doux)}
+.preuve{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:16px;color:var(--doux);text-decoration:none;min-height:44px}
+.preuve .et{color:var(--encre);letter-spacing:2px;font-size:15px}
+.preuve b{color:var(--encre);font-weight:700}
+.preuve:hover span.l{text-decoration:underline}
+.heros-texte>*{animation:monte .7s var(--ease) both}
+.heros-texte>:nth-child(2){animation-delay:.08s}.heros-texte>:nth-child(3){animation-delay:.16s}.heros-texte>:nth-child(4){animation-delay:.24s}
+.heros-photo{position:relative;margin:0;width:100%;max-width:520px;justify-self:end}
+.heros-photo .cadre{aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--carton)}
+.heros-photo .cadre img{width:100%;height:100%;object-fit:cover;animation:monte .9s var(--ease) both}
+.heros-photo .carton{position:absolute;animation:pose .7s var(--ease) both}
+.c1{top:7%;left:-12%;--r:-3deg;animation-delay:.45s!important}
+.c2{top:47%;right:-9%;--r:2.5deg;animation-delay:.6s!important}
+.c3{bottom:6%;left:-7%;--r:-1.5deg;animation-delay:.75s!important}
+.c1 .n{display:flex;align-items:center}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}}
+@keyframes pose{from{opacity:0;transform:translateY(-26px) rotate(-5deg)}}
+
+/* La table */
+.table-zone{background:var(--carton-c);padding:112px 0}
+.tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:56px}
+.tete p{color:var(--doux);font-size:19px;max-width:44ch}
+.table-grille{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:64px;align-items:center}
+.table-photo{margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--carton)}
+.table-photo img{width:100%;height:100%;object-fit:cover}
+.cartons{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px}
+.cartons li{min-width:0}
+.cartons .carton{width:100%;min-width:0;min-height:120px;transition:rotate .22s var(--ease),translate .22s var(--ease)}
+.cartons li:nth-child(odd) .carton{--r:-1.4deg}.cartons li:nth-child(even) .carton{--r:1.1deg}
+.cartons .carton:hover{rotate:0deg;translate:0 -3px}
+.cartons .n{font-size:22px}.cartons .p{font-size:21px}
+.note-prix{margin-top:22px;font-size:16px;color:var(--doux)}
+.une{margin-top:44px;padding-top:30px;border-top:1px solid var(--trait)}
+.une blockquote{font:400 clamp(25px,2.3vw,31px)/1.3 "EB Garamond",Georgia,serif;max-width:30ch}
+.une cite,.cite{display:block;margin-top:12px;font:500 16px/1.4 "Ysabeau Office",system-ui,sans-serif;font-style:normal;color:var(--doux)}
+.coeurs-tete{margin-top:104px;margin-bottom:32px;display:flex;align-items:end;justify-content:space-between;gap:24px}
+.coeurs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.coeur{margin:0;display:flex;flex-direction:column;gap:20px;min-width:0}
+.coeur .cadre{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--carton)}
+.coeur .cadre img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.coeur .cadre.zoom img{transform:scale(1.8);transform-origin:100% 100%}
+.coeur .carton{position:absolute;left:16px;bottom:16px;--r:-2deg;min-width:0}
+.coeur blockquote{font:400 21px/1.42 "EB Garamond",Georgia,serif}
+.glisser{display:none;align-items:center;gap:8px;margin-top:14px;font-size:16px;color:var(--doux)}
+.glisser svg{width:18px;height:18px}
+
+/* Le pain */
+.pain{background:var(--nuit);color:var(--clair);padding:112px 0}
+.pain-grille{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:80px;align-items:center}
+.pain .intro{color:var(--clair-doux);font-size:19px;margin-top:22px;max-width:40ch}
+.pain blockquote{margin-top:36px;padding-left:22px;border-left:2px solid var(--pistache);font:400 24px/1.42 "EB Garamond",Georgia,serif;color:#F7F4EE;max-width:34ch}
+.pain .cite{color:var(--clair-doux)}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.pains figure{margin:0;min-width:0}
+.pains figure:nth-child(2){margin-bottom:64px}
+.pains .cadre{aspect-ratio:9/16;overflow:hidden;border-radius:4px;background:#2B2823}
+.pains img{width:100%;height:100%;object-fit:cover}
+.pains figcaption{margin-top:12px;font:400 19px/1.3 "EB Garamond",Georgia,serif;color:var(--clair)}
+
+/* Le coin */
+.coin{padding:112px 0}
+.coin-grille{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.coin .intro{color:var(--doux);font-size:19px;margin-top:22px;max-width:42ch}
+.coin blockquote{margin-top:28px;font:400 23px/1.4 "EB Garamond",Georgia,serif;max-width:36ch}
+.astuce{margin-top:30px;padding:22px 24px;background:var(--blanc);border-radius:4px;border-left:4px solid var(--pistache)}
+.astuce .h4{font:500 24px/1.2 "EB Garamond",Georgia,serif;margin-bottom:6px}
+.astuce p{color:var(--doux);font-size:17px}
+.insta{display:inline-flex;align-items:center;gap:12px;margin-top:26px;min-height:48px;text-decoration:none;font-weight:600}
+.insta i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--encre);color:var(--enduit)}
+.insta svg{width:20px;height:20px}
+.insta:hover span{text-decoration:underline}
+.coin-photos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:310px 310px;gap:16px}
+.coin-photos figure{position:relative;margin:0;overflow:hidden;border-radius:4px;background:var(--carton);min-width:0}
+.coin-photos figure:first-child{grid-row:span 2}
+.coin-photos img{width:100%;height:100%;object-fit:cover}
+.coin-photos .carton{position:absolute;left:14px;bottom:14px;min-width:0;padding:8px 14px 7px;border-bottom-width:5px;--r:-1.5deg}
+.coin-photos .carton .n{font-size:18px}
+
+/* Avis */
+#avis{background:var(--blanc);padding:112px 0;overflow:hidden;border-top:1px solid var(--trait)}
+#avis .tete{margin-bottom:34px}
+#avis .k-avis-tete{max-width:1200px;margin:0 auto 34px;padding:0 32px}
+#avis .k-rail{max-width:1200px;margin:0 auto}
+#avis .k-voir{color:var(--pistache-f)}
+
+/* Horaires et accès */
+.acces{padding:112px 0}
+.acces-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:80px;align-items:start}
+.b-horaires{width:100%;border-collapse:collapse;margin-top:30px;font-variant-numeric:tabular-nums}
+.b-horaires th,.b-horaires td{padding:13px 0;border-bottom:1px solid var(--trait);text-align:left;font-weight:400;font-size:18px}
+.b-horaires th{text-transform:capitalize}
+.b-horaires td{text-align:right}
+.b-horaires td.ferme{color:var(--doux)}
+.b-horaires tr.auj th,.b-horaires tr.auj td{font-weight:700}
+.b-horaires tr.auj th::after{content:" · aujourd’hui";text-transform:none;font-weight:600;color:var(--pistache-f);font-size:16px}
+.adresse{margin-top:30px;display:flex;gap:14px;align-items:flex-start;font-size:18px}
+.adresse svg{width:22px;height:22px;flex:none;margin-top:3px;color:var(--pistache-f)}
+.adresse span{color:var(--doux)}
+.adresse b{display:block;color:var(--encre);font-weight:600}
+.acces .actions{margin-top:28px}
+.acces-photo{margin:0}
+.acces-photo .cadre{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--carton)}
+.acces-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.acces-photo .carton{position:absolute;top:18px;right:18px;--r:2deg}
+.acces-photo figcaption{margin-top:14px;font-size:16px;color:var(--doux)}
+
+/* Pied */
+.pied{background:var(--nuit);color:var(--clair-doux);padding:64px 0 72px;text-align:center;font-size:16px;line-height:1.7}
+.pied .logo{color:var(--clair);margin-bottom:20px}
+.pied a{color:var(--clair)}
+.pied .credit{margin-top:14px;font-size:15px;color:#ABA396}
+
+/* Barre mobile du kit : état du jour + itinéraire */
+.k-barre .b-etat{flex:1 1 auto;min-width:0;display:flex;align-items:center;padding-left:12px;font:600 16px/1.2 "Ysabeau Office",system-ui,sans-serif;color:var(--encre);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-barre .k-b1{flex:0 0 auto;padding:0 22px}
+
+@media (max-width:1020px){
+ .liens a:not(.btn){display:none}
+ .heros-grille,.table-grille,.pain-grille,.coin-grille,.acces-grille{grid-template-columns:minmax(0,1fr);gap:56px}
+ .heros-photo{justify-self:center}
+ .c1{left:-5%}.c2{right:-4%}.c3{left:-3%}
+ .tete{grid-template-columns:minmax(0,1fr);gap:18px}
+ .table-photo{aspect-ratio:4/3}
+}
+@media (max-width:560px){
+ body{font-size:17px}
+ .env{padding:0 20px}
+ .maquette{font-size:13px;padding:7px 14px}
+ .entete{position:relative}
+ .entete .rang{height:66px}
+ .liens{display:none}
+ .logo-mot{font-size:33px}.logo-sous{font-size:11.5px;margin-top:5px}
+ .y-mobile{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--pistache);color:var(--encre);font-weight:700;font-size:16px;text-decoration:none}
+ .y-mobile svg{width:18px;height:18px}
+ .heros{padding:30px 0 64px}
+ .heros-grille{gap:34px}
+ .h1-grand{font-size:clamp(60px,19vw,80px)}
+ .h1-sous{font-size:17px;margin-top:16px}
+ .lead{font-size:17.5px;margin:10px 0 22px}
+ .actions .btn{flex:1 1 140px;padding:12px 18px}
+ .preuve{margin-top:16px}
+ .heros-photo .cadre{aspect-ratio:4/5}
+ .heros-photo .carton{min-width:0;padding:9px 14px 8px;border-bottom-width:5px}
+ .heros-photo .carton .n{font-size:17.5px}.heros-photo .carton .p{font-size:16.5px}
+ .c1{top:14px;left:12px}.c2{top:46%;right:12px}.c3{bottom:14px;left:12px}
+ .table-zone,.pain,.coin,#avis,.acces{padding:72px 0}
+ .tete{margin-bottom:30px}.tete p{font-size:17.5px}
+ .table-grille{gap:34px}
+ .cartons{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+ .cartons .carton{min-height:98px;padding:10px 10px 8px}
+ .cartons .n{font-size:19px}.cartons .p{font-size:18px}
+ .une{margin-top:34px;padding-top:24px}
+ .coeurs-tete{margin-top:68px;margin-bottom:22px}
+ .coeurs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none;scroll-padding-inline:20px}
+ .coeurs::-webkit-scrollbar{display:none}
+ .coeur{flex:0 0 80%;scroll-snap-align:start;gap:16px}
+ .coeur blockquote{font-size:19.5px}
+ .glisser{display:flex}
+ .pain-grille{gap:40px}
+ .pain .intro{font-size:17.5px}
+ .pain blockquote{font-size:21px;padding-left:18px}
+ .pains{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pains figure:first-child{grid-column:span 2}
+ .pains figure:first-child .cadre{aspect-ratio:4/5}
+ .pains figure:nth-child(2){margin-bottom:0}
+ .pains figcaption{font-size:17.5px;margin-top:8px}
+ .coin-grille{gap:40px}
+ .coin .intro{font-size:17.5px}
+ .coin blockquote{font-size:20.5px}
+ .coin-photos{grid-template-rows:220px 220px;gap:12px}
+ .coin-photos .carton{left:10px;bottom:10px;padding:6px 10px 5px}
+ .coin-photos .carton .n{font-size:16px}
+ #avis .k-avis-tete{padding:0 20px}
+ .acces-grille{gap:44px}
+ .b-horaires th,.b-horaires td{font-size:17px}
+ .adresse{font-size:17px}
+ .acces .actions .btn{flex:1 1 100%}
+ .acces-photo .carton{top:12px;right:12px;min-width:0;padding:9px 14px 8px;border-bottom-width:5px}
+ .acces-photo .carton .n{font-size:18px}
+ .pied{padding-bottom:124px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="maquette">Maquette proposée par <b>Mathys Fanuel</b> à Brood · ce n'est pas le site officiel</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></symbol>
+ <symbol id="i-carte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+</svg>
+
+<header class="entete"><div class="env rang">
+ <a class="logo" href="#" aria-label="Brood, boulangerie artisanale, retour en haut"><span class="logo-mot">brood</span><span class="logo-sous">boulangerie artisanale</span></a>
+ <div class="liens"><a href="#table">La table</a><a href="#pain">Le pain</a><a href="#coin">Le coin</a><a href="#avis">Avis</a><a href="#acces">Horaires</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Brood%2C%20Rue%20Darwin%2038%2C%201050%20Ixelles" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Itinéraire</a></div>
+ <a class="y-mobile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Brood%2C%20Rue%20Darwin%2038%2C%201050%20Ixelles" target="_blank" rel="noopener" aria-label="Itinéraire jusqu'à Brood, rue Darwin 38"><svg><use href="#i-pin"/></svg>Y aller</a>
+</div></header>
+
+<main>
+<section class="heros"><div class="env heros-grille">
+ <div class="heros-texte">
+  <h1><span class="h1-grand">le pain d’abord.</span><span class="h1-sous">Brood, boulangerie artisanale à Ixelles</span></h1>
+  <p class="lead">Pain au levain, viennoiseries et café, à l’angle de la rue Darwin et de la rue Franz Merjay. Sur la longue table de chêne, chaque pièce a son petit carton&nbsp;: son nom, son prix.</p>
+  <div class="actions"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Brood%2C%20Rue%20Darwin%2038%2C%201050%20Ixelles" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Itinéraire</a><a class="btn ligne" href="#table">Voir la table<svg><use href="#i-fleche"/></svg></a></div>
+  <p class="jour"><b id="jour-l">Ouvert du mercredi au dimanche, 8 h – 18 h</b><span class="sep" aria-hidden="true"> · </span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Brood%2C%20Rue%20Darwin%2038%2C%201050%20Ixelles" target="_blank" rel="noopener">Rue Darwin 38, 1050 Ixelles</a></p>
+  <a class="preuve" href="https://www.google.com/maps/place/Brood/@50.8180226,4.352897,16z/data=!4m6!3m5!1s0x47c3c5172a268c0d:0x705cc53724b0c50d!8m2!3d50.818036!4d4.3529407!16s%2Fg%2F11rkg9th3n" target="_blank" rel="noopener"><span class="et" aria-hidden="true">★★★★★</span><span class="l"><b>4,7</b> sur Google · 796 avis</span></a>
+ </div>
+ <figure class="heros-photo">
+  <div class="cadre"><img src="img/11.jpg" alt="La longue table de chêne de Brood : cube pistache, cacao framboise, brioches et viennoiseries, chacun posé devant son carton" width="675" height="900" fetchpriority="high"></div>
+  <div class="carton c1 etat" aria-live="polite"><span class="n"><span class="point" aria-hidden="true"></span><span id="etat-nom">du mercredi au dimanche</span></span><span class="p" id="etat-val">8 h – 18 h</span></div>
+  <div class="carton c2"><span class="n">pain au levain,</span><span class="n">viennoiseries &amp; café</span></div>
+  <div class="carton c3"><span class="n">le café</span><span class="p">de chez MOK</span></div>
+ </figure>
+</div></section>
+
+<section id="table" class="table-zone"><div class="env">
+ <div class="tete">
+  <h2 class="h2">Une longue table de chêne, un carton par pièce</h2>
+  <p>Croissants, pains au chocolat, boules de Berlin, brioches, cube pistache&nbsp;: tout est posé à plat sur la table, et chaque pièce a son carton avec son nom et son prix.</p>
+ </div>
+ <div class="table-grille">
+  <figure class="table-photo"><img src="img/16.jpg" alt="Sur la table de chêne : brioche au beurre, pain d’épices, boule de Berlin et pain au chocolat, chacun devant son carton-prix" width="675" height="900" style="object-position:50% 45%"></figure>
+  <div>
+   <ul class="cartons" aria-label="Quelques prix de la table">
+    <li><span class="carton"><span class="n">pain au chocolat</span><span class="p">2,40&nbsp;€</span></span></li>
+    <li><span class="carton"><span class="n">boule de Berlin</span><span class="p">4,50&nbsp;€</span></span></li>
+    <li><span class="carton"><span class="n">cube pistache</span><span class="p">6,00&nbsp;€</span></span></li>
+    <li><span class="carton"><span class="n">brioche feuilletée</span><span class="p">10,20&nbsp;€</span></span></li>
+    <li><span class="carton"><span class="n">brioche au beurre</span><span class="p">11,00&nbsp;€</span></span></li>
+    <li><span class="carton"><span class="n">pain d’épices</span><span class="p">12,00&nbsp;€</span></span></li>
+   </ul>
+   <p class="note-prix">Prix lus sur les cartons de la table, en photo sur la fiche Google de Brood.</p>
+   <div class="une">
+    <blockquote>«&nbsp;Mais mon véritable coup de cœur reste la brioche feuilletée, qui est, à mes yeux, la meilleure de Bruxelles&nbsp;!&nbsp;»</blockquote>
+    <cite>Héléna D., avis Google 5 étoiles</cite>
+   </div>
+  </div>
+ </div>
+
+ <div class="coeurs-tete"><h3 class="h3">Ce que les clients reviennent chercher</h3></div>
+ <div class="coeurs">
+  <figure class="coeur">
+   <div class="cadre"><img src="img/02.jpg" alt="Un croissant couvert de pistaches concassées et de pétales de rose, servi sur une assiette devant la vitrine" width="506" height="900" style="object-position:50% 62%"><span class="carton"><span class="n">le feuilletage</span></span></div>
+   <blockquote>«&nbsp;Concernant le feuilletage, il est tout simplement incroyable&nbsp;! On sent hyper bien le goût du beurre&nbsp;! C’est un nuage&nbsp;!&nbsp;»<span class="cite">Nicolas F., avis Google</span></blockquote>
+  </figure>
+  <figure class="coeur">
+   <div class="cadre zoom"><img src="img/07.jpg" alt="Une boule de Berlin sucrée et deux roulés tressés posés sur un papier brood" width="675" height="900"><span class="carton"><span class="n">boule de Berlin</span></span></div>
+   <blockquote>«&nbsp;Les boules de Berlin, généreusement garnies de crème pâtissière, sont particulièrement bien équilibrées, sans tomber dans le trop sucré.&nbsp;»<span class="cite">Freddy, avis Google</span></blockquote>
+  </figure>
+  <figure class="coeur">
+   <div class="cadre"><img src="img/04.jpg" alt="Un flan à bord feuilleté et ondulé, caramélisé sur le dessus, dans sa boîte blanche" width="675" height="900" style="object-position:50% 52%"><span class="carton"><span class="n">le flan</span></span></div>
+   <blockquote>«&nbsp;Gros coup de cœur aussi pour le flan et la boule de Berlin, vraiment excellents.&nbsp;»<span class="cite">Nurseli P., avis Google</span></blockquote>
+  </figure>
+ </div>
+ <p class="glisser"><svg><use href="#i-fleche"/></svg>Faites glisser pour voir les trois</p>
+</div></section>
+
+<section id="pain" class="pain"><div class="env pain-grille">
+ <div>
+  <h2 class="h2">Le pain, c’est dans le nom</h2>
+  <p class="intro">Brood veut dire «&nbsp;pain&nbsp;» en néerlandais. Une miche fendue à la lame, une baguette à la croûte bien dorée, une mie ouverte en deux&nbsp;: ici, le pain passe en premier, les couques suivent.</p>
+  <blockquote>«&nbsp;Comme son nom l’indique, on vient d’abord pour le pain, […] une mie dense, du goût et surtout un pain qui ne donne pas l’impression d’acheter de l’air au poids.&nbsp;»<span class="cite">Freddy, avis Google</span></blockquote>
+ </div>
+ <div class="pains">
+  <figure><div class="cadre"><img src="img/15.jpg" alt="Une miche ronde à la croûte dorée et fendue, tenue devant le four" width="506" height="900" style="object-position:50% 50%"></div><figcaption>la miche, devant le four</figcaption></figure>
+  <figure><div class="cadre"><img src="img/09.jpg" alt="Une baguette longue à la grigne ouverte, tenue à bout de bras" width="506" height="900"></div><figcaption>la baguette</figcaption></figure>
+  <figure><div class="cadre"><img src="img/14.jpg" alt="Une mie alvéolée, ouverte en deux devant le four, piquée de raisins et de fruits" width="506" height="900"></div><figcaption>ouverte en deux</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="coin" class="coin"><div class="env coin-grille">
+ <div>
+  <h2 class="h2">Une banquette face à la rue, un café pour la route</h2>
+  <p class="intro">Brood tient l’angle de la rue Darwin et de la rue Franz Merjay. Dedans, une banquette à coussins longe la vitrine, face aux façades d’Ixelles&nbsp;; dehors, des bancs en bois sous les fenêtres. Les couques partent dans le papier brood, le café dans les gobelets brood.</p>
+  <blockquote>«&nbsp;[…] avec le café de chez MOK, Brood a tout ce qu’il faut pour composer un petit-déjeuner qui tient la route.&nbsp;»<span class="cite">Freddy, avis Google</span></blockquote>
+  <div class="astuce">
+   <p class="h4">Le week-end, il y a la file</p>
+   <p>«&nbsp;Par contre, attendez-vous à faire la file si vous venez le week-end, l’endroit est très populaire&nbsp;!&nbsp;» Nurseli P., avis Google</p>
+  </div>
+  <a class="insta" href="https://www.instagram.com/broodboulangerie/" target="_blank" rel="noopener"><i><svg><use href="#i-insta"/></svg></i><span>@broodboulangerie sur Instagram</span></a>
+ </div>
+ <div class="coin-photos">
+  <figure><img src="img/05.jpg" alt="La banquette à coussins le long de la vitrine, deux boules de Berlin et un sac brood, les façades d’Ixelles derrière la vitre" width="675" height="900" style="object-position:50% 60%"><span class="carton"><span class="n">la banquette</span></span></figure>
+  <figure><img src="img/13.jpg" alt="Le soir en terrasse : deux gobelets brood et une couque roulée sur une table ronde, le carrefour illuminé derrière" width="675" height="900" style="object-position:50% 78%"><span class="carton"><span class="n">le soir</span></span></figure>
+  <figure><img src="img/03.jpg" alt="Une boîte en carton kraft marquée brood et un café à emporter, sur les pavés" width="675" height="900" style="object-position:50% 70%"><span class="carton"><span class="n">à emporter</span></span></figure>
+ </div>
+</div></section>
+
+<section id="avis">
+ <div class="env"><div class="tete">
+  <h2 class="h2">«&nbsp;Une des meilleures boulangeries de Bruxelles selon moi&nbsp;!&nbsp;»</h2>
+  <p>4,7 sur 5 sur Google, sur 796 avis. Quelques-uns, tels que les clients les ont écrits.</p>
+ </div></div>
+ <div id="k-avis"></div>
+</section>
+
+<section id="acces" class="acces"><div class="env acces-grille">
+ <div>
+  <h2 class="h2">Du mercredi au dimanche, de 8 h à 18 h</h2>
+  <table class="b-horaires">
+   <tr data-j="1"><th>lundi</th><td class="ferme">fermé</td></tr>
+   <tr data-j="2"><th>mardi</th><td class="ferme">fermé</td></tr>
+   <tr data-j="3"><th>mercredi</th><td>8 h – 18 h</td></tr>
+   <tr data-j="4"><th>jeudi</th><td>8 h – 18 h</td></tr>
+   <tr data-j="5"><th>vendredi</th><td>8 h – 18 h</td></tr>
+   <tr data-j="6"><th>samedi</th><td>8 h – 18 h</td></tr>
+   <tr data-j="0"><th>dimanche</th><td>8 h – 18 h</td></tr>
+  </table>
+  <p class="adresse"><svg><use href="#i-pin"/></svg><span><b>Rue Darwin 38, 1050 Ixelles</b>À l’angle de la rue Franz Merjay</span></p>
+  <div class="actions">
+   <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Brood%2C%20Rue%20Darwin%2038%2C%201050%20Ixelles" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Itinéraire</a>
+   <a class="btn ligne" href="https://www.google.com/maps/place/Brood/@50.8180226,4.352897,16z/data=!4m6!3m5!1s0x47c3c5172a268c0d:0x705cc53724b0c50d!8m2!3d50.818036!4d4.3529407!16s%2Fg%2F11rkg9th3n" target="_blank" rel="noopener"><svg><use href="#i-carte"/></svg>Voir sur Google Maps</a>
+  </div>
+  <a class="insta" href="https://www.instagram.com/broodboulangerie/" target="_blank" rel="noopener"><i><svg><use href="#i-insta"/></svg></i><span>@broodboulangerie</span></a>
+ </div>
+ <figure class="acces-photo">
+  <div class="cadre"><img src="img/01.jpg" alt="La façade claire de Brood : grandes vitrines au lettrage brood, deux bancs en bois et le chevalet noir sur les pavés" width="567" height="900"><span class="carton"><span class="n">brood</span><span class="p">rue darwin 38</span></span></div>
+  <figcaption>Repérez les bancs en bois sous la vitrine et le chevalet noir sur le trottoir.</figcaption>
+ </figure>
+</div></section>
+</main>
+
+<footer class="pied"><div class="env">
+ <a class="logo" href="#" aria-label="Brood, retour en haut"><span class="logo-mot">brood</span><span class="logo-sous">boulangerie artisanale</span></a>
+ <p>Rue Darwin 38, 1050&nbsp;Ixelles · du mercredi au dimanche, 8&nbsp;h – 18&nbsp;h · <a href="https://www.instagram.com/broodboulangerie/" target="_blank" rel="noopener">@broodboulangerie</a></p>
+ <p class="credit">Maquette réalisée par Mathys Fanuel · photos et avis repris de la fiche Google de Brood (relevés le 11 décembre 2026)</p>
+</div></footer>
+
+<div class="k-barre" role="navigation" aria-label="Actions rapides" data-cache="#acces"><span class="b-etat etat"><span class="point" aria-hidden="true"></span><span id="barre-etat">Mer.–dim. · 8 h–18 h</span></span><a class="k-b1" href="https://www.google.com/maps/dir/?api=1&amp;destination=Brood%2C%20Rue%20Darwin%2038%2C%201050%20Ixelles" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Itinéraire</a></div>
+
+<script>
+(function(){
+ var H={0:[480,1080],3:[480,1080],4:[480,1080],5:[480,1080],6:[480,1080]};
+ var JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],JC=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+ var d=new Date(),j=d.getDay(),m=d.getHours()*60+d.getMinutes();
+ function hh(x){var h=Math.floor(x/60),mi=x%60;return h+' h'+(mi?' '+(mi<10?'0':'')+mi:'')}
+ function prochain(){for(var k=1;k<8;k++){var x=(j+k)%7;if(H[x])return {k:k,j:x}}}
+ var r=document.querySelector('.b-horaires tr[data-j="'+j+'"]');if(r)r.classList.add('auj');
+ var h=H[j],ouvert=false,nom,val,court;
+ if(h&&m>=h[0]&&m<h[1]){ouvert=true;nom='ouvert maintenant';val='jusqu’à '+hh(h[1]);court='Ouvert · jusqu’à '+hh(h[1])}
+ else if(h&&m<h[0]){nom='ouvre aujourd’hui';val='à '+hh(h[0]);court='Ouvre à '+hh(h[0])}
+ else{var p=prochain(),q=p.k===1?'demain':JL[p.j];nom=h?'fermé pour ce soir':'fermé aujourd’hui';val='rouvre '+q+' à '+hh(H[p.j][0]);court='Fermé · '+(p.k===1?'demain':JC[p.j])+' '+hh(H[p.j][0])}
+ var a=document.getElementById('etat-nom'),b=document.getElementById('etat-val'),c=document.getElementById('barre-etat');
+ if(a)a.textContent=nom;if(b)b.textContent=val;if(c)c.textContent=court;
+ var L=document.getElementById('jour-l');if(L){var t=nom+' '+val;L.textContent=t.charAt(0).toUpperCase()+t.slice(1)}
+ if(ouvert)document.querySelectorAll('.etat').forEach(function(e){e.classList.add('ouvert')});
+})();
+</script>
+<script>
+window.KIT_AVIS={fiche:'https://www.google.com/maps/place/Brood/@50.8180226,4.352897,16z/data=!4m6!3m5!1s0x47c3c5172a268c0d:0x705cc53724b0c50d!8m2!3d50.818036!4d4.3529407!16s%2Fg%2F11rkg9th3n',note:'4,7',nombre:796,
+ source:'Avis publiés sur Google, cités mot pour mot ([…] = passage coupé). Relevés le 11 décembre 2026.',avis:[
+ {n:"Nurseli P.",img:"img/avis/nurseli-p.jpg",s:5,d:"il y a 6 mois",t:"Une des meilleures boulangeries de Bruxelles selon moi ! Leurs croissants sont incroyables, clairement parmi les meilleurs que j’ai goûtés. Gros coup de cœur aussi pour le flan et la boule de Berlin, vraiment excellents.\nLe personnel est sympa et accueillant, je recommande sans hésiter.\nPar contre, attendez-vous à faire la file si vous venez le week-end, l’endroit est très populaire !"},
+ {n:"Héléna D.",img:"img/avis/helena-delitte.jpg",s:5,d:"il y a un mois",t:"Très belle découverte ! Le feuilletage du pain au chocolat est excellent, à la fois croustillant et léger. La crème de la boule de Berlin est également une réussite : peu sucrée, avec une vanille subtilement dosée qui fait toute la différence.\n\nMais mon véritable coup de cœur reste la brioche feuilletée, qui est, à mes yeux, la meilleure de Bruxelles !\nÀ quand une version individuelle pour pouvoir en profiter encore plus souvent ?"},
+ {n:"Nicolas F.",img:"img/avis/nicolas-falaschi.jpg",s:5,d:"il y a un an",t:"La meilleure boulangerie de Belgique ! FONCEZ !  Je suis allé chez BROOD une trentaine de fois et je n’ai jamais jamais été déçu ! […] L’accueil est chaleureux ! Le personnel est très souriant ! […]\nConcernant le feuilletage, il est tout simplement incroyable ! On sent hyper bien le goût du beurre ! C’est un nuage ! […] Et le carré pistache est tout simplement à tomber par terre ! 😍 […]"},
+ {n:"Freddy",img:"img/avis/freddy.jpg",s:5,d:"il y a 2 mois",t:"Dans l’angle formé par les belles bâtisses de la rue Darwin et de la rue Franz Merjay se trouve Brood. […]\n\nMais il y a aussi de quoi s’attarder côté couques. Les boules de Berlin, généreusement garnies de crème pâtissière, sont particulièrement bien équilibrées, sans tomber dans le trop sucré. Même constat pour les roulés à la cannelle, riches en cannelle comme il se doit. […]"}]};
+</script>
+<script src="../_kit/v2.js" defer></script>
+</body></html>
