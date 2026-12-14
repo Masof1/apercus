@@ -1,0 +1,308 @@
+/* MFgraphic v9 · une seule direction artistique pour le site et /ia/
+   Base : le beige de la page IA v8 (#F8F4EC). Texte brun café. Orange « feu de cheminée » = la couleur qui bouge.
+   Dégradés : une famille chaude (braise, miel, terre), choisie par html[data-g]. */
+@font-face{font-family:Newsreader;font-style:normal;font-weight:200 800;font-display:swap;src:url(polices/newsreader-latin.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(polices/instrument-sans-latin.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(polices/archivo-latin.woff2) format("woff2")}
+
+:root{
+  --fond:#F8F4EC;--fond-2:#F2EBDF;--carte:#FFFCF7;--ligne:#E8DFD1;--ligne-2:#D8CCBA;
+  --encre:#2B1D14;--encre-2:#4A372A;--gris:#6B5A4D;--gris-2:#8E7D6F;
+  --feu:#E8641E;--feu-2:#F08A3E;--feu-t:#B5470F;--braise:#F5A04A;--miel:#F2C27B;--terre:#B9543A;--sauge:#6F8F69;--sauge-c:#E3EADB;
+  --nuit:#1E140E;--nuit-2:#2A1D15;--nuit-3:#3A2A1F;--clair:#F8F1E6;--clair-2:#C9B8A5;
+  --ease:cubic-bezier(.2,.7,.2,1);--ease-out:cubic-bezier(.23,1,.32,1);
+  --w:1184px;--m:clamp(20px,4vw,48px);--sec:clamp(72px,9vw,128px);
+  --titre:Newsreader,"Iowan Old Style",Georgia,serif;--corps:"Instrument Sans",system-ui,sans-serif;
+  --r:24px;
+  /* famille B · Miel (retenue par le jury du 14/12 : 78,8 contre lindy.ai 77) */
+  --g-panneau:linear-gradient(158deg,#FDF1DA 0%,#F7D697 52%,#EDB35F 100%);
+  --g-heros:radial-gradient(60% 70% at 88% 18%,rgba(242,194,123,.30),transparent 70%),radial-gradient(50% 60% at 6% 96%,rgba(240,138,62,.12),transparent 70%);
+  --g-t1:linear-gradient(170deg,#FBEBCF,#F6DDB0);--g-t2:linear-gradient(170deg,#FAE3CF,#F5D2B4);--g-t3:linear-gradient(170deg,#F4EADB,#ECDCC4);--g-t4:linear-gradient(170deg,#EDEEDF,#E1E4CC);
+  --g-bande:linear-gradient(165deg,#FDF0D6 0%,#F8DCA4 55%,#F1C27A 100%);
+  --g-nuit:radial-gradient(80% 40% at 50% 112%,rgba(237,179,95,.26),transparent 70%),linear-gradient(180deg,#1E140E,#24170F);
+  --g-fin:radial-gradient(75% 70% at 50% 112%,#F7D697 0%,#EDB35F 22%,rgba(232,100,30,.45) 46%,transparent 74%),linear-gradient(180deg,#1E140E 0%,#2A1A10 100%);
+  --lueur:rgba(237,179,95,.4);
+}
+/* famille A · Braise (variante, ?g=a) */
+html[data-g="a"]{
+  --g-panneau:linear-gradient(158deg,#FCE7D3 0%,#F7C29A 52%,#EE9058 100%);
+  --g-heros:radial-gradient(60% 70% at 88% 18%,rgba(240,138,62,.20),transparent 70%),radial-gradient(50% 60% at 6% 96%,rgba(245,160,74,.16),transparent 70%);
+  --g-t1:linear-gradient(160deg,#FBE2CC,#F3B48A);--g-t2:linear-gradient(160deg,#F9EBD2,#F2CD8E);--g-t3:linear-gradient(160deg,#F6DCCF,#E7A88E);--g-t4:linear-gradient(160deg,#EEEBDD,#D7DCC4);
+  --g-bande:linear-gradient(165deg,#FBD9B8 0%,#F5AE72 55%,#EC874A 100%);
+  --g-nuit:radial-gradient(90% 55% at 50% 108%,rgba(232,100,30,.55),rgba(245,160,74,.16) 45%,transparent 72%),linear-gradient(180deg,#1E140E,#24170F);
+  --g-fin:radial-gradient(75% 70% at 50% 112%,#F5A04A 0%,#E8641E 22%,rgba(181,71,15,.55) 46%,transparent 74%),linear-gradient(180deg,#1E140E 0%,#2A1A10 100%);
+  --lueur:rgba(232,100,30,.35);
+}
+/* famille C · Terre (terracotta + sauge) */
+html[data-g="c"]{
+  --g-panneau:linear-gradient(158deg,#F8E6DC 0%,#ECBBA4 52%,#D9866A 100%);
+  --g-heros:radial-gradient(60% 70% at 88% 18%,rgba(217,134,106,.22),transparent 70%),radial-gradient(50% 60% at 6% 96%,rgba(111,143,105,.14),transparent 70%);
+  --g-t1:linear-gradient(160deg,#F7E2D7,#E6AE96);--g-t2:linear-gradient(160deg,#EEF0E2,#CBD6BC);--g-t3:linear-gradient(160deg,#F8EADB,#EBC59F);--g-t4:linear-gradient(160deg,#F4E1DA,#DDA592);
+  --g-bande:linear-gradient(165deg,#F6D9C9 0%,#E6A88C 55%,#D07E62 100%);
+  --g-nuit:radial-gradient(90% 55% at 50% 108%,rgba(208,110,80,.55),rgba(217,134,106,.14) 45%,transparent 72%),linear-gradient(180deg,#22150F,#2A1811);
+  --g-fin:radial-gradient(75% 70% at 50% 112%,#ECBBA4 0%,#D9866A 22%,rgba(185,84,58,.5) 46%,transparent 74%),linear-gradient(180deg,#22150F 0%,#2C1A12 100%);
+  --lueur:rgba(217,134,106,.4);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 16px/1.55 var(--corps);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+::selection{background:#F7C29A;color:var(--encre)}
+:focus-visible{outline:2px solid var(--feu-t);outline-offset:3px;border-radius:10px}
+.saut{position:absolute;left:-9999px}.saut:focus{left:16px;top:16px;z-index:99;background:var(--encre);color:#fff;padding:10px 14px;border-radius:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--m)}
+.nw{white-space:nowrap}
+
+/* ---------- Titres ---------- */
+.h{font-family:var(--titre);font-weight:400;letter-spacing:-.03em;line-height:1;text-wrap:balance;margin:0}
+.h1{font-size:clamp(44px,6.4vw,92px);line-height:.96}
+.h2{font-size:clamp(38px,5vw,70px)}
+.h3{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.02em;line-height:1.08}
+.acc{color:var(--feu-t)}
+.intro{font-size:clamp(17px,1.35vw,19px);line-height:1.5;color:var(--gris);max-width:34em;margin:18px 0 0;text-wrap:pretty}
+.sec{padding:var(--sec) 0}
+.tete-sec{max-width:760px}
+.tete-sec.c{margin:0 auto;text-align:center}.tete-sec.c .intro{margin-inline:auto}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;
+  font:600 16px/1 var(--corps);letter-spacing:-.005em;color:var(--encre);white-space:nowrap;
+  background:linear-gradient(180deg,#F3843C,#E5621F);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(120,45,10,.25),0 10px 24px -10px rgba(214,86,26,.7);
+  transition:transform .16s var(--ease-out),box-shadow .2s var(--ease-out),filter .2s}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .2s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.05) saturate(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(120,45,10,.25),0 14px 30px -10px rgba(214,86,26,.8)}.btn:hover svg{transform:translateX(3px)}}
+.btn-c{background:var(--encre);color:var(--clair);box-shadow:0 1px 2px rgba(43,29,20,.3),0 10px 24px -12px rgba(43,29,20,.6)}
+.btn-b{background:var(--clair);color:var(--encre);box-shadow:0 1px 2px rgba(0,0,0,.2),0 14px 34px -12px rgba(0,0,0,.6)}
+.btn-l{min-height:54px;padding:0 26px;font-size:17px}
+.lien{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--encre);border-bottom:1.5px solid var(--ligne-2);padding-bottom:2px;transition:border-color .2s}
+.lien svg{width:15px;height:15px}
+@media (hover:hover){.lien:hover{border-color:var(--feu)}}
+
+/* ---------- En-tête ---------- */
+.tete{position:fixed;inset:0 0 auto;z-index:50;height:72px;display:flex;align-items:center;gap:28px;padding:0 var(--m);transition:background .3s,box-shadow .3s,height .3s}
+.tete.plein{background:rgba(248,244,236,.86);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);box-shadow:0 1px 0 var(--ligne);height:64px}
+.tete.sombre{background:rgba(30,20,14,.88);box-shadow:0 1px 0 rgba(248,241,230,.08);color:var(--clair)}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:28px;width:auto}
+.logo .l-s{display:none}
+.tete.sombre .logo .l-c{display:none}.tete.sombre .logo .l-s{display:block}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{padding:8px 13px;border-radius:999px;font-size:15px;font-weight:500;color:inherit;opacity:.85;transition:background .2s,opacity .2s}
+.nav a[aria-current]{opacity:1;background:rgba(43,29,20,.07)}
+.tete.sombre .nav a[aria-current]{background:rgba(248,241,230,.1)}
+@media (hover:hover){.nav a:hover{opacity:1;background:rgba(43,29,20,.06)}.tete.sombre .nav a:hover{background:rgba(248,241,230,.1)}}
+.tete-d{margin-left:auto;display:flex;align-items:center;gap:14px}
+.tete-d .tel{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.tete .btn{min-height:42px;padding:0 18px;font-size:15px}
+.burger{display:none;width:42px;height:42px;border:0;border-radius:12px;background:rgba(43,29,20,.07);cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.8px;background:currentColor;border-radius:2px;transition:transform .25s var(--ease-out)}
+.burger span:first-child{top:16px}.burger span:last-child{top:24px}
+html.menu .burger span:first-child{transform:translateY(4px) rotate(45deg)}html.menu .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu-tel{position:fixed;inset:64px 0 auto;z-index:49;background:var(--fond);padding:12px var(--m) 24px;display:grid;gap:2px;box-shadow:0 20px 40px -20px rgba(43,29,20,.3);
+  transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .25s var(--ease-out),opacity .2s,visibility 0s .25s}
+html.menu .menu-tel{transform:none;opacity:1;visibility:visible;transition:transform .25s var(--ease-out),opacity .2s}
+.menu-tel a{padding:14px 4px;font-size:18px;border-bottom:1px solid var(--ligne)}
+.menu-tel .btn{margin-top:14px;border:0}
+@media (max-width:980px){.nav,.tete-d .tel{display:none}.burger{display:block}.tete{gap:12px}}
+@media (max-width:520px){.tete .btn{display:none}.logo img{height:26px}}
+
+/* ---------- Héros (même gabarit sur les deux pages) ---------- */
+.heros{position:relative;padding:clamp(112px,13vw,168px) 0 clamp(56px,7vw,96px);background:var(--g-heros);overflow:hidden}
+.heros-g{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);align-items:center}
+.heros .intro{margin-top:22px}
+.heros .intro b{color:var(--encre);font-weight:600}
+.panneau{margin-top:30px;max-width:580px;padding:14px;border-radius:28px;background:var(--g-panneau);box-shadow:0 30px 60px -30px rgba(150,70,20,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.saisie{background:var(--carte);border-radius:20px;padding:16px 16px 14px;box-shadow:0 1px 2px rgba(120,60,20,.1)}
+.saisie-q{display:block;font-size:14px;font-weight:600;color:var(--encre-2);margin:0 0 6px}
+.saisie input,.saisie textarea{width:100%;border:0;outline:0;background:none;font-size:17px;line-height:1.45;resize:none;padding:2px 0;color:var(--encre)}
+.saisie input::placeholder,.saisie textarea::placeholder{color:var(--gris-2)}
+.saisie-b{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.saisie-b small{font-size:13px;color:var(--gris)}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.puce{border:0;background:rgba(255,252,247,.82);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:500;color:var(--encre-2);cursor:pointer;transition:background .2s,transform .16s var(--ease-out)}
+.puce:active{transform:scale(.96)}
+@media (hover:hover){.puce:hover{background:#fff}}
+.puces .puce:nth-child(n+6):not(.puce-plus){display:none}.puces.tout .puce{display:inline-flex}.puces.tout .puce-plus{display:none}
+.puce-plus{display:inline-flex;align-items:center;gap:6px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,252,247,.85)}
+.puce-plus svg{width:14px;height:14px}
+.humain{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:15px;color:var(--gris)}
+.humain img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--fond),0 0 0 4.5px var(--ligne-2)}
+.humain b{color:var(--encre);font-weight:600}
+.humain a{font-weight:600;color:var(--encre);white-space:nowrap}
+.preuve{display:flex;flex-wrap:wrap;gap:6px 16px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--gris)}
+.preuve li{display:flex;align-items:center;gap:7px}
+.preuve svg{width:16px;height:16px;color:var(--sauge);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.heros-obj{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}
+.heros-obj::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--lueur),transparent);filter:blur(10px);z-index:0}
+@media (max-width:900px){.heros-g{grid-template-columns:1fr}.heros-obj{min-height:0;margin-top:8px}}
+
+/* ---------- iPhone (photo de maquette) ---------- */
+.ip17{position:relative;aspect-ratio:1100/2245;isolation:isolate}
+.ip17::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:url(img/cadre-640.webp) 0 0/100% 100% no-repeat}
+@media (min-resolution:2dppx) and (min-width:900px){.ip17.grand::after{background-image:url(img/cadre-1100.webp)}}
+.ip17::before{content:"";position:absolute;inset:3% 4%;z-index:-1;border-radius:18%/8.8%;box-shadow:0 50px 90px -30px rgba(60,30,10,.55),0 20px 40px -24px rgba(60,30,10,.4)}
+.ip-ecran{position:absolute;left:5.102%;top:2.2%;width:89.8%;height:95.594%;border-radius:14.4%/6.626%;overflow:hidden;background:#000;z-index:1;display:flex;flex-direction:column;container-type:size}
+.ip-sb{position:relative;z-index:2;flex:none;height:5.6cqh;display:flex;align-items:center;justify-content:space-between;padding:0 8cqw 0 10cqw;font:600 4.2cqw/1 -apple-system,system-ui,sans-serif;color:#fff;background:#0b0b0b}
+.ip-sb span{display:flex;gap:1.6cqw;align-items:center}.ip-sb svg{height:3.2cqw;width:auto}
+.ip-vue{position:relative;flex:1;min-height:0;overflow:hidden}
+.ip-vue>img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* ---------- Apparitions ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html.js .r{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--d,0) * 80ms)}
+  html.js .r.vu{opacity:1;transform:none}
+}
+
+/* ---------- Section nuit (café + lueur de braise) ---------- */
+.nuit{background:var(--g-nuit);color:var(--clair)}
+.nuit .intro{color:var(--clair-2)}
+.nuit .acc{color:var(--braise)}
+
+/* ---------- Bande dégradée (comme les cartes chaudes de Lindy) ---------- */
+.bande{margin:0 auto;max-width:calc(var(--w) + 2 * var(--m) - 0px);border-radius:32px;background:var(--g-bande);overflow:hidden}
+@media (max-width:760px){.bande{border-radius:24px;margin:0 12px}}
+
+/* ---------- Appel final : la carte qui vend seule ---------- */
+.fin{padding:var(--sec) var(--m) calc(var(--sec) * .8)}
+.fin-c{position:relative;max-width:1260px;margin:0 auto;border-radius:36px;background:var(--g-fin);color:var(--clair);text-align:center;padding:clamp(64px,8vw,112px) var(--m) clamp(120px,14vw,190px);overflow:hidden;isolation:isolate}
+.fin-c::after{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,200,140,.25),transparent 70%);z-index:-1;animation:braise 7s ease-in-out infinite alternate}
+@keyframes braise{from{opacity:.55;transform:translateY(0) scale(1)}to{opacity:1;transform:translateY(-3%) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.fin-c::after{animation:none}}
+.fin-m{width:88px;height:88px;margin:0 auto 26px;border-radius:50%;background:var(--clair);display:grid;place-items:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.fin-m img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.fin-m.photo{width:96px;height:96px;padding:4px}
+.fin-m.mythi{width:clamp(130px,13vw,180px);height:auto;background:none;box-shadow:none;margin-bottom:18px}
+.fin-m.mythi img{width:100%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.fin .h{font-size:clamp(44px,6.6vw,96px);color:#FFF8EF}
+.fin-p{margin:18px auto 0;color:var(--clair-2);font-size:17px;max-width:36em}
+.fin-p b{color:var(--clair);font-weight:600}
+.fin-a{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.fin-a .tel-l{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 22px;border-radius:999px;color:var(--clair);font-weight:600;box-shadow:inset 0 0 0 1.5px rgba(248,241,230,.3)}
+.fin-a .tel-l svg{width:17px;height:17px}
+
+/* ---------- Pied ---------- */
+.pied{padding:56px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--ligne);font-size:14.5px;color:var(--gris)}
+.pied-g{display:grid;grid-template-columns:1.3fr repeat(5,minmax(0,1fr));gap:28px}
+@media (max-width:1100px){.pied-g{grid-template-columns:repeat(3,1fr)}.pied-g>div:first-child{grid-column:1/-1}}
+.pied .logo img{height:26px}
+.pied-s{margin:14px 0 0;max-width:24em}
+.pied h4{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--encre)}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media (hover:hover){.pied a:hover{color:var(--encre)}}
+.pied-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid var(--ligne);font-size:13px}
+@media (max-width:760px){.pied-g{grid-template-columns:1fr 1fr}.pied-g>div:first-child{grid-column:1/-1}}
+
+/* ---------- Barre du téléphone ---------- */
+.barre-tel{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:none;gap:6px;padding:6px;border-radius:999px;background:rgba(30,20,14,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 34px -12px rgba(0,0,0,.5);
+  transform:translateY(140%);transition:transform .35s var(--ease-out)}
+.barre-tel a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;color:var(--clair);font-weight:600;font-size:14.5px}
+.barre-tel a.bt-d{flex:1.6;background:linear-gradient(180deg,#F3843C,#E5621F);color:var(--encre)}
+@media (max-width:760px){.barre-tel{display:flex}html.barre .barre-tel{transform:none}html.sans-barre .barre-tel{transform:translateY(140%)}}
+
+/* ---------- Questions (accordéon) ---------- */
+.faq-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.q-i{border-bottom:1px solid var(--ligne)}
+.q-i:first-child{border-top:1px solid var(--ligne)}
+.q-i button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;border:0;background:none;cursor:pointer;text-align:left;font-size:18px;font-weight:500;color:var(--encre)}
+.q-i button svg{width:20px;height:20px;flex:none;color:var(--gris);transition:transform .3s var(--ease-out)}
+.q-i.on button svg{transform:rotate(45deg);color:var(--feu-t)}
+.q-r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease-out)}
+.q-i.on .q-r{grid-template-rows:1fr}
+.q-r>div{overflow:hidden}
+.q-r p{margin:0;padding:0 2px 22px;color:var(--gris);font-size:16.5px;max-width:38em}
+@media (max-width:900px){.faq-g{grid-template-columns:1fr}}
+
+/* Carte « une seule personne » (commune) */
+.contact{margin-top:28px;background:var(--carte);border-radius:var(--r);padding:22px;box-shadow:0 0 0 1px var(--ligne),0 24px 50px -30px rgba(80,40,10,.35);max-width:380px}
+.contact-t{display:flex;align-items:center;gap:14px}
+.contact-t img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.contact-n{margin:0;font-weight:600;font-size:17px}
+.contact-s{margin:2px 0 0;font-size:14px;color:var(--gris);display:flex;align-items:center;gap:7px}
+.pt{width:8px;height:8px;border-radius:50%;background:#3FA160;box-shadow:0 0 0 3px rgba(63,161,96,.18);flex:none}
+.contact ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:15.5px}
+.contact ul a{display:flex;align-items:center;gap:10px;font-weight:500}
+.contact ul svg{width:18px;height:18px;color:var(--gris);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact .btn{width:100%;margin-top:18px}
+
+/* ---------- Touches au feutre (ajout de Mathys, 14/12 00 h 34) : écriture d'enfant, tracé grossier, dosé ---------- */
+@font-face{font-family:"Shantell Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url(polices/shantell.woff2) format("woff2")}
+.feutre{font-family:"Shantell Sans","Comic Sans MS",cursive;font-weight:650;font-size:clamp(17px,1.5vw,21px);line-height:1.15;color:var(--feu-t);letter-spacing:-.005em;display:inline-block;transform:rotate(var(--rot,-4deg))}
+.nuit .feutre,.fin .feutre{color:var(--braise)}
+.note{position:absolute;z-index:4;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
+.note svg{width:64px;height:auto;flex:none;overflow:visible}
+.trait{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.souligne{position:relative;display:inline-block;white-space:nowrap}
+.souligne>svg{max-width:none;position:absolute;left:-2%;right:-2%;width:104%;bottom:-.16em;height:.32em;overflow:visible;color:var(--feu)}
+.souligne>svg path{stroke-width:5.5}
+.entoure{position:relative;display:inline-block;white-space:nowrap}
+.entoure>svg{max-width:none;position:absolute;left:-12%;top:-22%;width:124%;height:144%;overflow:visible;color:var(--feu);pointer-events:none}
+.entoure>svg path{stroke-width:3.4}
+@media (prefers-reduced-motion:no-preference){
+  html.js .dessine path{stroke-dasharray:var(--l,600);stroke-dashoffset:var(--l,600);transition:stroke-dashoffset 1s cubic-bezier(.6,.05,.3,1) .35s}
+  html.js .dessine.vu path{stroke-dashoffset:0}
+  html.js .note .feutre{opacity:0;transform:rotate(var(--rot,-4deg)) translateY(6px);transition:opacity .5s var(--ease-out) .9s,transform .5s var(--ease-out) .9s}
+  html.js .note.vu .feutre{opacity:1;transform:rotate(var(--rot,-4deg))}
+}
+
+@media (max-width:560px){.saisie-b{flex-direction:column-reverse;align-items:stretch;text-align:center}.saisie-b .btn{width:100%}}
+
+/* it. 3 (finale) : tout le héros tient dans un écran de 900 px (ligne de Mathys visible) */
+@media (min-width:901px){
+  .heros{padding:clamp(100px,10.5vw,140px) 0 clamp(40px,4vw,64px)}
+  .p-ia .h1{font-size:clamp(44px,5.6vw,80px)}
+  .p-ia .panneau{margin-top:24px}
+  .p-ia .humain{margin-top:18px}
+}
+
+/* ===== v11 (14/12) · retouches de Mathys ===== */
+/* 1 · En-tête : en haut il fait partie de la page ; au défilement il se détache en encoche flottante (pilule centrée, façon lindy.ai) */
+.tete{left:0;right:0;margin-inline:auto;width:100%;border-radius:0;
+  transition:width .55s var(--ease-out),top .55s var(--ease-out),height .55s var(--ease-out),border-radius .55s var(--ease-out),padding .55s var(--ease-out),background-color .35s ease,box-shadow .35s ease,color .35s ease}
+.tete.plein{top:12px;width:min(1120px,calc(100% - 32px));height:60px;border-radius:999px;padding:0 9px 0 26px;
+  background:rgba(252,249,243,.92);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:0 0 0 1px rgba(43,29,20,.07),0 2px 4px rgba(43,29,20,.04),0 14px 34px -14px rgba(43,29,20,.3)}
+.tete.plein.sombre{background:rgba(38,26,18,.95);box-shadow:0 0 0 1px rgba(248,241,230,.1),0 14px 34px -14px rgba(0,0,0,.6)}
+.tete.plein .btn{min-height:42px}
+.menu-tel{inset:80px 12px auto;border-radius:24px;padding:8px 20px 20px;box-shadow:0 0 0 1px rgba(43,29,20,.07),0 24px 48px -20px rgba(43,29,20,.35)}
+.menu-tel a:last-of-type{border-bottom:0}
+@media (max-width:980px){.tete.plein{top:10px;width:calc(100% - 24px);height:58px;padding:0 8px 0 20px}}
+@media (prefers-reduced-motion:reduce){.tete{transition:background-color .2s,box-shadow .2s,color .2s}}
+@media (prefers-reduced-transparency:reduce){.tete.plein{background:#FCF9F3;-webkit-backdrop-filter:none;backdrop-filter:none}.tete.plein.sombre{background:#261A12}}
+
+/* 3 · Passages clair / sombre : le haut de page s'efface en douceur ; les sections sombres sont des feuilles arrondies (voir plus bas) */
+:root{--fondu:clamp(104px,12vw,176px);--f0:rgba(248,244,236,0);}
+/* haut de page : la tache chaude de gauche s'efface avant la section suivante */
+.heros{isolation:isolate}
+/* voile couleur de page, sans masque (un masque se composait mal sous le téléphone incliné : bord rectangulaire) */
+.heros::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--fondu) * 1.8);z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--f0) 0%,rgba(248,244,236,.35) 40%,rgba(248,244,236,.8) 72%,var(--fond) 100%)}
+/* sections sombres : « feuilles » arrondies posées sur la crème (jury à l'aveugle du 14/12, 5 juges sur 5 ; remplace les bandes de fondu brun)
+   même rayon que la bande dorée des réalisations ; pas de lueur au bas de la feuille (citée par 2 juges) */
+.nuit,.dx-hote.dx--nuit{position:relative;margin-inline:clamp(8px,1.1vw,16px);border-radius:32px;
+  box-shadow:inset 0 1px 0 rgba(255,236,210,.06),0 40px 80px -48px rgba(60,32,12,.55)}
+.nuit{padding-block:calc(var(--sec) * 1.05)}
+.dx-hote.dx--nuit{padding-top:clamp(28px,3vw,48px);padding-bottom:max(clamp(28px,3vw,48px),calc(var(--sec) * .4))}
+@media (max-width:760px){.nuit,.dx-hote.dx--nuit{margin-inline:12px;border-radius:24px}}
+main .nuit,main .dx-hote.dx--nuit{background:linear-gradient(180deg,#1E140E,#24170F)} /* plus fort que la règle de site.css, chargée après */
+
+/* 5 · iPhone : cadre officiel Apple (Apple Design Resources, Product Bezels, iPhone 17 Pro Max Silver ; licence Apple pour maquettes d'apps)
+   La barre d'état d'iOS est transparente : elle prend la couleur du haut de la page, centrée sur l'île dynamique ; plus de bande noire en « encoche ». */
+.ip-sb{height:6.7cqh;padding:0 9.5cqw 0 12.5cqw;background:var(--sb,#fff);color:var(--sbt,#000);font-weight:600;letter-spacing:-.01em}
+
+/* v11 · barre du téléphone (retour de Mathys, 14/12) : « Ma maquette » seul en texte, appel et WhatsApp en icônes rondes (plus de mots répétés) */
+.barre-tel{gap:4px}
+.barre-tel a.bt-i{flex:0 0 44px;width:44px;padding:0;background:rgba(248,241,230,.08);transition:background-color .2s ease,transform .16s var(--ease-out)}
+.barre-tel a.bt-i svg{width:20px;height:20px}
+.barre-tel a.bt-d{flex:1;gap:8px;font-size:15.5px;letter-spacing:-.005em}
+.barre-tel a.bt-d svg{width:18px;height:18px;stroke-width:2.2}
+.barre-tel a:active{transform:scale(.96)}
+
+/* v11 · bord rectangulaire autour du téléphone de l'accueil (et sous Mythi, page IA) : l'ombre portée était coupée net par le bas du héros (overflow:hidden).
+   Le héros ne coupe plus qu'à l'horizontale : l'ombre s'éteint d'elle-même dans la section suivante. */
+.heros{overflow:visible;overflow-x:clip}
