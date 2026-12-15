@@ -327,4 +327,9 @@ main .nuit,main .dx-hote.dx--nuit{background:linear-gradient(180deg,#1E140E,#241
 /* Bandes claires (« Chacun son style », « Comment ça se passe ») : à 1280 px et moins, leurs coins touchaient les bords de l'écran */
 @media (min-width:761px){.bande{max-width:min(calc(var(--w) + 2 * var(--m)),calc(100% - 2 * var(--m)))}}
 /* « Je le construis » épinglé au téléphone : le bouton de fin passait sous la barre d'appel fixe (56 px + 10 px) */
-@media (max-width:760px){body .dx-hote .dx-colle{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (max-width:760px){body .dx-hote .dx-colle{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* Appel final, petits téléphones : le bouton blanc débordait de sa carte (19-341 px pour 20-340 à 360 px) */
+@media (max-width:420px){.fin-a .btn{min-width:0;max-width:100%;padding:0 12px;font-size:16px;gap:.4em}}
+@media (max-width:350px){.fin-a .btn{white-space:normal;text-wrap:balance;text-align:center;line-height:1.25;padding:8px 14px}}
+/* Ligne sous l'appel final au téléphone : les « · » restaient en fin de ligne → une info par ligne, sans séparateur */
+@media (max-width:560px){.fin-p{font-size:0;line-height:0;max-width:none}.fin-p>*{display:block;font-size:16px;line-height:1.5}}
