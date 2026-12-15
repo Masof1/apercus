@@ -47,10 +47,10 @@
     '.mc-ecrit i:nth-child(2){animation-delay:.15s}.mc-ecrit i:nth-child(3){animation-delay:.3s}',
     '@keyframes mcPt{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}',
     '.mc-on .saisie textarea{font-size:16px;max-height:120px;border-top:1px solid var(--ligne);padding-top:10px}',
-    '.mc-suite{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--feu-t);text-decoration:none;white-space:nowrap}',
+    '.mc-suite{display:inline-flex;align-items:center;min-height:44px;gap:6px;font-size:14px;font-weight:600;color:var(--feu-t);text-decoration:none;white-space:nowrap}',
     '.mc-suite svg{width:16px;height:16px;flex:none}',
     '.mc-suite:hover{text-decoration:underline;text-underline-offset:3px}',
-    '@media (max-width:640px){.mc-on .saisie-b .mc-suite{align-self:center;padding:6px 0}}',
+    '@media (max-width:640px){.mc-on .saisie-b .mc-suite{align-self:center;padding:0}}',
     '.mc-fini .saisie-b button[type=submit]{display:none}',
     '.mc-fini .saisie-b{justify-content:flex-end}',
     '.mc-fini .saisie textarea{display:none}',
@@ -119,14 +119,14 @@
   function envoyer() {
     if (occupe || fini) return;
     var v = ta.value.trim();
-    if (!v && reessai) v = reessai; /* « Réessayer : … » : le bouton renvoie la question restée sans réponse */
+    var rejoue = !v && !!reessai; if (rejoue) v = reessai; /* « Réessayer : … » : le bouton renvoie la question restée sans réponse */
     if (!v && !fil) { var p = (ta.dataset.exemple || ta.placeholder.replace(/\|$/, '')).trim(); if (p.length > 12) v = p; }
     reessai = '';
     if (!v) { ta.focus(); return; }
     v = Array.from(v).slice(0, 600).join(''); /* jamais un émoji coupé en deux */
     var g = gen;
     ouvrir();
-    hist.push({ role: 'user', content: v }); bulle('user', v, true);
+    hist.push({ role: 'user', content: v }); if (!rejoue) bulle('user', v, true); /* réessai : la bulle de la question est déjà là */
     ta.value = ''; ta.style.height = ''; indice('Répondre à Mythi…');
     suite.href = lienWA();
     occupe = true; bouton.disabled = true;
@@ -157,6 +157,7 @@
     } else {
       /* repli : la question du visiteur sort de l'historique pour pouvoir réessayer */
       var u = hist.pop();
+      var rp = fil.querySelector('.mc-r:last-child'); if (rp) rp.remove(); /* réessai raté : la bulle de repli est remplacée, pas empilée */
       bulle('assistant', (r && r.texte) || REPLI, true, true);
       if (r && (r.raison === 'visiteur' || r.raison === 'plafond' || r.raison === 'jour' || r.raison === 'cle')) fermer();
       else if (u) { reessai = u.content; indice('Réessayer : ' + u.content.slice(0, 40) + '…'); }

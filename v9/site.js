@@ -91,4 +91,45 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vu = es[0].isIntersecting; }).observe(o);
     pas();
   })();
+
+  /* 3. Après le clic sur « Ma maquette » : confirmer à l'écran et donner une issue (G-0305 point 1, GO Mathys 15/12 13 h 43).
+     Un mailto ne montre rien quand aucune messagerie n'est installée (webmail, PC sans Outlook). */
+  (function () {
+    var lead = $('#lead'); if (!lead) return;
+    var annonce = d.createElement('p'); annonce.className = 'vh'; annonce.setAttribute('role', 'status'); d.body.appendChild(annonce); /* présente dès le chargement : les lecteurs d'écran l'annoncent */
+    var MSG = 'Votre messagerie s’ouvre, le mail est prêt.';
+    function bloc(flottant) {
+      var p = d.createElement('div'); p.className = 'lead-ok' + (flottant ? ' lead-ok--bulle' : ''); p.hidden = true;
+      var wa = 'https://wa.me/32489993611?text=' + encodeURIComponent(lead.dataset.lien ? 'Bonjour Mathys, j\'ai vu ma maquette, je suis intéressé.' : 'Bonjour Mathys, je voudrais ma maquette gratuite.');
+      p.innerHTML = '<p><b>' + MSG + '</b> Rien ne s’ouvre&nbsp;?</p>'
+        + '<div class="lead-issues"><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+32489993611">0489&nbsp;99&nbsp;36&nbsp;11</a>'
+        + '<button type="button" class="lead-copie">Copier mathys@mfgraphic.be</button></div>'
+        + (flottant ? '<button type="button" class="lead-x" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '');
+      p.querySelector('.lead-copie').addEventListener('click', function (e) {
+        var b = e.currentTarget, lab = 'Copier mathys@mfgraphic.be';
+        var ok = function () { b.textContent = 'Adresse copiée'; setTimeout(function () { b.textContent = lab; }, 2000); };
+        var ko = function () { var a = d.createElement('a'); a.href = 'mailto:mathys@mfgraphic.be'; a.textContent = 'mathys@mfgraphic.be'; b.replaceWith(a); }; /* copie refusée : l'adresse en lien, sélectionnable */
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('mathys@mfgraphic.be').then(ok, ko); else ko();
+      });
+      return p;
+    }
+    var sous = bloc(false), bulle = bloc(true), attente = 0, origine = null, yVu = 0;
+    lead.insertAdjacentElement('afterend', sous); d.body.appendChild(bulle);
+    function cacherBulle(rendreFocus) {
+      if (bulle.hidden) return; bulle.hidden = true;
+      if (rendreFocus && origine && origine.isConnected) origine.focus({ preventScroll: true });
+    }
+    function montrer(p, de) {
+      clearTimeout(attente); origine = de || null;
+      attente = setTimeout(function () {
+        (p === sous ? bulle : sous).hidden = true; p.hidden = false; yVu = scrollY;
+        annonce.textContent = ''; setTimeout(function () { annonce.textContent = MSG + ' Rien ne s’ouvre ? WhatsApp, téléphone ou copie de l’adresse juste à côté.'; }, 50);
+      }, 400);
+    }
+    bulle.querySelector('.lead-x').addEventListener('click', function () { cacherBulle(true); });
+    lead.addEventListener('submit', function () { montrer(sous); });
+    $$('.js-mail').forEach(function (a) { a.addEventListener('click', function () { montrer(bulle, a); }); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') { clearTimeout(attente); cacherBulle(true); } });
+    addEventListener('scroll', function () { if (!bulle.hidden && Math.abs(scrollY - yVu) > 320) cacherBulle(false); }, { passive: true }); /* on repart lire : la bulle ne couvre plus la page */
+  })();
 })();

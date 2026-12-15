@@ -26,6 +26,7 @@
     burger.addEventListener('click', function () { menu(!H.classList.contains('menu')); });
     d.querySelectorAll('.menu-tel a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+    d.addEventListener('click', function (e) { if (H.classList.contains('menu') && !e.target.closest('.menu-tel,.burger')) menu(false); }); /* toucher le fond ferme le menu */
   }
 
   /* Traits au feutre : longueur réelle de chaque tracé pour le dessin */

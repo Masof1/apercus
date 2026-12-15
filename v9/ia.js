@@ -24,8 +24,10 @@
       var t = d.getElementById('tache');
       if (a.closest('.heros')) return;
       e.preventDefault();
-      if (scrollY > 400 || a.closest('.menu-tel')) { t.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' }); setTimeout(function () { t.focus({ preventScroll: true }); }, reduit ? 0 : 550); }
-      else ecrire('');
+      /* toujours vers la saisie du chat (en haut de page aussi : avant, un mail s'ouvrait et contournait Mythi) */
+      var f = t.closest('form'), fin = f && f.classList.contains('mc-fini') && f.querySelector('.mc-suite'); /* démo finie : la saisie est masquée, on amène au lien WhatsApp */
+      var cible = fin || t;
+      (fin ? f : t).scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' }); setTimeout(function () { cible.focus({ preventScroll: true }); }, reduit ? 0 : 550);
     });
   });
 
@@ -43,7 +45,7 @@
   tache.dataset.exemple = exemples[0];
   tache.addEventListener('focus', function () { arret = true; tache.placeholder = exemples[0]; tache.dataset.exemple = exemples[0]; });
   function tape() {
-    if (arret || tache.value) return;
+    if (arret || tache.value || d.querySelector('.mc-fil')) return; /* chat ouvert : plus d'exemple qui s'écrit dans « Répondre à Mythi… » */
     var s = exemples[i]; tache.dataset.exemple = s;
     j += sens; tache.placeholder = s.slice(0, j) + (j < s.length ? '|' : '');
     if (j >= s.length) { sens = -1; return setTimeout(tape, 3200); }
