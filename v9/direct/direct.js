@@ -979,3 +979,17 @@ ${rue('M0 230H760', 'm-nat', .67)}
   if (document.fonts) document.fonts.ready.then(() => { mesurer(); rendre(actuel); });
   globalThis.dxDebug = { rendre: (p, c = 99) => { mode = 'tenu'; actuel = cible = p; ct = c; rendre(p); }, v: (v, c = 99) => { const q = v / (1 + D_MOD); mode = 'tenu'; actuel = cible = q; ct = c; rendre(q); }, jouer, etat: () => ({ actuel, cible, mode, k, format, pageH, scrollMax }), choisir: c => { const b = puces.find(x => x.dataset.cle === c); b && b.click(); } };
 })();
+
+/* 15/12 · Scène plus haute que l'écran (PC très bas, téléphone en paysage) : elle colle par le bas,
+   la légende et le bouton « Recevoir ma maquette gratuite » restent à l'écran pendant toute la construction. */
+(function () {
+  var c = document.querySelector('.dx-hote .dx-colle'); if (!c) return;
+  function cale() {
+    c.style.top = '';
+    var s = getComputedStyle(c); if (s.position !== 'sticky') return;
+    var t = parseFloat(s.top) || 0, h = c.offsetHeight;
+    if (t + h > innerHeight) c.style.top = (innerHeight - h - 8) + 'px';
+  }
+  if (window.ResizeObserver) new ResizeObserver(cale).observe(c);
+  addEventListener('resize', cale); cale();
+})();

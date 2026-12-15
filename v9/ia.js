@@ -13,7 +13,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var t = f.querySelector('textarea'), v = t.value.trim();
-      if (!v) { t.value = t.placeholder; v = t.value; }
+      if (!v) { t.value = t.dataset.exemple || t.placeholder.replace(/\|$/, ''); v = t.value; }
       var b = f.querySelector('button[type=submit]'), lab = b.firstChild.nodeValue;
       b.firstChild.nodeValue = 'Mail prêt '; setTimeout(function () { b.firstChild.nodeValue = lab; }, 2200);
       ecrire(v);
@@ -40,10 +40,11 @@
   /* Saisie qui s'écrit seule tant qu'on n'y touche pas */
   var exemples = ['Répondre aux messages WhatsApp après la fermeture', 'Prendre les réservations du week-end', 'Relancer les factures en retard chaque lundi', 'Demander un avis Google aux clients contents', 'Préparer mes devis à partir des photos'];
   var arret = reduit, i = 0, j = 0, sens = 1;
-  tache.addEventListener('focus', function () { arret = true; tache.placeholder = exemples[0]; });
+  tache.dataset.exemple = exemples[0];
+  tache.addEventListener('focus', function () { arret = true; tache.placeholder = exemples[0]; tache.dataset.exemple = exemples[0]; });
   function tape() {
     if (arret || tache.value) return;
-    var s = exemples[i];
+    var s = exemples[i]; tache.dataset.exemple = s;
     j += sens; tache.placeholder = s.slice(0, j) + (j < s.length ? '|' : '');
     if (j >= s.length) { sens = -1; return setTimeout(tape, 3200); }
     if (j <= 0) { sens = 1; i = (i + 1) % exemples.length; return setTimeout(tape, 300); }

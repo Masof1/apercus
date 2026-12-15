@@ -49,6 +49,7 @@
   /* 1. Le nom tapé s'écrit dans l'iPhone ; le mail part déjà rempli */
   (function () {
     var lead = $('#lead'), nom = $('#nom'), gn = $('#gen-n'), heros = $('.heros'); if (!lead) return;
+    var gn0 = gn ? gn.textContent : '', gs0 = gn ? gn.style.getPropertyValue('--gs') : '', parti = 0;
     var slug = function (v) { return v.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28); };
     nom.addEventListener('input', function () {
       var v = nom.value.replace(/\s+/g, ' ').trimStart().slice(0, 40), t = v.trim();
@@ -57,9 +58,11 @@
       $$('.js-gnom-q').forEach(function (x) { x.textContent = t ? t.toLowerCase() : 'restaurant près de moi'; });
       $$('.js-dom,.js-dom2').forEach(function (x) { x.textContent = (t && slug(t) ? slug(t) : 'votre-commerce') + '.be'; });
       if (t) { gn.textContent = v; gn.style.setProperty('--gs', Math.min(17, Math.max(10, 230 / Math.max(v.length, 1))).toFixed(2) + 'cqw'); }
+      else if (gn) { gn.textContent = gn0; if (gs0) gn.style.setProperty('--gs', gs0); else gn.style.removeProperty('--gs'); } /* champ vidé : l'iPhone revient à l'exemple */
     });
     lead.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (Date.now() - parti < 1500) return; parti = Date.now(); /* double clic ou Entrée répétée : un seul mail */
       if (lead.dataset.lien) { location.href = lead.dataset.lien; return; }
       var n = nom.value.trim();
       location.href = mailto(n ? 'Ma maquette · ' + n : 'Ma maquette', 'Bonjour Mathys,\n\nMon commerce : ' + n + '\n\n');

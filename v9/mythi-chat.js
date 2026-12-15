@@ -13,7 +13,7 @@
 
   var ta = f.querySelector('textarea'), saisie = f.querySelector('.saisie'), q = f.querySelector('.saisie-q');
   var bouton = f.querySelector('button[type=submit]'), bas = f.querySelector('.saisie-b'), note = bas.querySelector('small');
-  var hist = [], occupe = false, fini = false, fil, entete, suite, ecrit, ph = '';
+  var gen = 0, reessai = '', hist = [], occupe = false, fini = false, fil, entete, suite, ecrit, ph = '';
   /* ia.js remet un exemple dans la saisie à chaque focus : en conversation, on garde le nôtre */
   function indice(t) { ph = t; ta.placeholder = t; }
   ta.addEventListener('focus', function () { if (fil && ph) ta.placeholder = ph; });
@@ -101,6 +101,7 @@
     entete.querySelector('.mc-raz').addEventListener('click', raz);
   }
   function raz() {
+    gen++; reessai = ''; if (ecrit) { ecrit.remove(); ecrit = null; }
     hist = []; fini = false; occupe = false; garder();
     f.classList.remove('mc-fini'); suite.classList.remove('btn');
     try { sessionStorage.removeItem(CLE); } catch (e) {}
@@ -118,9 +119,12 @@
   function envoyer() {
     if (occupe || fini) return;
     var v = ta.value.trim();
-    if (!v && !fil) { var p = ta.placeholder.replace(/\|$/, '').trim(); if (p.length > 12) v = p; }
+    if (!v && reessai) v = reessai; /* « Réessayer : … » : le bouton renvoie la question restée sans réponse */
+    if (!v && !fil) { var p = (ta.dataset.exemple || ta.placeholder.replace(/\|$/, '')).trim(); if (p.length > 12) v = p; }
+    reessai = '';
     if (!v) { ta.focus(); return; }
-    v = v.slice(0, 600);
+    v = Array.from(v).slice(0, 600).join(''); /* jamais un émoji coupé en deux */
+    var g = gen;
     ouvrir();
     hist.push({ role: 'user', content: v }); bulle('user', v, true);
     ta.value = ''; ta.style.height = ''; indice('Répondre à Mythi…');
@@ -136,8 +140,8 @@
     }).then(function (r) { return r.json(); }).then(function (r) {
       /* une réponse jamais avant 700 ms : on voit Mythi « écrire » */
       var attente = Math.max(0, (reduit ? 0 : 700) - (Date.now() - t0));
-      setTimeout(function () { repondre(r); }, attente);
-    }).catch(function () { repondre({ ok: false, repli: true, raison: 'reseau', texte: REPLI }); })
+      setTimeout(function () { if (g === gen) repondre(r); }, attente);
+    }).catch(function () { if (g === gen) repondre({ ok: false, repli: true, raison: 'reseau', texte: REPLI }); })
       .then(function () { clearTimeout(minuterie); });
   }
   function repondre(r) {
@@ -155,7 +159,7 @@
       var u = hist.pop();
       bulle('assistant', (r && r.texte) || REPLI, true, true);
       if (r && (r.raison === 'visiteur' || r.raison === 'plafond' || r.raison === 'jour' || r.raison === 'cle')) fermer();
-      else if (u) indice('Réessayer : ' + u.content.slice(0, 40) + '…');
+      else if (u) { reessai = u.content; indice('Réessayer : ' + u.content.slice(0, 40) + '…'); }
     }
     garder();
     if (!fini && matchMedia('(hover: hover)').matches) ta.focus({ preventScroll: true });

@@ -363,3 +363,47 @@ main .nuit,main .dx-hote.dx--nuit{background:linear-gradient(180deg,#1E140E,#241
   main .dx-hote .dx-etapes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:16px;row-gap:2px}
   main .dx-hote .dx-etape__l{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 }
+
+/* ---------- Vérification UX (15/12 midi) : parcours réels, rendu et usage seulement (ni texte, ni offre) ---------- */
+/* Venu d'un mail (?m=) : le bouton envoie le mail prérempli de SA maquette ; la question « Comment s'appelle votre commerce ? »
+   et l'exemple « Restaurant Shanghai » restaient affichés (et ce qu'on tapait était ignoré). Masqués, comme en v6/v7. */
+#lead.sans-champ .saisie-q,#lead.sans-champ input{display:none!important}
+/* Cibles ≥ 44 px (doigt) : menu, boutons et numéro du haut, puces de la page IA, champ du nom, « recommencer » du chat */
+.burger{width:44px;height:44px}
+.tete .btn,.tete.plein .btn{min-height:44px}
+.tete a.tel{padding-block:11px}
+.puce{min-height:44px;align-items:center}
+.saisie input{padding-block:9.5px;margin-block:-7.5px}
+body .mc-raz{width:44px;height:44px}
+/* Encoche (viewport-fit=cover) : iPhone en paysage, rien sous l'encoche ni sous la barre d'accueil */
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.tete{padding-left:max(var(--m),env(safe-area-inset-left));padding-right:max(var(--m),env(safe-area-inset-right))}
+.barre-tel{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right))}
+.menu-tel{left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right))}
+@media (max-width:980px){.tete.plein{width:calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))}}
+/* Bouton de fin « Je le construis » au téléphone : une seule ligne quelle que soit la largeur (taille de texte calée sur la place) */
+@media (max-width:760px){
+  main .dx-hote .dx-actions{container-type:inline-size}
+  main .dx-hote .dx-actions .dx-cta{white-space:nowrap;text-wrap:nowrap;font-size:clamp(13px,calc((100cqw - 62px) / 16.4),16px);padding-inline:.75em}
+}
+/* Menu du téléphone plus haut que l'écran (paysage) : il défile au lieu de couper ses derniers liens */
+.menu-tel{max-height:calc(100vh - 92px);max-height:calc(100svh - 92px);overflow-y:auto;overscroll-behavior:contain}
+/* Page IA : « Plus » montre bien les puces cachées (la règle qui les cache était plus forte) */
+.puces.tout .puce:nth-child(n+6):not(.puce-plus){display:inline-flex}
+/* « Je le construis » sur un écran très bas (téléphone en paysage, ≤ 520 px de haut) : la colonne prend la forme compacte du téléphone
+   (puces en ligne, étapes en barre de progression) pour tenir entière sous le menu, bouton compris. */
+@media (min-width:761px) and (max-height:520px){
+  main .dx-hote .dx-colle{padding-block:10px}
+  main .dx-hote .dx-cote{gap:10px}
+  main .dx-hote .dx-titre{font-size:26px}
+  main .dx-hote .dx-choix{flex-direction:row;gap:6px}
+  main .dx-hote .dx-puce{flex:1;grid-template-columns:1fr;min-height:44px;padding:0 6px;justify-items:center;text-align:center;border-radius:999px}
+  main .dx-hote .dx-puce img,main .dx-hote .dx-puce__metier{display:none}
+  main .dx-hote .dx-puce__nom{font-size:14px;line-height:1.15}
+  main .dx-hote .dx-etapes{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:4px}
+  main .dx-hote .dx-etape{display:block;padding:0}
+  main .dx-hote .dx-etape__n,main .dx-hote .dx-etape__l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  main .dx-hote .dx-etape__barre{height:4px}
+  main .dx-hote .dx-etape[data-etat="fait"] .dx-etape__barre{background:var(--dx-encre)}
+  main .dx-hote .dx-legende{min-height:2.9em;font-size:15px}
+}
