@@ -409,12 +409,12 @@ bloc.querySelector('form').addEventListener('submit', (e) => {
   const P_GEL = .758, D_MOD = .16; // retouche : le temps p s'arrête à P_GEL pendant D_MOD (temps virtuel v = q × (1 + D_MOD))
   const DATA = {
     garage: {
-      mod: { qui: 'Garage L.A.1', ini: 'G', coul: '#c8161d', msg: 'Bonjour ! J’aimerais changer ça : vous pouvez ajouter qu’on a un parking pour les clients ?', piece: 'Parking clients' },
+      mod: { qui: 'Garage L.A.1', ini: 'G', coul: '#c8161d', msg: 'Bonjour ! J’aimerais changer ça : vous pouvez ajouter qu’on a un parking pour les clients ?', piece: 'Parking clients' },
       nom: 'Garage L.A.1', court: 'Garage L.A.1', metier: 'Garage · Morlanwelz', url: 'garage-la1.myautolive.be', vieuxLib: 'Non sécurisé',
       photo: '/v9/direct/img/garage-photo.webp', avant: { bureau: '/v9/direct/img/garage-la1-avant-bureau.webp', tel: '/v9/direct/img/garage-la1-avant-tel.webp' },
       zoom: { tel: { s: 1.8, ox: 8, oy: 0 } },
       etapes: ['Le code', 'Accueil et atelier', 'Les services', 'Les horaires', 'Carte et itinéraire', 'Appels et visites'],
-      intro: 'Voici le site actuel du Garage L.A.1. Descendez : je le refais.',
+      intro: 'Voici le site actuel du Garage L.A.1. Descendez : je le refais.',
       leg: ['', 'L’atelier plein cadre, le nom, le téléphone, un bouton : ce qu’un client cherche en trois secondes.', 'Cinq services, dits comme un garagiste les dit.', 'Les horaires de la semaine, le jour d’aujourd’hui en couleur.', 'Une carte dessinée pour lui, le trajet depuis chez vous, « ouvert » calculé à l’heure.', 'Un site clair rapporte des appels et des itinéraires.'],
       heures: jours(d => d >= 1 && d <= 5 ? [[H(9), H(17, 30)]] : d === 6 ? [[H(10), H(13)]] : null),
       arbo: [['index.html', 214], ['css/theme.css', 0], ['css/atelier.css', 188], ['js/itineraire.js', 0], ['js/horaires.js', 96], ['js/carte-data.js', 143], ['js/formulaire.js', 71], ['img/', 0], ['carte-data.json', 54]],
@@ -423,11 +423,11 @@ bloc.querySelector('form').addEventListener('submit', (e) => {
         { nom: 'Appels', avant: 14, apres: 41, graine: 3 }, { nom: 'Demandes d’itinéraire', avant: 11, apres: 38, graine: 7 }, { nom: 'Visites du site', avant: 96, apres: 310, graine: 11 }]
     },
     zorba: {
-      mod: { qui: 'Le Zorba', ini: 'Z', coul: '#1F4E8C', msg: 'Bonjour ! J’aimerais changer ça : on fait aussi les plats à emporter, vous pouvez l’ajouter ?', piece: 'À emporter' },
+      mod: { qui: 'Le Zorba', ini: 'Z', coul: '#1F4E8C', msg: 'Bonjour ! J’aimerais changer ça : on fait aussi les plats à emporter, vous pouvez l’ajouter ?', piece: 'À emporter' },
       nom: 'Le Zorba', court: 'Le Zorba', metier: 'Taverne grecque · Jambes', url: 'zorbajambes.be', vieuxLib: 'Non sécurisé',
       photo: '/v9/direct/img/zorba-photo.webp', avant: { bureau: '/v9/direct/img/zorba-avant-bureau.webp', tel: '/v9/direct/img/zorba-avant-tel.webp' },
       etapes: ['Le code', 'La structure', 'Nouvelle identité', 'La carte', 'La galerie', 'Visites et appels'],
-      intro: 'Voici le site actuel du Zorba. Descendez : je le refais.',
+      intro: 'Voici le site actuel du Zorba. Descendez : je le refais.',
       leg: ['', 'La grande photo, le nom, la réservation. La page se monte d’abord en couleurs ternes.', 'Une ligne de CSS s’écrit, et toute la page change de couleurs et de lettres.', 'La carte en colonnes : les plats, sans fouillis.', 'Les photos de la maison, une par une, plein cadre.', 'Plus de visites, plus de coups de fil.'],
       heures: jours(d => d === 2 ? null : [[H(11, 30), H(14)], [H(18), H(22)]]),
       arbo: [['index.html', 238], ['css/theme.css', 0], ['css/carte.css', 164], ['css/galerie.css', 87], ['js/galerie.js', 0], ['js/reservation.js', 118], ['fonts/', 0], ['img/', 0]],
@@ -436,7 +436,7 @@ bloc.querySelector('form').addEventListener('submit', (e) => {
         { nom: 'Visites du site', avant: 160, apres: 520, graine: 5 }, { nom: 'Appels', avant: 22, apres: 60, graine: 9 }, { nom: 'Demandes d’itinéraire', avant: 9, apres: 27, graine: 13 }]
     },
     lugina: {
-      mod: { qui: 'Lugina Barbershop', ini: 'L', coul: '#9a3d2b', msg: 'Salut ! J’aimerais changer ça : on peut aussi réserver la coupe enfant en ligne ?', piece: 'Coupe enfant' },
+      mod: { qui: 'Lugina Barbershop', ini: 'L', coul: '#9a3d2b', msg: 'Salut ! J’aimerais changer ça : on peut aussi réserver la coupe enfant en ligne ?', piece: 'Coupe enfant' },
       nom: 'Lugina Barbershop', court: 'Lugina Barbershop', metier: 'Barbier · Namur', url: 'recherche web', vieuxLib: 'Aucun site',
       photo: '/v9/direct/img/lugina-photo.webp', avant: { bureau: null, tel: null },
       etapes: ['Le code', 'La page d’accueil', 'Les prestations', 'La galerie', 'Réservation en ligne', 'Réservations et appels'],

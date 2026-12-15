@@ -306,3 +306,25 @@ main .nuit,main .dx-hote.dx--nuit{background:linear-gradient(180deg,#1E140E,#241
 /* v11 · bord rectangulaire autour du téléphone de l'accueil (et sous Mythi, page IA) : l'ombre portée était coupée net par le bas du héros (overflow:hidden).
    Le héros ne coupe plus qu'à l'horizontale : l'ombre s'éteint d'elle-même dans la section suivante. */
 .heros{overflow:visible;overflow-x:clip}
+
+/* ---------- Vérification du rendu 15/12 (rendu seulement : ni texte, ni DA, ni structure) ---------- */
+/* Petits téléphones (< 400 px) : le formulaire du haut sortait de 19 px à droite (colonne de grille à la largeur minimale du bouton) */
+@media (max-width:900px){.heros-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.heros .panneau{padding:10px}.heros .saisie{padding:14px 14px 12px}.heros .saisie .btn{min-width:0;padding:0 12px;font-size:16px;gap:.4em}}
+@media (max-width:350px){.heros .saisie .btn{white-space:normal;text-wrap:balance;line-height:1.25;padding:8px 14px}}
+/* « Je le construis » au téléphone : la colonne prenait la largeur des puces et rognait le texte à droite (« Je m'en… », bouton) */
+@media (max-width:760px){.dx-hote .dx-colle{grid-template-columns:minmax(0,1fr)}.dx-hote .dx-choix,.dx-hote .dx-puce,.dx-hote .dx-bas,.dx-hote .dx-actions{min-width:0}.dx-hote .dx-actions .dx-cta{min-width:0;white-space:normal;text-wrap:balance;text-align:center;line-height:1.2}}
+/* Page IA, « Comment ça se passe » : même cause, les cartes sortaient de 35 px à 360 px */
+@media (max-width:900px){main .cond-b{grid-template-columns:minmax(0,1fr)}.cond>div{min-width:0}.cond .cond-p{flex-wrap:wrap;row-gap:4px}}
+/* Badge « À valider » cassé sur deux lignes au téléphone */
+.pill{white-space:nowrap;flex:none}
+/* « Et votre commerce ? » : le point d'interrogation tombait seul sur sa ligne sous 380 px */
+@media (max-width:400px){.fin .h{font-size:min(44px,10.6vw)}}
+/* Téléphone : la barre d'appel fixe cachait la dernière ligne du pied (Mentions légales) */
+@media (max-width:760px){body:has(.barre-tel) .pied{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+/* Barre de progression de « Je le construis » au téléphone : 7 étapes dans une grille de 6, le 7e trait tombait seul en dessous */
+@media (max-width:760px){.dx-hote .dx-etapes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+/* Bandes claires (« Chacun son style », « Comment ça se passe ») : à 1280 px et moins, leurs coins touchaient les bords de l'écran */
+@media (min-width:761px){.bande{max-width:min(calc(var(--w) + 2 * var(--m)),calc(100% - 2 * var(--m)))}}
+/* « Je le construis » épinglé au téléphone : le bouton de fin passait sous la barre d'appel fixe (56 px + 10 px) */
+@media (max-width:760px){body .dx-hote .dx-colle{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
