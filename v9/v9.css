@@ -332,4 +332,6 @@ main .nuit,main .dx-hote.dx--nuit{background:linear-gradient(180deg,#1E140E,#241
 @media (max-width:420px){.fin-a .btn{min-width:0;max-width:100%;padding:0 12px;font-size:16px;gap:.4em}}
 @media (max-width:350px){.fin-a .btn{white-space:normal;text-wrap:balance;text-align:center;line-height:1.25;padding:8px 14px}}
 /* Ligne sous l'appel final au téléphone : les « · » restaient en fin de ligne → une info par ligne, sans séparateur */
-@media (max-width:560px){.fin-p{font-size:0;line-height:0;max-width:none}.fin-p>*{display:block;font-size:16px;line-height:1.5}}
+@media (max-width:760px){.fin-p{font-size:0;line-height:0;max-width:none}.fin-p>*{display:block;font-size:16px;line-height:1.5}}
+/* PC : la ligne tient sur une seule ligne, plus de « · » en fin de ligne */
+@media (min-width:761px){.fin-p{max-width:none}}
