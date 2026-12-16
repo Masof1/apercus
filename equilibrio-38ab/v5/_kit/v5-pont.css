@@ -1,0 +1,24 @@
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("polices/young-serif-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("polices/young-serif-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Pont v5 pour les pages autonomes (bons cadeaux) : même voix que le site, sans toucher à leur fonctionnement (it. 3) */
+:root{--creme:#f5ecdc;--papier:#fbf6ec;--sable:#ebdfc8;--indigo:#1c1a37;--doux:#4b4760;--trait:rgba(28,26,55,.16);--r:4px}
+.ub,.titre h2,.ouv h1,.bloc-f h3,.merci h3{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.012em!important;line-height:1.04}
+.ouv h1 em,.titre h2 em{font:inherit!important;color:inherit!important;font-style:normal!important}
+.tissage{display:none}
+.tete{background:rgba(245,236,220,.94)}
+.btn{border-radius:4px!important;box-shadow:none!important}
+.btn.creux{box-shadow:inset 0 0 0 1.5px var(--indigo)!important}
+.kick{color:var(--doux)!important;letter-spacing:.14em}
+.etapes li{background:none!important;border:0!important;border-top:1.5px solid var(--indigo)!important;border-radius:0!important;padding:20px 0 0!important}
+.etapes li::before{font:400 30px/1 "Young Serif",Georgia,serif!important;background:none!important;width:auto!important;height:auto!important;color:var(--magenta);place-items:start!important}
+.carte-f{border-radius:6px!important;box-shadow:0 30px 60px -48px rgba(28,26,55,.5)!important}
+.bloc-f h3 span{border-radius:2px!important;font-family:Manrope,system-ui,sans-serif}
+.montants .tuile{border-radius:4px!important}
+.montants .tuile b{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+.ch input,.ch textarea{border-radius:4px!important}
+.copier,.vir{border-radius:4px!important}
+.bon,.bon-scene .ombre2,.bon-photo,.galerie img{border-radius:10px!important}
+.bon .montant{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.02em!important}
+.faq div{background:none!important;border:0!important;border-top:1px solid var(--trait)!important;border-radius:0!important;padding:20px 0!important}
+.ouv .rassure i{background:var(--jaune)}
+/* pied au téléphone sans point pendu */ @media (max-width:420px){.pied-site{display:block;margin-top:2px}.pied-site .pied-sep{display:none}}

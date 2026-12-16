@@ -1,0 +1,397 @@
+/* Equilibrio v5 · refonte « La balance » (12/12/2026)
+   Monde : la balance du logo, autant de l'Équateur que de Namur. Diptyques, fléau fin, grandes photos du client.
+   Titres : Young Serif (auto-hébergée). Texte : Manrope. Papier chaud, encre indigo, magenta réservé à l'action.
+   S'ajoute après site.css et v4.css ; ne change ni la réservation, ni le jeu, ni l'espace d'Hirwin. */
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("polices/young-serif-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("polices/young-serif-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+ --papier-5:#f5ecdc; --papier-5c:#fbf6ec; --sable-5:#ebdfc8; --encre:#1c1a37; --encre-d:#4b4760; --encre-l:#6b6680;
+ --jaune:#f6b514; --jaune-c:#ffcf4d; --magenta:#c8175d; --magenta-f:#a3104b; --turquoise:#1d8a86;
+ --trait:rgba(28,26,55,.16); --trait-n:rgba(255,255,255,.18);
+ --titre:"Young Serif",Georgia,"Times New Roman",serif;
+ --creme:var(--papier-5); --papier:var(--papier-5c); --sable:var(--sable-5); --doux:var(--encre-d); --r:6px;
+ --k-fond:var(--papier-5); --k-carte:var(--papier-5c); --k-titre:"Young Serif",Georgia,serif; --k-r:8px; --k-ombre:0 30px 60px -40px rgba(28,26,55,.45); --k-doux:var(--encre-d);
+ --pad:clamp(20px,4.4vw,64px);
+}
+html{scrollbar-color:rgba(28,26,55,.35) var(--papier-5)}
+body{background:var(--papier-5);color:var(--encre);font-size:17px}
+::selection{background:var(--jaune);color:var(--encre)}
+input,textarea{caret-color:var(--magenta)}
+a{text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:2px}
+.env{max-width:1320px;padding:0 var(--pad)}
+@media (max-width:640px){.env{padding:0 20px}}
+
+/* ---------- Titres : une seule voix, la serif ---------- */
+.ub,.v4-h2,.v4-heros h1,.v4-appel h2,.v4-porte b,.v4-etapes b,.v4-merci h3,.v4-chiffres b,.titre h2,.eq-infos h2,.eq-jeu h2,.eq-fetes h2,h2.ub,h3.ub{font-family:var(--titre)!important;font-weight:400!important;letter-spacing:-.012em!important}
+.v4-heros h1 em,.v4-h2 em,.v4-appel h2 em,.v4-porte b em,.v4-liens a em,.titre h2 em,.eq-infos h2 em,.eq-jeu h2 em,.eq-fetes h2 em,.ub em{color:inherit!important;font:inherit!important;font-style:normal!important}
+.v4-h2{font-size:clamp(36px,4.6vw,66px)!important;line-height:1.02!important;max-width:18ch}
+.v4-lead{font-size:clamp(17px,1.35vw,19.5px);line-height:1.6;color:var(--encre-d);max-width:56ch}
+.nuit .v4-lead{color:rgba(255,255,255,.8)}
+.caps,.kick{display:none}
+
+/* ---------- Boutons : rectangles nets, pas d'ombre colorée ---------- */
+.btn{border-radius:4px!important;min-height:52px;padding:13px 22px;font-size:15.5px;font-weight:700;letter-spacing:.01em;box-shadow:none!important;transition:background-color .2s,color .2s,transform .16s var(--e-out)}
+.btn svg{width:18px;height:18px}
+.btn.mag{background:var(--magenta);color:#fff}
+.btn.creux{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)!important}
+.btn.ind{background:var(--encre);color:#fff}
+.btn.clair{background:var(--papier-5c);color:var(--encre)}
+.btn:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.btn.mag:hover{background:var(--magenta-f)}.btn.creux:hover{background:var(--encre);color:#fff}.btn.ind:hover{background:#2c2950}}
+.v5-lien{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;color:inherit;text-decoration:none;padding:12px 0;border-bottom:1.5px solid currentColor}
+.v5-lien svg{width:18px;height:18px;transition:transform .3s var(--e-out)}
+@media (hover:hover){.v5-lien:hover svg{transform:translateX(4px)}}
+
+/* ---------- Barre des congés : une ligne sobre ---------- */
+.eq-annonce{background:var(--encre)!important;color:rgba(255,255,255,.88)!important;font-weight:600!important;font-size:13.5px!important;padding:8px 20px!important;letter-spacing:.005em;line-height:1.4!important}
+.eq-annonce .a-jeu{color:var(--jaune-c)!important}
+@media (max-width:640px){.eq-annonce{font-size:12.5px!important;padding:7px 16px!important}}
+
+/* ---------- En-tête : une ligne, à toutes les largeurs ---------- */
+.v4-tete{background:var(--papier-5);border-bottom:1px solid transparent;transition:border-color .3s,background-color .3s}
+.v4-tete.defile{border-bottom-color:var(--trait);background:color-mix(in srgb,var(--papier-5) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
+.v4-tete .env{min-height:72px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px}
+.v5-gauche{display:flex;align-items:center;gap:26px;min-width:0}
+.v4-menu-btn{background:transparent!important;color:var(--encre)!important;box-shadow:none!important;padding:0 6px 0 0!important;height:44px;gap:10px;font-weight:700;font-size:15px;border-radius:0!important}
+.v4-burger i{background:currentColor}
+.v5-haut{display:none;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
+.v5-haut a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;color:var(--encre);padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .3s var(--e-out)}
+.v5-haut a[aria-current="page"],.v5-haut a:hover{background-size:100% 1.5px}
+.v4-logo img{height:50px;width:auto}
+.v4-droite{gap:18px}
+.v5-bons{white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;color:var(--encre);display:none}
+@media (hover:hover){.v5-bons:hover{text-decoration:underline}}
+.v4-tel{background:transparent!important;box-shadow:none!important;color:var(--encre)!important;white-space:nowrap;font-weight:600}
+.v4-tel span{display:none}
+.v4-resa{min-height:44px!important;padding:10px 18px!important;font-size:14.5px!important;white-space:nowrap}
+.v4-tel svg{width:18px;height:18px}
+@media (min-width:1024px){.v5-haut{display:flex}}
+@media (min-width:1240px){.v5-bons{display:inline}.v4-tel span{display:inline}}
+@media (max-width:640px){.v4-tete .env{min-height:60px;gap:8px}.v4-logo img{height:42px}.v4-menu-btn{font-size:14px}.v4-tel{width:44px;height:44px;border:1.5px solid var(--trait)!important;border-radius:50%!important;display:grid;place-items:center}}
+
+/* Menu plein écran : une ligne par entrée */
+.v4-nav{background:var(--encre)}
+.v4-nav::before{display:none}
+.v4-fermer{background:transparent!important;box-shadow:none!important;color:#fff!important;border-radius:0!important;padding-left:0!important}
+.v4-liens{gap:0}
+.v4-liens li{border-bottom:1px solid var(--trait-n)}
+.v4-liens a{display:flex!important;align-items:baseline;justify-content:space-between;gap:24px;padding:12px 0!important;font-family:var(--titre)!important;font-weight:400!important;font-size:clamp(28px,3.4vw,46px)!important;line-height:1.1!important;letter-spacing:-.01em!important;white-space:nowrap;color:#fff!important}
+.v4-liens a small{font-family:Manrope,system-ui,sans-serif;font-size:14px!important;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.55)!important;white-space:nowrap;margin:0!important;max-width:none!important}
+.v4-liens a[aria-current="page"]{color:var(--jaune-c)!important}
+.v4-apercu{border-radius:4px!important}
+.v4-apercu figcaption{border-radius:2px!important;font-size:13px}
+@media (max-width:760px){.v4-liens a small{display:none}.v4-liens a{font-size:30px!important;padding:11px 0!important}}
+
+/* ---------- Héros des pages : la photo d'abord ---------- */
+.v4-heros{min-height:calc(100svh - 72px);max-height:none}
+.v4-heros .env{padding-bottom:clamp(36px,6vw,80px)}
+.v4-heros::after{background:linear-gradient(180deg,rgba(20,18,40,.42) 0%,rgba(20,18,40,0) 24%,rgba(20,18,40,0) 46%,rgba(20,18,40,.78) 100%)!important}
+.v4-heros>img,.v4-heros>picture img{animation-duration:30s}
+.v4-heros h1{font-size:clamp(46px,7vw,100px)!important;line-height:.98!important;max-width:14ch;text-shadow:0 2px 30px rgba(20,18,40,.3)}
+.v4-heros h1 em{display:inline!important}
+.v4-heros .env>p:not(.v4-fil){font-size:clamp(17px,1.4vw,20px);max-width:46ch;margin-top:20px}
+.v4-heros .v4-fil{font-size:13px;letter-spacing:.02em;font-weight:600}
+.v4-heros .btn.creux{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important;color:#fff}
+@media (hover:hover){.v4-heros .btn.creux:hover{background:#fff;color:var(--encre)}}
+@media (max-width:640px){.v4-heros{min-height:calc(100svh - 60px)}.v4-heros h1{font-size:44px!important}.v4-heros .env>p:not(.v4-fil){font-size:16.5px}.v4-heros .actions .btn{flex:1 1 100%}}
+
+/* ---------- Sections ---------- */
+.v4-sec{padding:clamp(72px,10vw,140px) 0}
+.v4-sec.creme{background:var(--papier-5)}.v4-sec.sable{background:var(--sable-5)}.v4-sec.nuit{background:var(--encre)}
+.v4-sec+.v4-sec.creme:not(.v5-fond){border-top:1px solid var(--trait)}
+.tissage{height:6px!important}
+.tissage.fin{display:none}
+
+/* Fléau : le trait de la balance qui sépare et relie */
+.v5-fleau{display:flex;align-items:center;gap:18px;color:var(--encre-l)}
+.v5-fleau::before,.v5-fleau::after{content:"";flex:1;height:1px;background:currentColor;opacity:.5}
+.v5-fleau svg{width:26px;height:22px;flex:none}
+
+/* Photos : grandes, à angle presque droit, légendées dessous */
+.v4-photo{border-radius:3px!important;background:none!important;overflow:visible}
+.v4-photo img{border-radius:3px}
+.v4-photo figcaption,.v4-mosaique figcaption{position:static!important;background:none!important;padding:10px 0 0!important;border-radius:0!important;font:italic 400 15px/1.4 "Instrument Serif",Georgia,serif!important;font-size:17px!important;color:var(--encre-d)!important;letter-spacing:.005em}
+.nuit .v4-photo figcaption{color:rgba(255,255,255,.7)!important}
+.v4-photo.haute img{aspect-ratio:4/5}.v4-photo.large img{aspect-ratio:3/2}
+.v4-photo.haute,.v4-photo.large{aspect-ratio:auto!important}
+.v4-js [data-rv="img"]{clip-path:inset(6% 0 6% 0)!important}
+.v4-js [data-rv="img"].vu{clip-path:inset(0)!important}
+.v4-js [data-rv]{transform:translateY(18px)}
+
+/* Duo : la photo domine (7/5), le texte respire */
+.v4-duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr)!important;gap:clamp(32px,6vw,96px)!important;align-items:center}
+.v4-duo.inverse{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important}
+.v4-duo h3.v4-h2{font-size:clamp(30px,3.2vw,46px)!important}
+@media (max-width:860px){.v4-duo,.v4-duo.inverse{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}}
+.v4-puces{gap:0;margin-top:26px;border-top:1px solid var(--trait)}
+.v4-puces li{padding:14px 0;border-bottom:1px solid var(--trait);gap:14px;align-items:center}
+.v4-puces svg{background:none!important;padding:0!important;width:22px!important;height:22px!important;flex:0 0 22px!important;color:var(--magenta)!important}
+.nuit .v4-puces li{border-color:var(--trait-n)}.nuit .v4-puces{border-color:var(--trait-n)}
+.nuit .v4-puces svg{color:var(--jaune)!important}
+
+/* Mosaïque → planche : une photo domine, légendes en italique */
+.v4-mosaique{gap:clamp(10px,1.4vw,18px)!important;grid-auto-rows:clamp(160px,17vw,250px)!important}
+.v4-mosaique figure{border-radius:3px!important;overflow:visible!important;display:flex;flex-direction:column}
+.v4-mosaique figure img{flex:1;min-height:0;border-radius:3px}
+.v4-mosaique figcaption{padding-top:8px!important;font-size:15.5px!important}
+.v4-ruban figure{border-radius:3px}
+
+/* Étapes : une ligne de temps, pas des cartes */
+.v4-etapes{gap:0!important;border-top:1px solid var(--trait)}
+.v4-etapes li{background:none!important;box-shadow:none!important;border-radius:0!important;padding:26px 26px 6px 0!important;border-right:1px solid var(--trait)}
+.v4-etapes li:last-child{border-right:0}
+.nuit .v4-etapes{border-color:var(--trait-n)}.nuit .v4-etapes li{border-color:var(--trait-n)}
+.v4-etapes li::before{background:none!important;width:auto!important;height:auto!important;display:block!important;font:400 44px/1 var(--titre)!important;color:var(--jaune);margin-bottom:14px!important;text-align:left}
+.sable .v4-etapes li::before,.creme .v4-etapes li::before{color:var(--magenta)}
+.v4-etapes b{font-size:21px!important;line-height:1.2!important}
+@media (max-width:960px){.v4-etapes li{border-right:0;border-bottom:1px solid var(--trait);padding:20px 0!important}.nuit .v4-etapes li{border-color:var(--trait-n)}}
+
+/* Formulaires : nets, lisibles, sans pilules */
+.v4-form{border-radius:6px!important;box-shadow:0 40px 80px -50px rgba(20,18,40,.55)!important;background:var(--papier-5c)}
+.v4-form legend{font:400 22px/1.2 var(--titre)!important;letter-spacing:0!important;text-transform:none!important;color:var(--encre)!important;margin-bottom:14px!important}
+.v4-form input,.v4-form select,.v4-form textarea{border-radius:4px!important;border:1px solid rgba(28,26,55,.28)!important;background:#fff}
+.v4-form input:focus,.v4-form textarea:focus{border-color:var(--encre)!important;box-shadow:0 0 0 3px rgba(246,181,20,.45)!important}
+.v4-choix span{border-radius:4px!important;border:1px solid rgba(28,26,55,.28)!important;font-weight:600!important}
+.v4-choix input:checked+span{background:var(--encre)!important;border-color:var(--encre)!important}
+.v4-envoyer{border-radius:4px!important}
+.v4-merci svg{border-radius:50%}
+
+/* Questions : la serif, de l'air */
+.v4-faq{border-top:1px solid var(--trait);max-width:920px}
+.v4-faq summary{font:400 clamp(19px,1.7vw,23px)/1.3 var(--titre)!important;padding:24px 0!important}
+.v4-faq summary::after{background-color:transparent!important;box-shadow:inset 0 0 0 1px var(--trait)}
+.v4-faq details p{font-size:17px!important}
+
+/* Appel final : une phrase, deux gestes, sur la photo du lieu */
+.v4-appel{border-radius:0!important;background:var(--encre)!important;padding:clamp(44px,7vw,96px) clamp(24px,6vw,88px)!important}
+.v4-appel::before{background:none!important;border-top:1px solid var(--trait-n);inset:22px!important;border:1px solid var(--trait-n);pointer-events:none}
+.v4-appel h2{font-size:clamp(34px,4.4vw,62px)!important;line-height:1.02!important}
+.v4-appel p{font-size:18px}
+.v4-appel .btn.clair{background:var(--jaune)!important;color:var(--encre)!important}
+
+/* ---------- Occasions : une liste éditoriale (remplace les cartes) ---------- */
+.v5-occ{list-style:none;margin:clamp(30px,4vw,52px) 0 0;padding:0;border-top:1px solid var(--trait)}
+.v5-occ li{border-bottom:1px solid var(--trait)}
+.v5-occ a{display:grid;grid-template-columns:clamp(96px,12vw,170px) minmax(0,1.1fr) minmax(0,1fr) auto;gap:clamp(18px,3vw,44px);align-items:center;padding:clamp(16px,2vw,24px) 0;text-decoration:none;color:inherit}
+.v5-occ img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;transition:transform .7s var(--e-out)}
+.v5-occ b{font:400 clamp(28px,3.2vw,46px)/1.05 var(--titre);letter-spacing:-.012em}
+.v5-occ span{font-size:16.5px;line-height:1.55;color:var(--encre-d);max-width:40ch}
+.v5-occ i{font-style:normal;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;white-space:nowrap;color:var(--magenta)}
+.v5-occ i svg{width:18px;height:18px;transition:transform .35s var(--e-out)}
+@media (hover:hover) and (pointer:fine){.v5-occ a:hover img{transform:scale(1.04)}.v5-occ a:hover i svg{transform:translateX(5px)}.v5-occ a:hover b{color:var(--magenta)}}
+.v5-occ a:active{opacity:.8}
+.nuit .v5-occ,.nuit .v5-occ li{border-color:var(--trait-n)}.nuit .v5-occ span{color:rgba(255,255,255,.75)}.nuit .v5-occ i{color:var(--jaune)}
+@media (max-width:760px){.v5-occ a{grid-template-columns:96px minmax(0,1fr);gap:6px 16px;align-items:start}.v5-occ img{grid-row:span 3}.v5-occ b{font-size:26px}.v5-occ span{font-size:15px}.v5-occ i{font-size:14px}}
+
+/* ---------- Portes de l'accueil : trois colonnes éditoriales, décalées ---------- */
+.v4-portes{gap:clamp(18px,2.6vw,40px)!important;align-items:start}
+.v4-porte{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;color:var(--encre)!important}
+.v4-porte img{border-radius:3px!important;aspect-ratio:4/5!important;transition:transform .9s var(--e-out)}
+.v4-porte .fl{display:none!important}
+.v4-porte-txt{background:none!important;padding:18px 0 0!important}
+.v4-porte b{font-size:clamp(26px,2.6vw,38px)!important;line-height:1.05!important}
+.v4-porte span{font-size:16px!important;color:var(--encre-d)!important;margin-top:10px!important}
+.v4-porte-txt::after{content:"Découvrir";display:inline-block;margin-top:14px;font-weight:700;font-size:15px;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+@media (min-width:961px){.v4-portes>.v4-porte:nth-child(2){margin-top:72px}}
+@media (hover:hover) and (pointer:fine){.v4-porte:hover img{transform:scale(1.025)}}
+@media (max-width:960px){.v4-porte img{aspect-ratio:4/3!important}}
+
+/* ---------- Pied ---------- */
+.eq-pied{background:var(--encre);padding-top:clamp(56px,7vw,96px)}
+.v4-pied-plan h3{font:400 22px/1.2 var(--titre)!important;letter-spacing:0!important;text-transform:none!important;color:var(--jaune-c)!important;margin-bottom:16px!important}
+.v4-pied-plan a,.v4-pied-plan li{font-size:15.5px;font-weight:500;color:rgba(255,255,255,.82)}
+.v4-pied-plan ul{gap:10px}
+
+/* ---------- Barre flottante (téléphone) : sobre ---------- */
+@media (max-width:760px){
+ .k-barre{border-radius:8px!important;background:var(--encre)!important;padding:6px!important;left:10px!important;right:10px!important;box-shadow:0 20px 40px -18px rgba(20,18,40,.6)!important;border:0!important}
+ .k-barre a{border-radius:5px!important;min-height:48px!important}
+ .k-barre .k-b1{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--trait-n)!important}
+ .k-barre .k-b2{background:var(--magenta)!important;color:#fff!important;border:0!important}
+ .k-barre .k-b2 small,.k-barre .kb-sous{color:rgba(255,255,255,.8)!important}
+}
+
+/* ===================================================================
+   ACCUEIL · le diptyque
+   =================================================================== */
+.v5-dip{position:relative;background:var(--encre);color:#fff;isolation:isolate}
+.v5-dip-photos{position:relative;display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 72px);min-height:560px;max-height:980px}
+.v5-dip-photos figure{position:relative;margin:0;overflow:hidden}
+.v5-dip-photos img{width:100%;height:100%;object-fit:cover;display:block}
+.v5-dip-photos .g img{object-position:center 58%}
+.v5-dip-photos .d img{object-position:center 22%}
+.v5-dip-photos figcaption{position:absolute;top:22px;font:italic 400 17px/1.3 "Instrument Serif",Georgia,serif;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.v5-dip-photos .g figcaption{left:var(--pad)}
+.v5-dip-photos .d figcaption{right:var(--pad);text-align:right}
+.v5-dip-photos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,40,.25) 0%,rgba(20,18,40,0) 22%,rgba(20,18,40,.18) 40%,rgba(20,18,40,.8) 64%,rgba(20,18,40,.95) 100%);pointer-events:none}
+.v5-axe{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(255,255,255,.6) 34%,rgba(255,255,255,0) 50%);z-index:2;transform:translateX(-.5px)}
+.v5-dip-texte{position:absolute;left:0;right:0;bottom:0;z-index:3;padding-bottom:clamp(30px,5vw,64px);text-align:center}
+.v5-marque{font:italic 400 clamp(84px,14.5vw,232px)/.82 "Instrument Serif",Georgia,serif!important;letter-spacing:-.02em!important;color:var(--jaune);margin:0;text-shadow:0 6px 40px rgba(10,8,25,.45)}
+.v5-marque span{display:inline-block}
+.v5-pivot{display:block;width:clamp(28px,3vw,40px);height:auto;margin:6px auto 0;color:#fff}
+.v5-dip-axe{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;max-width:760px;margin:12px auto 0;font:400 clamp(17px,1.7vw,23px)/1.2 var(--titre)}
+.v5-dip-axe span:first-child{text-align:right}.v5-dip-axe span:last-child{text-align:left}
+.v5-dip-axe i{width:7px;height:7px;border-radius:50%;background:var(--jaune);display:block}
+.v5-dip-lead{margin:20px auto 0;max-width:52ch;font-size:clamp(16px,1.3vw,18.5px);line-height:1.55;color:rgba(255,255,255,.85)}
+.v5-dip-bas{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.v5-dip-bas .btn.creux{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)!important}
+@media (hover:hover){.v5-dip-bas .btn.creux:hover{background:#fff;color:var(--encre)}}
+.v5-dip .statut{display:inline-flex;align-items:center;gap:8px;margin:18px auto 0;font-size:14px;font-weight:600;color:rgba(255,255,255,.85);background:none!important;padding:0!important;box-shadow:none!important}
+.v5-dip .statut i{width:8px;height:8px;border-radius:50%;background:#e9a23b;display:inline-block}.v5-dip .statut.ouvert i{background:#43c27a}
+/* le geste signé : la balance s'équilibre à l'arrivée */
+@keyframes v5-fleau{0%{transform:rotate(-2.2deg)}55%{transform:rotate(.8deg)}100%{transform:rotate(0)}}
+@keyframes v5-pese-g{0%{transform:translateY(10px) scale(1.06)}100%{transform:none}}
+@keyframes v5-pese-d{0%{transform:translateY(-10px) scale(1.06)}100%{transform:none}}
+.v5-dip-photos .g img{animation:v5-pese-g 1.6s var(--e-out) both}
+.v5-dip-photos .d img{animation:v5-pese-d 1.6s var(--e-out) both}
+.v5-pivot .bras{transform-origin:50% 30%;animation:v5-fleau 1.8s var(--e-out) .2s both}
+@media (prefers-reduced-motion:reduce){.v5-dip-photos img,.v5-pivot .bras{animation:none!important}}
+@media (max-width:760px){
+ .v5-dip-photos{height:calc(100svh - 104px);min-height:600px;max-height:760px}
+ .v5-dip-photos figcaption{top:14px;font-size:14.5px}
+ .v5-dip-photos .g figcaption{left:14px}.v5-dip-photos .d figcaption{right:14px}
+ .v5-dip-photos::after{background:linear-gradient(180deg,rgba(20,18,40,.3) 0%,rgba(20,18,40,0) 16%,rgba(20,18,40,.2) 30%,rgba(20,18,40,.85) 50%,rgba(20,18,40,.96) 100%)}
+ .v5-axe{background:linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(255,255,255,.6) 22%,rgba(255,255,255,0) 36%)}
+ .v5-dip-texte{padding:0 0 26px}
+ .v5-marque{font-size:clamp(76px,23vw,104px)!important}
+ .v5-pivot{width:26px;margin-top:2px}
+ .v5-dip-axe{font-size:15px;gap:10px;margin-top:8px}
+ .v5-dip-lead{font-size:15.5px;margin-top:14px}
+ .v5-dip .statut{margin-top:12px;font-size:13px}
+ .v5-dip-bas{margin-top:16px;gap:8px}
+ .v5-dip-bas .btn{flex:1 1 100%;min-height:50px}
+}
+/* la barre flottante n'arrive qu'après le héros : le premier écran a déjà ses deux gestes */
+body:has(.v5-dip,.v4-heros) .k-barre.haut:not(.vis){transform:translateY(calc(100% + 80px))}
+
+/* Bandeau des fêtes : une seule ligne, une seule fois */
+.v5-fetes{background:var(--jaune);color:var(--encre)}
+.v5-fetes .env{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap;min-height:58px;padding-top:10px;padding-bottom:10px;text-align:center}
+.v5-fetes p{margin:0;font-weight:600;font-size:15.5px}
+.v5-fetes p b{font:400 19px/1.2 var(--titre);margin-right:6px}
+.v5-fetes a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px;color:var(--encre);white-space:nowrap}
+.v5-fetes a svg{width:17px;height:17px;transition:transform .3s var(--e-out)}
+@media (hover:hover){.v5-fetes a:hover svg{transform:translateX(4px)}}
+@media (max-width:640px){.v5-fetes .env{gap:0 14px;padding-top:8px;padding-bottom:8px}.v5-fetes p{font-size:14px}.v5-fetes p b{display:block;font-size:18px;margin:0}}
+.v5-fetes[hidden]{display:none}
+
+/* La carte du moment : deux plats en grand, puis la carte */
+.v5-plats{display:grid;grid-template-columns:1.3fr .7fr;max-width:1060px;gap:clamp(14px,2vw,26px);margin:0 0 clamp(36px,5vw,64px)}
+.v5-plats figure{margin:0}
+.v5-plats img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.v5-plats figure:last-child img{aspect-ratio:4/5}
+.v5-plats figcaption{padding-top:10px;font:italic 400 17px/1.3 "Instrument Serif",Georgia,serif;color:var(--encre-d)}
+.v5-plats figure:last-child{margin-top:clamp(40px,8vw,120px)}
+@media (max-width:640px){.v5-plats{grid-template-columns:1fr 1fr;gap:12px}.v5-plats figure:last-child{margin-top:44px}.v5-plats img,.v5-plats figure:last-child img{aspect-ratio:3/4}.v5-plats figcaption{font-size:15px}}
+#menu{padding-top:clamp(72px,10vw,140px)}
+#menu .titre h2,#reserver .titre h2,.eq-offrir h2,#avis h2,.eq-infos h2,.eq-jeu h2{font-size:clamp(36px,4.6vw,66px)!important;line-height:1.02!important}
+.cdm-note{background:none!important;box-shadow:none!important;border-radius:0!important;border-top:1px solid var(--trait)!important;padding:16px 0!important}
+.cdm-note b{font:400 21px/1.25 var(--titre)!important}
+.cdm-page{border-radius:3px!important}
+.regime{border-radius:4px!important;background:var(--sable-5)!important;box-shadow:none!important}
+.regime h3{font:400 24px/1.2 var(--titre)!important}
+.eq-habitue{border-radius:4px!important;box-shadow:none!important;background:transparent!important;border:1px solid var(--trait)}
+.eq-sec{background:var(--papier-5)}
+.eq-sec.voy,.eq-sec.eq-fetes{background:var(--encre)!important;color:#fff} /* sections de nuit : le fond papier les rendait illisibles (it. 2) */
+.eq-offrir{background:var(--sable-5)!important}
+.eq-jeu{background:var(--encre)!important}
+.eq-jeu-lots li{border-radius:4px!important}
+.eq-infos .carte,.eq-infos iframe,.eq-infos img{border-radius:4px}
+.avis-carte,.k-avis .avis,.avis{border-radius:4px!important}
+.eq-bande{display:none!important}
+.v4-ruban{display:none}
+.v4-sec:has(>.v4-ruban){display:none}
+
+/* ===================================================================
+   Itération 3 · Cuisine (et blocs partagés) : fin de l'ancienne grammaire
+   cartes pastel, cartes blanches, pavés jaune et magenta → la même voix que l'accueil :
+   photo nette, titre serif, texte dessous, filets fins. */
+.eq-hero .sous,.sceau b,.plat h3,.equi h3,.fait h3,.eq-cdm-liste b,.suivre-carte h3,.fiche h3,.bloc h3,.vie-tete h3,.eq-photos .reel .reel-txt b,.eq-jeu-cartes .c b,.cdm-note b,.regime h3,.prod h3,.note-avis b,.voy-carte h3,.eq-vers-jeu b,.f-prix b,.fetes-carte h3{font-family:var(--titre)!important;font-weight:400!important;letter-spacing:-.01em!important}
+.tag{background:var(--papier-5c)!important;color:var(--encre)!important;border-radius:2px!important;letter-spacing:.1em}
+
+/* Voyages (sur la nuit) : deux récits, pas deux cartes */
+.voy-grille{gap:clamp(28px,4vw,56px)!important}
+.voy-carte{background:none!important;color:#fff!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.voy-img{border-radius:3px;background:none!important}
+.voy-txt{padding:20px 0 0!important}
+.voy-carte h3{font-size:clamp(26px,2.4vw,34px)!important;color:#fff}
+.trajet{color:var(--jaune-c)!important}
+.voy-sous{color:rgba(255,255,255,.72)!important}
+.voy-txt>p.hist{color:rgba(255,255,255,.84);font-size:16.5px!important;line-height:1.6!important;max-width:58ch}
+.voy-prix{background:none!important;color:var(--jaune-c)!important;box-shadow:inset 0 0 0 1px rgba(255,203,77,.55);border-radius:2px!important;font-family:var(--titre);font-weight:400!important}
+.voy-ici{background:none!important;border-radius:0!important;border-left:2px solid var(--jaune);padding:2px 0 2px 16px!important;color:rgba(255,255,255,.88)}
+.voy-ici b{color:var(--jaune-c)!important}
+.voy-chef{background:none!important;box-shadow:none!important;border-top:1px solid var(--trait-n);border-radius:0!important;padding:30px 0 0!important}
+
+/* Sept produits : un rail de fiches légendées, sans pastel */
+.prod{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;width:min(300px,74vw)!important}
+.prod-img{border-radius:3px}
+.prod-txt{padding:16px 2px 0!important}
+.prod h3{font-size:24px!important;line-height:1.12!important}
+.prod .lat{color:var(--encre-d)!important}
+.prod li{font-size:15px!important}
+.prod li::before{background:var(--jaune)!important}
+.prod .ici{background:none!important;border-radius:0!important;border-top:1px solid var(--trait);padding:12px 0 0!important;font-size:14.5px!important}
+.prods-nav>button{background:transparent!important;color:var(--encre)!important;box-shadow:inset 0 0 0 1.5px var(--encre)}
+.saison{background:none!important;border:0!important;border-left:2px solid var(--jaune)!important;border-radius:0!important;padding:4px 0 4px 18px!important;font-weight:500!important;color:var(--encre-d)}
+
+/* La carte en photos : planche légendée */
+.eq-menu{gap:28px 20px!important}
+.plat{background:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
+.plat .img{border-radius:3px}
+.plat .txt{padding:14px 0 4px!important}
+.plat h3{font-size:22px!important;line-height:1.15}
+.plat.grand h3{font-size:32px!important}
+.plat p{font-size:15px!important;color:var(--encre-d)!important}
+.mot{background:none!important;color:var(--encre)!important;border-radius:0!important;border-top:1.5px solid var(--encre);border-bottom:1px solid var(--trait);padding:30px 0!important}
+.mot .q{color:var(--magenta)!important}
+.mot p{font-family:var(--titre)!important;font-weight:400!important;font-size:clamp(22px,2vw,28px)!important;line-height:1.35!important}
+.mot cite{color:var(--encre-d)!important}
+.equi{background:none!important;border-radius:0!important;border-top:1.5px solid var(--encre);border-bottom:1px solid var(--trait);padding:30px 0!important}
+.equi h3{font-size:30px!important}
+.equi p{font-weight:400!important;color:var(--encre-d)!important}
+
+/* La carte du moment : notes en liste, pages du menu sans ombre rose */
+.cdm-note{background:none!important;border:0!important;border-top:1px solid var(--trait)!important;border-radius:0!important;padding:14px 0 6px!important}
+.cdm-note b{font-size:19px!important}
+.cdm-page{border-radius:3px!important;box-shadow:0 0 0 1px var(--trait),0 34px 60px -42px rgba(28,26,55,.5)!important}
+.regime{background:none!important;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);border-radius:0!important;padding:26px 0!important}
+.eq-vers-jeu{border-radius:3px!important}
+@media (max-width:640px){.plat h3{font-size:19px!important}.plat.grand h3{font-size:26px!important}.mot,.equi{padding:24px 0!important}}
+
+/* Héros des pages : le titre et le chapeau restent lisibles sur une photo claire (salle, fêtes ; it. 3) */
+.v4-heros::after{background:linear-gradient(90deg,rgba(20,18,40,.55) 0%,rgba(20,18,40,.18) 50%,rgba(20,18,40,0) 72%),linear-gradient(180deg,rgba(20,18,40,.4) 0%,rgba(20,18,40,0) 22%,rgba(20,18,40,.08) 44%,rgba(20,18,40,.84) 100%)!important}
+.v4-heros .v4-fil,.v4-heros .v4-fil a{color:rgba(255,255,255,.92)!important;text-shadow:0 1px 10px rgba(20,18,40,.5)}
+.v4-heros .env>p:not(.v4-fil){text-shadow:0 1px 14px rgba(20,18,40,.55)}
+@media (max-width:640px){.v4-heros::after{background:linear-gradient(180deg,rgba(20,18,40,.38) 0%,rgba(20,18,40,0) 20%,rgba(20,18,40,.25) 40%,rgba(20,18,40,.9) 78%)!important}}
+/* Carte du moment au téléphone : les notes débordaient de l'écran */
+@media (max-width:640px){.cdm-notes{grid-template-columns:minmax(0,1fr)!important;margin-left:0!important;margin-right:0!important;max-width:100%}.eq-cdm3,.cdm-txt{min-width:0;max-width:100%}}
+/* it. 4 : le plat détouré du chaulafán reste visible sur la nuit ; plus de filet arc-en-ciel sous la citation */
+.voy-img{background:var(--papier-5c)!important}
+.mot::before,.mot::after{content:none!important;display:none!important}
+/* it. 4 : notes de la carte en liste au téléphone (le carrousel sans cadre semblait coupé) ; les deux plats occupent toute la largeur au bureau */
+@media (max-width:640px){.cdm-notes{display:grid!important;overflow:visible!important;scroll-snap-type:none!important;padding:0!important}.cdm-notes>li{width:auto!important;flex:none!important;min-width:0!important}}
+@media (min-width:900px){.v5-plats{max-width:none!important}}
+/* it. 5 : le nom posé sur la couture du diptyque reste lisible (voile sombre ovale derrière, ombre plus dense) */
+.v5-marque{position:relative;text-shadow:0 2px 6px rgba(10,8,25,.35),0 10px 60px rgba(10,8,25,.7)!important}
+.v5-marque::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,96%);height:190%;transform:translate(-50%,-46%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(20,18,40,.82),rgba(20,18,40,.62) 50%,rgba(20,18,40,0));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.v5-dip-photos::after{background:linear-gradient(180deg,rgba(20,18,40,.25) 0%,rgba(20,18,40,0) 20%,rgba(20,18,40,.3) 40%,rgba(20,18,40,.82) 62%,rgba(20,18,40,.95) 100%)}
+@media (max-width:640px){.v5-dip-photos::after{background:linear-gradient(180deg,rgba(20,18,40,.3) 0%,rgba(20,18,40,0) 16%,rgba(20,18,40,.25) 30%,rgba(20,18,40,.85) 50%,rgba(20,18,40,.96) 100%)}}
+/* it. 5 (audit 11/12 reporté) : entre 861 et 1060 px la carte du moment gardait la colonne flex (titre après les menus) → grille à deux colonnes comme au bureau */
+@media (min-width:861px) and (max-width:1060px){.eq-cdm3:not(:has(.cdm-pages.plus)){display:grid!important;align-items:start;gap:22px 40px}}
+/* pied au téléphone : « Site : MFgraphic » passe à la ligne entier, sans point pendu */
+@media (max-width:420px){.pied-site{display:block;margin-top:2px}.pied-site .pied-sep{display:none}}
+/* it. 6 (second avis Fable) : occasions plus appétissantes (photos agrandies) ; plus de double marge entre deux sections claires qui se suivent */
+.v5-occ a{grid-template-columns:clamp(150px,19vw,280px) minmax(0,1.1fr) minmax(0,1fr) auto}
+.v5-occ img{border-radius:4px}
+@media (max-width:760px){.v5-occ a{grid-template-columns:128px minmax(0,1fr)}}
+.v4-sec.creme + .v4-sec:not(.sable):not(.nuit),.eq-sec:not(.nuit):not(.voy):not(.eq-fetes) + .v4-sec.creme,.v4-sec.creme + .v4-sec.creme{padding-top:clamp(36px,4.5vw,64px)!important}
+/* it. 7 : fin de la double marge aussi en bas (section claire suivie d'une claire) ; héros téléphone moins délavé (voile plus fort au milieu, là où commence le texte) */
+.v4-sec.creme:has(+ .v4-sec:not(.sable):not(.nuit)),.v4-sec.creme:has(+ .v4-sec.creme){padding-bottom:clamp(56px,6vw,96px)!important}
+@media (max-width:640px){.v4-heros::after{background:linear-gradient(180deg,rgba(20,18,40,.45) 0%,rgba(20,18,40,.12) 18%,rgba(20,18,40,.42) 42%,rgba(20,18,40,.92) 74%)!important}}
+/* v5 · façade remontée (Mathys 12/12) : la vitrine sort de sous le titre ; le bas de la photo se fond dans l'encre */
+.v5-dip-photos .d{background:var(--encre)}
+.v5-dip-photos .d img{position:relative;top:var(--monte,-22%);object-position:center 100%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22%);mask-image:linear-gradient(0deg,transparent 0,#000 22%)}
+@media (max-width:760px){.v5-dip-photos .d img{--monte:-34%}}
