@@ -31,7 +31,7 @@ function horaires(){
  tb.innerHTML=ordre.map(function(j){var m=plages(R['midi_'+j]),s=plages(R['soir_'+j]);
   function c(p,t){return p.length?'<td>'+p.map(function(x){return hh(x[0])+' – '+hh(x[1])}).join('<br>')+'</td>':'<td class="ferme">'+t+'</td>'}
   var ferme=!m.length&&!s.length;
-  return '<tr'+(j===auj?' class="auj"':'')+'><th>'+JL[j]+'</th>'+c(m,'fermé')+c(s,'fermé')+'</tr>'}).join('');
+  return '<tr'+(j===auj?' class="auj"':'')+'><th>'+JL[j]+'</th>'+(ferme?'<td class="ferme" colspan="2">fermé</td>':c(m,'fermé')+c(s,'fermé'))+'</tr>'}).join('');
  var fermes=ordre.filter(function(j){return !services(j).length}).map(function(j){return JL[j]});
  var fj=fermes.length?'Fermé le '+fermes.join(' et le '):'Ouvert tous les jours';
  $$('[data-fermes]').forEach(function(e){e.textContent=fj});
@@ -50,6 +50,7 @@ function bandeau(){
  if(CONGES&&auj<=CONGES.b){var r=new Date(CONGES.b);r.setDate(r.getDate()+1);
   txt=(auj>=CONGES.a?'En congés jusqu\'au '+dateCourte(CONGES.b):'Congés du '+dateCourte(CONGES.a)+' au '+dateCourte(CONGES.b))+' · réouverture le '+dateLongue(r);msg=R.conges_message||''}
  else if(R.annonce)txt=R.annonce;
+ var hf=$('#eq-h-fetes');if(hf){var fe=(CONGES&&auj<=CONGES.b);hf.hidden=!fe;hf.querySelector('span').textContent=fe?txt:''}   /* 21/12 : fermetures des fêtes visibles dans « Horaires et accès » */
  b.hidden=!txt;var sp=b.querySelector('span');sp.textContent=txt;if(msg){var m=document.createElement('span');m.className='a-msg';m.textContent=' · '+msg;sp.appendChild(m)}   /* au téléphone, les sous-pages gardent les dates seules */
 }
 function liens(){
@@ -145,7 +146,9 @@ function resa(el){
  function max(){return Math.max(1,+R.max_couverts||16)}
  function slots(d){if(!d)return[];var r=[];services(d.getDay()).forEach(function(p){for(var m=p[0];m<=p[1]-60;m+=30)r.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2))});return r}
  function jours(){var r=[];for(var i=0;r.length<21&&i<60;i++){var d=new Date(auj);d.setDate(d.getDate()+i);var ok=slots(d).length>0&&!enConges(d);if(ok&&i===0){var n=new Date();ok=slots(d).some(function(t){var p=t.split(':');return +p[0]*60+ +p[1]>n.getHours()*60+n.getMinutes()+30})}if(!r.length&&!ok&&!enConges(d))continue;/* premier jour ouvert : pas de cases mortes en tête (05/12) */r.push({d:d,ok:ok,cg:enConges(d)})}return r}
- function valide(){if(S.e===0)return S.date&&S.heure;return CHAMPS.every(function(k){return !errChamp(k)})}
+ /* 21/12 · Astra : une heure passée (ou à moins de 30 min) n'est jamais gardée ni envoyée */
+ function passe(){if(!S.date||!S.heure)return false;var n=new Date(),a=jour0(n),j=jour0(S.date);if(j<a)return true;if(+j!==+a)return false;var p=S.heure.split(':');return (+p[0]*60+ +p[1])<=n.getHours()*60+n.getMinutes()+30}
+ function valide(){if(S.e===0){if(passe())S.heure=null;return S.date&&S.heure}return CHAMPS.every(function(k){return !errChamp(k)})}
  function lignes(){var L=[['Date',S.date&&dateLongue(S.date)],['Heure',S.heure&&S.heure.replace(':',' h ')],['Couverts',S.n+' '+(S.n>1?'personnes':'personne')]];if(S.n>=ACOMPTE_DES)L.push(['Acompte',ACOMPTE+' € à verser après accord']);var nm=((S.f.prenom||'')+' '+(S.f.nom||'')).trim();if(S.e>0&&nm)L.push(['Au nom de',nm]);return L}
  function resume(){return '<h3>Votre demande</h3><dl>'+lignes().map(function(l){return '<div><dt>'+l[0]+'</dt><dd class="'+(l[1]?'':'vide')+'">'+(l[1]?esc(l[1]):'à choisir')+'</dd></div>'}).join('')+'</dl><p>La demande arrive tout de suite chez Equilibrio. Vous recevez un e-mail dès que l\'équipe confirme votre table.</p>'}
  function etapes(){return '<ol class="k-etapes">'+titres.map(function(t,i){return '<li class="'+(i<S.e?'k-ok':i===S.e?'en-cours':'')+'">'+t+'</li>'}).join('')+'</ol>'}
@@ -173,7 +176,8 @@ function resa(el){
  function jourMeme(){if(!S.date||cle(S.date)!==cle(jour0(new Date()))){S.jm=false;return ''}var neuf=!S.jm;S.jm=true;return '<p class="eq-jm'+(neuf?' entre':'')+'" data-jour-meme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Vous réservez pour aujourd\'hui&nbsp;? Appelez-nous au <a href="tel:'+TELI+'">'+TEL+'</a>&nbsp;: on vous garde la table plus vite.</span></p>'}
  function rendu(){var af=document.activeElement,da=af&&el.contains(af)&&af.dataset||{},ou=da.jour?'[data-jour="'+da.jour+'"]':da.heure?'[data-heure="'+da.heure+'"]':da.pas?'[data-pas="'+da.pas+'"]':'';var sx=(el.querySelector('.k-defile')||{}).scrollLeft;el.innerHTML='<div class="k-corps">'+etapes()+corps()+'</div><aside class="k-resume" aria-live="polite">'+resume()+'</aside>';var d2=el.querySelector('.k-defile');if(d2&&sx)d2.scrollLeft=sx;anim=false;if(ou){var rf=el.querySelector(ou);if(rf&&rf.disabled)rf=el.querySelector('[data-pas]:not([disabled])');if(rf)rf.focus({preventScroll:true})}}
  function envoyer(){
-  if(S.f.site)return;S.envoi=true;S.err='';rendu();
+  if(S.f.site)return;
+  if(passe()){S.heure=null;S.err0='Cette heure est passée entre-temps : choisissez-en une autre.';if(history.state&&history.state.resa){history.back();return}S.e=0;rendu();return}S.envoi=true;S.err='';rendu();
   var corps={type:'resa',jour:cle(S.date),heure:S.heure,couverts:S.n,prenom:S.f.prenom,nom:S.f.nom,tel:S.f.tel,email:S.f.email,note:S.f.note||'',sans_nouvelles:!!S.f.sans_nouvelles,site:S.f.site||'',src:window.eqSource&&eqSource()};
   var ctl=window.AbortController?new AbortController():null,minu=setTimeout(function(){if(ctl)ctl.abort()},25000);
   fetch(API,{method:'POST',body:JSON.stringify(corps),signal:ctl&&ctl.signal}).then(function(r){return r.json()}).then(function(d){clearTimeout(minu);S.envoi=false;
@@ -182,7 +186,7 @@ function resa(el){
   .catch(function(){clearTimeout(minu);S.envoi=false;S.err='La connexion a coupé, la demande n\'est pas partie. Réessayez ou appelez-nous.';rendu()});
  }
  el.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
-  if(d.jour){S.date=lit(d.jour);if(S.heure&&slots(S.date).indexOf(S.heure)<0)S.heure=null;if(S.heure)S.err0=''}
+  if(d.jour){S.date=lit(d.jour);if(S.heure&&(slots(S.date).indexOf(S.heure)<0||passe()))S.heure=null;if(S.heure)S.err0=''}
   else if(d.heure){S.heure=d.heure;S.err0=''}
   else if(d.pas)S.n=Math.max(1,Math.min(max(),S.n+ +d.pas));
   else if('suiv' in d){if(!valide()){S.err0=S.date?'Touchez une heure ci-dessus pour continuer.':'Touchez un jour ci-dessus pour continuer.';rendu();var g=el.querySelector(S.date?'.k-grille':'.k-defile');if(g)g.scrollIntoView({block:'center',behavior:reduit?'auto':'smooth'});return}S.err0='';S.e=1;anim=true;history.pushState({resa:1},'');rendu();var f=el.querySelector('input');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:reduit?'auto':'smooth'});return}
