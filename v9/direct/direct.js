@@ -919,7 +919,7 @@ ${rue('M0 230H760', 'm-nat', .67)}
     const fEt = i => i < 5 ? seg(p, SC[i], SC[i + 1]) : i === 5 ? m : seg(p, SC[5], SC[6]);
     etapesLi.forEach((li, i) => { const etat = i < idx ? 'fait' : i === idx ? 'en-cours' : 'a-faire'; if (li.dataset.etat !== etat) li.dataset.etat = etat;
       const bar = li.__b || (li.__b = li.querySelector('.dx-etape__barre b')), f = i < idx ? 1 : i === idx ? fEt(i) : 0;
-      if (li.__f !== f) { bar.style.transform = `scaleX(${f.toFixed(3)})`; li.__f = f; } });
+      if (li.__f !== f) { bar.style.transform = `${format === 'tel' && !calme ? 'scaleY' : 'scaleX'}(${f.toFixed(3)})`; li.__f = f; } });
     const fini = p >= .965; if (fini !== estFini) { racine.classList.toggle('is-fini', fini); estFini = fini; }
     if (idx !== dernierIdx || derniereLeg === null) { const c = DATA[cle], txt = idx < 0 ? c.intro : idx > 6 ? 'Fini. En ligne en 48 h. Le vôtre, je le prépare gratuitement.' : c.leg[idx];
       if (txt !== derniereLeg) { legende.innerHTML = `<span>${txt}</span>`; derniereLeg = txt; } dernierIdx = idx; }
@@ -949,6 +949,26 @@ ${rue('M0 230H760', 'm-nat', .67)}
 
   function jouer() { if (calme) return; mode = 'auto'; t0 = performance.now(); actuel = cible = 0; ct = 0; rendre(0); relancer(); }
   rejouer.addEventListener('click', jouer);
+
+  /* 22/12 · Téléphone : un visiteur glissait de côté, la barre horizontale le suggérait. Le rail est devenu vertical (v9.css)
+     et glisser de côté marche aussi : une étape en avant ou en arrière, par le vrai défilement de la page. */
+  const FINS = [SC[1], SC[2], SC[3], SC[4], P_GEL, P_GEL + D_MOD, 1 + D_MOD].map(v => v / (1 + D_MOD));
+  const allerEtape = sens => {
+    const q = lireDefile(), cible = sens > 0 ? FINS.find(f => f > q + .012) : [0, ...FINS].reverse().find(f => f < q - .012);
+    if (cible === undefined) return;
+    const r = piste.getBoundingClientRect(), y = scrollY_() + r.top + (cible - (cible > 0 && cible < 1 ? .004 : 0)) * (r.height - innerHeight);
+    scrollTo({ top: y, behavior: 'smooth' });
+  };
+  const scrollY_ = () => globalThis.scrollY; // « scrollY » est ici la fonction de la page filmée
+  const colle = $('.dx-colle'); let doigt = null;
+  colle.addEventListener('touchstart', e => { const t = e.touches[0]; doigt = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+  colle.addEventListener('touchcancel', () => { doigt = null; }, { passive: true });
+  colle.addEventListener('touchend', e => {
+    if (!doigt || calme || format !== 'tel') return;
+    const t = e.changedTouches[0], dx = t.clientX - doigt.x, dy = t.clientY - doigt.y, x0 = doigt.x; doigt = null;
+    if (x0 < 24 || Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // bord gauche : le retour d'iOS
+    reprendre(); allerEtape(dx < 0 ? 1 : -1);
+  }, { passive: true });
   puces.forEach(p => p.addEventListener('click', () => {
     if (p.dataset.cle === cle) { jouer(); return; }
     cle = p.dataset.cle;
