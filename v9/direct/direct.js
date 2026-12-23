@@ -415,7 +415,7 @@ bloc.querySelector('form').addEventListener('submit', (e) => {
       zoom: { tel: { s: 1.8, ox: 8, oy: 0 } },
       etapes: ['Le code', 'Accueil et atelier', 'Les services', 'Les horaires', 'Carte et itinéraire', 'Appels et visites'],
       intro: 'Voici le site actuel du Garage L.A.1. Descendez : je le refais.',
-      leg: ['', 'L’atelier plein cadre, le nom, le téléphone, un bouton : ce qu’un client cherche en trois secondes.', 'Cinq services, dits comme un garagiste les dit.', 'Les horaires de la semaine, le jour d’aujourd’hui en couleur.', 'Une carte dessinée pour lui, le trajet depuis chez vous, « ouvert » calculé à l’heure.', 'Un site clair rapporte des appels et des itinéraires.'],
+      leg: ['', 'L’atelier plein cadre, le nom, le téléphone, un bouton : ce qu’un client cherche en trois secondes.', 'Six services, dits comme un garagiste les dit.', 'Les horaires de la semaine, le jour d’aujourd’hui en couleur.', 'Une carte dessinée pour lui, le trajet depuis chez vous, « ouvert » calculé à l’heure.', 'Un site clair rapporte des appels et des itinéraires.'],
       heures: jours(d => d >= 1 && d <= 5 ? [[H(9), H(17, 30)]] : d === 6 ? [[H(10), H(13)]] : null),
       arbo: [['index.html', 214], ['css/theme.css', 0], ['css/atelier.css', 188], ['js/itineraire.js', 0], ['js/horaires.js', 96], ['js/carte-data.js', 143], ['js/formulaire.js', 71], ['img/', 0], ['carte-data.json', 54]],
       build: { nom: 'garage-la1', mod: 41, html: '7,18', css: '21,80', js: '14,12', gz: ['2,44', '5,02', '5,77'], ms: 812, tests: [['itineraire.test.js', 6, 41], ['horaires.test.js', 9, 18]], img: 9, kb: '512,4', fichiers: 22 },
@@ -592,11 +592,12 @@ ${rue('M0 230H760', 'm-nat', .67)}
 
   /* — Lugina — */
   function dateResa() { const d = new Date(); d.setDate(d.getDate() + 2); if (d.getDay() === 1) d.setDate(d.getDate() + 1); return d; }
+  const moisVus = lun => { const f = new Date(lun); f.setDate(lun.getDate() + 13); const a = MOIS[lun.getMonth()], z = `${MOIS[f.getMonth()]} ${f.getFullYear()}`; return lun.getMonth() === f.getMonth() ? z : `${a} – ${z}`; };
   function calendrier() {
     const t = new Date(), lun = new Date(t); lun.setDate(t.getDate() - ((t.getDay() + 6) % 7)); const cible = dateResa(), cases = [];
     for (let i = 0; i < 14; i++) { const d = new Date(lun); d.setDate(lun.getDate() + i); const ferme = d.getDay() === 1, passe = d < new Date(t.getFullYear(), t.getMonth(), t.getDate()), cb = d.toDateString() === cible.toDateString();
       cases.push(`<span class="l-j${ferme ? ' is-ferme' : ''}${passe ? ' is-passe' : ''}${cb ? ' is-on is-cible' : ''}"${cb ? ' data-on="0.70"' : ''}${R('pop', (.668 + i * .0012).toFixed(4), (.688 + i * .0012).toFixed(4))}>${d.getDate()}</span>`); }
-    return { html: cases.join(''), mois: `${MOIS[cible.getMonth()]} ${cible.getFullYear()}`, lib: `${JOURS_C[cible.getDay()]} ${cible.getDate()} ${MOIS[cible.getMonth()]}` };
+    return { html: cases.join(''), mois: moisVus(lun), lib: `${JOURS_C[cible.getDay()]} ${cible.getDate()} ${MOIS[cible.getMonth()]}` };
   }
   function pageLugina() {
     const cal = calendrier(), cr = ['9 h 00', '9 h 45', '10 h 30', '11 h 15', '14 h 00', '14 h 45', '15 h 30', '16 h 15'];
@@ -921,7 +922,7 @@ ${rue('M0 230H760', 'm-nat', .67)}
       const bar = li.__b || (li.__b = li.querySelector('.dx-etape__barre b')), f = i < idx ? 1 : i === idx ? fEt(i) : 0;
       if (li.__f !== f) { bar.style.transform = `${format === 'tel' && !calme ? 'scaleY' : 'scaleX'}(${f.toFixed(3)})`; li.__f = f; } });
     const fini = p >= .965; if (fini !== estFini) { racine.classList.toggle('is-fini', fini); estFini = fini; }
-    if (idx !== dernierIdx || derniereLeg === null) { const c = DATA[cle], txt = idx < 0 ? c.intro : idx > 6 ? 'Fini. En ligne en 48 h. Le vôtre, je le prépare gratuitement.' : c.leg[idx];
+    if (idx !== dernierIdx || derniereLeg === null) { const c = DATA[cle], txt = idx < 0 ? (mode === 'auto' ? c.intro.replace(/ Descendez\s?: je/, ' Je').replace(/ Descendez\./, '') : c.intro) : idx > 6 ? 'Fini. En ligne en 48 h. Le vôtre, je le prépare gratuitement.' : c.leg[idx];
       if (txt !== derniereLeg) { legende.innerHTML = `<span>${txt}</span>`; derniereLeg = txt; } dernierIdx = idx; }
   }
 
@@ -945,24 +946,32 @@ ${rue('M0 230H760', 'm-nat', .67)}
   }
   const relancer = () => { if (!raf && visible && !document.hidden && !calme) { prec = performance.now(); raf = requestAnimationFrame(image); } };
   const auDefile = () => { if (calme || mode !== 'defile') return; cible = lireDefile(); relancer(); };
+  let change = 0, lancer = false; // changement de commerce en attente ; lecture à lancer ensuite, sauf si le visiteur a bougé
   let doigt = null, vise = null; // téléphone : le doigt posé, et l'arrêt demandé tant que le défilement doux court
-  /* Téléphone : après « Rejouer » ou un autre commerce, la page n'a pas bougé ; on la cale sur l'image affichée (collée, donc sans saut à l'écran).
+  /* Téléphone et ordinateur : après « Rejouer » ou un autre commerce, la page n'a pas bougé ; on la cale sur l'image affichée (collée, donc sans saut à l'écran).
      Sauf si l'on remonte depuis le haut de la section : on la quitte. */
   const caler = e => {
     const r = piste.getBoundingClientRect(), t = e && e.touches && e.touches[0];
-    if (format !== 'tel' || r.top > innerHeight * .25 || r.bottom < innerHeight * .75) return;
+    if (r.top > innerHeight * .25 || r.bottom < innerHeight * .75) return;
+    if (e && e.deltaY < 0 && r.top > -8) return; // molette vers le haut, au début : on quitte la section
     if (t && doigt && r.top > -8 && t.clientY - doigt.y > Math.abs(t.clientX - doigt.x)) return;
     scrollTo({ top: globalThis.scrollY + r.top + auDefilement(actuel) * (r.height - innerHeight), behavior: 'instant' });
   };
   const reprendre = e => { if (mode !== 'defile' && !calme) { caler(e); mode = 'defile'; racine.classList.remove('is-auto'); cible = lireDefile(); relancer(); } };
   addEventListener('scroll', auDefile, { passive: true });
-  addEventListener('touchmove', reprendre, { passive: true });
-  addEventListener('wheel', e => { vise = null; reprendre(e); }, { passive: true });
-  addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) { vise = null; reprendre(); } });
+  let depart = null;
+  addEventListener('touchstart', e => { depart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  addEventListener('touchmove', e => { // deux doigts : c'est un zoom, la page ne bouge pas
+    if (!depart || e.touches.length > 1 || Math.hypot(e.touches[0].clientX - depart.x, e.touches[0].clientY - depart.y) < 10) return;
+    lancer = false; reprendre(e);
+  }, { passive: true });
+  addEventListener('wheel', e => { vise = null; lancer = false; reprendre(e); }, { passive: true });
+  addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key) && !e.target.closest('input,textarea,button')) { vise = null; lancer = false; reprendre(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else relancer(); });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { racine.classList.add('is-vu'); if (mode === 'defile') cible = lireDefile(); relancer(); } else { cancelAnimationFrame(raf); raf = 0; } }, { rootMargin: '80px 0px' }).observe(piste);
 
-  function jouer() { if (calme) return; mode = 'auto'; vise = null; racine.classList.add('is-auto'); t0 = performance.now(); actuel = cible = 0; ct = 0; rendre(0); relancer(); }
+  function jouer() { if (calme) return; mode = 'auto'; vise = null; racine.classList.add('is-auto'); t0 = performance.now(); actuel = cible = 0; ct = 0; derniereLeg = null; rendre(0); relancer();
+    const haut = piste.getBoundingClientRect().top; if (haut > 0) scrollBy({ top: haut, behavior: 'smooth' }); } // section entière à l'écran dès le lancement : la fin reste atteignable
   rejouer.addEventListener('click', jouer);
 
   /* 22/12 · Téléphone : un visiteur glissait de côté, la barre horizontale le suggérait. Le rail est devenu vertical (v9.css)
@@ -991,11 +1000,14 @@ ${rue('M0 230H760', 'm-nat', .67)}
     cle = p.dataset.cle;
     if (calme) { construire(); dimensionner(); mesurer(); rendre(1); return; }
     toile.classList.add('is-change');
-    setTimeout(() => { construire(); dimensionner(); mesurer(); rendre(0); requestAnimationFrame(() => { toile.classList.remove('is-change'); jouer(); }); }, 200);
+    lancer = true; clearTimeout(change);
+    change = setTimeout(() => { construire(); dimensionner(); mesurer(); if (lancer) rendre(0); else { mode = 'defile'; actuel = cible = lireDefile(); rendre(actuel); }
+      requestAnimationFrame(() => { toile.classList.remove('is-change'); if (lancer) jouer(); }); }, 200);
   }));
 
   /* ---------- Mise en place ---------- */
   function installer() {
+    cancelAnimationFrame(raf); raf = 0; mode = 'defile'; vise = null; // une lecture en cours s'arrête là
     calme = RM.matches; racine.classList.toggle('dx--calme', calme); racine.classList.remove('is-auto'); if (calme) racine.classList.add('is-vu');
     format = MQ.matches ? 'tel' : 'bureau';
     construire(); dimensionner(); mesurer();
