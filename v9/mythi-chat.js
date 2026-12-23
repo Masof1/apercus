@@ -11,8 +11,8 @@
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CLE = 'mythi-chat-v1';
 
-  var ta = f.querySelector('textarea'), saisie = f.querySelector('.saisie'), q = f.querySelector('.saisie-q');
-  var bouton = f.querySelector('button[type=submit]'), bas = f.querySelector('.saisie-b'), note = null;
+  var ta = f.querySelector('textarea'), saisie = f.querySelector('.saisie');
+  var bouton = f.querySelector('button[type=submit]'), bas = f.querySelector('.saisie-b');
   var gen = 0, reessai = '', hist = [], occupe = false, fini = false, fil, entete, suite, ecrit, ph = '';
   /* ia.js remet un exemple dans la saisie à chaque focus : en conversation, on garde le nôtre */
   function indice(t) { ph = t; ta.placeholder = t; }
@@ -22,7 +22,7 @@
   var css = d.createElement('style');
   css.textContent = [
     '.mc-on .puces{display:none}',
-    '.mc-on .saisie-q{display:none}',
+    '.mc-on .saisie-q[for=tache]{display:none}',
     '.mc-tete{display:flex;align-items:center;gap:10px;margin:0 0 10px}',
     '.mc-tete img{width:34px;height:34px;border-radius:50%;background:var(--fond-2);flex:none}',
     '.mc-tete b{display:block;font-size:15px;line-height:1.2;color:var(--encre)}',
@@ -100,7 +100,7 @@
   function raz() {
     gen++; reessai = ''; if (ecrit) { ecrit.remove(); ecrit = null; }
     hist = []; fini = false; occupe = false; garder();
-    f.classList.remove('mc-fini');
+    f.classList.remove('mc-fini'); if (window.MF && MF.fermerRappel) MF.fermerRappel();
     try { sessionStorage.removeItem(CLE); } catch (e) {}
     fil.innerHTML = ''; ta.disabled = false; bouton.disabled = false;
     indice('Quel travail vous prend le plus de temps ?'); ta.value = ''; ta.focus();
@@ -112,7 +112,8 @@
     garder();
   }
 
-  window.MF = window.MF || {}; MF.conversation = function () { return hist.map(function (m) { return { role: m.role, content: m.content }; }); };
+  window.MF = window.MF || {}; MF.question = function () { return reessai; }; /* Mythi en panne : le travail décrit part quand même avec le numéro */
+  MF.conversation = function () { return hist.map(function (m) { return { role: m.role, content: m.content }; }); };
 
   /* ---------- Envoi ---------- */
   function envoyer() {
@@ -150,7 +151,8 @@
       hist.push({ role: 'assistant', content: r.texte, sig: r.sig });
       bulle('assistant', r.texte, true);
       if (r.restant === 0) {
-        setTimeout(function () { bulle('assistant', 'C’est la fin de cette démo. Laissez votre numéro : Mathys vous rappelle, le diagnostic de 30 minutes est offert.', true, true); }, reduit ? 0 : 900);
+        var g = gen;
+        setTimeout(function () { if (g === gen) bulle('assistant', 'C’est la fin de cette démo. Laissez votre numéro : Mathys vous rappelle, le diagnostic de 30 minutes est offert.', true, true); }, reduit ? 0 : 900);
         fermer('On continue avec Mathys sur WhatsApp');
       }
     } else {
@@ -163,7 +165,7 @@
       else if (u) { reessai = u.content; indice('Réessayer : ' + u.content.slice(0, 40) + '…'); }
     }
     garder();
-    if (!fini && matchMedia('(hover: hover)').matches) ta.focus({ preventScroll: true });
+    if (!fini && matchMedia('(hover: hover)').matches && !(d.activeElement && d.activeElement.closest('#rappel'))) ta.focus({ preventScroll: true });
   }
 
   /* Le formulaire part dans le chat, plus dans le mail (capture : passe avant ia.js) */

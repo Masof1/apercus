@@ -44,7 +44,8 @@
   var m = (location.search.match(/[?&]m=([a-z0-9-]+)(&|$)/) || [])[1];
   if (!m || /^(site-internet|crm|equilibrio|mentions|accueil|realisations|ia$|v9$)|immobarkus/.test(m)) return;
   h.classList.add('attend');
-  setTimeout(function () { h.classList.remove('attend'); }, 2500);
+  var tard = false; /* après 2,5 s, l'accueil habituel s'affiche et ne change plus : le visiteur écrit peut-être déjà */
+  setTimeout(function () { tard = true; h.classList.remove('attend'); }, 2500);
   window.MFvenu = fetch('/' + m + '/', { priority: 'high' }).then(function (r) {
     if (!r.ok) throw 0;
     if (!r.body || !window.TextDecoder) return r.text();
@@ -54,7 +55,7 @@
     var x = document.createElement('textarea'); x.innerHTML = (t.match(/<title>([^<]+)/) || [])[1] || '';
     var n = x.value.split(/\s[·|–—]\s/).map(function (s) { return s.trim(); }).filter(function (s) { return s && !/^maquette$/i.test(s); })[0] || '';
     n = n.replace(/\s*…$/, '');
-    return n && n.length <= 48 && !/^(page retirée|mfgraphic)/i.test(n) ? { s: m, n: n, de: deNom(n) } : null;
+    return !tard && n && n.length <= 48 && !/^(page retirée|mfgraphic)/i.test(n) ? { s: m, n: n, de: deNom(n) } : null;
   }).catch(function () { return null; });
 })(document.documentElement)</script>
 <link rel="stylesheet" href="/v9/direct/direct.css?v=2312b">

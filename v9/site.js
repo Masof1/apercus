@@ -76,6 +76,8 @@
   var enCours = false; /* un seul départ pour les deux formulaires */
   leads.forEach(function (f) {
     var b = f.querySelector('button[type=submit]'), err = f.querySelector('.err'), rate = f.querySelector('.rate'), nom = f.querySelector('[name=commerce]'), jo = f.querySelector('[name=contact]');
+    /* la touche « Suivant » du clavier passe au numéro */
+    nom.addEventListener('keydown', function (e) { if (e.key === 'Enter' && nom.value.trim() && !jo.value.trim()) { e.preventDefault(); jo.focus(); } });
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (enCours) return; MF.propre(f);
       var n = nom.value.trim(), c = MF.contact(jo.value);
@@ -92,7 +94,7 @@
           r.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu' + (venuDe ? '' : ', <span></span>') + '.</p><p>' + txt + '</p><button type="button" class="recu-c">Corriger</button></div>';
           if (!venuDe) r.querySelector('.recu-t span').textContent = n;
           l.querySelector('.saisie').hidden = true; r.hidden = false;
-          r.querySelector('.recu-c').addEventListener('click', function () { d.documentElement.classList.remove('envoye'); leads.forEach(function (x) { x.querySelector('.recu').hidden = true; x.querySelector('.saisie').hidden = false; }); jo.focus(); });
+          r.querySelector('.recu-c').addEventListener('click', function () { d.documentElement.classList.remove('envoye'); leads.forEach(function (x) { x.querySelector('.recu').hidden = true; x.querySelector('.saisie').hidden = false; }); l.querySelector('[name=contact]').focus(); });
         });
         d.documentElement.classList.add('envoye');
         f.querySelector('.recu').focus({ preventScroll: true }); MF.montrer(f.querySelector('.recu'));

@@ -966,7 +966,7 @@ ${rue('M0 230H760', 'm-nat', .67)}
     lancer = false; reprendre(e);
   }, { passive: true });
   addEventListener('wheel', e => { vise = null; lancer = false; reprendre(e); }, { passive: true });
-  addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key) && !e.target.closest('input,textarea,button')) { vise = null; lancer = false; reprendre(); } });
+  addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key) && !e.target.closest('input,textarea') && !(e.key === ' ' && e.target.closest('button'))) { vise = null; lancer = false; reprendre(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else relancer(); });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { racine.classList.add('is-vu'); if (mode === 'defile') cible = lireDefile(); relancer(); } else { cancelAnimationFrame(raf); raf = 0; } }, { rootMargin: '80px 0px' }).observe(piste);
 
