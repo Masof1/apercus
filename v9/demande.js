@@ -1,8 +1,8 @@
 /* 23/12 · Une vraie demande part de la page (maquette, « Je veux ce site », rappel).
-   À BRANCHER avant la mise en ligne : remplacer SERVICE par l'adresse du service d'envoi (petit PHP chez OVH, comme inscription.php).
-   Tant que rien ne répond « ok », la page ne dit jamais « Reçu » : elle propose WhatsApp, message déjà rempli, ou l'appel. */
+   SERVICE : cash/marque/site/relais-demande, un mail à mathys@mfgraphic.be. En local, le serveur d'essai répond à sa place.
+   Tant qu'il ne répond pas « ok », la page ne dit jamais « Reçu » : elle propose WhatsApp, message déjà rempli, ou l'appel. */
 (function () {
-  var SERVICE = '/demande', d = document;
+  var SERVICE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '/demande' : 'https://crm.mfgraphic.be/demande', d = document;
   var MF = window.MF = {};
 
   MF.contact = function (v) {
