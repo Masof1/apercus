@@ -586,3 +586,38 @@ html.envoye .barre-tel .bt-d{display:none}html.envoye .barre-tel a.bt-i{flex:1;w
 html:not(.js) .dx-hote .dx-piste{height:auto}
 html:not(.js) main .dx-hote .dx-colle{position:relative;top:auto;height:auto;min-height:0}
 html:not(.js) .dx-sens,html:not(.js) .dx-passer,html:not(.js) .dx-rejouer,html:not(.js) .dx-choix,html:not(.js) .dx-etapes{display:none}
+
+/* ---------- Écrans courts (23/12) : iPhone avec les barres de Safari (390×664), portable avec celles du navigateur (1440×780, 1296×700).
+   La photo, Appeler, WhatsApp et la garantie restent dans le premier écran : on resserre les vides et le titre, rien ne disparaît. ---------- */
+@media (max-width:560px) and (max-height:700px){
+  .p-site .heros{padding-top:78px}
+  .p-site .heros .intro{margin-top:12px}
+  .p-site .heros .panneau{margin-top:14px}
+  .p-site .moi{margin-top:12px;gap:8px 12px}.p-site .moi img{width:48px;height:48px}
+}
+@media (max-width:560px) and (max-height:830px){
+  .p-ia .heros{padding-top:80px}
+  .p-ia .heros .h1.slogan{font-size:clamp(33px,10.3vw,44px)}
+  .p-ia .heros .intro{margin-top:14px;font-size:16.5px}
+  .p-ia .heros .panneau{margin-top:14px}
+  .p-ia .puces:not(.tout){flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;margin:8px -10px -4px;padding:4px 10px}
+  .p-ia .puces:not(.tout)::-webkit-scrollbar{display:none}
+  .p-ia .puces:not(.tout) .puce{flex:none;padding-inline:12px}
+  .p-ia .moi{margin-top:12px;gap:8px 12px}.p-ia .moi img{width:48px;height:48px}
+}
+@media (min-width:901px) and (max-height:860px){
+  .p-site .heros,.p-ia .heros{padding-top:104px}
+  .p-site .heros-obj,.p-ia .heros-obj{min-height:0}
+  .p-ia .heros .h1.slogan{font-size:clamp(44px,4.3vw,64px)}
+  html[data-venu] .p-site .heros .h1:not(.long){font-size:clamp(44px,4.7vw,68px)}
+  .p-site .heros .intro,.p-ia .heros .intro{margin-top:16px}
+  .p-ia .heros .intro{max-width:500px}
+  .p-site .heros .panneau,.p-ia .heros .panneau{margin-top:18px}
+  .p-site .moi,.p-ia .moi{margin-top:16px}
+}
+@media (min-width:901px) and (max-height:760px){
+  .p-site .heros,.p-ia .heros{padding-top:92px}
+  .p-ia .puces:not(.tout) .puce:nth-child(n+3):not(.puce-plus){display:none}
+}
+/* le halo derrière Mythi et l'iPhone débordait sur Appeler et WhatsApp (tablette) : il ne prend plus les clics */
+.heros-obj::before{pointer-events:none}
