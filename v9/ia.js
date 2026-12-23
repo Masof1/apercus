@@ -25,7 +25,7 @@
       MF.occupe(bN, false);
       if (!ok) { MF.rate(rate, 'Bonjour Mathys, rappelez-moi au ' + c.v + ' pour le diagnostic IA offert.' + (travail ? ' Ce qui me prend le plus de temps : ' + travail.slice(0, 200) : '')); return; }
       recu.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu.</p><p>Mathys vous rappelle ' + MF.quand() + ' au <b class="nw"></b>.</p><button type="button" class="recu-c">Corriger</button></div>';
-      recu.querySelector('b').textContent = c.v; rappel.hidden = true; bR.hidden = true; recu.hidden = false; form.classList.remove('rappel-on'); form.classList.add('rappel-ok');
+      recu.querySelector('b').textContent = c.v.replace(/ /g, '\u00a0'); rappel.hidden = true; bR.hidden = true; recu.hidden = false; form.classList.remove('rappel-on'); form.classList.add('rappel-ok');
       recu.querySelector('.recu-c').addEventListener('click', function () { recu.hidden = true; bR.hidden = false; form.classList.remove('rappel-ok'); ouvrirRappel(); });
       recu.focus({ preventScroll: true }); MF.montrer(recu);
     });

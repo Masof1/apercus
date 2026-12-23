@@ -85,7 +85,7 @@
       MF.envoyer({ type: venuDe ? 'site' : 'maquette', commerce: n, contact: c.v, maquette: venuDe ? venuDe.s : '', site: f.querySelector('.piege').value }).then(function (ok) {
         enCours = false; MF.occupe(b, false);
         if (!ok) { MF.rate(rate, texteWA() + ' Pour me joindre : ' + c.v); return; }
-        var ou = (c.type === 'tel' ? 'au ' : 'à ') + '<b class="nw">' + esc(c.v) + '</b>';
+        var ou = (c.type === 'tel' ? 'au ' : 'à ') + '<b>' + esc(c.v).replace(/ /g, '\u00a0') + '</b>';
         var txt = venuDe ? (c.type === 'tel' ? 'Je vous appelle ' : 'Je vous écris ') + MF.quand() + ' ' + ou + '.' : 'Votre maquette arrive sous 24&nbsp;h. Je vous l’envoie ' + ou + '.';
         leads.forEach(function (l) {
           var r = l.querySelector('.recu');
