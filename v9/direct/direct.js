@@ -917,7 +917,7 @@ ${rue('M0 230H760', 'm-nat', .67)}
     let idx = p < SC[0] ? -1 : p >= .97 ? 6 : SC.findIndex((s, i) => p >= s && p < SC[i + 1]);
     if (m > 0 && m < 1) idx = 5; else if (m >= 1) idx = idx >= 5 ? idx + 1 : 6;
     const fEt = i => i < 5 ? seg(p, SC[i], SC[i + 1]) : i === 5 ? m : seg(p, SC[5], SC[6]);
-    etapesLi.forEach((li, i) => { const etat = i < idx ? 'fait' : i === idx ? 'en-cours' : 'a-faire'; if (li.dataset.etat !== etat) li.dataset.etat = etat;
+    etapesLi.forEach((li, i) => { const etat = i < idx ? 'fait' : i === idx ? 'en-cours' : 'a-faire'; if (li.dataset.etat !== etat) { li.dataset.etat = etat; if (i === idx) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }
       const bar = li.__b || (li.__b = li.querySelector('.dx-etape__barre b')), f = i < idx ? 1 : i === idx ? fEt(i) : 0;
       if (li.__f !== f) { bar.style.transform = `${format === 'tel' && !calme ? 'scaleY' : 'scaleX'}(${f.toFixed(3)})`; li.__f = f; } });
     const fini = p >= .965; if (fini !== estFini) { racine.classList.toggle('is-fini', fini); estFini = fini; }
@@ -929,14 +929,15 @@ ${rue('M0 230H760', 'm-nat', .67)}
   let cible = 0, actuel = 0, raf = 0, prec = 0, visible = false, mode = 'defile', t0 = 0;
   const DUREE = 24000 * (1 + D_MOD);
   /* 23/12 · 3 écrans au lieu de 7,5 : le défilement n'est plus réparti à égalité. Le code (long) passe vite, les pièces gardent leur temps.
-     [part du défilement, temps v de la scène] ; allerEtape fait le chemin inverse. */
+     [part du défilement, temps v de la scène] ; auDefilement fait le chemin inverse. */
   const TEMPO = [[0, 0], [.03, .06], [.17, .30], [.31, .42], [.45, .54], [.59, .66], [.71, P_GEL], [.87, P_GEL + D_MOD], [1, 1 + D_MOD]];
   const suivre = (x, a, b) => { for (let i = 1; i < TEMPO.length; i++) if (x <= TEMPO[i][a]) { const [p, n] = [TEMPO[i - 1], TEMPO[i]]; return p[b] + (n[b] - p[b]) * (x - p[a]) / (n[a] - p[a]); } return TEMPO[TEMPO.length - 1][b]; };
+  const auDefilement = q => suivre(q * (1 + D_MOD), 1, 0); // image de la scène → endroit de la page
   const lireDefile = () => { const r = piste.getBoundingClientRect(), d = r.height - innerHeight; return d > 0 ? suivre(cl(-r.top / d), 0, 1) / (1 + D_MOD) : 1; };
   const enCode = () => { const p = pDe(actuel); return p > .07 && p < .29 && cqCourant < 1; };
   function image(now) {
     raf = 0; const dt = Math.min(64, now - prec || 16); prec = now;
-    if (mode === 'auto') { actuel = cible = cl((now - t0) / DUREE); if (cible >= 1) mode = 'tenu'; }
+    if (mode === 'auto') { actuel = cible = cl((now - t0) / DUREE); if (cible >= 1) { mode = 'tenu'; racine.classList.remove('is-auto'); } }
     else { actuel += (cible - actuel) * (1 - Math.exp(-dt / 130)); if (Math.abs(cible - actuel) < .0003) actuel = cible; }
     { const pa = pDe(actuel); if (pa > .075 && pa < .285) ct += dt / 1000; else if (pa <= .07) ct = 0; }
     rendre(actuel);
@@ -944,34 +945,46 @@ ${rue('M0 230H760', 'm-nat', .67)}
   }
   const relancer = () => { if (!raf && visible && !document.hidden && !calme) { prec = performance.now(); raf = requestAnimationFrame(image); } };
   const auDefile = () => { if (calme || mode !== 'defile') return; cible = lireDefile(); relancer(); };
-  const reprendre = () => { if (mode !== 'defile' && !calme) { mode = 'defile'; cible = lireDefile(); relancer(); } };
+  let doigt = null, vise = null; // téléphone : le doigt posé, et l'arrêt demandé tant que le défilement doux court
+  /* Téléphone : après « Rejouer » ou un autre commerce, la page n'a pas bougé ; on la cale sur l'image affichée (collée, donc sans saut à l'écran).
+     Sauf si l'on remonte depuis le haut de la section : on la quitte. */
+  const caler = e => {
+    const r = piste.getBoundingClientRect(), t = e && e.touches && e.touches[0];
+    if (format !== 'tel' || r.top > innerHeight * .25 || r.bottom < innerHeight * .75) return;
+    if (t && doigt && r.top > -8 && t.clientY - doigt.y > Math.abs(t.clientX - doigt.x)) return;
+    scrollTo({ top: globalThis.scrollY + r.top + auDefilement(actuel) * (r.height - innerHeight), behavior: 'instant' });
+  };
+  const reprendre = e => { if (mode !== 'defile' && !calme) { caler(e); mode = 'defile'; racine.classList.remove('is-auto'); cible = lireDefile(); relancer(); } };
   addEventListener('scroll', auDefile, { passive: true });
-  ['wheel', 'touchmove'].forEach(ev => addEventListener(ev, reprendre, { passive: true }));
-  addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) reprendre(); });
+  addEventListener('touchmove', reprendre, { passive: true });
+  addEventListener('wheel', e => { vise = null; reprendre(e); }, { passive: true });
+  addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) { vise = null; reprendre(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else relancer(); });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { racine.classList.add('is-vu'); if (mode === 'defile') cible = lireDefile(); relancer(); } else { cancelAnimationFrame(raf); raf = 0; } }, { rootMargin: '80px 0px' }).observe(piste);
 
-  function jouer() { if (calme) return; mode = 'auto'; t0 = performance.now(); actuel = cible = 0; ct = 0; rendre(0); relancer(); }
+  function jouer() { if (calme) return; mode = 'auto'; vise = null; racine.classList.add('is-auto'); t0 = performance.now(); actuel = cible = 0; ct = 0; rendre(0); relancer(); }
   rejouer.addEventListener('click', jouer);
 
   /* 22/12 · Téléphone : un visiteur glissait de côté, la barre horizontale le suggérait. Le rail est devenu vertical (v9.css)
      et glisser de côté marche aussi : une étape en avant ou en arrière, par le vrai défilement de la page. */
-  const FINS = [SC[1], SC[2], SC[3], SC[4], P_GEL, P_GEL + D_MOD, 1 + D_MOD].map(v => v / (1 + D_MOD));
-  const allerEtape = sens => {
-    const q = lireDefile(), cible = sens > 0 ? FINS.find(f => f > q + .012) : [0, ...FINS].reverse().find(f => f < q - .012);
-    if (cible === undefined) return;
-    const r = piste.getBoundingClientRect(), y = scrollY_() + r.top + (suivre(cible * (1 + D_MOD), 1, 0) - (cible > 0 && cible < 1 ? .004 : 0)) * (r.height - innerHeight);
-    scrollTo({ top: y, behavior: 'smooth' });
+  /* Arrêts : le départ, puis une image stable et lisible par étape (temps virtuel v), hors fondus et défilements de la page filmée.
+     Le Zorba a ses propres moments aux étapes 3 (nouvelles couleurs, avant de défiler) et 4 (sa carte arrive plus tard). */
+  const arret = j => [0, .28, .40, cle === 'zorba' ? .495 : .53, cle === 'zorba' ? .655 : .615,.756, P_GEL + .97 * D_MOD, 1 + D_MOD][j] / (1 + D_MOD);
+  const allerEtape = (sens, d) => { // d : ce qui était affiché quand le doigt s'est posé (j : rang de l'arrêt de l'étape, q : où elle en était)
+    const j = vise && performance.now() - vise.t < 1500 ? vise.j + sens : sens < 0 ? d.j - 1 : d.q < arret(d.j) - .004 ? d.j : d.j + 1;
+    if (j > 7 || (j <= 0 && d.q < .004 && !vise)) return;
+    vise = { j: Math.max(0, j), t: performance.now() };
+    const r = piste.getBoundingClientRect();
+    scrollTo({ top: globalThis.scrollY + r.top + auDefilement(arret(vise.j)) * (r.height - innerHeight), behavior: 'smooth' }); // « scrollY » seul est ici la fonction de la page filmée
   };
-  const scrollY_ = () => globalThis.scrollY; // « scrollY » est ici la fonction de la page filmée
-  const colle = $('.dx-colle'); let doigt = null;
-  colle.addEventListener('touchstart', e => { const t = e.touches[0]; doigt = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
-  colle.addEventListener('touchcancel', () => { doigt = null; }, { passive: true });
+  const colle = $('.dx-colle');
+  colle.addEventListener('touchstart', e => { const t = e.touches[0]; doigt = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, j: Math.min(dernierIdx, 6) + 1, q: actuel } : null; }, { passive: true });
+  colle.addEventListener('touchcancel', () => { doigt = vise = null; }, { passive: true });
   colle.addEventListener('touchend', e => {
     if (!doigt || calme || format !== 'tel') return;
-    const t = e.changedTouches[0], dx = t.clientX - doigt.x, dy = t.clientY - doigt.y, x0 = doigt.x; doigt = null;
-    if (x0 < 24 || Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) return; // bord gauche : le retour d'iOS
-    reprendre(); allerEtape(dx < 0 ? 1 : -1);
+    const d = doigt, t = e.changedTouches[0], dx = t.clientX - d.x, dy = t.clientY - d.y; doigt = null;
+    if (d.x < 24 || Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) { vise = null; return; } // bord gauche : le retour d'iOS
+    reprendre(); allerEtape(dx < 0 ? 1 : -1, d);
   }, { passive: true });
   puces.forEach(p => p.addEventListener('click', () => {
     if (p.dataset.cle === cle) { jouer(); return; }
@@ -983,7 +996,7 @@ ${rue('M0 230H760', 'm-nat', .67)}
 
   /* ---------- Mise en place ---------- */
   function installer() {
-    calme = RM.matches; racine.classList.toggle('dx--calme', calme); if (calme) racine.classList.add('is-vu');
+    calme = RM.matches; racine.classList.toggle('dx--calme', calme); racine.classList.remove('is-auto'); if (calme) racine.classList.add('is-vu');
     format = MQ.matches ? 'tel' : 'bureau';
     construire(); dimensionner(); mesurer();
     actuel = cible = calme ? 1 : lireDefile(); rendre(actuel);
