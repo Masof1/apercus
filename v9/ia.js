@@ -9,7 +9,7 @@
   d.getElementById('quand').textContent = MF.quand();
   function ouvrirRappel(sansFocus) {
     if (!recu.hidden) return; rappel.hidden = false; bR.setAttribute('aria-expanded', 'true'); form.classList.add('rappel-on');
-    if (!sansFocus) num.focus({ preventScroll: true });
+    if (!sansFocus) { num.focus({ preventScroll: true }); MF.montrer(rappel); }
   }
   window.MF.ouvrirRappel = ouvrirRappel;
   bR.addEventListener('click', function () {
@@ -19,7 +19,7 @@
   function demander() {
     if (bN.classList.contains('part')) return; MF.propre(form);
     var c = MF.contact(num.value), t = d.getElementById('tache'), conv = MF.conversation ? MF.conversation() : [], travail = t.value.trim() || (conv[0] ? conv[0].content : '');
-    if (!c || c.type !== 'tel') return MF.erreur(num, err, num.value.trim() ? 'Vérifiez ce numéro : il manque quelque chose.' : 'Il me faut votre numéro pour vous rappeler.');
+    if (!c || c.type !== 'tel') return MF.erreur(num, err, num.value.trim() ? 'Je ne reconnais pas ce numéro. Exemple : 0470 12 34 56.' : 'Il me faut votre numéro pour vous rappeler.');
     MF.occupe(bN, true);
     MF.envoyer({ type: 'rappel', contact: c.v, travail: travail.slice(0, 600), conversation: conv }).then(function (ok) {
       MF.occupe(bN, false);
@@ -27,7 +27,7 @@
       recu.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu.</p><p>Mathys vous rappelle ' + MF.quand() + ' au <b class="nw"></b>.</p><button type="button" class="recu-c">Corriger</button></div>';
       recu.querySelector('b').textContent = c.v; rappel.hidden = true; bR.hidden = true; recu.hidden = false; form.classList.remove('rappel-on'); form.classList.add('rappel-ok');
       recu.querySelector('.recu-c').addEventListener('click', function () { recu.hidden = true; bR.hidden = false; form.classList.remove('rappel-ok'); ouvrirRappel(); });
-      recu.focus({ preventScroll: true });
+      recu.focus({ preventScroll: true }); MF.montrer(recu);
     });
   }
   bN.addEventListener('click', demander);

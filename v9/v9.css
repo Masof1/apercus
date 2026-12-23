@@ -454,7 +454,10 @@ html.menu{overflow:hidden;scrollbar-gutter:stable}
 .lead .saisie input{display:block;height:44px;padding:0;margin:0;font-size:17px;caret-color:var(--feu-t)}
 .lead .saisie .btn{width:100%;margin-top:12px;min-height:52px;font-size:17px}
 .lead .btn.part{cursor:progress}.lead .btn.part svg{display:none}
-.saisie:has(.lead input:focus-visible){outline:0}
+.lead .saisie:has(input:focus-visible){outline:0}
+.champ:focus-within .saisie-q{color:var(--feu-t)}
+.lead .saisie input:focus-visible{outline:0;box-shadow:inset 0 -2px 0 var(--feu-t)}
+.lead .champ.faux input:focus-visible{box-shadow:inset 0 -2px 0 #A3260F}
 .champ.faux .saisie-q{color:#A3260F}
 .champ.faux input{box-shadow:inset 0 -2px 0 #A3260F}
 .err{margin:8px 2px 0;font-size:14.5px;font-weight:600;line-height:1.4;color:#A3260F}
@@ -562,3 +565,19 @@ html[data-venu] .heros-t,html[data-venu] .heros-obj{animation:venu-la .4s var(--
 @media (max-width:380px){.lead-fin .saisie{padding-inline:10px}.lead-fin .saisie .btn{font-size:15.5px;padding:0 6px}}
 .btn[hidden]{display:none}
 .lead .saisie input{border-radius:0}
+.recu>div{min-width:0;overflow-wrap:anywhere}.recu .nw{white-space:normal}
+html.envoye .barre-tel .bt-d{display:none}html.envoye .barre-tel a.bt-i{flex:1;width:auto}
+@media (max-width:420px){.p-site .fin{padding-inline:10px}}
+@media (max-width:380px){.rappel-l{flex-direction:column;align-items:stretch}.p-ia .rappel-l input{flex:none;width:100%}}
+/* tablette debout : la démo prend toute la largeur (elle tenait dans 288 px) */
+@media (min-width:761px) and (max-width:1000px) and (min-height:861px){
+  main .dx-hote:not(.dx--calme) .dx-colle{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:28px;padding:72px 28px 28px}
+  main .dx-hote:not(.dx--calme) .dx-scene{height:min(52svh,64vw);contain:none}
+  main .dx-hote:not(.dx--calme) .dx-choix{flex-direction:row}
+  main .dx-hote:not(.dx--calme) .dx-puce{flex:1}
+  main .dx-hote:not(.dx--calme) .dx-etapes{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  main .dx-hote:not(.dx--calme) .dx-etape{display:block;padding:0}
+  main .dx-hote:not(.dx--calme) .dx-etape__n,main .dx-hote:not(.dx--calme) .dx-etape__l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  main .dx-hote:not(.dx--calme) .dx-etape__barre{height:4px}
+  main .dx-hote:not(.dx--calme) .dx-legende{min-height:1.5em}
+}
