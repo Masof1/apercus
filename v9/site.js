@@ -49,6 +49,7 @@
     }
   })();
   majWA();
+  $$('.moi-t span').forEach(function (x) { if (/dans la journée/.test(x.textContent)) x.textContent = 'Je réponds ' + MF.quand(); }); /* le soir : « demain », comme la page IA */
 
   /* 1. Le nom tapé s'écrit dans l'iPhone */
   (function () {
