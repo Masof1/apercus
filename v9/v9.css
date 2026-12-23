@@ -621,3 +621,29 @@ html:not(.js) .dx-sens,html:not(.js) .dx-passer,html:not(.js) .dx-rejouer,html:n
 }
 /* le halo derrière Mythi et l'iPhone débordait sur Appeler et WhatsApp (tablette) : il ne prend plus les clics */
 .heros-obj::before{pointer-events:none}
+
+/* ---------- Le prix (accueil et /site-internet-prix/) ---------- */
+.px{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);background:var(--carte);border-radius:32px;overflow:hidden;box-shadow:0 0 0 1px var(--ligne)}
+.px-g{background:var(--g-panneau);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;align-items:flex-start}
+.px-t{font-size:clamp(32px,3.3vw,46px);line-height:1.04}
+.px-k{display:block;font-size:clamp(92px,11.5vw,164px);line-height:.92;letter-spacing:-.045em;margin:.02em 0 -.02em -.035em;white-space:nowrap;font-variant-numeric:lining-nums}
+.px-h{margin:22px 0 0;font-size:clamp(18px,1.5vw,20px);line-height:1.35;font-weight:600;text-wrap:balance}
+.px-n,.px-r{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--encre-2);max-width:30em;text-wrap:pretty}
+.px-r{color:var(--encre)}
+.px-g .btn{margin-top:28px}
+.px-d{padding:clamp(20px,3vw,44px) clamp(28px,3.6vw,52px);display:flex;flex-direction:column;justify-content:center}
+.px-l{list-style:none;margin:0;padding:0}
+.px-l li{padding:17px 0;border-bottom:1px solid var(--ligne);font-size:16.5px;line-height:1.48;color:var(--encre-2);text-wrap:pretty}
+.px-l b{color:var(--encre);font-weight:600}
+.px-l a{color:var(--feu-t);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.px-p{margin:18px 0 0;font-size:15px;line-height:1.5;color:var(--gris)}
+.px-e{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:baseline;padding:clamp(26px,3vw,40px) 0 0}
+.px-e .h3{padding:0 clamp(28px,4vw,56px)}
+.px-e p{margin:0;padding:0 clamp(24px,3.6vw,52px);font-size:16.5px;line-height:1.5;color:var(--encre-2)}
+.px-e b{color:var(--encre);font-weight:600}
+@media (max-width:1000px){.px,.px-e{grid-template-columns:minmax(0,1fr)}.px-e{gap:10px}.px-e .h3,.px-e p{padding:0 clamp(4px,1vw,28px)}}
+@media (max-width:640px){.px{border-radius:28px}.px-g .btn{width:100%;padding:0 14px}.px-k{font-size:clamp(84px,30vw,124px)}}
+@media (max-width:374px){.px-g,.px-d{padding-left:20px;padding-right:20px}.px-g .btn{font-size:16px}}
+@media (max-width:340px){.px-g .btn svg{display:none}}
+.p-g .chez{margin:14px 0 0;font-size:clamp(18px,1.5vw,20px);font-weight:600}.p-g .chez a{display:inline-block;padding:9px 0;color:var(--feu-t);text-decoration:underline;text-underline-offset:4px}.p-g .chez+.actes{margin-top:16px}
+.px-e{scroll-margin-top:96px}
