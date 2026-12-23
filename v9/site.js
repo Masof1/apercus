@@ -1,33 +1,8 @@
 /* v9 · page Sites : venu d'une maquette (?m=), vraie demande envoyée, le nom tapé s'écrit dans l'iPhone, galerie */
 (function () {
   var d = document, $ = function (s) { return d.querySelector(s); }, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
-  var IMG = '/v9/img/';
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  /* 0. Venu d'un mail : ?m=<slug> : articles et images déjà prêts pour ces neuf-là ; les autres sont lus dans leur maquette */
-  var M = [
-    { s: 'zorba-de15', k: 'zorba', n: 'Le Zorba', de: 'du Zorba' },
-    { s: 'madame-papote-0d3d', k: 'papote', n: 'Madame Papote', de: 'de Madame Papote' },
-    { s: 'ferme-du-chateau-de-soumoy-c096', k: 'soumoy', n: 'Ferme du Château de Soumoy', de: 'de la Ferme du Château de Soumoy' },
-    { s: 'lugina-barbershop-b158', k: 'lugina', n: 'Lugina Barbershop', de: 'de Lugina Barbershop' },
-    { s: 'garage-la1-0558', k: 'garage-la1', n: 'Garage L.A.1', de: 'du Garage L.A.1' },
-    { s: 'chocolat-doutrelepont-20eb', k: 'doutrelepont', n: 'Georges Doutrelepont', de: 'de Georges Doutrelepont' },
-    { s: 'manolo-madrid-0630', k: 'manolo', n: 'Manolo Madrid', de: 'de Manolo Madrid' },
-    { s: 'gite-chambre-dhotes-taille-a-genettes-d078', k: 'genettes', n: 'Taille à Genettes', de: 'de Taille à Genettes' },
-    { s: 'l-aura-d-epices-da93', k: 'aura', n: "L'aura d'épices", de: "de L'aura d'épices" }
-  ];
-  /* « du Zorba », « de la Smorfia », « d'Instafood » */
-  function deNom(n) {
-    if (/^Les /.test(n)) return 'des ' + n.slice(4);
-    if (/^Le /.test(n)) return 'du ' + n.slice(3);
-    if (/^La /i.test(n)) return 'de la ' + n.slice(3);
-    if (/^L['’]/.test(n)) return 'de l\'' + n.slice(2);
-    if (/^(Au|Aux|À|A|Ô|Chez|Des|Un|Une|Mon|Ma|Mes) /.test(n)) return 'de «\u00a0' + n + '\u00a0»';
-    if (/^(Ferme|Boulangerie|Boucherie|Brasserie|Friterie|Pizzeria|Pâtisserie|Chocolaterie|Cordonnerie|Carrosserie|Fromagerie|Librairie|Pharmacie|Maison|Villa|Salumeria) /i.test(n)) return 'de la ' + n;
-    if (/^(Garage|Restaurant|Café|Gîte|Salon|Cercle|Comptoir|Traiteur|Pavillon|Jardin|Bar|Snack|Moulin|Domaine|Camping) /i.test(n)) return 'du ' + n;
-    if (/^(Hôtel|Atelier|Espace|Institut|Auberge|Épicerie) /i.test(n)) return 'de l\'' + n;
-    return (/^[aeiouàâäéèêëîïôöûü]/i.test(n) ? 'd\'' : 'de ') + n;
-  }
   var venuDe = null; /* { s, n, de } quand le visiteur arrive de SA maquette */
   var leads = $$('.lead');
   function texteWA() {
@@ -37,48 +12,31 @@
   }
   function majWA() { var u = MF.wa(texteWA()); $$('.js-wa,.barre-tel a[href*="wa.me"],.contact a[href*="wa.me"]').forEach(function (a) { a.href = u; }); }
 
-  /* 0 bis. Toute maquette en ligne ouvre l'accueil à son nom. Nom lu dans la maquette elle-même : rien à tenir à jour,
-     et une maquette qui n'est pas en ligne laisse l'accueil habituel. */
+  /* 0. Venu de SA maquette (nom lu dans l'en-tête de la page) : le reste de la page suit. Une maquette hors ligne laisse l'accueil habituel. */
   (function () {
-    var H = d.documentElement, slug = new URLSearchParams(location.search).get('m');
-    var montrer = function () { H.classList.remove('attend'); };
-    if (!slug || !/^[a-z0-9-]+$/.test(slug) || /^(site-internet|crm|equilibrio|mentions|accueil|realisations|ia$|v9$)|immobarkus/.test(slug)) { montrer(); return; }
-    var garde = setTimeout(montrer, 1200);
-    var f = M.filter(function (x) { return x.s === slug; })[0];
-    if (f) { accueillir(f, true); clearTimeout(garde); montrer(); return; }
-    fetch('/' + slug + '/').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
-      var m = t.match(/<title>([^<]+)/); if (!m) return;
-      var x = d.createElement('textarea'); x.innerHTML = m[1];
-      var nom = x.value.split(/\s[·|–—]\s/).map(function (s) { return s.trim(); }).filter(function (s) { return s && !/^maquette$/i.test(s); })[0];
-      nom = (nom || '').replace(/\s*…$/, '');
-      if (nom && nom.length <= 48 && !/^(page retirée|mfgraphic)/i.test(nom)) accueillir({ s: slug, n: nom, de: deNom(nom) }, false);
-    }).catch(function () {}).then(function () { clearTimeout(garde); montrer(); });
-
-    function accueillir(f, image) {
-      venuDe = f; H.dataset.venu = '1';
-      $('#t-a').textContent = 'Le site ' + f.de + '.'; if (f.de.length > 20) $('#t-heros').classList.add('long');
-      d.title = 'MFgraphic · Le site ' + f.de + ', déjà construit';
-      $('#lede').innerHTML = 'Votre maquette est prête. Elle vous plaît&nbsp;? En ligne 48&nbsp;h après votre oui.';
-      var venu = $('#venu'); venu.innerHTML = '<a href="/' + f.s + '/">Revoir ma maquette en entier</a>'; venu.hidden = false;
+    if (window.MFvenu) MFvenu.then(function (f) { if (f) accueillir(f); });
+    function accueillir(f) {
+      venuDe = f; d.title = 'MFgraphic · Le site ' + f.de + ', déjà construit';
       $$('.js-cta').forEach(function (s) { s.textContent = 'Je veux ce site'; });
       $$('.js-mail').forEach(function (a) { if (!a.querySelector('.js-cta')) a.firstChild.nodeValue = 'Je veux ce site'; });
       $$('.lead').forEach(function (l) { l.classList.add('sans-nom'); l.querySelector('[name=commerce]').value = f.n; });
-      $('#preuve').hidden = true; /* « Prête en 24 h » : elle l'est déjà */
       $('#hero-cap').innerHTML = '<span class="feutre" style="--rot:-4deg">la vôtre&nbsp;!</span><span class="cap-n">' + esc(f.n) + '</span>';
-      var ho = $('#h-obj'); ho.dataset.e = 's';
-      var im = $('#hero-img'); im.alt = 'Maquette du site ' + f.de + ' sur iPhone';
-      if (image) im.src = IMG + f.k + '-tel.webp'; else vraie(f, im);
+      $('#h-obj').dataset.e = 's';
+      var im = $('#hero-img'); im.alt = 'Maquette du site ' + f.de + ' sur iPhone'; vraie(f, im);
       $('#t-fin').firstChild.nodeValue = 'On met '; $('#t-fin .souligne').firstChild.nodeValue = 'votre site'; $('#t-fin').lastChild.nodeValue = '\u00a0en ligne\u00a0?';
       $('#fin-p').innerHTML = '<b class="nw">En ligne 48&nbsp;h après votre oui</b>';
+      majWA();
     }
     /* La vraie maquette dans l'iPhone (déjà dans le cache du visiteur : il en vient). ?r=moi : elle ne compte pas une visite de plus. */
     function vraie(f, im) {
       var vue = im.parentNode, q = d.createElement('iframe');
-      q.className = 'vraie'; q.title = im.alt; q.tabIndex = -1; q.setAttribute('scrolling', 'no'); q.setAttribute('sandbox', 'allow-scripts allow-same-origin'); q.src = '/' + f.s + '/?r=moi';
+      q.className = 'vraie'; q.title = im.alt; q.tabIndex = -1; q.setAttribute('scrolling', 'no'); q.setAttribute('sandbox', 'allow-scripts allow-same-origin'); 
+      var partir = function () { q.src = '/' + f.s + '/?r=moi'; }; if (d.readyState === 'complete') partir(); else addEventListener('load', partir); /* après la page, jamais avant */
       im.style.visibility = 'hidden'; vue.appendChild(q);
       function taille() { var k = vue.clientWidth / 390; if (!k) return; q.style.transform = 'scale(' + k + ')'; q.style.height = Math.ceil(vue.clientHeight / k) + 'px'; }
       taille(); if ('ResizeObserver' in window) new ResizeObserver(taille).observe(vue);
       q.addEventListener('load', function () {
+        if (!q.src) return;
         q.classList.add('la');
         try { /* la barre d'état prend la couleur du haut de la maquette */
           var dd = q.contentDocument, st = dd.createElement('style'); st.textContent = '.maquette{display:none!important}'; dd.head.appendChild(st); /* le bandeau « Maquette proposée par… » n'a rien à dire ici */
@@ -159,11 +117,13 @@
 
   /* 3. v10 · héros : la fiche Google → « Site web » → erreur Safari (avant), puis le site (après), en boucle */
   (function () {
-    var o = $('#h-obj'), heros = $('.heros'); if (!o) return;
+    var o = $('#h-obj'), heros = $('.heros'), arret = false; if (!o) return;
+    if (window.MFvenu) MFvenu.then(function (f) { if (f) { arret = true; o.dataset.e = 's'; } });
     if (d.documentElement.dataset.venu || (window.V9 && V9.reduit) || matchMedia('(prefers-reduced-motion: reduce)').matches) { o.dataset.e = 's'; return; }
     var etapes = [['g', 1300], ['appui', 360], ['c', 800], ['e', 2100], ['g2', 700], ['appui', 360], ['c2', 500], ['s', 6800]];
     var i = 0, t = null, vu = true;
     function pas() {
+      if (arret) return;
       if (heros.classList.contains('tape')) { o.dataset.e = 's'; o.classList.remove('appui'); t = setTimeout(pas, 600); return; }
       if (!vu || d.hidden) { t = setTimeout(pas, 500); return; }
       var e = etapes[i];

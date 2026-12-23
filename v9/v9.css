@@ -496,7 +496,7 @@ html.menu{overflow:hidden;scrollbar-gutter:stable}
 .fin{--sauge-c:#E3EADB}
 
 /* accueil au nom du commerce : le titre attend le nom (1,2 s au plus), sinon le titre habituel clignotait */
-html.attend .heros-t,html.attend .heros-obj{opacity:0;animation:attend-fin 0s 2s forwards}
+html.attend .heros-t,html.attend .heros-obj{opacity:0;animation:attend-fin 0s 2.6s forwards}
 @keyframes attend-fin{to{opacity:1}}
 html[data-venu] .heros-t,html[data-venu] .heros-obj{animation:venu-la .4s var(--ease-out)}
 @keyframes venu-la{from{opacity:0}}
@@ -559,5 +559,6 @@ html[data-venu] .heros-t,html[data-venu] .heros-obj{animation:venu-la .4s var(--
 .preuve[hidden]{display:none}
 .gar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 -1px;font-size:15px;line-height:1.3;font-weight:600;color:var(--encre)}
 .gar svg{flex:none;width:19px;height:19px;color:var(--feu-t);stroke-width:2}
+@media (max-width:380px){.lead-fin .saisie{padding-inline:10px}.lead-fin .saisie .btn{font-size:15.5px;padding:0 6px}}
 .btn[hidden]{display:none}
 .lead .saisie input{border-radius:0}
