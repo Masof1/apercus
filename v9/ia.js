@@ -1,33 +1,43 @@
-/* v9 · page IA : mail prérempli, puces, saisie qui s'écrit seule, pile, postes, démo 23 h 12 (repris de la v8) */
+/* v9 · page IA : rappel par Mathys, puces, saisie qui s'écrit seule, pile, postes, démo 23 h 12 (repris de la v8) */
 (function () {
   var d = document;
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MAIL = 'mathys@mfgraphic.be';
 
-  /* Mail prérempli : le travail tapé part dans le message */
-  function ecrire(tache) {
-    var corps = 'Bonjour Mathys,\n\nJe voudrais le diagnostic IA offert.\n' + (tache ? 'Le travail que je veux confier à Mythi : ' + tache + '\n' : '') + '\nMon entreprise : \nMon numéro : \n';
-    location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Diagnostic IA offert' + (tache ? ' · ' + tache.slice(0, 60) : '')) + '&body=' + encodeURIComponent(corps);
+  /* « Être rappelé par Mathys » : le numéro part de la page, avec le travail tapé et la conversation (mythi-chat.js) */
+  var form = d.getElementById('diagnostic'), rappel = d.getElementById('rappel'), bR = d.getElementById('b-rappel'), num = d.getElementById('numero'), bN = d.getElementById('b-numero');
+  var err = rappel.querySelector('.err'), rate = rappel.querySelector('.rate'), recu = form.querySelector('.recu-r');
+  d.getElementById('quand').textContent = MF.quand();
+  function ouvrirRappel(sansFocus) {
+    if (!recu.hidden) return; rappel.hidden = false; bR.setAttribute('aria-expanded', 'true'); form.classList.add('rappel-on');
+    if (!sansFocus) num.focus({ preventScroll: true });
   }
-  d.querySelectorAll('[data-form]').forEach(function (f) {
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var t = f.querySelector('textarea'), v = t.value.trim();
-      if (!v) { t.value = t.dataset.exemple || t.placeholder.replace(/\|$/, ''); v = t.value; }
-      var b = f.querySelector('button[type=submit]'), lab = b.firstChild.nodeValue;
-      b.firstChild.nodeValue = 'Mail prêt '; setTimeout(function () { b.firstChild.nodeValue = lab; }, 2200);
-      ecrire(v);
-    });
+  window.MF.ouvrirRappel = ouvrirRappel;
+  bR.addEventListener('click', function () {
+    if (rappel.hidden) return ouvrirRappel();
+    rappel.hidden = true; bR.setAttribute('aria-expanded', 'false'); form.classList.remove('rappel-on');
   });
+  function demander() {
+    if (bN.classList.contains('part')) return; MF.propre(form);
+    var c = MF.contact(num.value), t = d.getElementById('tache'), conv = MF.conversation ? MF.conversation() : [], travail = t.value.trim() || (conv[0] ? conv[0].content : '');
+    if (!c || c.type !== 'tel') return MF.erreur(num, err, num.value.trim() ? 'Vérifiez ce numéro : il manque quelque chose.' : 'Il me faut votre numéro pour vous rappeler.');
+    MF.occupe(bN, true);
+    MF.envoyer({ type: 'rappel', contact: c.v, travail: travail.slice(0, 600), conversation: conv }).then(function (ok) {
+      MF.occupe(bN, false);
+      if (!ok) { MF.rate(rate, 'Bonjour Mathys, rappelez-moi au ' + c.v + ' pour le diagnostic IA offert.' + (travail ? ' Ce qui me prend le plus de temps : ' + travail.slice(0, 200) : '')); return; }
+      recu.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu.</p><p>Mathys vous rappelle ' + MF.quand() + ' au <b class="nw"></b>.</p><button type="button" class="recu-c">Corriger</button></div>';
+      recu.querySelector('b').textContent = c.v; rappel.hidden = true; bR.hidden = true; recu.hidden = false; form.classList.remove('rappel-on'); form.classList.add('rappel-ok');
+      recu.querySelector('.recu-c').addEventListener('click', function () { recu.hidden = true; bR.hidden = false; form.classList.remove('rappel-ok'); ouvrirRappel(); });
+      recu.focus({ preventScroll: true });
+    });
+  }
+  bN.addEventListener('click', demander);
+  num.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); demander(); } });
+  num.addEventListener('input', function () { MF.propre(form); });
+  /* « Mon diagnostic », partout sur la page : le diagnostic, c'est Mathys qui rappelle */
   d.querySelectorAll('[data-mail]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var t = d.getElementById('tache');
-      if (a.closest('.heros')) return;
-      e.preventDefault();
-      /* toujours vers la saisie du chat (en haut de page aussi : avant, un mail s'ouvrait et contournait Mythi) */
-      var f = t.closest('form'), fin = f && f.classList.contains('mc-fini') && f.querySelector('.mc-suite'); /* démo finie : la saisie est masquée, on amène au lien WhatsApp */
-      var cible = fin || t;
-      (fin ? f : t).scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' }); setTimeout(function () { cible.focus({ preventScroll: true }); }, reduit ? 0 : 550);
+      e.preventDefault(); ouvrirRappel(true);
+      form.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' }); if (recu.hidden) num.focus({ preventScroll: true });
     });
   });
 

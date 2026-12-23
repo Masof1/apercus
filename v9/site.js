@@ -1,11 +1,10 @@
-/* v9 · page Sites : venu d'un mail (?m=), le nom tapé s'écrit dans l'iPhone, galerie */
+/* v9 · page Sites : venu d'une maquette (?m=), vraie demande envoyée, le nom tapé s'écrit dans l'iPhone, galerie */
 (function () {
   var d = document, $ = function (s) { return d.querySelector(s); }, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
-  var IMG = '/v9/img/', MAIL = 'mathys@mfgraphic.be';
-  var mailto = function (s, c) { return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(c); };
+  var IMG = '/v9/img/';
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  /* 0. Venu d'un mail : ?m=<slug> (même liste que la v7) */
+  /* 0. Venu d'un mail : ?m=<slug> : articles et images déjà prêts pour ces neuf-là ; les autres sont lus dans leur maquette */
   var M = [
     { s: 'zorba-de15', k: 'zorba', n: 'Le Zorba', de: 'du Zorba' },
     { s: 'madame-papote-0d3d', k: 'papote', n: 'Madame Papote', de: 'de Madame Papote' },
@@ -17,41 +16,88 @@
     { s: 'gite-chambre-dhotes-taille-a-genettes-d078', k: 'genettes', n: 'Taille à Genettes', de: 'de Taille à Genettes' },
     { s: 'l-aura-d-epices-da93', k: 'aura', n: "L'aura d'épices", de: "de L'aura d'épices" }
   ];
-  (function () {
-    var slug = new URLSearchParams(location.search).get('m');
-    if (!slug || !/^[a-z0-9-]+$/.test(slug)) return;
-    var venu = $('#venu'), f = M.filter(function (x) { return x.s === slug; })[0];
-    if (!f) {
-      if (!/^(www\.)?mfgraphic\.be$/.test(location.hostname)) return;
-      fetch('/' + slug + '/').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
-        var m = t.match(/<title>([^<]+)/); if (!m) return;
-        var x = d.createElement('textarea'); x.innerHTML = m[1];
-        var nom = x.value.split(/[·|]/).map(function (s) { return s.trim(); }).filter(function (s) { return s && !/^maquette$/i.test(s); })[0]; if (!nom) return;
-        venu.innerHTML = 'Vous venez de la maquette <b></b>. <a href="/' + slug + '/">Revoir la maquette</a>';
-        venu.querySelector('b').textContent = nom; venu.hidden = false;
-      }).catch(function () {});
-      return;
-    }
-    $('#t-a').textContent = 'Le site ' + f.de + '.';
-    d.title = 'MFgraphic · Le site ' + f.de + ', déjà construit';
-    $('#lede').innerHTML = 'Votre maquette est prête. Elle vous plaît&nbsp;? En ligne 48&nbsp;h après votre oui.';
-    var im = $('#hero-img'); im.src = IMG + f.k + '-tel.webp'; im.alt = 'Maquette du site ' + f.de + ' sur iPhone';
-    venu.innerHTML = '<a href="/' + f.s + '/">Revoir ma maquette en entier</a>'; venu.hidden = false;
-    var lien = mailto('Le site ' + f.de, 'Bonjour Mathys,\n\nJ\'ai vu la maquette ' + f.de + '. Je suis intéressé.\n\n');
-    $$('.js-mail').forEach(function (a) { a.href = lien; });
-    $$('.js-cta').forEach(function (s) { s.textContent = 'Je veux ce site'; });
-    var ld = $('#lead'); ld.dataset.lien = lien; ld.classList.add('sans-champ');
-    $('#hero-cap').innerHTML = '<span class="feutre" style="--rot:-4deg">la vôtre&nbsp;!</span><span class="cap-n">' + esc(f.n) + '</span>';
-    var av = $('#avant-c'); if (av) av.hidden = true; d.documentElement.dataset.venu = '1'; var ho = $('#h-obj'); if (ho) ho.dataset.e = 's';
-    $('#fin-p').innerHTML = 'Un mail s\'ouvre, déjà rempli avec le nom ' + esc(f.de) + '. <b>Je vous réponds dans la journée.</b>';
-  })();
+  /* « du Zorba », « de la Smorfia », « d'Instafood » */
+  function deNom(n) {
+    if (/^Les /.test(n)) return 'des ' + n.slice(4);
+    if (/^Le /.test(n)) return 'du ' + n.slice(3);
+    if (/^La /i.test(n)) return 'de la ' + n.slice(3);
+    if (/^L['’]/.test(n)) return 'de l\'' + n.slice(2);
+    if (/^(Au|Aux|À|A|Ô|Chez|Des|Un|Une|Mon|Ma|Mes) /.test(n)) return 'de «\u00a0' + n + '\u00a0»';
+    if (/^(Ferme|Boulangerie|Boucherie|Brasserie|Friterie|Pizzeria|Pâtisserie|Chocolaterie|Cordonnerie|Carrosserie|Fromagerie|Librairie|Pharmacie|Maison|Villa|Salumeria) /i.test(n)) return 'de la ' + n;
+    if (/^(Garage|Restaurant|Café|Gîte|Salon|Cercle|Comptoir|Traiteur|Pavillon|Jardin|Bar|Snack|Moulin|Domaine|Camping) /i.test(n)) return 'du ' + n;
+    if (/^(Hôtel|Atelier|Espace|Institut|Auberge|Épicerie) /i.test(n)) return 'de l\'' + n;
+    return (/^[aeiouàâäéèêëîïôöûü]/i.test(n) ? 'd\'' : 'de ') + n;
+  }
+  var venuDe = null; /* { s, n, de } quand le visiteur arrive de SA maquette */
+  var leads = $$('.lead');
+  function texteWA() {
+    var n = ($('#nom').value || '').trim();
+    if (venuDe) return 'Bonjour Mathys, j\'ai vu la maquette ' + venuDe.de + '. Je veux ce site.';
+    return n ? 'Bonjour Mathys, je voudrais la maquette gratuite pour ' + n + '.' : 'Bonjour Mathys, je voudrais ma maquette gratuite.';
+  }
+  function majWA() { var u = MF.wa(texteWA()); $$('.js-wa,.barre-tel a[href*="wa.me"],.contact a[href*="wa.me"]').forEach(function (a) { a.href = u; }); }
 
-  /* 1. Le nom tapé s'écrit dans l'iPhone ; le mail part déjà rempli */
+  /* 0 bis. Toute maquette en ligne ouvre l'accueil à son nom. Nom lu dans la maquette elle-même : rien à tenir à jour,
+     et une maquette qui n'est pas en ligne laisse l'accueil habituel. */
   (function () {
-    var lead = $('#lead'), nom = $('#nom'), gn = $('#gen-n'), heros = $('.heros'); if (!lead) return;
-    var gn0 = gn ? gn.textContent : '', gs0 = gn ? gn.style.getPropertyValue('--gs') : '', parti = 0;
-    var slug = function (v) { return v.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28); };
-    nom.addEventListener('input', function () {
+    var H = d.documentElement, slug = new URLSearchParams(location.search).get('m');
+    var montrer = function () { H.classList.remove('attend'); };
+    if (!slug || !/^[a-z0-9-]+$/.test(slug) || /^(site-internet|crm|equilibrio|mentions|accueil|realisations|ia$|v9$)|immobarkus/.test(slug)) { montrer(); return; }
+    var garde = setTimeout(montrer, 1200);
+    var f = M.filter(function (x) { return x.s === slug; })[0];
+    if (f) { accueillir(f, true); clearTimeout(garde); montrer(); return; }
+    fetch('/' + slug + '/').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+      var m = t.match(/<title>([^<]+)/); if (!m) return;
+      var x = d.createElement('textarea'); x.innerHTML = m[1];
+      var nom = x.value.split(/\s[·|–—]\s/).map(function (s) { return s.trim(); }).filter(function (s) { return s && !/^maquette$/i.test(s); })[0];
+      nom = (nom || '').replace(/\s*…$/, '');
+      if (nom && nom.length <= 48 && !/^(page retirée|mfgraphic)/i.test(nom)) accueillir({ s: slug, n: nom, de: deNom(nom) }, false);
+    }).catch(function () {}).then(function () { clearTimeout(garde); montrer(); });
+
+    function accueillir(f, image) {
+      venuDe = f; H.dataset.venu = '1';
+      $('#t-a').textContent = 'Le site ' + f.de + '.'; if (f.de.length > 20) $('#t-heros').classList.add('long');
+      d.title = 'MFgraphic · Le site ' + f.de + ', déjà construit';
+      $('#lede').innerHTML = 'Votre maquette est prête. Elle vous plaît&nbsp;? En ligne 48&nbsp;h après votre oui.';
+      var venu = $('#venu'); venu.innerHTML = '<a href="/' + f.s + '/">Revoir ma maquette en entier</a>'; venu.hidden = false;
+      $$('.js-cta').forEach(function (s) { s.textContent = 'Je veux ce site'; });
+      $$('.js-mail').forEach(function (a) { if (!a.querySelector('.js-cta')) a.firstChild.nodeValue = 'Je veux ce site'; });
+      $$('.lead').forEach(function (l) { l.classList.add('sans-nom'); l.querySelector('[name=commerce]').value = f.n; });
+      $('#preuve').hidden = true; /* « Prête en 24 h » : elle l'est déjà */
+      $('#hero-cap').innerHTML = '<span class="feutre" style="--rot:-4deg">la vôtre&nbsp;!</span><span class="cap-n">' + esc(f.n) + '</span>';
+      var ho = $('#h-obj'); ho.dataset.e = 's';
+      var im = $('#hero-img'); im.alt = 'Maquette du site ' + f.de + ' sur iPhone';
+      if (image) im.src = IMG + f.k + '-tel.webp'; else vraie(f, im);
+      $('#t-fin').firstChild.nodeValue = 'On met '; $('#t-fin .souligne').firstChild.nodeValue = 'votre site'; $('#t-fin').lastChild.nodeValue = '\u00a0en ligne\u00a0?';
+      $('#fin-p').innerHTML = '<b class="nw">En ligne 48&nbsp;h après votre oui</b>';
+    }
+    /* La vraie maquette dans l'iPhone (déjà dans le cache du visiteur : il en vient). ?r=moi : elle ne compte pas une visite de plus. */
+    function vraie(f, im) {
+      var vue = im.parentNode, q = d.createElement('iframe');
+      q.className = 'vraie'; q.title = im.alt; q.tabIndex = -1; q.setAttribute('scrolling', 'no'); q.setAttribute('sandbox', 'allow-scripts allow-same-origin'); q.src = '/' + f.s + '/?r=moi';
+      im.style.visibility = 'hidden'; vue.appendChild(q);
+      function taille() { var k = vue.clientWidth / 390; if (!k) return; q.style.transform = 'scale(' + k + ')'; q.style.height = Math.ceil(vue.clientHeight / k) + 'px'; }
+      taille(); if ('ResizeObserver' in window) new ResizeObserver(taille).observe(vue);
+      q.addEventListener('load', function () {
+        q.classList.add('la');
+        try { /* la barre d'état prend la couleur du haut de la maquette */
+          var dd = q.contentDocument, st = dd.createElement('style'); st.textContent = '.maquette{display:none!important}'; dd.head.appendChild(st); /* le bandeau « Maquette proposée par… » n'a rien à dire ici */
+          var e = dd.elementFromPoint(195, 6), c = '';
+          for (; e && !c; e = e.parentElement) { var b = q.contentWindow.getComputedStyle(e).backgroundColor; if (b && !/rgba\(.*, 0(\.\d+)?\)|transparent/.test(b)) c = b; }
+          var v = (c || 'rgb(255,255,255)').match(/[\d.]+/g).map(Number), sb = $('.heros-tel .ip-sb');
+          sb.style.setProperty('--sb', c || '#fff'); sb.style.setProperty('--sbt', (v[0] * .3 + v[1] * .59 + v[2] * .11) > 150 ? '#000' : '#fff');
+        } catch (x) { /* couleur par défaut gardée */ }
+      });
+    }
+  })();
+  majWA();
+
+  /* 1. Le nom tapé s'écrit dans l'iPhone */
+  (function () {
+    var nom = $('#nom'), gn = $('#gen-n'), heros = $('.heros'); if (!nom) return;
+    var gn0 = gn ? gn.textContent : '', gs0 = gn ? gn.style.getPropertyValue('--gs') : '';
+    var slug = function (v) { return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28); };
+    function ecrire() {
       var v = nom.value.replace(/\s+/g, ' ').trimStart().slice(0, 40), t = v.trim();
       heros.classList.toggle('tape', !!t);
       $$('.js-gnom').forEach(function (x) { x.textContent = t || 'Votre commerce'; });
@@ -59,15 +105,51 @@
       $$('.js-dom,.js-dom2').forEach(function (x) { x.textContent = (t && slug(t) ? slug(t) : 'votre-commerce') + '.be'; });
       if (t) { gn.textContent = v; gn.style.setProperty('--gs', Math.min(17, Math.max(10, 230 / Math.max(v.length, 1))).toFixed(2) + 'cqw'); }
       else if (gn) { gn.textContent = gn0; if (gs0) gn.style.setProperty('--gs', gs0); else gn.style.removeProperty('--gs'); } /* champ vidé : l'iPhone revient à l'exemple */
-    });
-    lead.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (Date.now() - parti < 1500) return; parti = Date.now(); /* double clic ou Entrée répétée : un seul mail */
-      if (lead.dataset.lien) { location.href = lead.dataset.lien; return; }
-      var n = nom.value.trim();
-      location.href = mailto(n ? 'Ma maquette · ' + n : 'Ma maquette', 'Bonjour Mathys,\n\nMon commerce : ' + n + '\n\n');
+      majWA();
+    }
+    /* les deux formulaires (haut et bas de page) disent la même chose */
+    ['commerce', 'contact'].forEach(function (c) {
+      var ch = $$('.lead [name=' + c + ']');
+      ch.forEach(function (x) { x.addEventListener('input', function () { ch.forEach(function (y) { if (y !== x) y.value = x.value; }); if (c === 'commerce') ecrire(); MF.propre(x.form); }); });
     });
   })();
+
+  /* 1 bis. La demande part vraiment ; « Reçu » seulement si le service l'a reçue */
+  leads.forEach(function (f) {
+    var b = f.querySelector('button[type=submit]'), err = f.querySelector('.err'), rate = f.querySelector('.rate'), nom = f.querySelector('[name=commerce]'), jo = f.querySelector('[name=contact]');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (b.classList.contains('part')) return; MF.propre(f);
+      var n = nom.value.trim(), c = MF.contact(jo.value);
+      if (!venuDe && !n) return MF.erreur(nom, err, 'Écrivez le nom de votre commerce.');
+      if (!c) return MF.erreur(jo, err, jo.value.trim() ? 'Vérifiez ce numéro ou ce mail : il manque quelque chose.' : 'Il me faut votre numéro ou votre mail pour vous répondre.');
+      MF.occupe(b, true);
+      MF.envoyer({ type: venuDe ? 'site' : 'maquette', commerce: n, contact: c.v, maquette: venuDe ? venuDe.s : '', site: f.querySelector('.piege').value }).then(function (ok) {
+        MF.occupe(b, false);
+        if (!ok) { MF.rate(rate, texteWA() + ' Pour me joindre : ' + c.v); return; }
+        var ou = (c.type === 'tel' ? 'au ' : 'à ') + '<b class="nw">' + esc(c.v) + '</b>';
+        var txt = venuDe ? (c.type === 'tel' ? 'Je vous appelle ' : 'Je vous écris ') + MF.quand() + ' ' + ou + '.' : 'Votre maquette arrive sous 24&nbsp;h. Je vous l’envoie ' + ou + '.';
+        leads.forEach(function (l) {
+          var r = l.querySelector('.recu');
+          r.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu' + (venuDe ? '' : ', <span></span>') + '.</p><p>' + txt + '</p><button type="button" class="recu-c">Corriger</button></div>';
+          if (!venuDe) r.querySelector('.recu-t span').textContent = n;
+          l.querySelector('.saisie').hidden = true; r.hidden = false;
+          r.querySelector('.recu-c').addEventListener('click', function () { leads.forEach(function (x) { x.querySelector('.recu').hidden = true; x.querySelector('.saisie').hidden = false; }); jo.focus(); });
+        });
+        f.querySelector('.recu').focus({ preventScroll: true });
+      });
+    });
+  });
+
+  /* 1 ter. « Ma maquette », partout sur la page : va au formulaire le plus proche, curseur dans le premier champ vide */
+  function versFormulaire(e) {
+    if (e) e.preventDefault();
+    var f = leads.slice().sort(function (a, b) { return Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top); })[0], fait = !f.querySelector('.recu').hidden;
+    var ch = [].filter.call(f.querySelectorAll('.champ input'), function (x) { return x.offsetParent && !x.value; })[0] || f.querySelector('button[type=submit]');
+    f.scrollIntoView({ behavior: window.V9 && V9.reduit ? 'auto' : 'smooth', block: 'center' });
+    if (!fait) ch.focus({ preventScroll: true });
+  }
+  $$('.js-mail').forEach(function (a) { a.addEventListener('click', versFormulaire); });
+  if (location.hash === '#lead') setTimeout(function () { ($('#nom').offsetParent ? $('#nom') : $('#joindre')).focus({ preventScroll: true }); }, 300); /* venu d'une page ville ou métier */
 
   /* 2. Galerie : flèches */
   var gal = $('.gal');
@@ -90,46 +172,5 @@
     }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vu = es[0].isIntersecting; }).observe(o);
     pas();
-  })();
-
-  /* 3. Après le clic sur « Ma maquette » : confirmer à l'écran et donner une issue (G-0305 point 1, GO Mathys 15/12 13 h 43).
-     Un mailto ne montre rien quand aucune messagerie n'est installée (webmail, PC sans Outlook). */
-  (function () {
-    var lead = $('#lead'); if (!lead) return;
-    var annonce = d.createElement('p'); annonce.className = 'vh'; annonce.setAttribute('role', 'status'); d.body.appendChild(annonce); /* présente dès le chargement : les lecteurs d'écran l'annoncent */
-    var MSG = 'Votre messagerie s’ouvre, le mail est prêt.';
-    function bloc(flottant) {
-      var p = d.createElement('div'); p.className = 'lead-ok' + (flottant ? ' lead-ok--bulle' : ''); p.hidden = true;
-      var wa = 'https://wa.me/32489993611?text=' + encodeURIComponent(lead.dataset.lien ? 'Bonjour Mathys, j\'ai vu ma maquette, je suis intéressé.' : 'Bonjour Mathys, je voudrais ma maquette gratuite.');
-      p.innerHTML = '<p><b>' + MSG + '</b> Rien ne s’ouvre&nbsp;?</p>'
-        + '<div class="lead-issues"><a href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+32489993611">0489&nbsp;99&nbsp;36&nbsp;11</a>'
-        + '<button type="button" class="lead-copie">Copier mathys@mfgraphic.be</button></div>'
-        + (flottant ? '<button type="button" class="lead-x" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '');
-      p.querySelector('.lead-copie').addEventListener('click', function (e) {
-        var b = e.currentTarget, lab = 'Copier mathys@mfgraphic.be';
-        var ok = function () { b.textContent = 'Adresse copiée'; setTimeout(function () { b.textContent = lab; }, 2000); };
-        var ko = function () { var a = d.createElement('a'); a.href = 'mailto:mathys@mfgraphic.be'; a.textContent = 'mathys@mfgraphic.be'; b.replaceWith(a); }; /* copie refusée : l'adresse en lien, sélectionnable */
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('mathys@mfgraphic.be').then(ok, ko); else ko();
-      });
-      return p;
-    }
-    var sous = bloc(false), bulle = bloc(true), attente = 0, origine = null, yVu = 0;
-    lead.insertAdjacentElement('afterend', sous); d.body.appendChild(bulle);
-    function cacherBulle(rendreFocus) {
-      if (bulle.hidden) return; bulle.hidden = true;
-      if (rendreFocus && origine && origine.isConnected) origine.focus({ preventScroll: true });
-    }
-    function montrer(p, de) {
-      clearTimeout(attente); origine = de || null;
-      attente = setTimeout(function () {
-        (p === sous ? bulle : sous).hidden = true; p.hidden = false; yVu = scrollY;
-        annonce.textContent = ''; setTimeout(function () { annonce.textContent = MSG + ' Rien ne s’ouvre ? WhatsApp, téléphone ou copie de l’adresse juste à côté.'; }, 50);
-      }, 400);
-    }
-    bulle.querySelector('.lead-x').addEventListener('click', function () { cacherBulle(true); });
-    lead.addEventListener('submit', function () { montrer(sous); });
-    $$('.js-mail').forEach(function (a) { a.addEventListener('click', function () { montrer(bulle, a); }); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape') { clearTimeout(attente); cacherBulle(true); } });
-    addEventListener('scroll', function () { if (!bulle.hidden && Math.abs(scrollY - yVu) > 320) cacherBulle(false); }, { passive: true }); /* on repart lire : la bulle ne couvre plus la page */
   })();
 })();

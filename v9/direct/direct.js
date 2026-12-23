@@ -928,7 +928,11 @@ ${rue('M0 230H760', 'm-nat', .67)}
   /* ---------- Boucle : défilement lissé, lecture automatique, le temps pousse le code ---------- */
   let cible = 0, actuel = 0, raf = 0, prec = 0, visible = false, mode = 'defile', t0 = 0;
   const DUREE = 24000 * (1 + D_MOD);
-  const lireDefile = () => { const r = piste.getBoundingClientRect(), d = r.height - innerHeight; return d > 0 ? cl(-r.top / d) : 1; };
+  /* 23/12 · 3 écrans au lieu de 7,5 : le défilement n'est plus réparti à égalité. Le code (long) passe vite, les pièces gardent leur temps.
+     [part du défilement, temps v de la scène] ; allerEtape fait le chemin inverse. */
+  const TEMPO = [[0, 0], [.03, .06], [.17, .30], [.31, .42], [.45, .54], [.59, .66], [.71, P_GEL], [.87, P_GEL + D_MOD], [1, 1 + D_MOD]];
+  const suivre = (x, a, b) => { for (let i = 1; i < TEMPO.length; i++) if (x <= TEMPO[i][a]) { const [p, n] = [TEMPO[i - 1], TEMPO[i]]; return p[b] + (n[b] - p[b]) * (x - p[a]) / (n[a] - p[a]); } return TEMPO[TEMPO.length - 1][b]; };
+  const lireDefile = () => { const r = piste.getBoundingClientRect(), d = r.height - innerHeight; return d > 0 ? suivre(cl(-r.top / d), 0, 1) / (1 + D_MOD) : 1; };
   const enCode = () => { const p = pDe(actuel); return p > .07 && p < .29 && cqCourant < 1; };
   function image(now) {
     raf = 0; const dt = Math.min(64, now - prec || 16); prec = now;
@@ -956,7 +960,7 @@ ${rue('M0 230H760', 'm-nat', .67)}
   const allerEtape = sens => {
     const q = lireDefile(), cible = sens > 0 ? FINS.find(f => f > q + .012) : [0, ...FINS].reverse().find(f => f < q - .012);
     if (cible === undefined) return;
-    const r = piste.getBoundingClientRect(), y = scrollY_() + r.top + (cible - (cible > 0 && cible < 1 ? .004 : 0)) * (r.height - innerHeight);
+    const r = piste.getBoundingClientRect(), y = scrollY_() + r.top + (suivre(cible * (1 + D_MOD), 1, 0) - (cible > 0 && cible < 1 ? .004 : 0)) * (r.height - innerHeight);
     scrollTo({ top: y, behavior: 'smooth' });
   };
   const scrollY_ = () => globalThis.scrollY; // « scrollY » est ici la fonction de la page filmée

@@ -23,12 +23,12 @@
 <meta name="theme-color" content="#F8F4EC">
 <link rel="preload" href="/v9/polices/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/v9/polices/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/v9/v9.css?v=2212">
+<link rel="stylesheet" href="/v9/v9.css?v=2312">
 <link rel="icon" href="/v9/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
 <link rel="icon" href="/v9/logo/favicon.svg" type="image/svg+xml">
-<script>(function(h){h.classList.add('js');var g=new URLSearchParams(location.search).get('g');if(g)h.dataset.g=g})(document.documentElement)</script>
-<link rel="stylesheet" href="/v9/direct/direct.css">
-<link rel="stylesheet" href="/v9/site.css">
+<script>(function(h){h.classList.add('js');var g=new URLSearchParams(location.search).get('g');if(g)h.dataset.g=g;if(/[?&]m=[a-z0-9-]+/.test(location.search))h.classList.add('attend')})(document.documentElement)</script>
+<link rel="stylesheet" href="/v9/direct/direct.css?v=2312">
+<link rel="stylesheet" href="/v9/site.css?v=2312">
 <link rel="preload" as="image" href="/v9/img/shanghai-tel.webp" fetchpriority="high">
 </head>
 <body class="p-site">
@@ -37,9 +37,9 @@
 <header class="tete" id="tete">
   <a class="logo" href="/" aria-label="MFgraphic, accueil"><img class="l-c" src="/v9/logo/mot.svg" alt="" width="122" height="28"><img class="l-s" src="/v9/logo/mot-sombre.svg" alt="" width="122" height="28"></a>
   <nav class="nav" aria-label="Principal"><a href="/" aria-current="page">Sites internet</a><a href="/ia/">Mythi, l'IA</a><a href="#realisations">Réalisations</a><a href="#questions">Questions</a></nav>
-  <div class="tete-d"><a class="tel" href="tel:+32489993611">0489 99 36 11</a><a class="btn js-mail" href="mailto:mathys@mfgraphic.be?subject=Ma%20maquette&amp;body=Bonjour%20Mathys%2C%20mon%20commerce%20%3A%20">Ma maquette</a><button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-tel"><span></span><span></span></button></div>
+  <div class="tete-d"><a class="tel" href="tel:+32489993611">0489 99 36 11</a><a class="btn js-mail" href="#lead">Ma maquette</a><button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-tel"><span></span><span></span></button></div>
 </header>
-<div class="menu-tel" id="menu-tel"><a href="/" aria-current="page">Sites internet</a><a href="/ia/">Mythi, l'IA</a><a href="#realisations">Réalisations</a><a href="#questions">Questions</a><a href="tel:+32489993611">Appeler le 0489 99 36 11</a><a class="btn btn-l js-mail" href="mailto:mathys@mfgraphic.be?subject=Ma%20maquette&amp;body=Bonjour%20Mathys%2C%20mon%20commerce%20%3A%20">Ma maquette</a></div>
+<div class="menu-tel" id="menu-tel"><a href="/" aria-current="page">Sites internet</a><a href="/ia/">Mythi, l'IA</a><a href="#realisations">Réalisations</a><a href="#questions">Questions</a><a href="tel:+32489993611">Appeler le 0489 99 36 11</a><a class="btn btn-l js-mail" href="#lead">Ma maquette</a></div>
 
 <main id="contenu">
 
@@ -48,16 +48,27 @@
   <div class="wrap heros-g">
     <div class="heros-t">
       <h1 class="h h1" id="t-heros"><span id="t-a">Votre site.</span><br><span class="acc souligne dessine r">Déjà construit.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="trait" d="M4 13c40-6 92-9 148-8 52 1 98 4 144 1M18 17c60-4 140-5 230-3"/></svg></span></h1>
-      <p class="intro" id="lede">Je prépare la maquette de votre commerce avant notre premier appel. Vous regardez, gratuitement.</p>
-      <form class="panneau" id="lead" action="mailto:mathys@mfgraphic.be" autocomplete="off">
+      <p class="intro" id="lede">Je prépare votre maquette avant notre premier appel. Vous regardez, gratuitement.</p>
+      <form class="panneau lead " id="lead" action="mailto:mathys@mfgraphic.be" method="post" enctype="text/plain" novalidate>
         <div class="saisie">
-          <label class="saisie-q" for="nom">Comment s'appelle votre commerce&nbsp;?</label>
-          <div class="saisie-l"><input id="nom" name="nom" type="text" placeholder="Restaurant Shanghai" maxlength="40" autocomplete="organization" enterkeyhint="send"><button class="btn" type="submit"><span class="js-cta">Recevoir ma maquette gratuite</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-fl"/></svg></button></div>
+          <div class="champs">
+            <div class="champ champ-nom"><label class="saisie-q" for="nom">Nom de votre commerce</label><input id="nom" name="commerce" type="text" placeholder="Restaurant Shanghai" maxlength="60" autocomplete="organization" enterkeyhint="next"></div>
+            <div class="champ"><label class="saisie-q" for="joindre">Votre numéro ou votre mail</label><input id="joindre" name="contact" type="text" placeholder="0470 12 34 56" maxlength="80" autocomplete="tel" autocapitalize="off" spellcheck="false" enterkeyhint="send"></div>
+          </div>
+          <p class="err" role="alert" hidden></p>
+          <button class="btn" type="submit"><span class="js-cta js-lab">Recevoir ma maquette gratuite</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-fl"/></svg></button>
+          <p class="gar"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bouclier"/></svg>Satisfait ou remboursé 30&nbsp;jours</p>
+          <div class="rate" role="alert" hidden></div>
+          <input class="piege" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
+        <div class="recu" role="status" tabindex="-1" hidden></div>
       </form>
-      <ul class="preuve">
-        <li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ok"/></svg>Prête en 24&nbsp;h</li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ok"/></svg>Gratuite, sans engagement</li><li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ok"/></svg><a href="tel:+32489993611">0489&nbsp;99&nbsp;36&nbsp;11</a></li>
-      </ul>
+      <div class="moi">
+        <img src="/v9/img/mathys.jpg" alt="Mathys, de MFgraphic" width="56" height="56">
+        <p class="moi-t"><b>Mathys</b><span>Je réponds dans la journée</span></p>
+        <div class="moi-a"><a href="tel:+32489993611" aria-label="Appeler Mathys au 0489 99 36 11"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="mob">Appeler</span><span class="ord">0489&nbsp;99&nbsp;36&nbsp;11</span></a><a class="js-wa" href="https://wa.me/32489993611?text=Bonjour%20Mathys%2C%20je%20voudrais%20ma%20maquette%20gratuite." target="_blank" rel="noopener"><svg class="wa" aria-hidden="true"><use href="#lg-whatsapp"/></svg>WhatsApp</a></div>
+      </div>
+      <ul class="preuve" id="preuve"><li class="preuve-m"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ok"/></svg>Prête en 24&nbsp;h</li><li class="preuve-m"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-ok"/></svg>Sans engagement</li></ul>
       <p class="venu" id="venu" hidden></p>
     </div>
     <div class="heros-obj" id="h-obj" data-e="g">
@@ -102,6 +113,7 @@
     <div class="dx-colle">
       <div class="dx-cote">
         <h2 id="dx-titre" class="dx-titre">Je le construis. <mark>Pièce par pièce.</mark></h2>
+        <a class="dx-passer" href="#compris">Passer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         <div class="dx-choix" role="group" aria-label="Choisir le commerce à refaire">
           <button type="button" class="dx-puce" data-cle="garage" aria-pressed="true"><img loading="lazy" src="/v9/direct/img/garage-photo.webp" alt="" width="44" height="44"><span><span class="dx-puce__nom">Garage L.A.1</span><span class="dx-puce__metier">Garage · Morlanwelz</span></span></button>
           <button type="button" class="dx-puce" data-cle="zorba" aria-pressed="false"><img loading="lazy" src="/v9/direct/img/zorba-photo.webp" alt="" width="44" height="44"><span><span class="dx-puce__nom">Le Zorba</span><span class="dx-puce__metier">Taverne grecque · Jambes</span></span></button>
@@ -113,7 +125,7 @@
           <div class="dx-actions">
             <button type="button" class="dx-rejouer" aria-label="Rejouer la construction" title="Rejouer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Rejouer</span></button>
             <span class="dx-sens" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Descendez pour voir la suite</span>
-            <a class="venom dx-cta js-mail" href="mailto:mathys@mfgraphic.be?subject=Ma%20maquette&amp;body=Bonjour%20Mathys%2C%20mon%20commerce%20%3A%20"><span class="js-cta">Recevoir ma maquette gratuite</span></a>
+            <a class="venom dx-cta js-mail" href="#lead"><span class="js-cta">Recevoir ma maquette gratuite</span></a>
           </div>
         </div>
       </div>
@@ -243,8 +255,22 @@
   <div class="fin-c">
     <div class="fin-m photo r"><img src="/v9/img/mathys.jpg" alt="Mathys, de MFgraphic" width="88" height="88"></div>
     <h2 class="h r" id="t-fin" style="--d:1">Et <span class="souligne dessine r">votre commerce<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="trait" d="M4 13c40-6 92-9 148-8 52 1 98 4 144 1M18 17c60-4 140-5 230-3"/></svg></span>&nbsp;?</h2>
-    <p class="fin-p r" id="fin-p" style="--d:2"><b class="nw">Maquette en 24&nbsp;h</b> · <span class="nw">En ligne 48&nbsp;h après votre oui</span> · <span class="nw">Satisfait ou remboursé 30&nbsp;jours</span></p>
-    <div class="fin-a r" style="--d:3"><a class="btn btn-b btn-l js-mail" href="mailto:mathys@mfgraphic.be?subject=Ma%20maquette&amp;body=Bonjour%20Mathys%2C%20mon%20commerce%20%3A%20"><span class="js-cta">Recevoir ma maquette gratuite</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-fl"/></svg></a><a class="tel-l" href="tel:+32489993611"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>0489&nbsp;99&nbsp;36&nbsp;11</a></div>
+    <p class="fin-p r" id="fin-p" style="--d:2"><b class="nw">Maquette en 24&nbsp;h</b> · <span class="nw">En ligne 48&nbsp;h après votre oui</span></p>
+    <div class="r" style="--d:3"><form class="panneau lead lead-fin" id="lead-2" action="mailto:mathys@mfgraphic.be" method="post" enctype="text/plain" novalidate>
+        <div class="saisie">
+          <div class="champs">
+            <div class="champ champ-nom"><label class="saisie-q" for="nom-2">Nom de votre commerce</label><input id="nom-2" name="commerce" type="text" placeholder="Restaurant Shanghai" maxlength="60" autocomplete="organization" enterkeyhint="next"></div>
+            <div class="champ"><label class="saisie-q" for="joindre-2">Votre numéro ou votre mail</label><input id="joindre-2" name="contact" type="text" placeholder="0470 12 34 56" maxlength="80" autocomplete="tel" autocapitalize="off" spellcheck="false" enterkeyhint="send"></div>
+          </div>
+          <p class="err" role="alert" hidden></p>
+          <button class="btn" type="submit"><span class="js-cta js-lab">Recevoir ma maquette gratuite</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-fl"/></svg></button>
+          <p class="gar"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bouclier"/></svg>Satisfait ou remboursé 30&nbsp;jours</p>
+          <div class="rate" role="alert" hidden></div>
+          <input class="piege" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <div class="recu" role="status" tabindex="-1" hidden></div>
+      </form></div>
+    <div class="fin-a r" style="--d:4"><a class="tel-l" href="tel:+32489993611"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>0489&nbsp;99&nbsp;36&nbsp;11</a><a class="tel-l js-wa" href="https://wa.me/32489993611?text=Bonjour%20Mathys%2C%20je%20voudrais%20ma%20maquette%20gratuite." target="_blank" rel="noopener"><svg class="wa" aria-hidden="true"><use href="#lg-whatsapp"/></svg>WhatsApp</a></div>
   </div>
 </section>
 </main>
@@ -260,10 +286,11 @@
   </div>
   <div class="pied-b"><span>© 2026 MFgraphic · Mathys</span><span><a href="/mentions/">Mentions légales</a> · <a href="/mentions/#confidentialite">Confidentialité</a></span></div>
 </div></footer>
-<nav class="barre-tel" aria-label="Contacter Mathys"><a class="bt-i" href="tel:+32489993611" aria-label="Appeler Mathys au 0489 99 36 11"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="bt-i" href="https://wa.me/32489993611?text=Bonjour%20Mathys%2C%20je%20voudrais%20ma%20maquette%20gratuite." rel="noopener" aria-label="Écrire à Mathys sur WhatsApp"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wa"/></svg></a><a class="bt-d js-mail" href="mailto:mathys@mfgraphic.be?subject=Ma%20maquette&amp;body=Bonjour%20Mathys%2C%20mon%20commerce%20%3A%20">Ma maquette<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-fl"/></svg></a></nav>
+<nav class="barre-tel" aria-label="Contacter Mathys"><a class="bt-i" href="tel:+32489993611" aria-label="Appeler Mathys au 0489 99 36 11"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="bt-i" href="https://wa.me/32489993611?text=Bonjour%20Mathys%2C%20je%20voudrais%20ma%20maquette%20gratuite." rel="noopener" aria-label="Écrire à Mathys sur WhatsApp"><svg class="wa" aria-hidden="true"><use href="#lg-whatsapp"/></svg></a><a class="bt-d js-mail" href="#lead">Ma maquette<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-fl"/></svg></a></nav>
 <script src="/v9/commun.js" defer></script>
-<script src="/v9/direct/direct.js?v=2212" defer></script>
-<script src="/v9/site.js" defer></script>
+<script src="/v9/direct/direct.js?v=2312" defer></script>
+<script src="/v9/demande.js?v=2312" defer></script>
+<script src="/v9/site.js?v=2312" defer></script>
 <script src="accueil/mesure.js" defer></script>
 </body>
 </html>

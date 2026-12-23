@@ -7,12 +7,12 @@
   var local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   var RELAIS = window.MYTHI_RELAIS || (local ? 'http://127.0.0.1:8893/mythi.php' : 'https://pepsmacros.com/mythi/mythi.php');
   var TEL = '0489 99 36 11', WA = 'https://wa.me/32489993611?text=';
-  var REPLI = 'Je suis débordée pour quelques minutes. Mathys vous répond lui-même sur WhatsApp au ' + TEL + ' : le diagnostic de 30 minutes est offert.';
+  var REPLI = 'Je suis débordée pour quelques minutes. Laissez votre numéro : Mathys vous rappelle, le diagnostic de 30 minutes est offert.';
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CLE = 'mythi-chat-v1';
 
   var ta = f.querySelector('textarea'), saisie = f.querySelector('.saisie'), q = f.querySelector('.saisie-q');
-  var bouton = f.querySelector('button[type=submit]'), bas = f.querySelector('.saisie-b'), note = bas.querySelector('small');
+  var bouton = f.querySelector('button[type=submit]'), bas = f.querySelector('.saisie-b'), note = null;
   var gen = 0, reessai = '', hist = [], occupe = false, fini = false, fil, entete, suite, ecrit, ph = '';
   /* ia.js remet un exemple dans la saisie à chaque focus : en conversation, on garde le nôtre */
   function indice(t) { ph = t; ta.placeholder = t; }
@@ -50,11 +50,8 @@
     '.mc-suite{display:inline-flex;align-items:center;min-height:44px;gap:6px;font-size:14px;font-weight:600;color:var(--feu-t);text-decoration:none;white-space:nowrap}',
     '.mc-suite svg{width:16px;height:16px;flex:none}',
     '.mc-suite:hover{text-decoration:underline;text-underline-offset:3px}',
-    '@media (max-width:640px){.mc-on .saisie-b .mc-suite{align-self:center;padding:0}}',
     '.mc-fini .saisie-b button[type=submit]{display:none}',
-    '.mc-fini .saisie-b{justify-content:flex-end}',
     '.mc-fini .saisie textarea{display:none}',
-    '.mc-fini .mc-suite.btn{color:var(--encre);text-decoration:none}',
     '.mc-on .saisie-b .btn[disabled]{opacity:.55;cursor:default;filter:none}',
     '@media (prefers-reduced-motion:reduce){.mc-anim,.mc-ecrit i{animation:none}.mc-fil{scroll-behavior:auto}}'
   ].join('\n');
@@ -94,8 +91,8 @@
     fil = d.createElement('div'); fil.className = 'mc-fil'; fil.setAttribute('role', 'log'); fil.setAttribute('aria-live', 'polite'); fil.setAttribute('aria-label', 'Conversation avec Mythi');
     saisie.insertBefore(entete, saisie.firstChild); saisie.insertBefore(fil, ta);
     suite = d.createElement('a'); suite.className = 'mc-suite'; suite.target = '_blank'; suite.rel = 'noopener';
-    suite.innerHTML = 'Mon diagnostic offert<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#i-fl"/></svg>';
-    if (note) note.replaceWith(suite); else bas.insertBefore(suite, bas.firstChild);
+    suite.innerHTML = '<svg aria-hidden="true"><use href="#lg-whatsapp"/></svg>Continuer sur WhatsApp';
+    bas.appendChild(suite);
     bouton.firstChild.nodeValue = 'Envoyer ';
     ta.setAttribute('aria-label', 'Votre message à Mythi'); ta.rows = 1;
     entete.querySelector('.mc-raz').addEventListener('click', raz);
@@ -103,17 +100,19 @@
   function raz() {
     gen++; reessai = ''; if (ecrit) { ecrit.remove(); ecrit = null; }
     hist = []; fini = false; occupe = false; garder();
-    f.classList.remove('mc-fini'); suite.classList.remove('btn');
+    f.classList.remove('mc-fini');
     try { sessionStorage.removeItem(CLE); } catch (e) {}
     fil.innerHTML = ''; ta.disabled = false; bouton.disabled = false;
     indice('Quel travail vous prend le plus de temps ?'); ta.value = ''; ta.focus();
   }
   function fermer(msg) {
     fini = true; ta.disabled = true; bouton.disabled = true; ta.value = '';
-    f.classList.add('mc-fini'); suite.classList.add('btn'); suite.href = lienWA();
+    f.classList.add('mc-fini'); suite.href = lienWA(); if (window.MF && MF.ouvrirRappel) MF.ouvrirRappel(true); /* fin de démo : le numéro se demande ici, WhatsApp reste à côté */
     indice(msg || 'Continuez avec Mathys sur WhatsApp');
     garder();
   }
+
+  window.MF = window.MF || {}; MF.conversation = function () { return hist.map(function (m) { return { role: m.role, content: m.content }; }); };
 
   /* ---------- Envoi ---------- */
   function envoyer() {
@@ -151,7 +150,7 @@
       hist.push({ role: 'assistant', content: r.texte, sig: r.sig });
       bulle('assistant', r.texte, true);
       if (r.restant === 0) {
-        setTimeout(function () { bulle('assistant', 'C’est la fin de cette démo. Pour la suite, Mathys vous répond lui-même sur WhatsApp : le diagnostic de 30 minutes est offert.', true, true); }, reduit ? 0 : 900);
+        setTimeout(function () { bulle('assistant', 'C’est la fin de cette démo. Laissez votre numéro : Mathys vous rappelle, le diagnostic de 30 minutes est offert.', true, true); }, reduit ? 0 : 900);
         fermer('On continue avec Mathys sur WhatsApp');
       }
     } else {
@@ -159,6 +158,7 @@
       var u = hist.pop();
       var rp = fil.querySelector('.mc-r:last-child'); if (rp) rp.remove(); /* réessai raté : la bulle de repli est remplacée, pas empilée */
       bulle('assistant', (r && r.texte) || REPLI, true, true);
+      if (window.MF && MF.ouvrirRappel) MF.ouvrirRappel(true);
       if (r && (r.raison === 'visiteur' || r.raison === 'plafond' || r.raison === 'jour' || r.raison === 'cle')) fermer();
       else if (u) { reessai = u.content; indice('Réessayer : ' + u.content.slice(0, 40) + '…'); }
     }

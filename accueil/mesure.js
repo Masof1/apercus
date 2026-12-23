@@ -34,4 +34,6 @@ document.addEventListener('click',function(ev){
   var h=a.getAttribute('href'),c=/^tel:/.test(h)?'appel':/wa\.me|whatsapp/.test(h)?'whatsapp':/^mailto:/.test(h)?(/maquette|ce site/i.test(a.textContent)?'devis':'mail'):a.target==='_blank'?'maquette':'';
   if(c)dire('clic',c);
 },true);
+/* demande vraiment envoyée depuis la page (maquette, « Je veux ce site », rappel) */
+document.addEventListener('mf-demande',function(){dire('clic','devis')});
 })();

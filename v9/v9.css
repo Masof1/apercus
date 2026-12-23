@@ -367,7 +367,6 @@ main .nuit,main .dx-hote.dx--nuit{background:linear-gradient(180deg,#1E140E,#241
 /* ---------- Vérification UX (15/12 midi) : parcours réels, rendu et usage seulement (ni texte, ni offre) ---------- */
 /* Venu d'un mail (?m=) : le bouton envoie le mail prérempli de SA maquette ; la question « Comment s'appelle votre commerce ? »
    et l'exemple « Restaurant Shanghai » restaient affichés (et ce qu'on tapait était ignoré). Masqués, comme en v6/v7. */
-#lead.sans-champ .saisie-q,#lead.sans-champ input{display:none!important}
 /* Cibles ≥ 44 px (doigt) : menu, boutons et numéro du haut, puces de la page IA, champ du nom, « recommencer » du chat */
 .burger{width:44px;height:44px}
 .tete .btn,.tete.plein .btn{min-height:44px}
@@ -415,29 +414,13 @@ html.menu{overflow:hidden;scrollbar-gutter:stable}
 .dx-url>span{justify-content:safe center}
 
 /* G-0305 point 1 (GO Mathys 15/12 13 h 43) : confirmation après « Ma maquette » (sous le formulaire ; en bulle pour les autres boutons) */
-.lead-ok{margin:12px 2px 0;font-size:14px;line-height:1.5;color:var(--encre-2)}
-.lead-ok p{margin:0;text-wrap:pretty}
-.lead-ok b{color:var(--encre)}
 .lead-issues{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
 .lead-issues a,.lead-issues button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ligne-2);border-radius:999px;background:var(--carte);color:var(--encre);font:inherit;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .16s var(--ease-out),background-color .16s ease}
 .lead-issues a:active,.lead-issues button:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.lead-issues a:hover,.lead-issues button:hover{background:var(--fond-2)}}
-.lead-ok:not([hidden]){animation:lead-ok .28s var(--ease-out)}
-@keyframes lead-ok{from{opacity:0;transform:translateY(4px)}}
-.lead-ok a:focus-visible,.lead-ok button:focus-visible{outline:2px solid var(--feu-t);outline-offset:2px}
-.lead-ok--bulle{position:fixed;z-index:45;right:calc(24px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));max-width:440px;margin:0;display:flex;align-items:flex-start;flex-wrap:wrap;gap:0 4px;padding:14px 6px 14px 18px;border-radius:18px;background:var(--nuit);color:var(--clair-2);box-shadow:0 18px 40px -16px rgba(0,0,0,.55),0 0 0 1px var(--nuit-3)}
-.lead-ok--bulle[hidden]{display:none}
-.lead-ok--bulle>p{flex:1 1 0;min-width:0;padding-top:2px}
-.lead-ok--bulle>.lead-issues{order:3;flex:1 0 100%;padding-right:12px;margin-top:10px}
-.lead-ok--bulle b{color:var(--clair)}
-.lead-ok--bulle .lead-issues a,.lead-ok--bulle .lead-issues button{background:var(--nuit-2);border-color:var(--nuit-3);color:var(--clair)}
-@media (hover:hover) and (pointer:fine){.lead-ok--bulle .lead-issues a:hover,.lead-ok--bulle .lead-issues button:hover{background:var(--nuit-3)}}
-.lead-ok--bulle a:focus-visible,.lead-ok--bulle button:focus-visible{outline-color:var(--feu-2)}
 .lead-x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-10px 0 -10px auto;border:0;border-radius:12px;background:none;color:var(--clair-2);cursor:pointer}
 .lead-x svg{width:18px;height:18px}
 @media (hover:hover) and (pointer:fine){.lead-x:hover{background:var(--nuit-3);color:var(--clair)}}
-@media (max-width:760px){.lead-ok--bulle{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));max-width:none;bottom:calc(80px + env(safe-area-inset-bottom))}html.sans-barre .lead-ok--bulle{bottom:calc(12px + env(safe-area-inset-bottom))}}
-@media (prefers-reduced-motion:reduce){.lead-ok:not([hidden]){animation:none}.lead-issues a,.lead-issues button{transition:none}}
 .saisie-b small .ph{display:inline-block}
 
 /* 22/12 · Section « Pièce par pièce » au téléphone : l'avancement descend, comme le pouce (retour d'un visiteur : la barre horizontale faisait glisser de côté) */
@@ -459,3 +442,122 @@ html.menu{overflow:hidden;scrollbar-gutter:stable}
   .dx-sens svg{width:20px;height:20px;color:var(--dx-accent);animation:dx-sens 1.6s cubic-bezier(.45,0,.55,1) infinite}
 }
 @keyframes dx-sens{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+
+/* ===== 23/12 · Vraie demande, visage et garantie au premier écran, accueil au nom du commerce, démo courte ===== */
+.saisie-q{color:var(--encre-2)}
+.saisie input::placeholder,.saisie textarea::placeholder{color:#7A6A5D;opacity:1}
+.champs{display:grid;grid-template-columns:1fr 1fr}
+.champ{padding:0 16px;min-width:0;position:relative}
+.champ:first-child{padding-left:2px}.champ:last-child{padding-right:2px}
+.champ+.champ::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--ligne)}
+.champ .saisie-q{margin-bottom:2px}
+.lead .saisie input{display:block;height:44px;padding:0;margin:0;font-size:17px;caret-color:var(--feu-t)}
+.lead .saisie .btn{width:100%;margin-top:12px;min-height:52px;font-size:17px}
+.lead .btn.part{cursor:progress}.lead .btn.part svg{display:none}
+.saisie:has(.lead input:focus-visible){outline:0}
+.champ.faux .saisie-q{color:#A3260F}
+.champ.faux input{box-shadow:inset 0 -2px 0 #A3260F}
+.err{margin:8px 2px 0;font-size:14.5px;font-weight:600;line-height:1.4;color:#A3260F}
+.rate{margin-top:14px;padding-top:12px;border-top:1px solid var(--ligne);font-size:15px;line-height:1.45;color:var(--encre-2)}
+.rate p{margin:0}.rate b{color:var(--encre)}
+.lead-issues svg{width:18px;height:18px;margin-right:8px}
+.piege{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;opacity:0}
+.lead .saisie{position:relative}
+.sans-nom .champ-nom{display:none}.sans-nom .champs{grid-template-columns:1fr}.sans-nom .champ+.champ{padding:0 2px}.sans-nom .champ+.champ::before{display:none}
+
+.recu{display:flex;gap:16px;align-items:flex-start;background:var(--carte);border-radius:20px;padding:20px 18px;color:var(--encre-2);font-size:16.5px;line-height:1.45;outline:0;text-align:left}
+.recu[hidden],.saisie[hidden]{display:none}
+.recu p{margin:0;text-wrap:pretty}.recu p.recu-t{font:500 27px/1.15 var(--titre);letter-spacing:-.015em;color:var(--encre);margin-bottom:6px;overflow-wrap:anywhere}
+.recu b{color:var(--encre)}
+.recu-ok{flex:none;width:44px;height:44px;padding:11px;border-radius:50%;background:var(--sauge-c);fill:none;stroke:#3F6238;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.recu-ok path{stroke-dasharray:24;animation:recu-trait .42s .12s var(--ease-out) both}
+.recu:not([hidden]){animation:recu-la .3s var(--ease-out)}
+@keyframes recu-trait{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes recu-la{from{opacity:0;transform:translateY(6px)}}
+.recu-c{appearance:none;border:0;background:none;padding:0;min-height:44px;font:inherit;font-size:15px;font-weight:600;color:var(--feu-t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.moi{display:flex;align-items:center;gap:12px;margin-top:20px;max-width:580px}
+.moi img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--fond),0 0 0 4.5px var(--ligne-2)}
+.moi-t{margin:0;flex:1;min-width:0;font-size:14.5px;line-height:1.35;color:var(--gris)}
+.moi-t b{display:block;font-size:17px;font-weight:600;color:var(--encre)}
+.moi-t span{white-space:nowrap}
+.moi-a{display:flex;gap:8px}
+.moi-a a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 15px;border-radius:999px;background:var(--carte);box-shadow:inset 0 0 0 1.5px var(--ligne-2);color:var(--encre);font-size:15.5px;font-weight:600;white-space:nowrap;transition:transform .16s var(--ease-out),background-color .2s ease}
+.moi-a a:active{transform:scale(.97)}
+.moi-a svg{width:18px;height:18px}.moi-a .wa{width:20px;height:20px}
+@media (hover:hover) and (pointer:fine){.moi-a a:hover{background:#fff}}
+.moi-a a:focus-visible,.recu-c:focus-visible,.dx-passer:focus-visible{outline:2px solid var(--feu-t);outline-offset:3px}
+.mob{display:none}
+.heros .preuve{margin-top:16px;max-width:600px}
+.barre-tel .wa{width:22px;height:22px}
+.fin-a .tel-l .wa{width:20px;height:20px}
+.lead-fin{margin:32px auto 0;max-width:640px;text-align:left}
+.fin .fin-a{margin-top:20px}
+.fin{--sauge-c:#E3EADB}
+
+/* accueil au nom du commerce : le titre attend le nom (1,2 s au plus), sinon le titre habituel clignotait */
+html.attend .heros-t,html.attend .heros-obj{opacity:0;animation:attend-fin 0s 2s forwards}
+@keyframes attend-fin{to{opacity:1}}
+html[data-venu] .heros-t,html[data-venu] .heros-obj{animation:venu-la .4s var(--ease-out)}
+@keyframes venu-la{from{opacity:0}}
+.h1.long{font-size:clamp(36px,4.6vw,60px)}
+.vraie{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;z-index:1;pointer-events:none;background:#fff;opacity:0;transition:opacity .35s var(--ease-out)}
+.vraie.la{opacity:1}
+
+/* « Je le construis » : passer la démo */
+.dx-hote .dx-cote,.dx-hote .dx-colle{position:relative}
+.dx-hote:not(.dx--calme) .dx-colle{position:sticky}
+.dx-passer{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-size:15.5px;font-weight:600;color:var(--clair);text-decoration:underline;text-decoration-color:rgba(248,241,230,.4);text-underline-offset:4px}
+.dx-passer svg{width:17px;height:17px;color:var(--braise)}
+.dx--calme .dx-passer{display:none}
+#compris{scroll-margin-top:0}
+
+@media (max-width:560px){
+  .champs{grid-template-columns:1fr}
+  .champ,.champ:first-child,.champ:last-child{padding:0 2px}
+  .champ+.champ{margin-top:8px;padding-top:12px}
+  .champ+.champ::before{left:-14px;right:-14px;top:0;bottom:auto;width:auto;height:1px}
+  .sans-nom .champ+.champ{margin:0;padding-top:0}
+  .champ .saisie-q{margin-bottom:0}.lead .saisie input{height:40px;margin-bottom:-2px}
+  .mob{display:inline}.ord{display:none}
+  .moi{flex-wrap:wrap;gap:12px;margin-top:18px}
+  .moi-t{flex-basis:60%}
+  .moi-a{flex:1 0 100%}.moi-a a{flex:1}
+  .heros .preuve{gap:4px 16px;margin-top:14px}
+}
+@media (max-width:760px){.dx-passer{right:16px;top:14px;min-height:44px}}
+@media (prefers-reduced-motion:reduce){.recu:not([hidden]),.recu-ok path,html[data-venu] .heros-t,html[data-venu] .heros-obj{animation:none}.vraie,.moi-a a{transition:none}}
+
+/* page IA : deux gestes au même endroit, tester ou être rappelé */
+.p-ia .saisie-b{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;justify-content:flex-start;align-items:center}
+.p-ia .saisie-b .btn{flex:1 1 0;min-height:52px;font-size:16.5px;width:auto;white-space:nowrap}
+.btn-r{background:var(--carte);color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+.btn-r[aria-expanded="true"]{background:var(--fond-2)}
+@media (hover:hover) and (pointer:fine){.btn-r:hover{filter:none;background:var(--fond-2);box-shadow:inset 0 0 0 1.5px var(--encre)}.btn-r:hover svg{transform:none}}
+.rappel{margin-top:14px;padding-top:14px;border-top:1px solid var(--ligne)}
+.rappel[hidden]{display:none}
+.rappel:not([hidden]){animation:recu-la .26s var(--ease-out)}
+.rappel .champ{padding:0 2px!important}
+.rappel-l{display:flex;gap:10px;align-items:center;margin-top:4px}
+.p-ia .rappel-l input{flex:1;min-width:0;width:auto;height:50px;margin:0;padding:0 16px;border-radius:14px;background:var(--fond);box-shadow:inset 0 0 0 1.5px var(--ligne-2);font-size:17px;caret-color:var(--feu-t)}
+.p-ia .rappel-l input:focus-visible{box-shadow:inset 0 0 0 2px var(--feu-t)}
+.p-ia .champ.faux input{box-shadow:inset 0 0 0 2px #A3260F}
+.rappel-l .btn{flex:none;min-height:50px}
+.saisie:has(.rappel input:focus-visible){outline:0}
+.recu-r{padding:14px 2px 0;margin-top:14px;border-top:1px solid var(--ligne);border-radius:0;background:none}
+.mc-on .saisie-b .mc-suite{flex:1 0 100%;justify-content:center;gap:8px;color:var(--encre)}
+.mc-on .saisie-b .mc-suite svg{width:19px;height:19px}
+.mc-fini #b-rappel{display:none}
+@media (max-width:560px){.p-ia .puces:not(.tout) .puce:nth-child(n+4):not(.puce-plus){display:none}.p-ia .saisie-b .btn{padding:0 10px;font-size:16px}.p-ia .panneau{padding:10px}.rappel-l .btn{padding:0 16px;font-size:16px}}
+@media (max-width:350px){.rappel-l{flex-direction:column;align-items:stretch}.p-ia .rappel-l input{flex:none}}
+@media (prefers-reduced-motion:reduce){.rappel:not([hidden]){animation:none}}
+
+.dx-hote.is-fini .dx-passer{visibility:hidden}
+@media (max-width:420px){.lead .saisie .btn{padding:0 10px;gap:.4em;min-width:0;font-size:16.5px}.fin .fin-c{padding-inline:12px}}
+@media (max-width:350px){.lead .saisie .btn{white-space:normal;text-wrap:balance;line-height:1.2;padding:8px 12px}}
+@media (max-width:560px){.p-site .heros{padding-top:92px}.p-site .heros .intro{margin-top:16px}.p-site .heros .panneau{margin-top:22px}.p-site .heros-obj{margin-top:-6px}}
+.preuve[hidden]{display:none}
+.gar{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 -1px;font-size:15px;line-height:1.3;font-weight:600;color:var(--encre)}
+.gar svg{flex:none;width:19px;height:19px;color:var(--feu-t);stroke-width:2}
+.btn[hidden]{display:none}
+.lead .saisie input{border-radius:0}

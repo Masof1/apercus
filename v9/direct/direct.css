@@ -43,7 +43,7 @@
 .dx--pret:not(.is-vu) .dx-titre{opacity:0;transform:translateY(14px)}
 
 /* Piste de défilement + scène collante */
-.dx-piste{position:relative;height:740vh;margin-top:40px}
+.dx-piste{position:relative;height:300vh;margin-top:40px}
 .dx-colle{position:sticky;top:0;height:100vh;height:100svh;max-width:1440px;margin:0 auto;
   display:grid;grid-template-columns:minmax(280px,320px) minmax(0,1fr);gap:48px;padding:40px 48px;align-items:center}
 .dx-cote{display:flex;flex-direction:column;gap:22px;min-width:0}
@@ -426,7 +426,7 @@
 @media (max-width:760px){
   .dx{font-size:16px}
   .dx-titre{order:0;font-size:clamp(25px,6.9vw,30px);line-height:1.02;letter-spacing:-.02em}
-  .dx-piste{height:650vh;height:650svh;margin-top:24px}
+  .dx-piste{height:300vh;height:300svh;margin-top:24px}
   .dx-colle{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;padding:14px 16px 12px;align-items:stretch}
   .dx-cote{display:contents}
   .dx-choix{order:1;flex-direction:row;gap:6px}
