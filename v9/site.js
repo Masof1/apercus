@@ -16,7 +16,7 @@
   (function () {
     if (window.MFvenu) MFvenu.then(function (f) { if (f) accueillir(f); });
     function accueillir(f) {
-      venuDe = f; d.title = 'MFgraphic · Le site ' + f.de + ', déjà construit';
+      venuDe = f; MF.promettre(); d.title = 'MFgraphic · Le site ' + f.de + ', déjà construit';
       $$('.js-cta').forEach(function (s) { s.textContent = 'Je veux ce site'; });
       $$('.js-mail').forEach(function (a) { if (!a.querySelector('.js-cta')) a.firstChild.nodeValue = 'Je veux ce site'; });
       $$('.lead').forEach(function (l) { l.classList.add('sans-nom'); l.querySelector('[name=commerce]').value = f.n; });
@@ -75,9 +75,10 @@
   /* 1 bis. La demande part vraiment ; « Reçu » seulement si le service l'a reçue */
   var enCours = false; /* un seul départ pour les deux formulaires */
   var slug = window.MFvenu ? (location.search.match(/[?&]m=([a-z0-9-]+)(&|$)/) || [])[1] || '' : ''; /* connexion lente : le titre de sa maquette n'a pas suivi, mais Mathys sait d'où il vient */
-  function recu(n, c, venu, l0) {
+  function recu(n, c, venu, l0, a) { /* a : le jour de réponse que la page annonçait au clic, tenu à jour par MF.promettre */
+    MF.promettre();
     var ou = (c.type === 'tel' ? 'au ' : 'à ') + '<b>' + esc(c.v).replace(/ /g, '\u00a0') + '</b>' + (c.mail ? ' ou à <b>' + esc(c.mail) + '</b>' : '');
-    var txt = venu ? (c.type === 'tel' ? 'Je vous appelle ' : 'Je vous écris ') + MF.quand() + ' ' + ou + '.' : 'Votre maquette arrive sous 24&nbsp;h. Je vous l’envoie ' + ou + '.';
+    var txt = venu ? (c.type === 'tel' ? 'Je vous appelle ' : 'Je vous écris ') + '<span data-jour="' + a.q + '">' + MF.mot(a.q) + '</span> ' + ou + '.' : 'Votre maquette arrive sous 24&nbsp;h. Je vous l’envoie ' + ou + '.';
     leads.forEach(function (l) {
       var r = l.querySelector('.recu');
       r.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu' + (venu ? '' : ', <span></span>') + '.</p><p>' + txt + '</p><button type="button" class="recu-c">Corriger</button></div>';
@@ -98,17 +99,17 @@
       if (!venuDe && !n) return MF.erreur(nom, err, 'Écrivez le nom de votre commerce.');
       if (!c) return MF.erreur(jo, err, jo.value.trim() ? MF.pourquoi(jo.value) : 'Il me faut votre numéro ou votre mail pour vous répondre.');
       enCours = true; MF.occupe(b, true);
-      var wa = texteWA() + ' Pour me joindre : ' + c.brut, venu = !!venuDe; /* ce qui part, même si un champ change pendant l'envoi */
+      var wa = texteWA() + ' Pour me joindre : ' + c.brut, venu = !!venuDe, a = MF.dite; /* ce qui part, même si un champ change pendant l'envoi */
       MF.envoyer({ type: venuDe ? 'site' : 'maquette', commerce: n, contact: c.v, courriel: c.mail, saisie: c.brut, maquette: venuDe ? venuDe.s : slug, site: f.querySelector('.piege').value }).then(function (ok) {
         enCours = false; MF.occupe(b, false);
         if (!ok) { MF.rate(rate, wa); return; }
-        MF.recu('site-' + slug, { n: n, c: c, venu: venu }); recu(n, c, venu, f);
+        MF.recu('site-' + slug, { n: n, c: c, venu: venu, a: a }); recu(n, c, venu, f, a);
       });
     });
   });
   (function () { /* rechargée après « Reçu » */
     var g = MF.recu('site-' + slug); if (!g) return;
-    leads.forEach(function (l) { l.querySelector('[name=commerce]').value = g.n; l.querySelector('[name=contact]').value = g.c.brut; }); recu(g.n, g.c, g.venu);
+    leads.forEach(function (l) { l.querySelector('[name=commerce]').value = g.n; l.querySelector('[name=contact]').value = g.c.brut; }); recu(g.n, g.c, g.venu, null, g.a || MF.annonce());
   })();
 
   /* 1 ter. « Ma maquette », partout sur la page : va au formulaire le plus proche, curseur dans le premier champ vide */

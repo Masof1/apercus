@@ -52,6 +52,8 @@
     v = (v || '').replace(/[\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\s+/g, ' ').trim();
     var mail = '', tel = '', reste = v.replace(/[^\s,;:<>()\/]*@[^\s,;:<>()\/]*/g, function (x) { x = x.replace(/^[.'-]+|[.'-]+$/g, ''); if (!mail && MAIL.test(x)) mail = x; return ' ; '; });
     reste = reste.replace(/(?:\bBE|\bTVA)[\s:]*[01]\d{3}[.\s]?\d{3}[.\s]?\d{3}(?!\d)/gi, ' ; '); /* numéro d'entreprise */
+    /* « +32 (65) 23 45 67 », « +32 (065) … » : l'indicatif de zone sort des parenthèses. Un « 00 32 » au milieu d'un numéro n'est pas un indicatif. */
+    reste = reste.replace(/((?:\+|\b00)\s?\d{2,3}\)?[\s.\/–-]*(?:\(0\)[\s.\/–-]*)?)\((?!0\))\s?0?(\d{1,3})\s?\)/g, function (tout, pays, z, i, s) { return pays[0] === '0' && /\d[\s.\/–-]*$/.test(s.slice(0, i)) ? tout : pays + z; });
     tel = entier(reste); reste = sansDates(reste);
     reste.split(/[^\d+().\/\s–-]+|\((?!0\))/).forEach(function (bout) {
       [[bout], bout.split('/'), bout.split(/\s[–-]\s/), bout.split(' ')].forEach(function (l) { l.forEach(function (x) { if (!tel && joignable(x, true)) tel = x; }); });
@@ -81,17 +83,32 @@
     return r;
   }
   MF.jour = function () { var t = ici(); return t.year + '-' + t.month + '-' + t.day; };
-  MF.quand = function () {
-    var t = ici(), k = 0, x;
-    if (t.hour < 18 && !ferie(t.year, t.month, t.day)) return 'dans la journée';
-    do { k++; x = new Date(Date.UTC(t.year, t.month - 1, t.day + k)); } while (ferie(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()));
-    return k === 1 ? 'demain' : ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][x.getUTCDay()];
-  };
-  /* La même promesse partout sur la page, tenue à jour si l'onglet reste ouvert */
+  function jour(t, k) { return Date.UTC(t.year, t.month - 1, t.day + (k || 0)); }
+  function prochain(t) { /* le premier jour travaillé après aujourd'hui */
+    var k = 0, x;
+    do { k++; x = new Date(jour(t, k)); } while (ferie(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()));
+    return +x;
+  }
+  /* La date de la réponse : aujourd'hui avant 18 h, sinon le premier jour travaillé */
+  MF.annonce = function () { var t = ici(); return { q: t.hour < 18 && !ferie(t.year, t.month, t.day) ? jour(t) : prochain(t) }; };
+  /* Une date se dit selon le jour où on la lit : le « demain » d'hier est « dans la journée » */
+  MF.mot = function (x) { var k = Math.round((x - jour(ici())) / 864e5); return k <= 0 ? 'dans la journée' : k === 1 ? 'demain' : ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][new Date(x).getUTCDay()]; };
+  MF.quand = function () { return MF.mot(MF.annonce().q); };
+  /* La maquette arrive en 24 h tous les jours, fériés compris (Mathys, 24/12). Un jour férié, ou la veille au soir, la page le dit à la place de « Je réponds samedi ». */
+  function fete() {
+    var t = ici(), f = ferie(t.year, t.month, t.day), x = new Date(jour(t, f ? 0 : 1)), j = x.getUTCDate() + '/' + (x.getUTCMonth() + 1);
+    if (!f && (t.hour < 18 || !ferie(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()))) return '';
+    return 'Maquette en 24\u00a0h, même ' + (j === '25/12' ? 'à Noël' : j === '1/1' ? 'au Nouvel An' : 'un jour férié');
+  }
+  /* La même promesse partout sur la page, tenue à jour si l'onglet reste ouvert. Page IA et visiteur venu de sa maquette : il s'agit d'un appel, le jour de la réponse reste. */
   var promesses = [].filter.call(d.querySelectorAll('.moi-t span,.contact-s,#quand'), function (e) { return /dans la journée/.test(e.textContent); })
     .map(function (e) { var n = e.lastChild; return { n: n, t: n.nodeValue }; });
-  MF.promettre = function () { var q = MF.quand(); promesses.forEach(function (p) { p.n.nodeValue = p.t.replace('dans la journée', q); }); };
-  MF.promettre(); d.addEventListener('visibilitychange', MF.promettre);
+  MF.promettre = function () {
+    MF.dite = MF.annonce(); var q = MF.mot(MF.dite.q), s = d.querySelector('.p-site') && !d.documentElement.dataset.venu ? fete() : '';
+    d.querySelectorAll('[data-jour]').forEach(function (e) { e.textContent = MF.mot(+e.dataset.jour); });
+    promesses.forEach(function (p) { p.n.nodeValue = s || p.t.replace('dans la journée', q); });
+  };
+  MF.promettre(); d.addEventListener('visibilitychange', MF.promettre); setInterval(MF.promettre, 6e4);
 
   /* Envoi. Trois issues : « oui » (le service a confirmé), « non » (il a refusé, rien n'est parti), « doute » (la réponse s'est perdue).
      Sans réponse claire, la page renvoie une fois la même demande : le service la reconnaît et n'envoie pas deux mails. */

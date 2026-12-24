@@ -33,7 +33,7 @@
     if (!bN.classList.contains('part')) fermerRappel(); /* envoi en cours : on garde sa réponse à l'écran */
   });
   function montrerRecu(c) {
-    recu.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu.</p><p>Mathys vous rappelle ' + MF.quand() + ' au <b class="nw"></b>.</p><button type="button" class="recu-c">Corriger</button></div>';
+    recu.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu.</p><p>Mathys vous rappelle ' + (c.a && MF.mot ? '<span data-jour="' + c.a.q + '">' + MF.mot(c.a.q) + '</span>' : MF.quand()) + ' au <b class="nw"></b>.</p><button type="button" class="recu-c">Corriger</button></div>';
     recu.querySelector('b').textContent = c.v.replace(/ /g, '\u00a0'); rappel.hidden = true; bR.hidden = true; recu.hidden = false;
     recu.querySelector('.recu-c').addEventListener('click', function () { MF.recu('rappel', null); recu.hidden = true; bR.hidden = false; ouvrirRappel(); });
   }
@@ -42,7 +42,7 @@
     var c = MF.contact(num.value), p = colis(), conv = p.conv, travail = p.travail;
     if (!c || c.type !== 'tel') return MF.erreur(num, err, c ? 'C’est un mail. Pour vous rappeler, il faut votre numéro.' : num.value.trim() ? MF.pourquoi(num.value, true) : 'Il me faut votre numéro pour vous rappeler.');
     while (JSON.stringify(conv).length > 24000) conv.shift(); /* le service refuse les envois trop lourds : le numéro d'abord */
-    MF.occupe(bN, true);
+    MF.occupe(bN, true); c.a = MF.dite; /* le jour annoncé au clic reste le même après un rechargement */
     MF.envoyer({ type: 'rappel', contact: c.v, courriel: c.mail, saisie: c.brut, travail: MF.couper(travail, 600), conversation: conv }).then(function (ok) {
       MF.occupe(bN, false);
       if (!ok) { MF.rate(rate, 'Bonjour Mathys, rappelez-moi au ' + c.brut + ' pour le diagnostic IA offert.' + (travail ? ' Ce qui me prend le plus de temps : ' + MF.couper(travail, 200) : '')); return; }

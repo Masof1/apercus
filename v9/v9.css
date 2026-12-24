@@ -477,9 +477,9 @@ html.menu{overflow:hidden;scrollbar-gutter:stable}
 @keyframes recu-la{from{opacity:0;transform:translateY(6px)}}
 .recu-c{appearance:none;border:0;background:none;padding:0;min-height:44px;font:inherit;font-size:15px;font-weight:600;color:var(--feu-t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
-.moi{display:flex;align-items:center;gap:12px;margin-top:20px;max-width:580px}
+.moi{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;max-width:580px} /* pas assez large pour tout : les boutons passent dessous, jamais sur le texte */
 .moi img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--fond),0 0 0 4.5px var(--ligne-2)}
-.moi-t{margin:0;flex:1;min-width:0;font-size:14.5px;line-height:1.35;color:var(--gris)}
+.moi-t{margin:0;flex:1 0 auto;font-size:14.5px;line-height:1.35;color:var(--gris)}
 .moi-t b{display:block;font-size:17px;font-weight:600;color:var(--encre)}
 .moi-t span{white-space:nowrap}
 .moi-a{display:flex;gap:8px}
@@ -522,7 +522,7 @@ html[data-venu] .heros-t,html[data-venu] .heros-obj{animation:venu-la .4s var(--
   .champ .saisie-q{margin-bottom:0}.lead .saisie input{height:40px;margin-bottom:-2px}
   .mob{display:inline}.ord{display:none}
   .moi{flex-wrap:wrap;gap:12px;margin-top:18px}
-  .moi-t{flex-basis:60%}
+  .moi-t{flex:1 1 60%;min-width:0}.moi-t span{white-space:normal}
   .moi-a{flex:1 0 100%}.moi-a a{flex:1}
   .heros .preuve{gap:4px 16px;margin-top:14px}
 }
