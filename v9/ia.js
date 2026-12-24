@@ -70,7 +70,7 @@
   });
 
   /* Saisie qui s'écrit seule tant qu'on n'y touche pas */
-  var exemples = ['Répondre aux messages WhatsApp après la fermeture', 'Prendre les réservations du week-end', 'Relancer les factures en retard chaque lundi', 'Demander un avis Google aux clients contents', 'Préparer mes devis à partir des photos'];
+  var exemples = ['Répondre aux messages WhatsApp après la fermeture', 'Prendre les réservations du week-end', 'Relancer les factures en retard chaque lundi', 'Demander un avis Google à chaque client', 'Préparer mes devis à partir des photos'];
   var arret = reduit, i = 0, j = 0, sens = 1;
   tache.dataset.exemple = exemples[0];
   tache.addEventListener('focus', function () { arret = true; tache.placeholder = exemples[0]; tache.dataset.exemple = exemples[0]; });
