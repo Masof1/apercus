@@ -1,0 +1,218 @@
+/* 24/12 · Les 10 pages ville et métier, mise en page B. S'ajoute à v9.css et site.css (accueil), ne les remplace pas. */
+/* Polices de repli à la largeur des vraies : la page ne bouge plus quand elles arrivent */
+@font-face{font-family:"Titre repli";src:local("Georgia");size-adjust:95.3%;ascent-override:96%;descent-override:26%;line-gap-override:0%}
+@font-face{font-family:"Titre repli 2";src:local("Times New Roman"),local("Noto Serif");size-adjust:105.6%;ascent-override:90%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Corps repli";src:local("Arial"),local("Helvetica"),local("Roboto");size-adjust:102.5%;ascent-override:95%;descent-override:24%;line-gap-override:0%}
+body.p-site{--titre:Newsreader,"Titre repli","Titre repli 2",serif;--corps:"Instrument Sans","Corps repli",system-ui,sans-serif}
+.locale .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Gabarit local, en complément des composants v9. */
+.locale{--sec:clamp(64px,7.5vw,104px);--espace:clamp(28px,5vw,72px);--rouille:#9F3C0B}
+.locale main{overflow-wrap:anywhere}
+.locale .h2{font-size:clamp(37px,4.35vw,60px);line-height:1.04}
+.locale :is(p,dd,blockquote){text-wrap:pretty}
+.locale :is(ul.cit,ul.projets,ul.metiers,dl,dd,blockquote){margin:0;padding:0;list-style:none}
+.locale :is(.logo,.nav a,.vers,.gar-n a,.fil a,.chez a,.voir,figcaption a){
+  display:inline-flex;align-items:center;min-height:44px;gap:7px
+}
+.locale .fleche,.bouclier{width:19px;height:19px;flex:none}
+.locale .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.2;text-wrap:balance}
+.locale .btn span{min-width:0}
+.locale .lead .saisie input:not(.piege){min-height:44px}
+.locale .lead .saisie .btn{padding-inline:10px}
+.locale .px-g .btn{white-space:nowrap}
+.locale .gar{text-align:center;text-wrap:balance}
+.locale .saisie,.locale .recu{color:var(--encre-2)}
+.locale .lead-issues :is(a,button){white-space:normal;max-width:100%}
+.locale .pied{overflow-wrap:anywhere}
+.locale .pied-g>*{min-width:0}
+.locale .pied-g ul{grid-template-columns:minmax(0,1fr)}
+.locale .tete,.locale .recu-ok path{transition:none;animation:none}
+.locale .nav a{transition:opacity .2s}
+.locale :is(.btn,.barre-tel a.bt-i,.lead-issues a,.lead-issues button){transition:transform .18s var(--ease-out)}
+.locale .menu-tel{transition:transform .25s var(--ease-out),opacity .2s}
+@media(min-width:981px) and (max-width:1060px){
+  .locale .tete{gap:14px}
+  .locale .nav a{padding-inline:8px}
+}
+
+/* Première lecture et prise de contact */
+.locale .heros{padding:clamp(102px,9vw,132px) 0 clamp(56px,6vw,88px)}
+.locale .heros-g{grid-template-columns:minmax(0,1.08fr) minmax(0,.96fr);gap:clamp(30px,3.8vw,52px)}
+.heros-t{container-type:inline-size}
+.locale .h1{font-size:clamp(42px,5.45vw,75px);font-size:min(13.65cqi,76px);line-height:.99}
+.locale .souligne{max-width:100%;white-space:normal}
+.locale .heros .intro{margin-top:20px;color:var(--encre-2);line-height:1.46}
+.chez{margin:6px 0 0;font-weight:650;font-size:clamp(18px,1.55vw,21px)}
+.chez a,.vers,.gar-n a,.q p a{color:var(--rouille);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.locale .chez a{display:inline-block;padding:9px 0}
+.chez a::after{content:"";display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin-left:9px}
+html:not(.js) .burger{display:none}
+.locale .heros .panneau{margin-top:10px}
+
+/* Vue du commerce. Le téléphone couvre la partie texte de la version bureau. */
+.vitrine{position:relative;display:grid;grid-template-columns:52% 48%;align-items:start;isolation:isolate;container-type:inline-size;margin:0}
+.bureau{overflow:hidden;border-radius:14px;box-shadow:0 1px 3px #2b1d1426,0 24px 48px -24px #32150766}
+.bureau img{width:100%;height:auto}
+.vitrine .bureau{position:absolute;top:8cqi;right:0;width:84%;transform:rotate(3deg)}
+.vitrine .bureau img{aspect-ratio:8/5;object-fit:cover;object-position:top;width:119%;max-width:none;margin-left:-19%}
+.vitrine .ip17{width:100%;transform:rotate(-3deg)}
+.vitrine figcaption{margin:74cqi 0 0 6cqi;font-size:clamp(14px,3.15cqi,16px);color:var(--gris);line-height:1.4}
+.vitrine .feutre{color:var(--rouille);font-size:clamp(16px,3.65cqi,20px);line-height:1.2;text-wrap:balance;margin-bottom:4px}
+.vitrine figcaption>span{display:block;max-width:22ch;text-wrap:balance}
+.vitrine .fleche,.voir .fleche{transform:rotate(-42deg)}
+.vitrine .gen{justify-content:center;align-items:center;padding-top:6cqw;pointer-events:none}
+.vitrine .gen-n{margin:0;text-align:center;line-height:1.05}
+.vitrine .js-dom{font-size:4cqw;font-weight:600;margin:6cqw 0 0}
+.vitrine .gen-ph{min-height:0;max-height:76cqw}
+.heros.tape .ip-sb{--sb:#732C11!important;--sbt:#fff!important}
+@container (max-width:460px){
+  @media(min-width:761px){.locale .heros .lead .saisie .btn{font-size:clamp(15px,4.22cqi,17px);padding-inline:6px}}
+  .locale .lead .champs{grid-template-columns:minmax(0,1fr)}
+  .locale .lead .champ{padding:0 2px}
+  .locale .lead .champ+.champ{padding-top:10px;margin-top:6px}
+  .locale .lead .champ+.champ::before{inset:0 -10px auto;height:1px;width:auto}
+}
+
+/* Avis namurois et relevé par métier */
+.terrain{padding-bottom:var(--sec)}
+.fil{color:var(--gris);font-size:14px;padding-bottom:14px}
+.fil a{font-weight:600;color:var(--encre-2)}
+.entree,.releve,.duo{display:grid;align-items:start;gap:var(--espace);grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr)}
+.entree{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;margin-bottom:clamp(32px,4vw,56px)}
+.entree .intro{margin:0;max-width:40em;font-size:clamp(16.5px,1.3vw,18px)}
+.extraits{background:var(--g-t1);border-radius:var(--r);padding:clamp(24px,3.1vw,44px)}
+.extraits h3{font-size:clamp(31px,2.7vw,38px)}
+.cit li{padding-block:24px;border-bottom:1px solid #613b192e}
+.cit li:last-child{padding-bottom:0;border:0}
+.cit blockquote{font:400 clamp(21px,1.75vw,25px)/1.24 var(--titre);letter-spacing:-.012em}
+.cit blockquote::before{content:"« ";color:var(--rouille)}
+.cit blockquote::after{content:" »";color:var(--rouille)}
+.cit p{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--encre-2)}
+.cit svg{width:16px;height:16px;flex:none}
+.rel,.gar-d,.qs,.metiers{border-top:1px solid var(--ligne-2)}
+.rel>div,.gar-d>div,.q,.metiers li{border-bottom:1px solid var(--ligne-2)}
+.rel>div{display:grid;grid-template-columns:minmax(3.9em,max-content) minmax(0,1fr);gap:14px;padding-block:20px}
+.rel dt{color:var(--feu-t);font:500 clamp(31px,2.9vw,40px)/1 var(--titre);font-variant-numeric:lining-nums;letter-spacing:-.035em}
+.rel dd,.gar-d dd,.metiers p,.q p{color:var(--gris);font-size:clamp(16px,1.25vw,17px);line-height:1.5}
+.rel b{display:block;font-weight:600;font-size:1.08em;line-height:1.32;margin-bottom:6px;color:var(--encre)}
+.rel-n{font-size:14.5px;color:var(--gris);margin:18px 0 0}
+
+/* Maquettes */
+.locale .nuit{padding-block:var(--sec)}
+.projets li,.suite{border-top:1px solid #c9b8a540}
+.ma{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);align-items:center;gap:var(--espace);padding:clamp(42px,5vw,72px) 0}
+.ma-v{position:relative;padding:0 10% 6% 0}
+.ma-v .bureau{background:var(--nuit-2);box-shadow:0 20px 48px -14px #000b}
+.ma-v .ip17{position:absolute;bottom:0;right:0;width:24%;transition:transform .35s var(--ease-out)}
+.ma-v .ip17::before{box-shadow:0 18px 36px -10px #000a}
+.ma-t h3{font-size:clamp(36px,3.65vw,52px)}
+.ma-t .meta{display:block;color:var(--miel);margin-top:6px;font-size:15px}
+.ma-t p{font-size:clamp(16px,1.3vw,18px);color:var(--clair-2);margin:18px 0 0;max-width:38em}
+.voir{margin-top:16px;font-weight:600;border-bottom:1px solid var(--braise)}
+.voir .fleche{color:var(--braise)}
+.suite{display:flex;align-items:center;justify-content:space-between;gap:20px 36px;flex-wrap:wrap;padding-top:clamp(36px,4vw,60px)}
+.suite p{font-size:clamp(28px,2.5vw,36px);max-width:19em;line-height:1.1}
+.suite .btn{min-height:54px}
+.nuit :focus-visible,.fin-a :focus-visible{outline-color:var(--miel)}
+@media(min-width:761px){
+  .projets li:nth-child(even) .ma{grid-template-columns:minmax(0,1fr) minmax(0,1.56fr)}
+  .projets li:nth-child(even) .ma-v{grid-area:1/2}
+}
+
+/* Métiers, garantie et questions */
+.duo{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.metier-t .intro{max-width:25em}
+.metiers li{padding:26px 0}
+.metiers p{margin:8px 0 0}
+.vers,.gar-n{margin:12px 0 0;font-weight:600;line-height:1.35}
+.metiers .vers{margin:2px 0 -8px}
+#prix{padding-top:0}
+#garantie{padding:clamp(54px,6vw,84px) 0;background:var(--fond-2)}
+.gar-d>div{padding-block:22px}
+.gar-d dt{font-size:19px;font-weight:600}
+.gar-d dd{margin-top:4px}
+.q summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;min-height:56px;padding:21px 0;font-size:clamp(17px,1.45vw,20px);line-height:1.35;font-weight:550}
+.q summary::-webkit-details-marker{display:none}
+.q i{position:relative;flex:none;width:20px;height:20px;color:var(--feu-t);transition:transform .22s var(--ease-out)}
+.q i::before,.q i::after{content:"";position:absolute;inset:9px 1px;background:currentColor;border-radius:2px}
+.q i::after{transform:rotate(90deg)}
+.q[open] i{transform:rotate(45deg)}
+.q p{margin:0;padding:0 24px 24px 0;max-width:38em}
+.locale .fin{padding-top:0}
+.locale .fin-p{font-size:clamp(17px,1.4vw,19px);line-height:1.5;max-width:33em;margin-top:26px;color:var(--clair)}
+.locale .fin-a .tel-l{background:var(--nuit-2);padding-inline:18px;line-height:1.35}
+@media(min-width:901px) and (min-height:610px){
+  .metier-t{position:sticky;top:110px}
+}
+@media(hover:hover) and (pointer:fine){
+  .locale :is(.direct a,.fil a,.vers,.chez a,.gar-n a,.q summary,.feutre):hover{color:var(--rouille);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+  .ma:hover .ip17{transform:translateY(-6px)}
+  .ma:hover .voir{color:var(--miel)}
+  .fin-a a:hover{box-shadow:inset 0 0 0 1.5px var(--miel)}
+}
+
+@media(max-width:900px){
+  .entree,.releve,.duo{grid-template-columns:minmax(0,1fr);gap:26px}
+  .entree,.metier-t,.duo>div:first-child{max-width:40em}
+  .entree .intro,.metier-t .intro{max-width:38em}
+  .extraits{padding:28px}
+  .ma{gap:28px}
+  .ma-t p{margin-top:12px}
+  .suite p{max-width:15em}
+}
+@media(max-width:760px){
+  .locale .heros{padding:90px 0 52px}
+  .locale .heros-g{grid-template-columns:minmax(0,1fr);gap:32px;max-width:620px}
+  .locale .heros .intro{margin-top:15px;font-size:16.5px;line-height:1.44}
+  .locale .heros .panneau{margin-top:6px}
+  .chez{margin-top:4px}
+  .vitrine{width:min(100%,500px);margin:auto}
+  .locale .h2{font-size:clamp(36px,9vw,46px)}
+  .entree{gap:17px}
+  .ma{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ma-v{width:min(100%,550px);margin:auto}
+  .bureau{border-radius:9px}
+  .locale .nuit .wrap{padding-inline:clamp(16px,4vw,30px)}
+  .ma-t p{margin-top:12px}
+  .voir{margin-top:10px}
+  .q p{padding-right:0}
+  .locale .fin-c{padding-top:56px;padding-bottom:100px}
+  .locale .fin .h{font-size:clamp(36px,9.7vw,58px)}
+}
+@media(max-width:560px){
+  .locale .lead .saisie .btn{font-size:clamp(15px,4.22vw,17px);padding-inline:6px}
+  .locale .lead .saisie input:not(.piege){height:44px;margin:0}
+  .locale .px-k{font-size:min(28vw,124px)}
+  .rel>div{grid-template-columns:3em minmax(0,1fr);gap:12px}
+  .rel dt{font-size:29px}
+  .extraits{padding:26px 21px}
+  .suite .btn{width:100%}
+  .locale .fin-a .tel-l{min-height:48px;width:min(100%,300px);justify-content:center}
+}
+@media(max-width:380px){
+  .locale .gar{font-size:14px;gap:5px}
+  .locale .heros .intro{font-size:16px}
+  .vitrine figcaption{margin-left:5cqi}
+  .vitrine .feutre{gap:4px}
+}
+@media(max-height:740px){
+  .locale .heros{padding-top:80px}
+  .locale .heros .intro{margin-top:13px;font-size:16px;line-height:1.38}
+  .locale .heros .panneau{margin-top:3px}
+  .chez{margin-top:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .locale *,.locale *::before,.locale *::after{transition:none!important;animation:none!important}
+}
+
+/* Autres pages que Namur, corrections du jury */
+.terrain{padding-top:clamp(24px,3vw,44px)}
+.locale .preuve{margin-top:12px}.locale .preuve a{min-height:44px;margin-block:-11px;display:inline-flex;align-items:center}
+.locale .h1.h1-l{font-size:clamp(36px,4.6vw,64px);font-size:min(11.4cqi,64px);line-height:1.02}
+@media(max-width:560px) and (max-height:700px){.locale .heros{padding-top:72px}.locale .h1{font-size:min(11.2cqi,76px)}.locale .h1.h1-l{font-size:min(10.6cqi,64px)}}
+.releve.seul{grid-template-columns:minmax(0,1fr)}
+.releve.seul .rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--espace)}
+.releve.seul .vers{margin-top:14px}
+@media(max-width:760px){.releve.seul .rel{grid-template-columns:minmax(0,1fr)}}
+.rel dt{white-space:nowrap;overflow-wrap:normal}
