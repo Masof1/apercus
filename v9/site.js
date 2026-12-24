@@ -49,7 +49,6 @@
     }
   })();
   majWA();
-  $$('.moi-t span').forEach(function (x) { if (/dans la journée/.test(x.textContent)) x.textContent = 'Je réponds ' + MF.quand(); }); /* le soir : « demain », comme la page IA */
 
   /* 1. Le nom tapé s'écrit dans l'iPhone */
   (function () {
@@ -69,12 +68,26 @@
     /* les deux formulaires (haut et bas de page) disent la même chose */
     ['commerce', 'contact'].forEach(function (c) {
       var ch = $$('.lead [name=' + c + ']');
-      ch.forEach(function (x) { x.addEventListener('input', function () { ch.forEach(function (y) { if (y !== x) y.value = x.value; }); if (c === 'commerce') ecrire(); MF.propre(x.form); }); });
+      ch.forEach(function (x) { x.addEventListener('input', function () { ch.forEach(function (y) { if (y !== x) y.value = x.value; }); if (c === 'commerce') ecrire(); leads.forEach(MF.propre); }); }); /* un ancien message d'échec garderait l'ancien numéro */
     });
   })();
 
   /* 1 bis. La demande part vraiment ; « Reçu » seulement si le service l'a reçue */
   var enCours = false; /* un seul départ pour les deux formulaires */
+  var slug = window.MFvenu ? (location.search.match(/[?&]m=([a-z0-9-]+)(&|$)/) || [])[1] || '' : ''; /* connexion lente : le titre de sa maquette n'a pas suivi, mais Mathys sait d'où il vient */
+  function recu(n, c, venu, l0) {
+    var ou = (c.type === 'tel' ? 'au ' : 'à ') + '<b>' + esc(c.v).replace(/ /g, '\u00a0') + '</b>' + (c.mail ? ' ou à <b>' + esc(c.mail) + '</b>' : '');
+    var txt = venu ? (c.type === 'tel' ? 'Je vous appelle ' : 'Je vous écris ') + MF.quand() + ' ' + ou + '.' : 'Votre maquette arrive sous 24&nbsp;h. Je vous l’envoie ' + ou + '.';
+    leads.forEach(function (l) {
+      var r = l.querySelector('.recu');
+      r.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu' + (venu ? '' : ', <span></span>') + '.</p><p>' + txt + '</p><button type="button" class="recu-c">Corriger</button></div>';
+      if (!venu) r.querySelector('.recu-t span').textContent = n;
+      l.querySelector('.saisie').hidden = true; r.hidden = false;
+      r.querySelector('.recu-c').addEventListener('click', function () { MF.recu('site-' + slug, null); d.documentElement.classList.remove('envoye'); leads.forEach(function (x) { x.querySelector('.recu').hidden = true; x.querySelector('.saisie').hidden = false; }); l.querySelector('[name=contact]').focus(); });
+    });
+    d.documentElement.classList.add('envoye');
+    if (l0) { l0.querySelector('.recu').focus({ preventScroll: true }); MF.montrer(l0.querySelector('.recu')); }
+  }
   leads.forEach(function (f) {
     var b = f.querySelector('button[type=submit]'), err = f.querySelector('.err'), rate = f.querySelector('.rate'), nom = f.querySelector('[name=commerce]'), jo = f.querySelector('[name=contact]');
     /* la touche « Suivant » du clavier passe au numéro */
@@ -83,25 +96,20 @@
       e.preventDefault(); if (enCours) return; MF.propre(f);
       var n = nom.value.trim(), c = MF.contact(jo.value);
       if (!venuDe && !n) return MF.erreur(nom, err, 'Écrivez le nom de votre commerce.');
-      if (!c) return MF.erreur(jo, err, jo.value.trim() ? 'Je ne reconnais pas ce numéro ou ce mail. Exemple : 0470 12 34 56.' : 'Il me faut votre numéro ou votre mail pour vous répondre.');
+      if (!c) return MF.erreur(jo, err, jo.value.trim() ? MF.pourquoi(jo.value) : 'Il me faut votre numéro ou votre mail pour vous répondre.');
       enCours = true; MF.occupe(b, true);
-      MF.envoyer({ type: venuDe ? 'site' : 'maquette', commerce: n, contact: c.v, maquette: venuDe ? venuDe.s : '', site: f.querySelector('.piege').value }).then(function (ok) {
+      var wa = texteWA() + ' Pour me joindre : ' + c.brut, venu = !!venuDe; /* ce qui part, même si un champ change pendant l'envoi */
+      MF.envoyer({ type: venuDe ? 'site' : 'maquette', commerce: n, contact: c.v, courriel: c.mail, saisie: c.brut, maquette: venuDe ? venuDe.s : slug, site: f.querySelector('.piege').value }).then(function (ok) {
         enCours = false; MF.occupe(b, false);
-        if (!ok) { MF.rate(rate, texteWA() + ' Pour me joindre : ' + c.v); return; }
-        var ou = (c.type === 'tel' ? 'au ' : 'à ') + '<b>' + esc(c.v).replace(/ /g, '\u00a0') + '</b>';
-        var txt = venuDe ? (c.type === 'tel' ? 'Je vous appelle ' : 'Je vous écris ') + MF.quand() + ' ' + ou + '.' : 'Votre maquette arrive sous 24&nbsp;h. Je vous l’envoie ' + ou + '.';
-        leads.forEach(function (l) {
-          var r = l.querySelector('.recu');
-          r.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu' + (venuDe ? '' : ', <span></span>') + '.</p><p>' + txt + '</p><button type="button" class="recu-c">Corriger</button></div>';
-          if (!venuDe) r.querySelector('.recu-t span').textContent = n;
-          l.querySelector('.saisie').hidden = true; r.hidden = false;
-          r.querySelector('.recu-c').addEventListener('click', function () { d.documentElement.classList.remove('envoye'); leads.forEach(function (x) { x.querySelector('.recu').hidden = true; x.querySelector('.saisie').hidden = false; }); l.querySelector('[name=contact]').focus(); });
-        });
-        d.documentElement.classList.add('envoye');
-        f.querySelector('.recu').focus({ preventScroll: true }); MF.montrer(f.querySelector('.recu'));
+        if (!ok) { MF.rate(rate, wa); return; }
+        MF.recu('site-' + slug, { n: n, c: c, venu: venu }); recu(n, c, venu, f);
       });
     });
   });
+  (function () { /* rechargée après « Reçu » */
+    var g = MF.recu('site-' + slug); if (!g) return;
+    leads.forEach(function (l) { l.querySelector('[name=commerce]').value = g.n; l.querySelector('[name=contact]').value = g.c.brut; }); recu(g.n, g.c, g.venu);
+  })();
 
   /* 1 ter. « Ma maquette », partout sur la page : va au formulaire le plus proche, curseur dans le premier champ vide */
   function versFormulaire(e) {

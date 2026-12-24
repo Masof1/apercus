@@ -9,11 +9,11 @@
   var TEL = '0489 99 36 11', WA = 'https://wa.me/32489993611?text=';
   var REPLI = 'Je suis débordée pour quelques minutes. Laissez votre numéro : Mathys vous rappelle, le diagnostic de 30 minutes est offert.';
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CLE = 'mythi-chat-v1';
+  var CLE = 'mythi-chat-v2';
 
   var ta = f.querySelector('textarea'), saisie = f.querySelector('.saisie');
   var bouton = f.querySelector('button[type=submit]'), bas = f.querySelector('.saisie-b');
-  var gen = 0, reessai = '', hist = [], occupe = false, fini = false, fil, entete, suite, ecrit, ph = '';
+  var gen = 0, reessai = null, dits = [], occupe = false, fini = false, fil, entete, suite, ecrit, ph = '';
   /* ia.js remet un exemple dans la saisie à chaque focus : en conversation, on garde le nôtre */
   function indice(t) { ph = t; ta.placeholder = t; }
   ta.addEventListener('focus', function () { if (fil && ph) ta.placeholder = ph; });
@@ -76,11 +76,20 @@
     if (qui !== 'user' && e.offsetHeight > fil.clientHeight - 60) fil.scrollTop = e.offsetTop - fil.offsetTop - 8; else bas_du_fil();
     return e;
   }
-  function lienWA() {
-    var t = hist.length ? hist[0].content : '';
-    return WA + encodeURIComponent('Bonjour Mathys, je viens de parler avec Mythi sur votre site. Je voudrais le diagnostic IA offert.' + (t ? '\nCe qui me prend le plus de temps : ' + t.slice(0, 200) : ''));
+  /* dits : tout ce qui s'est dit, dans l'ordre. attend = réponse en route ; sans = restée sans réponse ; ici = échangé dans la page seulement, jamais envoyé à l'IA. */
+  function pourIA() { return dits.filter(function (m) { return !m.sans && !m.ici; }); }
+  /* Le travail décrit : la première chose que le visiteur a écrite lui-même, réponse reçue ou non (jamais l'exemple du site) */
+  function travail() {
+    var m = dits.filter(function (m) { return m.role === 'user' && !m.ex && !m.ici; })[0]; return m ? m.content : '';
   }
-  function garder() { try { sessionStorage.setItem(CLE, JSON.stringify({ h: hist, fini: fini })); } catch (e) {} }
+  function lienWA() {
+    var t = travail();
+    return WA + encodeURIComponent('Bonjour Mathys, je viens de parler avec Mythi sur votre site. Je voudrais le diagnostic IA offert.' + (t ? '\nCe qui me prend le plus de temps : ' + MF.couper(t, 200) : ''));
+  }
+  function garder() {
+    try { sessionStorage.setItem(CLE, JSON.stringify({ d: dits, r: dits.indexOf(reessai), fini: fini, jour: MF.jour() })); } catch (e) { /* stockage refusé : la conversation vit sans */ }
+    if (MF.majJoint) MF.majJoint();
+  }
 
   /* ---------- Passage en mode conversation ---------- */
   function ouvrir() {
@@ -98,57 +107,75 @@
     entete.querySelector('.mc-raz').addEventListener('click', raz);
   }
   function raz() {
-    gen++; reessai = ''; if (ecrit) { ecrit.remove(); ecrit = null; }
-    hist = []; fini = false; occupe = false; garder();
-    f.classList.remove('mc-fini'); if (window.MF && MF.fermerRappel) MF.fermerRappel();
+    gen++; reessai = null; if (ecrit) { ecrit.remove(); ecrit = null; }
+    dits = []; fini = false; occupe = false; garder();
+    f.classList.remove('mc-fini'); if (MF.viderRappel) MF.viderRappel(); suite.href = lienWA();
     try { sessionStorage.removeItem(CLE); } catch (e) {}
     fil.innerHTML = ''; ta.disabled = false; bouton.disabled = false;
-    indice('Quel travail vous prend le plus de temps ?'); ta.value = ''; ta.focus();
+    indice('Quel travail vous prend le plus de temps ?'); ta.value = ''; ta.style.height = ''; if (MF.majJoint) MF.majJoint(); ta.focus();
   }
   function fermer(msg) {
-    fini = true; ta.disabled = true; bouton.disabled = true; ta.value = '';
+    fini = true; ta.disabled = true; bouton.disabled = true;
     f.classList.add('mc-fini'); suite.href = lienWA(); if (window.MF && MF.ouvrirRappel) MF.ouvrirRappel(true); /* fin de démo : le numéro se demande ici, WhatsApp reste à côté */
-    indice(msg || 'Continuez avec Mathys sur WhatsApp');
+    jourFin = MF.jour(); indice(msg || 'Continuez avec Mathys sur WhatsApp');
     garder();
   }
 
-  window.MF = window.MF || {}; MF.question = function () { return reessai; }; /* Mythi en panne : le travail décrit part quand même avec le numéro */
-  MF.conversation = function () { return hist.map(function (m) { return { role: m.role, content: m.content }; }); };
+  /* Pour le rappel : tout ce que le visiteur a envoyé, questions restées sans réponse comprises */
+  MF.travail = travail;
+  MF.conversation = function () {
+    return dits.filter(function (m) { return !(m.ici && m.role !== 'user'); })
+      .map(function (m) { return { role: m.role, content: (m.ex ? '(exemple du site, pas écrit par le visiteur) ' : '') + m.content + (m.sans ? ' (resté sans réponse)' : '') }; });
+  };
+
+  /* Fin de démo : par jour. Onglet gardé ouvert jusqu'au lendemain : la conversation reprend. */
+  var jourFin = '';
+  d.addEventListener('visibilitychange', function () {
+    if (!fini || d.hidden || jourFin === MF.jour()) return;
+    fini = false; ta.disabled = false; bouton.disabled = false; f.classList.remove('mc-fini'); indice('Répondre à Mythi…'); garder();
+  });
 
   /* ---------- Envoi ---------- */
   function envoyer() {
-    if (occupe || fini) return;
-    var v = ta.value.trim();
-    var rejoue = !v && !!reessai; if (rejoue) v = reessai; /* « Réessayer : … » : le bouton renvoie la question restée sans réponse */
-    if (!v && !fil) { var p = (ta.dataset.exemple || ta.placeholder.replace(/\|$/, '')).trim(); if (p.length > 12) v = p; }
-    reessai = '';
+    if (fini) return;
+    var v = ta.value.trim(), ex = false;
+    if (occupe && !(v.length <= 60 && MF.contact(v, true))) return; /* pendant que Mythi répond, seul un numéro passe : il ne va pas à l'IA */
+    var rejoue = !v && !!reessai; if (rejoue) { v = reessai.content; ex = !!reessai.ex; dits.splice(dits.indexOf(reessai), 1); } /* « Réessayer : … » : le bouton renvoie la question restée sans réponse */
+    if (!v && !fil) { var p = (ta.dataset.exemple || ta.placeholder.replace(/\|$/, '')).trim(); if (p.length > 12) { v = p; ex = true; } }
     if (!v) { ta.focus(); return; }
-    v = Array.from(v).slice(0, 600).join(''); /* jamais un émoji coupé en deux */
-    var g = gen;
-    ouvrir();
-    hist.push({ role: 'user', content: v }); if (!rejoue) bulle('user', v, true); /* réessai : la bulle de la question est déjà là */
+    v = MF.couper(v, 600);
+    var c = ex || rejoue ? null : MF.contact(v, true), prepare = c && c.type === 'tel' && MF.preparerRappel && MF.preparerRappel(c.v);
+    if (prepare && v.length <= 60) { /* il répond à « laissez votre numéro » : le chat ne l'envoie nulle part, le rappel si */
+      var ok = 'Votre numéro est prêt, juste en dessous. Touchez « Rappelez-moi » et Mathys vous rappelle.';
+      ouvrir(); bulle('user', v, true); ta.value = ''; ta.style.height = ''; bulle('assistant', ok, true); suite.href = lienWA();
+      dits.push({ role: 'user', content: v, ici: true }, { role: 'assistant', content: ok, ici: true }); garder(); /* « après 18 h » et le mail écrits à côté partent avec la conversation */
+      MF.montrer(d.getElementById('rappel')); return;
+    }
+    if (occupe) return;
+    var g = gen, moi = { role: 'user', content: v, attend: true }; if (ex) moi.ex = true;
+    ouvrir(); reessai = null; dits.push(moi); if (!rejoue) bulle('user', v, true); /* réessai : la bulle de la question est déjà là */
     ta.value = ''; ta.style.height = ''; indice('Répondre à Mythi…');
     suite.href = lienWA();
-    occupe = true; bouton.disabled = true;
+    occupe = true; bouton.disabled = true; garder(); /* un rechargement pendant la réponse ne perd pas la question */
     ecrit = d.createElement('div'); ecrit.className = 'mc-ecrit'; ecrit.setAttribute('aria-label', 'Mythi écrit'); ecrit.innerHTML = '<i></i><i></i><i></i>';
     setTimeout(function () { if (occupe && ecrit) { fil.appendChild(ecrit); bas_du_fil(); } }, reduit ? 0 : 250);
     var ctl = 'AbortController' in window ? new AbortController() : null, minuterie = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
     var t0 = Date.now();
     fetch(RELAIS, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
-      body: JSON.stringify({ messages: hist.map(function (m) { return m.sig ? { role: m.role, content: m.content, sig: m.sig } : { role: m.role, content: m.content }; }) })
+      body: JSON.stringify({ messages: pourIA().slice(-15).map(function (m) { return m.sig ? { role: m.role, content: m.content, sig: m.sig } : { role: m.role, content: m.content }; }) })
     }).then(function (r) { return r.json(); }).then(function (r) {
       /* une réponse jamais avant 700 ms : on voit Mythi « écrire » */
       var attente = Math.max(0, (reduit ? 0 : 700) - (Date.now() - t0));
-      setTimeout(function () { if (g === gen) repondre(r); }, attente);
-    }).catch(function () { if (g === gen) repondre({ ok: false, repli: true, raison: 'reseau', texte: REPLI }); })
+      setTimeout(function () { if (g === gen) repondre(r, moi); }, attente);
+    }).catch(function () { if (g === gen) repondre({ ok: false, repli: true, raison: 'reseau', texte: REPLI }, moi); })
       .then(function () { clearTimeout(minuterie); });
   }
-  function repondre(r) {
-    occupe = false; bouton.disabled = false;
+  function repondre(r, moi) {
+    occupe = false; bouton.disabled = false; delete moi.attend;
     if (ecrit) { ecrit.remove(); ecrit = null; }
     if (r && r.ok && r.texte) {
-      hist.push({ role: 'assistant', content: r.texte, sig: r.sig });
+      dits.push({ role: 'assistant', content: r.texte, sig: r.sig });
       bulle('assistant', r.texte, true);
       if (r.restant === 0) {
         var g = gen;
@@ -157,12 +184,12 @@
       }
     } else {
       /* repli : la question du visiteur sort de l'historique pour pouvoir réessayer */
-      var u = hist.pop();
+      moi.sans = true; /* elle part quand même avec le numéro, à sa place dans la conversation */
       var rp = fil.querySelector('.mc-r:last-child'); if (rp) rp.remove(); /* réessai raté : la bulle de repli est remplacée, pas empilée */
       bulle('assistant', (r && r.texte) || REPLI, true, true);
       if (window.MF && MF.ouvrirRappel) MF.ouvrirRappel(true);
       if (r && (r.raison === 'visiteur' || r.raison === 'plafond' || r.raison === 'jour' || r.raison === 'cle')) fermer();
-      else if (u) { reessai = u.content; indice('Réessayer : ' + u.content.slice(0, 40) + '…'); }
+      else { reessai = moi; indice('Réessayer : ' + MF.couper(moi.content, 40) + '…'); }
     }
     garder();
     if (!fini && matchMedia('(hover: hover)').matches && !(d.activeElement && d.activeElement.closest('#rappel'))) ta.focus({ preventScroll: true });
@@ -185,12 +212,11 @@
   /* Conversation reprise après un rechargement de la page (même onglet) */
   try {
     var s = JSON.parse(sessionStorage.getItem(CLE) || 'null');
-    if (s && s.h && s.h.length) {
-      ouvrir(); hist = s.h;
-      if (hist[hist.length - 1].role === 'user') hist.pop();
-      hist.forEach(function (m) { bulle(m.role, m.content, false); });
-      suite.href = lienWA(); indice('Répondre à Mythi…');
-      if (s.fini) fermer();
+    if (s && s.d && s.d.length) {
+      ouvrir(); dits = s.d; reessai = dits[s.r] || null;
+      dits.forEach(function (m) { if (m.attend) { delete m.attend; m.sans = true; reessai = m; } bulle(m.role, m.content, false); }); /* rechargée avant la réponse : à renvoyer d'un geste */
+      suite.href = lienWA(); indice(reessai ? 'Réessayer : ' + MF.couper(reessai.content, 40) + '…' : 'Répondre à Mythi…');
+      if (s.fini && (!s.jour || s.jour === MF.jour())) fermer(); /* la limite est par jour : le lendemain, on peut reprendre */
     }
-  } catch (e) {}
+  } catch (e) { /* conversation illisible : on repart à neuf */ }
 })();

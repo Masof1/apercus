@@ -6,31 +6,50 @@
   /* « Être rappelé par Mathys » : le numéro part de la page, avec le travail tapé et la conversation (mythi-chat.js) */
   var form = d.getElementById('diagnostic'), rappel = d.getElementById('rappel'), bR = d.getElementById('b-rappel'), num = d.getElementById('numero'), bN = d.getElementById('b-numero');
   var err = rappel.querySelector('.err'), rate = rappel.querySelector('.rate'), recu = form.querySelector('.recu-r');
-  d.getElementById('quand').textContent = MF.quand();
+  var tacheR = d.getElementById('tache'), joint = d.getElementById('joint');
+  /* Ce qui part avec le numéro : la conversation si elle a commencé (jamais un brouillon), sinon le travail écrit dans le champ */
+  function colis() { var conv = MF.conversation ? MF.conversation() : []; return { conv: conv, travail: d.querySelector('.mc-fil') ? (MF.travail ? MF.travail() : '') : tacheR.value.trim() }; }
+  MF.majJoint = function () {
+    var p = colis(), t = p.conv.length ? 'Mathys recevra aussi votre conversation avec Mythi.' : p.travail ? 'Mathys recevra aussi ce que vous avez écrit au-dessus.' : '';
+    if (joint) { joint.textContent = t; joint.hidden = !t; }
+  };
+  tacheR.addEventListener('input', MF.majJoint);
   function ouvrirRappel(sansFocus) {
-    if (!recu.hidden) return; rappel.hidden = false; bR.setAttribute('aria-expanded', 'true');
+    if (!recu.hidden) return; MF.promettre(); MF.majJoint(); rappel.hidden = false; bR.setAttribute('aria-expanded', 'true');
     if (!sansFocus) { num.focus({ preventScroll: true }); MF.montrer(rappel); }
   }
   function fermerRappel() { rappel.hidden = true; bR.setAttribute('aria-expanded', 'false'); }
   window.MF.ouvrirRappel = ouvrirRappel; window.MF.fermerRappel = fermerRappel;
+  /* « Recommencer » : rien de l'ancienne conversation ne reste. Une demande en cours d'envoi garde sa place, avec sa réponse. */
+  MF.viderRappel = function () {
+    MF.majJoint(); if (bN.classList.contains('part')) return;
+    MF.nouvelleVisite(); MF.recu('rappel', null); recu.hidden = true; bR.hidden = false; fermerRappel(); num.value = ''; MF.propre(form);
+  };
+  /* Un numéro écrit dans la conversation : le voilà prêt dans le bon champ */
+  MF.preparerRappel = function (v) { if (bN.classList.contains('part')) return false; recu.hidden = true; bR.hidden = false; MF.propre(form); num.value = v; ouvrirRappel(true); return true; };
+  form.addEventListener('submit', function (e) { e.preventDefault(); ouvrirRappel(); }); /* chat pas chargé : le rappel prend le relais, rien ne part dans l'adresse */
   bR.addEventListener('click', function () {
     if (rappel.hidden) return ouvrirRappel();
     if (!bN.classList.contains('part')) fermerRappel(); /* envoi en cours : on garde sa réponse à l'écran */
   });
+  function montrerRecu(c) {
+    recu.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu.</p><p>Mathys vous rappelle ' + MF.quand() + ' au <b class="nw"></b>.</p><button type="button" class="recu-c">Corriger</button></div>';
+    recu.querySelector('b').textContent = c.v.replace(/ /g, '\u00a0'); rappel.hidden = true; bR.hidden = true; recu.hidden = false;
+    recu.querySelector('.recu-c').addEventListener('click', function () { MF.recu('rappel', null); recu.hidden = true; bR.hidden = false; ouvrirRappel(); });
+  }
   function demander() {
     if (bN.classList.contains('part')) return; MF.propre(form);
-    var c = MF.contact(num.value), t = d.getElementById('tache'), conv = MF.conversation ? MF.conversation() : [], travail = t.value.trim() || (conv[0] ? conv[0].content : MF.question ? MF.question() : '');
-    if (!c || c.type !== 'tel') return MF.erreur(num, err, num.value.trim() ? 'Je ne reconnais pas ce numéro. Exemple : 0470 12 34 56.' : 'Il me faut votre numéro pour vous rappeler.');
+    var c = MF.contact(num.value), p = colis(), conv = p.conv, travail = p.travail;
+    if (!c || c.type !== 'tel') return MF.erreur(num, err, c ? 'C’est un mail. Pour vous rappeler, il faut votre numéro.' : num.value.trim() ? MF.pourquoi(num.value, true) : 'Il me faut votre numéro pour vous rappeler.');
+    while (JSON.stringify(conv).length > 24000) conv.shift(); /* le service refuse les envois trop lourds : le numéro d'abord */
     MF.occupe(bN, true);
-    MF.envoyer({ type: 'rappel', contact: c.v, travail: travail.slice(0, 600), conversation: conv }).then(function (ok) {
+    MF.envoyer({ type: 'rappel', contact: c.v, courriel: c.mail, saisie: c.brut, travail: MF.couper(travail, 600), conversation: conv }).then(function (ok) {
       MF.occupe(bN, false);
-      if (!ok) { MF.rate(rate, 'Bonjour Mathys, rappelez-moi au ' + c.v + ' pour le diagnostic IA offert.' + (travail ? ' Ce qui me prend le plus de temps : ' + travail.slice(0, 200) : '')); return; }
-      recu.innerHTML = '<svg class="recu-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><p class="recu-t">Reçu.</p><p>Mathys vous rappelle ' + MF.quand() + ' au <b class="nw"></b>.</p><button type="button" class="recu-c">Corriger</button></div>';
-      recu.querySelector('b').textContent = c.v.replace(/ /g, '\u00a0'); rappel.hidden = true; bR.hidden = true; recu.hidden = false;
-      recu.querySelector('.recu-c').addEventListener('click', function () { recu.hidden = true; bR.hidden = false; ouvrirRappel(); });
-      recu.focus({ preventScroll: true }); MF.montrer(recu);
+      if (!ok) { MF.rate(rate, 'Bonjour Mathys, rappelez-moi au ' + c.brut + ' pour le diagnostic IA offert.' + (travail ? ' Ce qui me prend le plus de temps : ' + MF.couper(travail, 200) : '')); return; }
+      MF.recu('rappel', c); montrerRecu(c); recu.focus({ preventScroll: true }); MF.montrer(recu);
     });
   }
+  (function () { var c = MF.recu('rappel'); if (c) { num.value = c.brut; montrerRecu(c); } })(); /* rechargée après « Reçu » */
   bN.addEventListener('click', demander);
   num.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); demander(); } });
   num.addEventListener('input', function () { MF.propre(form); });
@@ -47,7 +66,7 @@
   var plus = d.querySelector('.puce-plus');
   if (plus) plus.addEventListener('click', function () { plus.parentNode.classList.add('tout'); });
   d.querySelectorAll('.heros .puce:not(.puce-plus)').forEach(function (p) {
-    p.addEventListener('click', function () { arret = true; tache.value = p.textContent; tache.focus(); });
+    p.addEventListener('click', function () { arret = true; tache.value = p.textContent; MF.majJoint(); tache.focus(); });
   });
 
   /* Saisie qui s'écrit seule tant qu'on n'y touche pas */

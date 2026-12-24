@@ -544,6 +544,8 @@ html[data-venu] .heros-t,html[data-venu] .heros-obj{animation:venu-la .4s var(--
 .p-ia .rappel-l input:focus-visible{box-shadow:inset 0 0 0 2px var(--feu-t)}
 .p-ia .champ.faux input{box-shadow:inset 0 0 0 2px #A3260F}
 .rappel-l .btn{flex:none;min-height:50px}
+.rappel-n{margin:8px 2px 0;font-size:14.5px;line-height:1.4;color:var(--encre-2)}
+.rappel-n[hidden]{display:none}
 .saisie:has(.rappel input:focus-visible){outline:0}
 .recu-r{padding:14px 2px 0;margin-top:14px;border-top:1px solid var(--ligne);border-radius:0;background:none}
 .mc-on .saisie-b .mc-suite{flex:1 0 100%;justify-content:center;gap:8px;color:var(--encre)}
