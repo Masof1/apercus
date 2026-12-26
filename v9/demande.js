@@ -21,20 +21,34 @@
     }
     if (plus) return !/^(0|32|33|352)/.test(n) && /^\d{8,14}$/.test(n); /* autre pays ; 14 au plus, comme le service */
     if (n[0] === '0') return BE(n.slice(1)) || FR(n.slice(1));
+    /* Une date AAAAMMJJ ressemble à un fixe sans son 0. */
+    m = /^(20\d\d)(0[1-9]|1[012])(\d\d)$/.exec(n);
+    if (m && +m[3] && +m[3] <= new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate()) return false;
     return !fort && (BE(n) || /^[67]\d{8}$/.test(n)); /* 0 oublié */
   }
-  /* 1. Un numéro belge ou français entier, avec ses séparateurs, cherché avant tout : « 0470/12.10.45 » n'est pas une date.
+  /* Écarter seulement les suites sans chiffres à la suite, sauf début d'un autre numéro. */
+  var DATE_COURTE = '(?:0?[1-9]|[12]\\d|3[01])/(?:0?[1-9]|1[0-2])';
+  var HORAIRE = '(?:[01]?\\d|2[0-4])[.:h][0-5]\\d';
+  function suite(motif) {
+    return new RegExp('(^|[^\\d+])' + motif + '(?:(?: ?[/–-] ?| )' + motif + ')+(?:(?![ ./–-]*\\d)|(?= [0+](?:[ ()./–-]*\\d){7}))', 'gi');
+  }
+  var DATES = suite(DATE_COURTE), PLAGES = suite(HORAIRE + ' ?[-–] ?' + HORAIRE);
+  /* 1. Un numéro belge ou français entier, avec ses séparateurs : « 0470/12.10.45 » n'est pas une date.
      Ce qui suit doit être autre chose que la suite du numéro : du texte, un horaire, une date, un second numéro. */
   var ENTIERS = ['(?:(?:\\+|00)32\\s?(?:\\(0\\))?\\s?|0)4[5-9](?:[\\s./–-]{0,3}\\d){7}', '(?:(?:\\+|00)32\\s?(?:\\(0\\))?\\s?|0)(?!4[5-9])[1-9](?:[\\s./–-]{0,3}\\d){7}', '(?:(?:\\+|00)33\\s?(?:\\(0\\))?\\s?|0)[1-9](?:[\\s./–-]{0,3}\\d){8}'];
   var HEURE = '\\d{1,2}\\s?(?:[hu]\\d{0,2}(?![\\da-z])|heures?|uur|:\\d\\d)';
-  var APRES = new RegExp('^(?:' + HEURE + '|\\d{1,2}(?:[.:hu]\\d{0,2})?\\s?(?:[-–]|à)\\s?\\d{1,2}[.:hu]|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|(?:\\+|00|0[1-9])(?:[\\s./–-]*\\d){7})', 'i');
+  var APRES = new RegExp('^(?:' + HEURE + '|\\d{1,2}(?:[.:hu]\\d{0,2})?\\s?(?:[-–]|à)\\s?\\d{1,2}\\s?[.:hu]|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|(?:\\+|00|0[1-9])(?:[\\s./–-]*\\d){7})', 'i');
+  var HEURE_COURTE = '(?:0?[1-9]|1\\d|2[0-4])';
+  var DATE_HEURE = new RegExp('(^|[^\\d])' + DATE_COURTE.replace('/', '[/.-]') + '[/.-]20\\d\\d (?:' + HORAIRE + '|' + HEURE + '|' + HEURE_COURTE + ' ?[-–] ?' + HEURE_COURTE + ')(?!\\d)', 'gi');
+  var DATE_AN_COURT = new RegExp('(^|[^\\d])' + DATE_COURTE + '/\\d\\d ' + HORAIRE + '(?!\\d|[ ./–-]*\\d)', 'gi'); /* « 01/01/27 10.00 », barres seulement */
+  var DISPO = new RegExp('^ (?:' + DATE_COURTE.replace('/', '[/.]') + '|' + HEURE_COURTE + ' ?[-–] ?' + HEURE_COURTE + ')(?![ ./–-]*\\d)');
   function entier(t) {
     for (var k = 0; k < ENTIERS.length; k++) {
       var r = new RegExp('(^|[^\\d+])(' + ENTIERS[k] + ')(?!\\d)', 'g'), m;
       while ((m = r.exec(t))) {
         var suite = t.slice(m.index + m[0].length), q = suite.replace(/^[\s.\/–-]+/, '');
         var heure = /^\s?(?:[hu]\d{0,2}(?![\da-z])|heures?|uur|:\d\d)/i.test(suite); /* « …56 9h » : ce 9 est une heure */
-        if (!heure && !/^\d\d[\/.-]\d\d[\/.-]20\d\d(?!\d)/.test(m[2]) && (!/^[\d+]/.test(q) || APRES.test(q)) && joignable(m[2], true)) return m[2];
+        if (!heure && !/^\d\d[\/.-]\d\d[\/.-]20\d\d(?!\d)/.test(m[2]) && (!/^[\d+]/.test(q) || APRES.test(q) || DISPO.test(suite)) && joignable(m[2], true)) return m[2];
         r.lastIndex = m.index + 1;
       }
     }
@@ -50,10 +64,20 @@
   /* Un numéro, un mail, ou les deux, avec un prénom ou « après 18 h » à côté. fort : dans une phrase du chat, seulement un numéro sûr. */
   MF.contact = function (v, fort) {
     v = (v || '').replace(/[\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\s+/g, ' ').trim();
-    var mail = '', tel = '', reste = v.replace(/[^\s,;:<>()\/]*@[^\s,;:<>()\/]*/g, function (x) { x = x.replace(/^[.'-]+|[.'-]+$/g, ''); if (!mail && MAIL.test(x)) mail = x; return ' ; '; });
-    reste = reste.replace(/(?:\bBE|\bTVA)[\s:]*[01]\d{3}[.\s]?\d{3}[.\s]?\d{3}(?!\d)/gi, ' ; '); /* numéro d'entreprise */
+    var mail = '', tel = '', reste = v.replace(/[^\s,;:<>()\/]*@[^\s,;:<>()\/]*/g, function (x, i) {
+      x = x.replace(/^[.'-]+|[.'-]+$/g, '');
+      /* Le tiret sépare deux coordonnées seulement si chacune se suffit. */
+      var m = /^(\+?\d(?:[.-]?\d)*)-([a-z].+)$/i.exec(x);
+      var avant = m && (v.slice(0, i).match(/[+\d ().\/–-]+$/) || [''])[0];
+      var deux = m && MAIL.test(m[2]) && (joignable(m[1], true) || joignable(avant + m[1], true));
+      if (deux) x = m[2];
+      if (!mail && MAIL.test(x)) mail = x;
+      return deux ? m[1] + ' ; ' : ' ; ';
+    });
+    reste = reste.replace(/(?:\bBE|\bTVA|\bBCE|\bKBO|\bBTW)[\s:]*(?:n[°o]\.?\s*)?[01]\d{3}[.\s]?\d{3}[.\s]?\d{3}(?!\d)/gi, ' ; '); /* numéro d'entreprise */
     /* « +32 (65) 23 45 67 », « +32 (065) … » : l'indicatif de zone sort des parenthèses. Un « 00 32 » au milieu d'un numéro n'est pas un indicatif. */
     reste = reste.replace(/((?:\+|\b00)\s?\d{2,3}\)?[\s.\/–-]*(?:\(0\)[\s.\/–-]*)?)\((?!0\))\s?0?(\d{1,3})\s?\)/g, function (tout, pays, z, i, s) { return pays[0] === '0' && /\d[\s.\/–-]*$/.test(s.slice(0, i)) ? tout : pays + z; });
+    reste = reste.replace(DATE_HEURE, '$1 ; ').replace(DATE_AN_COURT, '$1 ; ').replace(PLAGES, '$1 ; ').replace(DATES, '$1 ; ');
     tel = entier(reste); reste = sansDates(reste);
     reste.split(/[^\d+().\/\s–-]+|\((?!0\))/).forEach(function (bout) {
       [[bout], bout.split('/'), bout.split(/\s[–-]\s/), bout.split(' ')].forEach(function (l) { l.forEach(function (x) { if (!tel && joignable(x, true)) tel = x; }); });
@@ -112,34 +136,131 @@
 
   /* Envoi. Trois issues : « oui » (le service a confirmé), « non » (il a refusé, rien n'est parti), « doute » (la réponse s'est perdue).
      Sans réponse claire, la page renvoie une fois la même demande : le service la reconnaît et n'envoie pas deux mails. */
-  var issue = '', comptee = '', douteux = '';
-  /* Un numéro tiré au sort par visite (cet onglet) : le service sait qu'une demande changée est la suite de la précédente. « Recommencer » en tire un autre. */
+  var reference = (location.search.match(/[?&]m=([a-z0-9-]+)(&|$)/) || [])[1];
+  var page = location.pathname + (reference ? '?m=' + reference : '');
+  var issue = '', enRoute, cleDoute = 'mf-doute-' + page;
   var sac = { lire: function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, ecrire: function (k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage refusé : la page marche sans */ } } };
+  /* Effacer aussi les coordonnées des autres pages, à échéance et au réveil de l'onglet. */
+  var delais = {};
+  function valide(r) { return r && Date.now() - r.t < 18e5 && r.t <= Date.now() + 1000; }
+  function surveiller(k) {
+    var r = sac.lire(k);
+    clearTimeout(delais[k]);
+    if (k === 'mythi-chat-v2' && r && Array.isArray(r.d) && !valide(r)) {
+      /* Un message récent ne prolonge pas les coordonnées du précédent. */
+      var reprise = r.d[r.r];
+      if (r.t === undefined) r.d.forEach(function (m) { m.t = Date.now(); }); /* ancien fil sans date */
+      r.d = r.d.filter(valide); r.r = r.d.indexOf(reprise);
+      if (r.d.length) { r.t = r.d[0].t; sac.ecrire(k, r); }
+    }
+    if (!valide(r)) { sac.ecrire(k, null); return null; }
+    delais[k] = setTimeout(function () { surveiller(k); }, r.t + 18e5 - Date.now());
+    return r;
+  }
+  function purger() {
+    try { Object.keys(sessionStorage).forEach(function (k) { if (/^mf-(recu-|doute-)|^mythi-chat-v2$/.test(k)) surveiller(k); }); } catch (e) {}
+  }
+  MF.stocker = function (k, r) { if (r && !r.t) r.t = Date.now(); sac.ecrire(k, r); surveiller(k); };
+  purger(); d.addEventListener('visibilitychange', purger); window.addEventListener('pageshow', purger);
   function tirer() { var a = new Uint8Array(10); if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < 10; i++) a[i] = Math.random() * 256; return 'v' + [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
-  var visite = sac.lire('mf-visite') || tirer(); sac.ecrire('mf-visite', visite);
-  MF.nouvelleVisite = function () { visite = tirer(); sac.ecrire('mf-visite', visite); douteux = ''; };
+  /* Un nouvel onglet peut copier sessionStorage. Le carnet n'y passe qu'entre deux pages. */
+  var visites;
+  function reprendre() {
+    visites = sac.lire('mf-visite') || {};
+    sac.ecrire('mf-visite', null);
+    Object.keys(visites).forEach(function (k) { if (!valide(visites[k])) delete visites[k]; });
+    var r = sac.lire(cleDoute);
+    if (!visites[page] && valide(r) && r.v && valide(r.v.visite)) visites[page] = r.v.visite;
+  }
+  reprendre();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) reprendre(); });
+  /* Au départ, même une requête encore en vol a pu arriver. Le rappel garde son contenu exact pour un réessai. */
+  var douteux = sac.lire(cleDoute);
+  function douter(v) { douteux = v && { v: v }; MF.stocker(cleDoute, douteux); }
+  window.addEventListener('pagehide', function () { sac.ecrire('mf-visite', visites); });
+  MF.nouvelleVisite = function () { delete visites[page]; douter(null); };
   /* « Reçu » survit à un rechargement, une demi-heure : sans lui, le visiteur renverrait */
-  MF.recu = function (k, v) { if (v !== undefined) { sac.ecrire('mf-recu-' + k, v && { t: Date.now(), v: v }); return v; } var r = sac.lire('mf-recu-' + k); return r && Date.now() - r.t < 18e5 && r.t <= Date.now() + 1000 ? r.v : null; };
-  function un(corps) {
-    var ctl = 'AbortController' in window ? new AbortController() : null, minuterie = setTimeout(function () { if (ctl) ctl.abort(); }, 12000), coupe = navigator.onLine === false;
-    return fetch(SERVICE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corps, signal: ctl ? ctl.signal : undefined })
+  MF.doute = function () { return valide(douteux) ? douteux.v : null; };
+  MF.saisieDoute = function (saisie, wa, n, travail) {
+    var u = MF.doute();
+    if (!u || enRoute) return;
+    u.brouillon = { saisie: saisie, wa: wa, n: n, travail: travail };
+    MF.stocker(cleDoute, douteux);
+  };
+  /* « Recommencer » : la demande peut-être partie garde son identifiant, plus jamais son contenu. */
+  MF.oublierColis = function () { if (MF.doute()) { delete douteux.v.colis; MF.stocker(cleDoute, douteux); } };
+  MF.recu = function (k, v) {
+    k = 'mf-recu-' + k;
+    if (v !== undefined) { MF.stocker(k, v && { v: v }); return v; }
+    var r = surveiller(k); return r && r.v;
+  };
+  /* Une demande et ses corrections comptent une fois, rechargement compris */
+  function compter(donnees, corps) {
+    for (var i = 0, h = 7; i < corps.length; i++) h = (h * 31 + corps.charCodeAt(i)) | 0; /* sans clé : une empreinte, jamais le contenu */
+    var c = donnees.cle || 'c' + h, l = MF.recu('compte') || [];
+    if (l.indexOf(c) >= 0) return;
+    MF.recu('compte', l.concat(c).slice(-9));
+    d.dispatchEvent(new CustomEvent('mf-demande', { detail: donnees.type }));
+  }
+  MF.issue = function () { return issue; }; /* « contact » : le service refuse ce numéro ou ce mail */
+  function un(corps, arret) {
+    if (arret && arret.fini) return Promise.resolve('doute');
+    var ctl = arret ? arret.ctl : 'AbortController' in window ? new AbortController() : null, minuterie = setTimeout(function () { if (ctl) ctl.abort(); }, 12000), coupe = navigator.onLine === false; /* connexion perdue : sans coupure, rien ne repartirait et le bouton resterait bloqué */
+    return fetch(SERVICE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corps, keepalive: corps.length < 15000 /* le navigateur refuse au-delà de 64 Ko */, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().then(function (j) {
         if (r.ok && j.ok === true) return 'oui';
-        return !j.raison || j.raison === 'incertain' || j.raison === 'encours' ? 'doute' : r.status === 429 ? 'trop' : j.raison === 'contact' ? 'contact' : r.status < 500 ? 'refus' : 'non';
-      }); }).catch(function () { return coupe ? 'coupe' : 'doute'; }) /* « coupe » : pas de connexion au départ, rien n'a pu partir */
+        return !j.raison || j.raison === 'incertain' || j.raison === 'encours' || r.status > 499 && !/^(envoi|occupe)$/.test(j.raison) ? 'doute' : r.status === 429 ? 'trop' : j.raison === 'contact' ? 'contact' : r.status < 500 ? 'refus' : 'non';
+      }, function () { return 'doute'; }); /* réponse illisible : le service a pu tout recevoir, même si le réseau se dit coupé */ }).catch(function () { return coupe ? 'coupe' : 'doute'; }) /* « coupe » : pas de connexion au départ, rien n'a pu partir */
       .then(function (e) { clearTimeout(minuterie); return e; });
   }
-  /* rend vrai ou faux ; MF.rate sait s'il y a un doute */
-  MF.envoyer = function (donnees) {
-    donnees.page = location.pathname + location.search; donnees.visite = visite;
-    var corps = JSON.stringify(donnees);
+  /* rend vrai ou faux ; MF.rate sait s'il y a un doute.
+     arret : envoi de fond, suivi par la page qui l'appelle. Il ne touche ni au doute ni à la visite en cours ; arret.couper() l'arrête sans second essai. */
+  MF.envoyer = function (donnees, wa, zone, nombre, arret) {
+    donnees.page = location.pathname + location.search;
+    /* Changer de contact corrige la demande. Changer de commerce en ouvre une autre, même après « Corriger ». */
+    var commerce = (donnees.commerce || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    if (arret) {
+      arret.ctl = 'AbortController' in window ? new AbortController() : null;
+      arret.couper = function () { arret.fini = true; if (arret.ctl) arret.ctl.abort(); if (arret.reveil) arret.reveil(); };
+      donnees.visite = donnees.visite || tirer();
+      var suite = JSON.stringify(donnees);
+      return un(suite, arret).then(function (e) {
+        if (arret.fini || !/^(non|doute|coupe)$/.test(e)) return e;
+        return new Promise(function (r) { arret.reveil = r; setTimeout(r, 1500); }).then(function () { if (arret.ctl && !arret.fini) arret.ctl = new AbortController(); return un(suite, arret); });
+      }).then(function (e) { arret.issue = e; if (e === 'oui') compter(donnees, suite); return e === 'oui'; });
+    }
+    var visite = visites[page];
+    if (!visite || visite.type !== donnees.type || visite.commerce !== commerce) {
+      visites[page] = visite = { t: Date.now(), type: donnees.type, commerce: commerce, id: tirer() };
+    }
+    visite.t = Date.now(); donnees.visite = visite.id;
+    enRoute = { n: donnees.commerce, saisie: donnees.saisie || donnees.contact, wa: wa, type: donnees.type,
+      travail: donnees.conversation && donnees.conversation.length ? '' : donnees.travail };
+    if (donnees.type === 'rappel') { enRoute.colis = donnees; enRoute.nombre = nombre; }
+    /* Le téléphone peut fermer l’onglet sans pagehide. Garder le doute précédent à l’écran. */
+    enRoute.visite = { t: visite.t, type: visite.type, commerce: commerce, id: visite.id };
+    MF.stocker(cleDoute, { v: enRoute });
+    /* Un secours pour les deux essais, avant 8 s. L'envoi continue : un « oui » tardif le remplace. */
+    var corps = JSON.stringify(donnees), secours = zone && setTimeout(function () { MF.rate(zone, wa); }, 7600);
     return un(corps).then(function (e) {
       if (!/^(non|doute|coupe)$/.test(e)) return e;
       return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return un(corps); }).then(function (f) { return f !== 'oui' && e === 'doute' ? e : f === 'coupe' ? e : f; }); /* le premier essai est peut-être arrivé : le doute reste */
     }).then(function (e) {
-      if (e !== 'oui' && douteux === corps) e = 'doute'; if (e === 'doute') douteux = corps;
+      clearTimeout(secours);
+      if (zone && e === 'oui') zone.hidden = true;
+      /* Le refus d'une correction ne dit rien du premier envoi. */
+      if (e === 'oui') douter(null);
+      else if (e === 'doute') douter(enRoute);
+      else if (MF.doute()) {
+        /* La correction refusée reste celle de l'écran : un rechargement ne ramène pas l'ancien numéro. */
+        douteux.v.brouillon = { saisie: enRoute.saisie, wa: wa, n: enRoute.n, travail: enRoute.travail };
+        if (douteux.v.visite) visites[page] = douteux.v.visite;
+        MF.stocker(cleDoute, douteux);
+      }
+      else douter(null);
+      enRoute = null;
       issue = e;
-      if (e === 'oui' && comptee !== corps) { comptee = corps; d.dispatchEvent(new CustomEvent('mf-demande', { detail: donnees.type })); }
+      if (e === 'oui') compter(donnees, corps);
       return e === 'oui';
     });
   };
@@ -163,18 +284,24 @@
   };
 
   /* Envoi raté ou sans confirmation : rien n'est perdu, la demande part autrement */
-  MF.rate = function (zone, texte) {
-    zone.innerHTML = '<p>' + (issue === 'doute' ? '<b>La confirmation n’arrive pas.</b> Votre demande est peut-être partie. Pour être sûr, envoyez-la aussi ici&nbsp;:' : issue === 'trop' ? '<b>Trop d’envois en peu de temps.</b> Celui-ci n’est pas parti. Votre message est déjà écrit&nbsp;:' : issue === 'contact' ? '<b>Ce numéro ou ce mail n’est pas passé.</b> Vérifiez-le, ou envoyez votre message ici&nbsp;:' : '<b>L’envoi n’a pas marché.</b> Votre message est déjà écrit&nbsp;:') + '</p><div class="lead-issues"><a class="js-rate-wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lg-whatsapp"/></svg>L’envoyer sur WhatsApp</a><a href="tel:+32489993611">Appeler le 0489&nbsp;99&nbsp;36&nbsp;11</a></div>';
-    d.querySelectorAll('.piege').forEach(function (x) { x.value = ''; }); /* rempli par un gestionnaire de mots de passe : le prochain essai passe */
-    zone.querySelector('.js-rate-wa').href = MF.wa(texte); zone.hidden = false; MF.montrer(zone);
+  MF.rate = function (zone, texte, discret) {
+    var refus = !enRoute && MF.doute() && /^(trop|contact|refus|non|coupe)$/.test(issue);
+    var nouveau = issue === 'contact' ? "<b>Ce numéro ou ce mail n’est pas passé.</b> Votre demande précédente est peut-être partie. Vérifiez-le, ou envoyez votre message ici&nbsp;:" : "<b>Ce nouvel envoi n’est pas passé.</b> Votre demande précédente est peut-être partie. Pour être sûr, envoyez votre message ici&nbsp;:";
+    zone.innerHTML = '<p>' + (refus ? nouveau : enRoute || !issue || issue === 'doute' ? '<b>La confirmation n’arrive pas.</b> Votre demande est peut-être partie. Pour être sûr, envoyez-la aussi ici&nbsp;:' : issue === 'trop' ? '<b>Trop d’envois en peu de temps.</b> Celui-ci n’est pas parti. Votre message est déjà écrit&nbsp;:' : issue === 'contact' ? '<b>Ce numéro ou ce mail n’est pas passé.</b> Vérifiez-le, ou envoyez votre message ici&nbsp;:' : '<b>L’envoi n’a pas marché.</b> Votre message est déjà écrit&nbsp;:') + '</p><div class="lead-issues"><a class="js-rate-wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lg-whatsapp"/></svg>L’envoyer sur WhatsApp</a><a href="tel:+32489993611">Appeler le 0489&nbsp;99&nbsp;36&nbsp;11</a></div>';
+    if (!discret) d.querySelectorAll('.piege').forEach(function (x) { x.value = ''; }); /* rempli par un gestionnaire de mots de passe : le prochain essai passe */
+    zone.querySelector('.js-rate-wa').href = MF.wa(texte); zone.hidden = false; if (!discret) MF.montrer(zone);
   };
   MF.erreur = function (champ, zone, texte) {
+    zone.id = 'err-' + champ.id; champ.setAttribute('aria-describedby', zone.id);
     champ.setAttribute('aria-invalid', 'true'); champ.closest('.champ').classList.add('faux');
     zone.textContent = texte; zone.hidden = false; champ.focus({ preventScroll: true }); MF.montrer(zone);
   };
-  MF.propre = function (f) {
+  MF.propre = function (f, wa) {
     f.querySelectorAll('.faux').forEach(function (x) { x.classList.remove('faux'); });
-    f.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
-    f.querySelectorAll('.err,.rate').forEach(function (x) { x.hidden = true; });
+    f.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+    f.querySelectorAll('.err,.rate').forEach(function (x) {
+      if (wa && MF.doute() && !x.hidden && x.classList.contains('rate')) x.querySelector('.js-rate-wa').href = MF.wa(wa);
+      else { x.hidden = true; x.textContent = ''; }
+    });
   };
 })();

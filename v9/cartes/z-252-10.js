@@ -1,0 +1,1 @@
+MF.zone("252-10",{"boucherie":"15737|12954|0|","boulangerie":"15337|12902|0|Leonidas;15338|12970|0|Peirs","friterie":"15317|12886|0|Le Dos D'Anne","restaurant":"15310|12883|0|Au Pont de France;15343|12905|1|Restaurant l'Estaminet"})

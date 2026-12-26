@@ -7,6 +7,15 @@
   /* En-tête : plein dès qu'on défile, sombre au-dessus des sections nuit */
   var tete = d.getElementById('tete'), nuits = [].slice.call(d.querySelectorAll('.nuit, .dx-hote'));
   var heros = d.querySelector('.heros');
+  var barre = d.querySelector('.barre-tel, .bar');
+  var form = d.querySelector('.heros #lead.hx'); /* accueil : la barre arrive dès que le formulaire est sorti de l'écran */
+  /* un bouton « maquette » de la page est à l'écran : la barre ne le double pas */
+  var boutons = [].slice.call(d.querySelectorAll('main .js-mail'));
+  function aLecran(b) {
+    var r = b.getBoundingClientRect(); if (!r.height || r.top > innerHeight - 40 || r.bottom < 80) return false;
+    for (var e = b; e && e !== d.body; e = e.parentElement) { var s = getComputedStyle(e); if (s.visibility === 'hidden' || +s.opacity < .3) return false; }
+    return true;
+  }
   function maj() {
     var y = scrollY;
     tete.classList.toggle('plein', y > 8);
@@ -14,18 +23,32 @@
     for (var i = 0; i < nuits.length; i++) { var r = nuits[i].getBoundingClientRect(); if (r.top < 40 && r.bottom > 40) { s = true; break; } }
     tete.classList.toggle('sombre', s);
     var hb = heros ? heros.getBoundingClientRect().bottom : 600;
-    H.classList.toggle('barre', hb < 80);
-    var f = d.querySelector('.fin-c'); if (f) { var fr = f.getBoundingClientRect(); H.classList.toggle('sans-barre', fr.top < innerHeight * .8 && fr.bottom > 0); }
+    H.classList.toggle('barre', form ? form.getBoundingClientRect().bottom < 60 : hb < 80);
+    var f = d.querySelector('.fin-c'); if (f) { var fr = f.getBoundingClientRect(); H.classList.toggle('sans-barre', fr.top < innerHeight * .8 && fr.bottom > 0 || !!form && boutons.some(aLecran)); }
+    if (form) { var bas = innerHeight - 44, n = false; nuits.forEach(function (x) { var r = x.getBoundingClientRect(); if (r.top < bas && r.bottom > bas) n = true; }); H.classList.toggle('barre-nuit', n); } /* la barre s'accorde au fond, clair ou sombre */
+    if (barre) barre.toggleAttribute('inert', !!heros && !H.classList.contains('barre') || H.classList.contains('sans-barre')); /* sans haut de page (prix, refonte), la barre est toujours affichée */
   }
   addEventListener('scroll', maj, { passive: true }); addEventListener('resize', maj); maj();
+  if (form) { var repos; addEventListener('scroll', function () { clearTimeout(repos); repos = setTimeout(function () { maj(); repos = setTimeout(maj, 700); }, 450); }, { passive: true }); } /* un bouton apparu en fondu après l'arrêt */
 
   /* Menu téléphone */
-  var burger = d.querySelector('.burger');
-  function menu(o) { H.classList.toggle('menu', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); }
+  var burger = d.querySelector('.burger'), liens = d.querySelectorAll('.menu-tel a');
+  function menu(o) {
+    H.classList.toggle('menu', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    (o ? liens[0] : burger).focus({ preventScroll: true });
+  }
   if (burger) {
     burger.addEventListener('click', function () { menu(!H.classList.contains('menu')); });
-    d.querySelectorAll('.menu-tel a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+    liens.forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+    addEventListener('keydown', function (e) {
+      if (!H.classList.contains('menu')) return;
+      if (e.key === 'Escape') return menu(false);
+      if (e.key !== 'Tab') return;
+      /* Le bouton précède les liens dans la page. Boucler aux deux extrémités. */
+      var dernier = liens[liens.length - 1];
+      if (d.activeElement === (e.shiftKey ? burger : dernier)) { e.preventDefault(); (e.shiftKey ? dernier : burger).focus(); }
+    });
+    d.addEventListener('focusin', function (e) { if (H.classList.contains('menu') && !e.target.closest('.menu-tel,.burger')) burger.focus({ preventScroll: true }); });
     d.addEventListener('click', function (e) { if (H.classList.contains('menu') && !e.target.closest('.menu-tel,.burger')) menu(false); }); /* toucher le fond ferme le menu */
   }
 

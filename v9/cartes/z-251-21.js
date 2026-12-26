@@ -1,0 +1,1 @@
+MF.zone("251-21",{"cafe":"13533|43845|0|Old Smuggler","gite":"13314|43393|0|Hôtel des Ardennes;13733|43186|1|L'orée du bois;13301|43543|0|Bed and Breakfast Het groote;13802|43424|1|Hotel - Restaurant - Café Sc","restaurant":"13314|43393|0|Hôtel des Ardennes;13802|43424|1|Hotel - Restaurant - Café Sc"})
