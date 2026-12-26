@@ -265,3 +265,143 @@ html:not(.js) .bascule::after,.pro.vu .bascule::after{transform:translateX(14px)
 .rpm-c{flex:1;height:34px;display:flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--ligne-2);color:var(--gris-2);font-size:13px;background:#fff}
 .rpm-m{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--fond-2)}
 .rpm-m svg{width:16px;height:16px;fill:none;stroke:var(--gris);stroke-width:1.9;stroke-linecap:round}
+
+/* v12 · 24/12/2026 : la page vend ce qui marche. Mêmes pièces, mêmes couleurs ; trois écrans dans le téléphone, deux tuiles, trois postes. */
+
+/* Héros : les deux cartes parlent de la table, en pictos maison */
+.bh-i svg{color:var(--feu-t)}
+.bh-ok{background:var(--sauge)}.bh-ok svg{color:#fff;stroke-width:2.6}
+
+/* « Plus » ne sert que là où des puces sont cachées : téléphone, et écran bas */
+.p-ia .puce-plus{display:none}
+@media (max-width:560px){.p-ia .puces:not(.tout) .puce-plus{display:inline-flex}}
+
+/* Où elle travaille : une ligne fixe, trois lieux */
+.lieux ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(28px,4vw,60px);list-style:none;margin-block:0}
+.lieux li{display:flex;align-items:center;gap:11px;font:italic 400 clamp(19px,1.7vw,23px)/1.25 var(--titre);letter-spacing:-.01em;color:var(--encre-2);text-align:left}
+.lieux li svg{width:26px;height:26px;flex:none;color:var(--feu-t)}
+@media (max-width:760px){.lieux ul{flex-direction:column;align-items:flex-start;width:max-content;max-width:100%}}
+
+/* Démo : les trois moments, sur une ligne de temps */
+.temps{position:relative;display:grid;gap:4px;margin-top:30px;max-width:420px}
+.temps button{position:relative;display:flex;align-items:baseline;gap:16px;min-height:52px;padding:14px 18px 14px 14px;border:0;border-radius:16px;background:none;cursor:pointer;text-align:left;font:500 17px/1.3 var(--corps);color:var(--clair-2);transition:background-color .25s ease,color .25s ease,transform .16s var(--ease-out)}
+.temps button:active{transform:scale(.985)}
+.temps time{flex:none;width:58px;font-weight:600;font-variant-numeric:tabular-nums;color:inherit}
+.temps button[aria-selected="true"]{background:rgba(255,248,239,.09);color:#FFF8EF}
+.temps button[aria-selected="true"] time{color:var(--braise)}
+.temps button:focus-visible{outline-color:var(--braise)}
+@media (hover:hover){.temps button:hover{color:#FFF8EF}}
+@media (min-width:981px){.demo .h2{font-size:clamp(40px,4.3vw,62px)}}
+.demo-p{margin:26px 0 0;padding:0 14px;max-width:430px;font-size:15.5px;line-height:1.5;color:var(--clair-2)}
+@media (max-width:980px){.temps{grid-template-columns:repeat(3,1fr);gap:6px;max-width:none}.temps button{flex-direction:column;gap:3px;min-height:64px;padding:11px 12px;font-size:14.5px;background:rgba(255,248,239,.05)}.temps time{width:auto;font-size:15px}.demo-p{padding:0;max-width:none}}
+
+/* Les écrans : l'un remplace l'autre, sans déplacer la page */
+/* clip et non hidden : une zone cachée peut encore défiler, et l'écran glissait de 14 px quand on touchait un bouton */
+.ecrans{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip}.iph .tel-c{overflow:hidden;overflow:clip}
+.ec{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--carte);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .28s ease,transform .5s var(--ease-out),visibility 0s .28s}
+.ec.on{opacity:1;visibility:visible;transform:none;transition-delay:.06s,.06s,0s}
+@media (prefers-reduced-motion:reduce){.ec{transform:none}}
+.ec .m,.ec .tg{margin:0}
+.tel-b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:13px;background:var(--feu-t);color:#FFFCF7;font:600 15px/1 var(--corps);cursor:pointer;transition:transform .16s var(--ease-out),background-color .25s ease,opacity .25s ease}
+.tel-b svg{width:16px;height:16px}
+.tel-b:active{transform:scale(.97)}
+.tel-b:disabled{cursor:default}
+.tel-b.sec2{background:var(--fond-2);color:var(--encre)}
+.tel-b.fait{background:#4F7049}
+@media (hover:hover){.tel-b:not(:disabled):not(.sec2):hover{background:#9E3D0B}}
+/* 23:12 · le site du restaurant, le chat posé dessus */
+.resto{flex:none;height:158px;padding:16px 18px 0;background:#4B1F24;color:#F6E7DA;font-size:12.5px}
+.resto p{display:flex;align-items:baseline;gap:14px;margin:0}
+.resto b{margin-right:auto;font:400 21px/1 var(--titre);letter-spacing:-.015em}
+.resto .resto-t{margin-top:20px;max-width:230px;font:400 24px/1.08 var(--titre);letter-spacing:-.02em}
+@media (max-width:760px){.resto{height:64px;padding-top:14px}.resto .resto-t{display:none}}
+.chat{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;margin-top:-20px;border-radius:20px 20px 0 0;overflow:hidden;background:var(--carte)}
+.chat-h{flex:none;display:flex;align-items:center;gap:10px;padding:12px 16px 11px;border-bottom:1px solid var(--ligne);line-height:1.25}
+.chat-h img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#F7C29A}
+.chat-h b{display:block;font-size:14.5px}.chat-h small{font-size:12px;color:var(--gris)}
+.ec .tel-fil{justify-content:flex-start;gap:9px;padding:14px 14px 8px;background:none}
+.ec .tel-fil .c{align-self:flex-end;background:var(--encre);color:var(--clair);box-shadow:none;border-radius:16px 16px 6px 16px}
+.ec .tel-fil .y{align-self:flex-start;background:var(--fond-2);border-radius:16px 16px 16px 6px}
+.ec .tel-fil .tel-b{align-self:flex-start}
+.ec .tel-fil .tg{align-self:flex-start;padding:4px 0 0;background:none;box-shadow:none;color:#44623F}
+.ec .tel-saisie svg{stroke:var(--gris-2)}
+.ec .tel-saisie{padding-bottom:28px;background:none}
+/* le formulaire monte par-dessus la conversation, puis redescend */
+.form-t{position:absolute;inset:auto 0 0;z-index:2;padding:20px 16px 30px;border-radius:20px 20px 0 0;background:var(--carte);box-shadow:0 0 0 1px var(--ligne),0 -18px 40px -18px rgba(43,29,20,.4);transform:translateY(105%);visibility:hidden;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s .42s}
+.form-t.in{transform:none;visibility:visible;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.form-t{transition:none}}
+.form-t>b{font:400 24px/1.1 var(--titre);letter-spacing:-.02em}
+.form-t dl{margin:12px 0 16px}.form-t dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--ligne);font-size:14.5px}
+.form-t dt{color:var(--gris)}.form-t dd{margin:0;font-weight:600;text-align:right}
+.form-t .tel-b{width:100%}
+/* 7:45 · l'espace de Lison */
+.esp{padding:14px 14px 0;gap:12px;background:var(--fond-2)}
+.esp-h{padding:4px 4px 2px}.esp-h b{display:block;font:400 25px/1.1 var(--titre);letter-spacing:-.02em}.esp-h small{display:block;margin-top:5px;font-size:12.5px;color:var(--gris)}
+.dem{padding:16px;border-radius:18px;background:var(--carte);box-shadow:0 0 0 1px var(--ligne)}
+.dem p,.dem ul{margin:0}
+.dem-q{display:flex;align-items:center;gap:8px}.dem-q b{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+@media (max-width:760px){.dem{padding:14px}.dem-q{gap:6px}.dem-q b{font-size:15.5px}}
+.dem ul{list-style:none;padding:0;margin-top:5px;display:flex;flex-wrap:wrap;gap:0 6px;font-size:14px;color:var(--gris)}
+.dem li:not(:last-child)::after{content:"·";margin-left:6px}
+.dem .dem-r{margin-top:10px;font-size:14.5px;font-weight:500}
+.dem-b{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:14px}
+.dem-b .tel-b{padding:0 10px}
+.dem-b .tel-b:disabled:not(.fait){background:var(--fond-2);color:var(--gris)}
+.dem-b .sec2.fait{background:var(--encre);color:var(--clair)}
+.pill-v{background:var(--sauge-c);color:#3F5E3A}.pill-n{background:var(--encre);color:var(--clair)}
+/* 7:46 · le mail du client */
+.mel{padding:0 18px}
+.mel-h{display:flex;align-items:center;gap:8px;margin:0 -18px;padding:12px 18px;border-bottom:1px solid var(--ligne);font-size:13px;font-weight:600;color:var(--gris)}.mel-h svg{width:17px;height:17px}
+.mel-q{display:flex;align-items:center;gap:10px;margin-top:18px;line-height:1.3}
+.mel-q b{display:block;font-size:14.5px}.mel-q small{font-size:12.5px;color:var(--gris)}
+.mel-q .bulle-a{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:#4B1F24;color:#F6E7DA;font-size:12.5px;font-weight:600}
+.mel-t{margin:18px 0 0;font:400 29px/1.08 var(--titre);letter-spacing:-.022em;text-wrap:balance}
+.mel-p{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--encre-2)}
+.mel-l{list-style:none;margin:16px 0 4px;padding:14px 16px;display:grid;gap:5px;border-radius:14px;background:var(--fond-2);font-size:14.5px}
+.mel-l li:first-child{font-weight:600}
+
+/* Le travail : deux tuiles. Au téléphone, la colonne disparaît : chaque tuile porte son texte. */
+.pile-g .intro{margin-top:20px}
+.tuile{min-height:440px;padding-block:44px}
+.tuile-t{display:none}
+.ecran.carnet{width:min(560px,100%);padding:0;border-radius:18px;background:var(--carte)}
+.carnet .nav-b span{gap:7px}
+.carnet-c{padding:22px 26px 14px}
+.carnet-j{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 8px;color:var(--gris);font-size:14px}.carnet-j b{font:400 30px/1 var(--titre);letter-spacing:-.02em;color:var(--encre)}
+.carnet ul{list-style:none;margin:0;padding:0}
+.carnet li{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:12px;min-height:68px;border-top:1px solid var(--ligne)}
+.carnet li b{font-size:15.5px;font-variant-numeric:tabular-nums}
+.carnet li span{font-size:15.5px;font-weight:500;line-height:1.35}.carnet small{display:block;font-size:13.5px;font-weight:400;color:var(--gris)}
+.carnet em{padding:7px 11px;border-radius:999px;background:var(--feu-t);color:#FFFCF7;font:600 12.5px/1 var(--corps);white-space:nowrap}
+.carnet .fait em{background:var(--sauge-c);color:#3F5E3A}
+.merci .mel-q{margin-top:0}
+.merci-b{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:18px;padding:0 18px 0 14px;border-radius:13px;box-shadow:inset 0 0 0 1.5px var(--ligne-2);font-size:15px;font-weight:600}.merci-b svg{width:20px;height:20px}
+@media (max-width:900px){
+  .tuile{min-height:0;padding:26px 16px 30px;justify-items:stretch;gap:22px}
+  .tuile-t{display:block;padding:0 6px}.tuile-t h3{margin:0;font:400 28px/1.1 var(--titre);letter-spacing:-.02em}.tuile-t p{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--encre-2)}
+  .tuile .ecran{justify-self:center}
+}
+@media (max-width:520px){.carnet-c{padding:18px 16px 8px}.carnet li{grid-template-columns:44px 1fr auto;gap:8px}.carnet li b,.carnet li span{font-size:14.5px}.carnet small{font-size:12.5px}.carnet em{padding:6px 9px;font-size:12px}}
+
+/* Postes : trois, plus larges */
+.postes{grid-template-columns:340px 1fr}
+.roles button{min-height:52px;gap:12px}
+.fiche dd.ou{display:flex;align-items:center;gap:9px}.fiche dd.ou svg{width:20px;height:20px;flex:none;color:var(--feu-t)}
+@media (max-width:900px){.postes{grid-template-columns:minmax(0,1fr)}.roles{flex-wrap:wrap;overflow:visible;gap:8px}.roles button{min-height:44px}}
+.pro .coches li{align-items:flex-start}.pro .coches svg{margin-top:1px}
+
+/* La main : une quatrième carte, en largeur, avec le vrai haut du chat */
+.pro-l{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.pro-l>div>p{margin:10px 0 0;color:var(--clair-2);font-size:15.5px}
+.pro-l .chat-h{padding:12px 22px 12px 14px;border:0;border-radius:18px;background:var(--carte);color:var(--encre)}
+.main-m{display:block;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;object-fit:cover}
+.pas li.on{background:var(--feu)}
+.pas li b svg{width:16px;height:16px}
+.pas li{height:auto;min-height:46px;line-height:1.25}
+@media (min-width:981px){.n-dort{left:-19%}}
+@media (max-width:900px){.pro-l{flex-direction:column;align-items:stretch}}
+@media (min-width:901px) and (max-height:760px){.p-ia .puces:not(.tout) .puce-plus{display:inline-flex}}
+
+/* Contraste : les intitulés non choisis passent de 3,6 à plus de 4,5 */
+.roles button[aria-selected="false"],.pile-l li:not(.on) a,.ec .tel-saisie span{color:var(--gris)}
+@media (max-width:900px){.roles button[aria-selected="false"]{color:var(--encre-2)}}

@@ -1,0 +1,429 @@
+/* Le champ parle de lui-même : plus de bouton « Tester Mythi ». Commun aux versions, puis la conversation ouverte. */
+.p-ia .heros .panneau{max-width:560px;margin-top:0}
+.p-ia .heros .saisie{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tete" "fil" "dit" "champ" "limite" "sous" "rappel" "recu"}
+.p-ia .heros .saisie>*{min-width:0}
+.p-ia .mc-tete{grid-area:tete}.p-ia .mc-fil{grid-area:fil}
+.p-ia .heros .saisie textarea,.p-ia .exemple,.p-ia .envoi{grid-area:champ}
+.p-ia #limite{grid-area:limite}.p-ia .rappel{grid-area:rappel}.p-ia .recu-r{grid-area:recu}
+.p-ia .heros .saisie-b{display:contents}
+.p-ia .lien-r{grid-area:sous}.p-ia .mc-suite{grid-area:sous;justify-self:end;margin-top:4px}
+.p-ia .heros .saisie textarea{display:block;min-height:56px;margin:0;padding:15px 64px 14px 18px;border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(181,71,15,.42),0 1px 2px rgba(120,60,20,.08);font-size:17px;line-height:27px;caret-color:var(--feu);cursor:text;transition:box-shadow .2s ease;scrollbar-width:none}
+.p-ia .heros .saisie textarea:focus{box-shadow:inset 0 0 0 2px var(--feu),0 0 0 5px rgba(232,100,30,.16)}
+.p-ia .saisie:has(textarea:focus-visible){outline:0}
+/* l'exemple s'écrit tout seul derrière un vrai curseur : le champ montre ce qu'on y fait */
+.p-ia .exemple{align-self:start;z-index:1;pointer-events:none;height:56px;padding:15px 64px 14px 18px;font-size:17px;line-height:27px;color:#7A6A5D;white-space:nowrap;overflow:hidden;visibility:hidden}
+.p-ia .exemple i{display:inline-block;width:2.5px;height:23px;margin:2px 0 0 1.5px;vertical-align:top;border-radius:2px;background:var(--feu);animation:curseur 1.06s steps(1) infinite}
+.p-ia .exemple.tape i{animation:none}
+@keyframes curseur{0%,55%{opacity:1}56%,100%{opacity:0}}
+.p-ia .panneau.vide .exemple{visibility:visible}
+.p-ia .panneau.vide .exemple~textarea::placeholder{color:transparent!important}
+.p-ia .envoi{position:relative;z-index:2;align-self:end;justify-self:end;display:grid;place-items:center;width:44px;height:44px;margin:0 6px 6px 0;padding:0;border:0;border-radius:50%;background:linear-gradient(180deg,#F3843C,#E5621F);color:var(--encre);font-size:0;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -5px rgba(150,60,10,.7);transition:transform .16s var(--ease-out),filter .2s ease;-webkit-tap-highlight-color:transparent}
+.p-ia .envoi svg{position:absolute;inset:0;margin:auto;width:23px;height:23px}
+.p-ia .envoi:active{transform:scale(.92)}
+@media (hover:hover){.p-ia .envoi:hover{filter:brightness(1.05)}}
+.p-ia .envoi::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--feu);opacity:0}
+.p-ia .panneau.plein .envoi::after{animation:appel 1.1s var(--ease-out) 2}
+@keyframes appel{0%{opacity:.75;transform:none}100%{opacity:0;transform:scale(1.55)}}
+/* deux suggestions, la flèche dit qu'elles montent dans le champ */
+.p-ia .heros .puces{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.p-ia .heros .puce{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 10px;font-size:15px;font-weight:550;line-height:1.2;color:var(--encre);background:rgba(255,252,247,.86);white-space:nowrap}
+.p-ia .heros .puce::before{content:"";flex:none;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23B5470F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 13 3.5 3.5M3.5 10.5v-7h7'/%3E%3C/svg%3E") center/contain no-repeat}
+.p-ia .heros .puce[aria-pressed="true"]{background:#fff;box-shadow:inset 0 0 0 1.5px var(--feu-t)}
+/* rappel : absent du premier écran, il revient dès que la conversation commence */
+.p-ia .lien-r{display:none;justify-self:start;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0 4px;border:0;background:none;font-size:14.5px;font-weight:600;color:var(--feu-t);cursor:pointer}
+.p-ia .lien-r svg{width:17px;height:17px;flex:none}
+.p-ia .lien-r[hidden]{display:none!important}
+.p-ia .mc-on .lien-r,.p-ia .avec-rappel .lien-r{display:inline-flex}
+@media (hover:hover){.p-ia .lien-r:hover span{text-decoration:underline;text-underline-offset:4px}}
+.p-ia .rappel{margin-top:8px}
+/* conversation ouverte : le même papier pour toutes les versions */
+.p-ia .heros .panneau.mc-on{padding:12px;border-radius:28px;background:var(--g-panneau);box-shadow:0 30px 60px -30px rgba(150,70,20,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.p-ia .mc-on .saisie{padding:14px 12px 8px;background:var(--carte);border-radius:20px;box-shadow:0 1px 2px rgba(120,60,20,.1)}
+.p-ia .heros .mc-on .saisie textarea{border-top:0;padding:15px 60px 14px 18px;max-height:122px}
+.p-ia .mc-on .puces,.p-ia .mc-on .exemple,.p-ia .mc-on .cb-note{display:none!important}
+.p-ia .mc-on .envoi[disabled]{opacity:.45}
+.p-ia .mc-fini .envoi{display:none}
+@media (max-width:420px){.p-ia .mc-on .lien-r span,.p-ia .mc-suite{font-size:13.5px}.p-ia .mc-on .lien-r{gap:6px}}
+@media (prefers-reduced-motion:reduce){.p-ia .exemple i,.p-ia .panneau.plein .envoi::after{animation:none}}
+@media (max-width:380px){.p-ia .heros .puces{gap:6px;grid-template-columns:auto auto}.p-ia .heros .puce{gap:5px;padding:8px 6px;font-size:14px}.p-ia .heros .puce::before{width:13px;height:13px}}
+@media (max-width:345px){.p-ia .heros .puce::before{display:none}.p-ia .heros .puce{white-space:normal}}
+/* la conversation grandit : la page ne saute pas pour la suivre */
+html:has(.mc-on){overflow-anchor:none}
+@media (max-width:560px){.p-ia .mc-on .lr-m{display:none}}
+@media (max-width:380px){.p-ia .mc-on .lien-r svg{display:none}.p-ia .mc-on .lien-r{padding:0}.p-ia .mc-on .lien-r span,.p-ia .mc-suite{font-size:13px}}
+/* fin de démo : le champ part vraiment */
+.p-ia .heros .mc-fini .saisie textarea{display:none}
+/* programme en retard : la flèche tourne, on voit que ça attend */
+.p-ia .envoi[aria-busy=true] svg{display:none}
+.p-ia .envoi[aria-busy=true]::before{content:"";position:absolute;inset:12px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:attend .8s linear infinite}
+@keyframes attend{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.p-ia .envoi[aria-busy=true]::before{animation:none}}
+
+/* A · La conversation est déjà ouverte : elle a parlé, c'est à lui de répondre */
+.p-ia .heros .panneau:not(.mc-on){padding:12px}
+.p-ia .heros .panneau:not(.mc-on) .saisie{padding:14px 10px 10px}
+.ca-bonjour{grid-area:dit;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:end;margin:0 4px 12px 0}
+.ca-bonjour img{width:44px;height:44px;border-radius:50%;background:var(--fond-2)}
+.ca-bonjour small{display:block;margin:0 0 4px 3px;font-size:13px;color:var(--gris)}
+.ca-bulle{display:block;width:fit-content;padding:11px 15px;border-radius:20px 20px 20px 6px;background:var(--fond-2);font-size:16.5px;line-height:1.38;color:var(--encre);transform-origin:0 100%;cursor:text}
+.mc-on .ca-bonjour{display:none}
+@media (prefers-reduced-motion:no-preference){.ca-bulle{animation:dit .55s cubic-bezier(.34,1.36,.5,1) .15s backwards}}
+@keyframes dit{from{opacity:0;transform:scale(.9) translateY(6px)}}
+
+/* Mythi au travail, version 2 : trois cartes à côté d'elle, la plus ancienne sort par le haut */
+/* Chaque emplacement réserve sa place, même sans script. */
+.p-ia .sc2 {
+  display: block; isolation: isolate; container-type: inline-size; min-height: 0; aspect-ratio: 1; width: 100%; max-width: 590px; margin: 0;
+}
+.p-ia .sc2::before { content: none }
+.sc-fond {
+  position: absolute;
+  width: 112%;
+  height: 91%;
+  max-width: none;
+  left: -5%;
+  bottom: 1%;
+  pointer-events: none;
+}
+.sc-poste {
+  position: absolute;
+  width: 56%;
+  bottom: 5%;
+  left: 1%;
+}
+.sc-poste::before {
+  content: "";
+  position: absolute;
+  inset: 87% -12% -6% -14%;
+  background: radial-gradient(closest-side, #9d431c59, #bb5c212a 57%, transparent);
+}
+.sc-poste img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 9px #8e380d24);
+}
+.sc-traits {
+  position: absolute;
+  width: 22%;
+  top: -8%;
+  left: 1%;
+  color: var(--feu);
+}
+.sc-note {
+  position: absolute;
+  top: 63%;
+  left: 66%;
+  margin: 0;
+  color: #943b11;
+  font: 560 3.65cqw/1.18 "Shantell Sans", cursive;
+  transform: rotate(6deg);
+  text-align: center;
+}
+.sc-note svg { width: 14cqw; margin: .2em 0 0 -7cqw }
+
+/* Le bord haut empêche la sortie de déborder sur le titre. */
+.sc-zone { position: absolute; inset: 0; clip-path: inset(0 -10% 0); pointer-events: none }
+.sc-fil {
+  --pas: 16.3cqw;
+  --haut: -15cqw;
+  --milieu: -4cqw;
+  --recul: 3cqw;
+  --icone: clamp(36px, 7cqw, 44px);
+  position: absolute;
+  inset: 7% 0 auto auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: max(50%, 249px);
+}
+.sc-carte {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: var(--icone) 1fr auto;
+  column-gap: 2cqw;
+  row-gap: .48cqw;
+  align-content: center;
+  align-items: center;
+  height: max(13cqw, 66px);
+  padding: 0 2.45cqw 0 2cqw;
+  border-radius: 3cqw;
+  background: var(--carte);
+  box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px #8140140c,
+              0 3px 6px -2px #68350e11, 0 16px 31px -11px #8f4b1f40;
+  line-height: 1.22;
+  color: var(--gris);
+  white-space: nowrap;
+  opacity: 0;
+  transform-origin: 16% 75%;
+  pointer-events: none;
+}
+.sc-carte strong {
+  color: var(--encre);
+  font-size: clamp(15px, 2.85cqw, 18px);
+  font-weight: 670;
+  letter-spacing: -.018em;
+}
+.sc-carte time { font-size: clamp(13px, 2.2cqw, 14px); font-variant-numeric: tabular-nums }
+.sc-carte span { grid-column: 2 / 4; font-size: clamp(13px, 2.48cqw, 15.5px) }
+.sc-carte svg {
+  grid-row: 1 / 3;
+  width: var(--icone);
+  height: var(--icone);
+  border-radius: 30%;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  stroke-width: 1.8;
+}
+.sc-bleu { color: #B5470F; background: #FBE6D2 }
+.sc-orange { color: #aa420e; background: #ffe2cc }
+.sc-prune { color: #865313; background: #FFEDBE }
+.sc-vert { color: #3F6239; background: #E3EADB }
+.sc-or { color: #865313; background: #ffedbe }
+.sc-carte[data-place="haut"] { opacity: 1; transform: translate(var(--haut), 0) }
+.sc-carte[data-place="milieu"] { opacity: 1; transform: translate(var(--milieu), var(--pas)) }
+.sc-carte[data-place="bas"] { opacity: 1; transform: translateY(calc(2 * var(--pas))) }
+
+@media (min-width:901px){
+ .p-ia .heros{padding-top:clamp(104px,9vw,132px)}
+ .p-ia .heros .heros-g{max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .p-ia .heros .h1.slogan{font-size:clamp(50px,4.9vw,74px)}
+ .p-ia .heros .intro{margin:22px 0 28px}
+}
+@media (max-width:900px){
+ .p-ia .heros{padding-top:80px}
+ .p-ia .heros .heros-g{grid-template-columns:minmax(0,1fr);gap:0;max-width:600px}
+ .p-ia .heros .heros-t{display:contents}
+ .p-ia .heros .heros-g .h1.slogan{order:1;font-size:clamp(33px,10.2vw,60px);line-height:1.04;white-space:nowrap}
+ .p-ia .sc2{order:2;aspect-ratio:auto;width:calc(100% + 16px);max-width:none;height:clamp(194px,52vw,240px);margin:6px -8px 4px}
+ .p-ia .heros .panneau{order:3;position:relative;z-index:2;max-width:none;width:100%}
+ .p-ia .heros .intro{order:4;margin:20px 2px 0;font-size:16.5px}
+ .p-ia .heros .moi{order:5;margin-top:18px}
+  .sc-fond { width: 105%; left: -2%; height: 94%; bottom: 2% }
+  .sc-note { display: none }
+  .sc-poste {
+    width: min(41cqw, 173px);
+    left: max(-1%, 50% - 245px);
+    bottom: 3%;
+  }
+  .sc-poste img { filter: drop-shadow(0 5px 5px #8e380d22) }
+  .sc-traits { width: 18%; left: 62%; top: -9%; transform: rotate(70deg) }
+  .sc-fil {
+    --pas: clamp(63px, 17.5cqw, 76px);
+    --icone: clamp(30px, 8.6cqw, 38px);
+    --haut: -3.4cqw;
+    --milieu: -.8cqw;
+    --recul: 1.5cqw;
+    top: calc(50% - 1.48 * var(--pas));
+    right: max(0px, 50% - 238px);
+    width: clamp(207px, 57cqw, 278px);
+  }
+  .sc-carte {
+    height: calc(var(--pas) - 9px);
+    border-radius: clamp(13px, 3.5cqw, 16px);
+    padding-inline: 2.1cqw 2.5cqw;
+    box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px #81401410,
+                0 2px 4px #67300b09, 0 8px 16px -6px #96491340;
+  }
+  .sc-carte strong { font-size: clamp(14px, 3.7cqw, 16px) }
+  .sc-carte span { font-size: clamp(13px, 3.35cqw, 14.5px) }
+}
+@media (max-width:359px) {
+  .sc-poste { width: calc(100% - 196px); bottom: 8% }
+  .sc-fil { width: 201px; --haut: -5px; --milieu: -2px }
+  .sc-traits { display: none }
+}
+/* Une seule poussée à chaque arrivée, sans animation pendant la lecture. */
+@media (prefers-reduced-motion:no-preference) {
+  .sc-anime [data-place="sortie"] { animation: sc-sortir .44s var(--ease-out) both }
+  .sc-anime [data-place="haut"] { animation: sc-monter .56s var(--ease-out) both }
+  .sc-anime [data-place="milieu"] { animation: sc-suivre .56s var(--ease-out) both }
+  .sc-anime [data-place="bas"] { animation: sc-surgir .62s .065s var(--ease-out) both }
+  @keyframes sc-sortir {
+    from { opacity: 1; transform: translate(var(--haut), 0) }
+    to { opacity: 0; transform: translate(calc(var(--haut) - var(--recul)), calc(-1 * var(--pas))) scale(.93) }
+  }
+  @keyframes sc-monter {
+    from { transform: translate(var(--milieu), var(--pas)) }
+    78% { transform: translate(var(--haut), -1px) }
+  }
+  @keyframes sc-suivre {
+    from { transform: translateY(calc(2 * var(--pas))) }
+    78% { transform: translate(var(--milieu), calc(var(--pas) - 2px)) }
+  }
+  @keyframes sc-surgir {
+    from { opacity: 0; transform: translate(calc(-1 * var(--recul)), calc(2.46 * var(--pas))) scale(.78) }
+    62% { opacity: 1; transform: translateY(calc(2 * var(--pas) - 3px)) scale(1.025) }
+    82% { transform: translateY(calc(2 * var(--pas) + 1px)) scale(.995) }
+  }
+}
+.sc-carte span{color:#5C4A3D}
+
+/* Mythi tape sur son clavier : le petit mouvement de la version E, une frappe par carte */
+.sc-poste img{transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){.sc2.vit .sc-poste img{animation:frappe 2.4s cubic-bezier(.4,0,.3,1) infinite}}
+@keyframes frappe{0%,58%,100%{transform:none}6%{transform:translateY(1.2%) scale(1.006,.99)}14%{transform:translateY(-.5%)}66%,74%,82%{transform:rotate(-.5deg)}70%,78%,86%{transform:rotate(.4deg)}}
+
+/* 23 h 12, plus lisible : son « Après » du 23/12, posé sur la démo en trois moments */
+main #demo{background:radial-gradient(ellipse at 78% 60%,rgba(181,71,15,.3),transparent 48%),var(--nuit)}
+#demo .n-dort{display:none}
+#demo .intro{color:#EADCCB;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+#demo .demo-p{color:#EADCCB;font-size:16px}
+#demo .temps button{color:#F3E8DA;font-size:18px}
+#demo .temps time{color:var(--miel);font-size:18px;font-weight:650}
+#demo .temps button[aria-selected="true"],#demo .temps button[aria-selected="true"] time{color:var(--encre)}
+#demo .temps button[aria-selected="true"]{background:var(--miel)}
+@media (hover:hover){#demo .temps button:not([aria-selected="true"]):hover{background:rgba(255,248,239,.09);color:#FFF8EF}}
+#demo .tel-fil .m{font-size:15.5px;line-height:1.38}
+#demo .tel-fil .m.y{color:#1E140E}
+#demo .iph :is(small,.tg,.tel-saisie span){font-size:13.5px}
+#demo .chat-h b{font-size:15px}
+@media (max-width:980px){
+ #demo .temps{gap:0;padding:6px;border-radius:22px;background:rgba(248,241,230,.1)}
+ #demo .temps button{align-items:center;justify-content:center;text-align:center;min-height:70px;padding:9px 4px;border-radius:17px;background:none;font-size:14.5px;line-height:1.2}
+ #demo .temps button[aria-selected="true"]{background:var(--miel)}
+ #demo .temps time{font-size:17px}
+ #demo .demo-p{margin-top:20px}
+}
+
+/* les quatre métiers, remis le 26/12 */
+#demo .demo-m button{height:44px;font-size:15.5px}
+.demo-m button[aria-pressed="true"]{background:var(--clair);color:var(--encre);box-shadow:none}
+.resto,.mel-q .bulle-a{transition:background-color .3s ease}
+@media (max-width:980px){#demo .demo-m{margin-top:22px}#demo .temps{margin-top:16px}}
+.resto b,#demo .chat-h b{white-space:nowrap}
+@media (max-width:360px){#demo .chat-h b{font-size:13.5px}}
+
+/* Les sept postes : à faire glisser au téléphone, tous visibles sur ordinateur */
+#postes .tete-sec{max-width:none}
+#postes .postes{gap:clamp(24px,3vw,48px);grid-template-columns:32% minmax(0,1fr);margin-top:36px}
+#postes #fiche{display:flex;flex-direction:column;min-height:436px;padding:0 32px 28px;overflow:hidden}
+#postes .fiche-k{display:flex;align-items:center;margin:0 -32px 22px;padding:12px 32px;gap:12px;background:var(--g-panneau);font-size:15px;color:var(--encre)}
+#postes .fiche-k::before{content:"";width:48px;height:48px;border-radius:50%;background:var(--carte) url(/v9/mythi/tete.webp) center/cover}
+#postes .fiche-k::after{content:"Mythi";font:550 21px/1.2 "Shantell Sans",cursive;transform:rotate(-5deg);margin-left:auto}
+#postes .fiche dd li::marker{color:var(--feu-t)}
+#postes .fiche dl{grid-template-columns:140px 1fr}
+.postes-d{display:none}
+@media (max-width:900px){
+ #postes .postes{display:none}
+ .postes-d{display:block;margin-top:26px}
+ .pd-l{display:flex;gap:14px;margin:0 calc(var(--m) * -1);padding:6px var(--m) 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);scrollbar-width:none;list-style:none;overscroll-behavior-x:contain}
+ .pd-l::-webkit-scrollbar{display:none}
+ .pd{flex:none;width:min(78vw,330px);scroll-snap-align:start;border-radius:30px;overflow:hidden;background:var(--carte);box-shadow:0 0 0 1px var(--ligne),0 20px 34px -26px rgba(43,29,20,.55);display:flex;flex-direction:column}
+ .pd-h{position:relative;height:216px;background:var(--g-panneau);display:grid;place-items:end center;overflow:hidden}
+ .pd-h img{height:176px;width:auto;max-width:86%;object-fit:contain;object-position:bottom;margin-bottom:-6px;transform-origin:50% 100%;transform:scale(.94);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+ .pd.vu .pd-h img{transform:none}
+ .pd:nth-child(4n+2) .pd-h{background:linear-gradient(165deg,#E3EADB,#B9CBAE)}.pd:nth-child(4n+3) .pd-h{background:linear-gradient(165deg,#FBDCC4,#F0A06B)}.pd:nth-child(4n+4) .pd-h{background:linear-gradient(180deg,#2A1D15,#4A2C1A)}
+ .pd h3{margin:20px 20px 0;font:400 28px/1.06 var(--titre);letter-spacing:-.025em;text-wrap:balance}
+ .pd p{margin:10px 20px 0;font-size:16.5px;line-height:1.42;color:var(--encre-2)}
+ .pd .pd-soir{padding:4px 0 0;font:400 italic 17.5px/1.35 var(--titre);color:var(--encre)}
+ .pd-k{position:absolute;z-index:1;left:14px;top:14px;padding:6px 12px;border-radius:999px;background:var(--carte);color:var(--encre);font-size:13.5px;font-weight:600;line-height:1.3}
+ .pd .pd-ou{display:flex;align-items:center;gap:9px;margin:auto 20px 20px;padding-top:16px;font-size:14.5px;font-weight:550;color:var(--encre-2)}
+ .pd .pd-ou svg{width:22px;height:22px;flex:none;color:var(--feu-t)}
+ .pd-b{height:4px;border-radius:9px;background:var(--ligne-2);overflow:hidden;width:132px;margin:0 auto}.pd-b i{display:block;height:100%;width:24%;border-radius:9px;background:var(--feu);transform-origin:0 50%}
+}
+@media (prefers-reduced-motion:reduce){.pd-h img{transition:none}}
+/* Mathys et ses deux ronds (son « Après ») */
+.moi-r{flex-wrap:nowrap!important;gap:14px}
+.moi-r img{width:54px;height:54px}
+.moi-r .moi-t{flex:0 1 auto;font-size:15px}
+.moi-r .moi-a{flex:none;gap:10px;margin-left:6px}
+.moi-r .moi-a a{flex:none;width:50px;height:50px;min-height:0;padding:0;border-radius:50%}
+.moi-r .moi-a svg{width:21px;height:21px}
+.moi-r .moi-a .wa{width:25px;height:25px}
+@media (max-width:560px){.moi-r{gap:11px}.moi-r img{width:50px;height:50px}.moi-r .moi-t{flex:1 1 0}.moi-r .moi-a{margin-left:0;gap:8px}.moi-r .moi-a a{width:48px;height:48px}}
+
+/* Les deux boutons d'avant : le mot touché est la phrase écrite. Une ligne dit ce que le clic fait. */
+.p-ia .heros #diagnostic:not(.mc-on) .puces{display:flex;flex-wrap:wrap;grid-template-columns:none;gap:6px;margin-top:10px}
+.puces-dit{flex:0 0 100%;margin:0 0 1px 6px;font-size:14.5px;line-height:1.35;color:var(--encre);text-align:left}
+.p-ia .heros #diagnostic:not(.mc-on) .puce{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:0;width:auto;min-height:46px;padding:8px 12px;border:0;border-radius:999px;background:var(--carte);box-shadow:0 1px 2px rgba(120,60,20,.12);font-size:15px;font-weight:550;line-height:1.2;text-align:center;color:var(--encre);white-space:nowrap}
+.p-ia .heros #diagnostic:not(.mc-on) .puce::before{content:none}
+.p-ia .heros #diagnostic:not(.mc-on) .puce[aria-pressed="true"]{background:#fff;box-shadow:inset 0 0 0 2px var(--feu-t)}
+.p-ia .heros #diagnostic:not(.mc-on) .puce:active{transform:scale(.97)}
+@media (hover:hover){.p-ia .heros #diagnostic:not(.mc-on) .puce:hover{background:#fff}}
+@media (max-width:430px){.p-ia .heros #diagnostic:not(.mc-on) .puces{margin-top:8px}.p-ia .heros #diagnostic:not(.mc-on) .puce{padding-inline:8px}}
+@media (max-width:380px){.p-ia .heros #diagnostic:not(.mc-on) .puce{padding-inline:7px;font-size:14px}}
+/* la phrase arrive dans le champ : il s'allume une fois, sans bouger */
+.p-ia .heros .panneau.ecrit .saisie textarea{animation:ecrit .7s var(--ease-out)}
+@keyframes ecrit{0%{color:transparent;background-color:#FFE3BF}35%{color:var(--encre)}100%{background-color:#fff}}
+@media (prefers-reduced-motion:reduce){.p-ia .heros .panneau.ecrit .saisie textarea{animation:none}}
+/* dans la conversation, au téléphone : « Mon numéro », pour laisser la place à WhatsApp */
+.p-ia .lr-c{display:none}
+@media (max-width:560px){.p-ia .mc-on .lr-c{display:inline}}
+#demo .resto-t{max-width:none;font-size:21px;text-wrap:balance}
+
+/* La 2e image du 23/12 : une fiche nette devant le logiciel flouté */
+#sur-mesure .mesure-v{display:grid;padding:54px 0 0}
+#sur-mesure .mesure-v>:is(.nav-f,.c05-pile){grid-area:1/1}
+#sur-mesure .mesure-v>.nav-f{align-self:start;width:92%;transform:rotate(-3deg)}
+.c05-pile{position:relative;justify-self:end;align-self:end;width:74%;max-width:400px;margin-top:130px;background:var(--carte);box-shadow:0 24px 48px -16px rgba(43,29,20,.43),0 0 0 1px var(--ligne);border-radius:20px;overflow:hidden}
+.c05-pile h3{margin:0;padding:20px 24px;font:400 29px/1.1 var(--titre);letter-spacing:-.03em;color:var(--clair);background:var(--nuit-2)}
+.c05-pile h3 small{display:block;margin-bottom:8px;font:500 15px/1.3 var(--corps);letter-spacing:0;color:var(--miel)}
+.c05-pile ul{list-style:none;margin:0;padding:4px 22px}
+.c05-pile li{display:flex;align-items:center;gap:14px;padding:12px 0}
+.c05-pile li+li{border-top:1px solid var(--ligne)}
+.c05-pile li span{font-size:15px;line-height:1.35;color:var(--encre-2)}
+.c05-pile li b{display:block;font-weight:600;font-size:16px;color:var(--encre)}
+.c05-pile svg{flex:none;width:38px;height:38px;padding:9px;border-radius:12px;color:var(--feu-t);background:var(--fond-2)}
+.c05-pile p{margin:0;padding:12px 18px;background:var(--g-panneau);font:550 16px/1.3 "Shantell Sans",cursive;text-align:center;color:var(--encre)}
+@media (max-width:900px){
+ #sur-mesure .mesure-v{padding:44px 0 10px}
+ .c05-pile{width:86%;margin-top:120px}
+ .c05-pile h3{padding:14px 16px;font-size:25px}
+ .c05-pile ul{padding:0 14px}
+ .c05-pile li{gap:10px;padding:9px 0}
+}
+
+/* la barre du bas de l’accueil (4C), la même ici */
+.bar,.bar *{box-sizing:border-box}
+.bar{position:fixed;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:none;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s .42s;-webkit-tap-highlight-color:transparent}
+@media (max-width:760px){.bar{display:flex}html.barre .bar{transform:none;visibility:visible;transition-delay:0s}html.sans-barre .bar{transform:translateY(calc(100% + 40px));visibility:hidden}}
+.bar a,.bar button{-webkit-tap-highlight-color:transparent;transition:transform .16s var(--ease-out),background-color .2s ease}
+.bar :is(a,button):active{transform:scale(.96)}
+.bar :focus-visible{outline:2.500px solid var(--feu-t);outline-offset:2px}
+.b-d{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--encre);font:600 16.500px/1.1 var(--corps);letter-spacing:-.012em;white-space:nowrap;background:linear-gradient(180deg,#F3843C,#E5621F);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.b-d .fl{flex:none;width:18px;height:18px}
+.b-i{display:flex;align-items:center;justify-content:center}
+.bar .wa{width:25px;height:25px}
+html.envoye .bar .b-d{display:none}
+@media (prefers-reduced-motion:reduce){.bar,.bar *{transition:none!important}}
+
+
+
+/* la barre du bas choisie le 25/12 (4C) : le bouton et le rond, même hauteur, même ligne, calés sur les cartes de la page */
+.bar-4{--t:58px;left:calc(20px + env(safe-area-inset-left));right:calc(20px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom)*.6);gap:10px;align-items:center;justify-content:flex-end;pointer-events:none}
+.bar-4>*{pointer-events:auto}
+/* sous la barre, la page se floute au lieu de passer en morceaux de texte */
+.bar-4::after{content:"";position:absolute;z-index:-1;inset:-34px -20px calc(-14px - env(safe-area-inset-bottom)*.6);pointer-events:none!important;background:linear-gradient(0deg,rgba(248,243,235,.86),rgba(248,243,235,.5) 55%,transparent);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask:linear-gradient(0deg,#000 58%,transparent);mask:linear-gradient(0deg,#000 58%,transparent);transition:opacity .3s}
+html.barre-nuit .bar-4::after{left:-8px;right:-8px;background:linear-gradient(0deg,rgba(30,20,14,.9),rgba(30,20,14,.5) 55%,transparent)}
+.bar-4 .b-d{flex:1;min-width:0;height:var(--t);padding:0 18px;border-radius:999px;font-size:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 0 1px rgba(150,58,12,.16),0 1px 2px rgba(90,35,8,.22),0 14px 24px -12px rgba(140,55,12,.62)}
+.b-r{position:relative;flex:none;display:grid;place-items:center;width:var(--t);height:var(--t);padding:0;border:0;border-radius:50%;background:#FFFDF9;color:var(--feu-t);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(43,29,20,.09),0 1px 2px rgba(43,29,20,.14),0 14px 24px -12px rgba(43,29,20,.5)}
+.b-r svg{width:24px;height:24px}
+.bar-4 .b-d:active{background:linear-gradient(180deg,#E8762E,#D95817)}.b-r:active{background:#F6EDE0}
+html.barre-nuit .b-r{box-shadow:0 0 0 1px rgba(255,240,220,.16),0 14px 24px -12px #000}
+html.barre-nuit .bar-4 :focus-visible{outline-color:var(--miel)}
+@media (max-width:350px){.bar-4{--t:54px;gap:8px}.bar-4 .b-d{font-size:16px;padding:0 10px}.bar-4 .fl{display:none}}
+@media (max-width:760px){footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}}
+
+.b-bulle{position:relative;flex:none;width:var(--t);height:var(--t)}
+.b-moi svg{grid-area:1/1;width:27px;height:27px;transition:transform .28s cubic-bezier(.32,.72,0,1),opacity .16s}
+.b-moi .i-x{opacity:0;transform:rotate(-45deg) scale(.6)}
+.b-moi[aria-expanded=true] .i-x{opacity:1;transform:none}.b-moi[aria-expanded=true] .i-b{opacity:0;transform:rotate(45deg) scale(.6)}
+.b-plus{position:absolute;right:0;bottom:calc(var(--t) + 12px);display:grid;gap:10px;justify-items:end}
+.b-plus .b-i{gap:10px;color:var(--encre);opacity:0;transform:translateY(calc((2 - var(--i))*34px)) scale(.7);transform-origin:calc(100% - 29px) 100%;transition:transform .34s cubic-bezier(.32,1.25,.5,1),opacity .16s}
+.b-plus .b-i:nth-child(1){--i:0}.b-plus .b-i:nth-child(2){--i:1}
+.on .b-i{opacity:1;transform:none}.on .b-i:nth-child(1){transition-delay:.04s}
+.b-plus span{padding:10px 15px 11px;border-radius:99px;background:#FFFDF9;font:600 15.500px/1.1 var(--corps);box-shadow:0 10px 22px -10px rgba(43,29,20,.55)}
+.b-plus i{display:grid;place-items:center;width:var(--t);height:var(--t);border-radius:50%;background:#FFFDF9;color:var(--feu-t);box-shadow:inset 0 0 0 1px rgba(43,29,20,.07),0 14px 24px -12px rgba(43,29,20,.6)}
+.b-plus i svg{width:24px;height:24px}.b-plus i .wa{width:32px;height:32px}
+.bar-4::before{content:"";position:fixed;z-index:-2;inset:-100vh -20px -40px;background:rgba(30,20,14,.46);opacity:0;pointer-events:none;transition:opacity .26s}
+.bar-4:has(.on)::before{opacity:1}.bar-4:has(.on)::after{opacity:0}
+
+/* le rond ouvert : le voile couvre aussi l'en-tête */
+html:has(.bar .on) .tete{z-index:39}
+/* « prix fixe » passé sous « Abonnement » ne colle plus à la phrase */
+@media (max-width:430px){.cond .cond-p{margin-bottom:10px;row-gap:7px}}
+.b-plus .b-i{pointer-events:none}.on .b-plus .b-i{pointer-events:auto}
