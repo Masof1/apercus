@@ -93,7 +93,7 @@
   const content = get('.px-content');
   const back = get('[data-act="back"]');
   const announce = message => { get('[role="status"]').textContent = message; };
-  const VIDE = {name:'', pour:'', commune:'', metier:'', tel:'', mail:'', reseau:'', social:'', page:'', transmis:false};
+  const VIDE = {name:'', pour:'', commune:'', metier:'', tel:'', mail:'', reseau:'', fb:'', ig:'', choix:'', page:'', transmis:false}; // choix : la réponse donnée sur ses réseaux;
   const draft = {...VIDE};
   const slug = (location.search.match(/[?&]m=([a-z0-9-]+)(&|$)/) || [])[1] || '';
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -111,12 +111,15 @@
   const memes = (a, b) => ['type', 'commerce', 'contact', 'courriel', 'saisie', 'travail', 'maquette'].every(k => (a[k] || '') === (b[k] || ''));
   /* Un autre commerce : rien de ce qui décrit le premier ne le suit. Ce qui restait à envoyer pour le premier garde sa propre copie. */
   function autre() {
-    draft.metier = draft.reseau = draft.social = draft.page = '';
+    draft.metier = draft.reseau = draft.choix = draft.page = '';
+    draft.fb = draft.ig = '';
     draft.transmis = correcting = flou = false;
     received = failed = key = keyPour = null;
     refuse = '';
   }
   const field = () => get('input');
+  const RESEAUX = {fb:'Facebook', ig:'Instagram'};
+  const siens = () => Object.keys(RESEAUX).filter(k => draft.reseau === 'Les deux' || draft.reseau === RESEAUX[k]);
   const focus = el => el.focus({preventScroll: true});
   const mobile = () => window.matchMedia('(pointer: coarse)').matches;
 
@@ -233,13 +236,13 @@
   }
 
   function drawQuestion() {
-    const email = mode === 'mail';
+    const email = mode === 'mail', deux = step === 'reseau' && draft.reseau === 'Les deux';
     const data = {
       name: ['Comment s’appelle<br>' + ink('votre commerce ?'), 'Ex. Chez Lulu', 'organization', 'text', 'shop', 'Continuer'],
       commune: ['Vous êtes dans<br>' + ink('quelle commune ?'), 'Ex. Namur', 'address-level2', 'text', 'pin', 'Continuer'],
       tel: [(venu ? 'Je vous appelle<br>' : 'Je vous l’envoie<br>') + ink('à quel numéro ?'), '0470 12 34 56', 'tel', 'tel', 'tel', 'Recevoir ma maquette'],
       mail: ['Quelle est votre<br>' + ink('adresse e-mail ?'), 'vous@exemple.be', 'email', 'email', 'mail', 'Recevoir ma maquette'],
-      reseau: ['Son nom sur<br>' + ink(draft.reseau + ' ?'), draft.name || '@votrepage', 'off', 'text', 'social', 'C’est celle-là']
+      reseau: [deux ? 'Comment s’appellent<br>' + ink('vos deux pages ?') : 'Son nom sur<br>' + ink(draft.reseau + ' ?'), draft.name || '@votrepage', 'off', 'text', 'social', deux ? 'Continuer' : 'C’est celle-là']
     };
     const [title, example, auto, type, symbol, go] = data[fieldKey()];
     const submit = step === 'contact' && correcting ? 'Enregistrer' : step === 'contact' && venu ? 'Je veux ce site' : go;
@@ -253,22 +256,29 @@
     content.innerHTML = `
       <div class="px-scene">${street()}</div>
       <form class="px-copy" novalidate>
-        <h2 tabindex="-1" class="px-title" id="px-question"><label for="px-answer">${title}</label></h2>
-        <div class="px-frame"><div class="px-entry">
+        <h2 tabindex="-1" class="px-title" id="px-question">${deux ? title : `<label for="px-answer">${title}</label>`}</h2>
+        ${step === 'reseau' ? `<p class="px-intro">${deux ? 'Un seul nom suffit. ' : ''}J’y prendrai vos vraies photos.</p>` : ''}
+        ${deux ? siens().map((k, i) => `<div class="px-frame"><div class="px-entry">
+          ${k === 'fb' ? FB : IG}
+          <input id="px-${k}" data-page="${k}" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="${i ? 'send' : 'next'}" aria-label="Nom sur ${RESEAUX[k]}" aria-describedby="px-error">
+        </div></div>`).join('') : `<div class="px-frame"><div class="px-entry">
           ${icon(symbol)}
           <input id="px-answer" name="${auto==='off'?'social':auto}" type="${type}" inputmode="${type}"
             autocomplete="${auto}" autocapitalize="${step==='name'||step==='commune'?'words':'none'}" spellcheck="false"
             enterkeyhint="${step==='name'||step==='commune'?'next':'send'}"
-            aria-describedby="px-error" ${step==='reseau'?'':'required'}>
-        </div></div>
+            aria-describedby="px-error" ${step==='reseau'?`data-page="${siens()[0]}"`:'required'}>
+        </div></div>`}
         <p id="px-error" role="alert"></p>
         <div class="px-buttons">${step === 'reseau' ? '<button type="button" class="px-simple px-passer" data-act="skip">Passer</button>' : ''}<button type="submit" class="px-btn">${submit} ${icon('next')}</button></div>
         ${helper}${suite}
       </form>`;
     if (get('.px-choix')) get('.px-choix span').textContent = nomMetier(metier()) + ' ' + aLieu(draft.commune);
     field().placeholder = example;
-    if (step === 'reseau' && !draft.social) draft.social = draft.name;
-    field().value = step === 'reseau' ? draft.social : draft[fieldKey()];
+    if (step !== 'reseau') field().value = draft[fieldKey()];
+    for (const i of dialog.querySelectorAll('[data-page]')) {
+      i.placeholder = deux ? 'Ex. ' + example : example;
+      i.value = draft[i.dataset.page] || (deux ? '' : draft.name); // les deux : rien d’écrit à sa place
+    }
     setSign();
     if (step === 'commune') propose();
     if (error) invalidate(error);
@@ -283,10 +293,11 @@
       <div class="px-scene">${street()}</div>
       <div class="px-copy">
         <h2 tabindex="-1" class="px-title">Vous êtes sur<br><span>Facebook ou Instagram\u00a0?</span></h2>
-        <p class="px-intro">J’y prendrai vos vraies photos.</p>
-        <div class="px-res">
+        <p class="px-intro">Pour les photos de votre maquette.</p>
+        <div class="px-res px-quatre">
           <button type="button" data-res="Facebook">${FB}Facebook</button>
           <button type="button" data-res="Instagram">${IG}Instagram</button>
+          <button type="button" data-res="Les deux"><span class="px-duo" aria-hidden="true">${FB}${IG}</span>Les deux</button>
           <button type="button" class="px-res-non" data-res="">${icon('non')}Je n’en ai pas</button>
         </div>
       </div>`;
@@ -323,7 +334,8 @@
 
   function remember() {
     if (!field() || busy) return;
-    draft[step === 'reseau' ? 'social' : fieldKey()] = field().value;
+    if (step === 'reseau') for (const i of dialog.querySelectorAll('[data-page]')) draft[i.dataset.page] = i.value;
+    else draft[fieldKey()] = field().value;
     if (error) {
       error = '';
       get('#px-error').textContent = '';
@@ -353,11 +365,9 @@
       return show('contact', true);
     }
     if (step === 'reseau') {
-      const social = draft.social.trim();
-      if (!social) return invalidate('Écrivez son nom, ou passez.');
-      draft.page = draft.reseau + ' : ' + social;
-      completer();
-      return startLoading();
+      const noms = siens().map(k => [RESEAUX[k], (draft[k] || '').trim()]);
+      if (!noms.some(([, nom]) => nom)) return invalidate(noms.length > 1 ? 'Écrivez au moins un nom, ou passez.' : 'Écrivez son nom, ou passez.');
+      return repondre(draft.reseau, (noms.length > 1 ? 'Réseaux : les deux. ' : '') + noms.map(([r, nom]) => r + ' : ' + (nom || 'nom pas donné')).join('. '));
     }
     const contact = MF.contact(draft[mode]);
     if (!contact || contact.type !== mode) {
@@ -381,7 +391,10 @@
     const m = metier(), l = ['Commune : ' + draft.commune];
     if (m) l.push('Métier : ' + nomMetier(m) + (draft.metier ? '' : ' (d’après le nom)'));
     if (draft.page) l.push(draft.page);
-    else if (draft.transmis) l.push('Aucune page Facebook ou Instagram (celle d’avant est retirée)');
+    else if (draft.choix || draft.transmis) {
+      const c = draft.choix;
+      l.push((!c || c === 'aucun' ? 'Réseaux : aucun, ni Facebook ni Instagram' : c === 'Les deux' ? 'Réseaux : les deux, Facebook et Instagram, noms pas donnés' : 'Réseaux : ' + c + ', nom pas donné') + (draft.transmis ? ' (celle d’avant est retirée)' : ''));
+    }
     return {type, cle:key, commerce, contact:v, courriel:mail || '', saisie:brut, travail: venu ? '' : l.join('. '), maquette: venu ? venu.s : slug, site:''};
   }
 
@@ -431,6 +444,14 @@
   }
   function relancer() { for (const x of reste) if (x.n >= 3 && !x.trop) x.n = 0; vider(); }
   window.addEventListener('online', relancer);
+
+  /* Sa réponse sur ses réseaux part toujours, « aucun » et « Passer » compris. */
+  function repondre(choix, page = '') {
+    draft.choix = choix;
+    draft.page = page;
+    completer();
+    startLoading();
+  }
 
   function afterContact() {
     const next = correcting || venu ? 'done' : 'social';
@@ -705,6 +726,7 @@
       <div class="px-copy">
         <h2 class="px-title" tabindex="-1">${venu ? 'C’est ' + ink('noté.') : 'Votre maquette<br>arrive ' + ink('sous 24 h.')}</h2>
         <p class="px-intro">${venu || fixe ? (email ? 'Je vous écris ' : 'Je vous appelle ') + `<span data-jour="${jour}">${MF.mot(jour)}</span>` : 'Je vous l’envoie'} ${email?'à':'au'} <strong></strong>${fixe && !venu ? ' pour vous l’envoyer' : ''}.</p>
+        ${!venu && draft.choix === 'aucun' ? '<p class="px-photos">Pour les photos, je prends celles de votre fiche Google, ou <a target="_blank" rel="noopener">vous m’envoyez les vôtres</a>.</p>' : ''}
         <p class="px-manque" hidden></p>
         ${trouvailles()}
         <button type="button" class="px-simple" data-act="edit">${icon('edit')}Corriger ${email?'mon e-mail':'mon numéro'}</button>
@@ -712,8 +734,9 @@
         <button type="button" class="px-btn" data-act="close">Fermer ${icon('check')}</button>
       </div>`;
     get('.px-intro strong').textContent = received.contact;
+    if (get('.px-photos')) get('.px-photos a').href = MF.wa(`Bonjour Mathys, voici des photos de ${received.commerce} pour ma maquette.`);
     get('.px-studio').dataset.phase = '4';
-    get('.px-studio').hidden = !!get('.px-trouve') && innerHeight < 812;
+    get('.px-studio').hidden = !!get('.px-trouve') && innerHeight < 812 || !!get('.px-photos') && innerHeight < 760;
     fillPreview();
     announce(get('.px-intro').textContent + ' À très vite, Mathys.');
     manque();
@@ -727,7 +750,7 @@
     if (zone.hidden === !dire) return;
     zone.hidden = !dire;
     if (!dire) return;
-    zone.innerHTML = 'Je n’ai pas encore reçu ' + (retrait ? 'le retrait de votre page' : 'votre page ' + draft.reseau) + '. <a target="_blank" rel="noopener">L’envoyer sur WhatsApp</a>';
+    zone.innerHTML = 'Je n’ai pas encore reçu ' + (retrait ? 'le retrait de votre page' : draft.choix === 'Les deux' ? 'vos pages' : 'votre page ' + draft.choix) + '. <a target="_blank" rel="noopener">L’envoyer sur WhatsApp</a>';
     zone.lastChild.href = MF.wa(message(x.p));
     announce(zone.textContent);
   }
@@ -742,8 +765,7 @@
     if (b && !busy) {
       if ('com' in b.dataset) { draft.commune = field().value = b.dataset.com; return submit(); }
       if ('met' in b.dataset) { draft.metier = b.dataset.met; search(); return show('contact', true); }
-      if (!b.dataset.res) { draft.reseau = draft.social = draft.page = ''; completer(); return startLoading(); }
-      if (draft.reseau !== b.dataset.res) draft.social = '';
+      if (!b.dataset.res) { draft.reseau = ''; return repondre('aucun'); }
       draft.reseau = b.dataset.res;
       return show('reseau', true);
     }
@@ -757,7 +779,7 @@
         mode = mode === 'tel' ? 'mail' : 'tel';
         show('contact', true);
         break;
-      case 'skip': draft.page = ''; completer(); startLoading(); break;
+      case 'skip': repondre(draft.reseau); break;
       case 'metier': remember(); show('metier'); break;
       case 'suite': phase++; stage(); break;
       case 'pause':
@@ -784,6 +806,10 @@
     if (event.key === 'Escape' && !event.isComposing) {
       event.preventDefault();
       fermer();
+    }
+    if (event.key === 'Enter' && !event.isComposing && event.target.dataset.page && event.target.enterKeyHint === 'next') { // le second nom est juste dessous
+      event.preventDefault();
+      focus(get('[data-page="ig"]'));
     }
     if (event.key !== 'Tab') return;
     const targets = [...dialog.querySelectorAll('button:not([hidden]),input,a[href]')];

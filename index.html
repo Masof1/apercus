@@ -671,6 +671,20 @@ html:has(.px-dialog[open]){overflow:hidden}
 .px-bande-x{display:grid;place-items:center}
 .px-bande-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media (prefers-reduced-motion:no-preference){.px-bande{animation:px-bande .28s cubic-bezier(.23,1,.32,1)}@keyframes px-bande{from{opacity:0;transform:translate(-50%,-10px)}}}
+/* Facebook, Instagram, les deux, aucun (27/12) */
+.px-duo{display:flex;flex:none;width:31px;height:31px;position:relative}
+.px-res .px-duo svg{position:absolute;width:21px;height:21px;left:0;top:0}
+.px-res .px-duo svg+svg{left:auto;top:auto;right:0;bottom:0;box-shadow:0 0 0 2px var(--carte);border-radius:6px}
+.px-dialog[data-step="reseau"] .px-intro{margin:14px 0 0}
+.px-dialog[data-step="reseau"] .px-frame{margin-top:20px}
+.px-dialog[data-step="reseau"] .px-frame+.px-frame{margin-top:10px}
+.px-entry>svg:not(.px-icon){width:26px;height:26px;flex:none}
+.px-photos{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--gris);max-width:27em;text-wrap:pretty}
+.px-photos a{color:var(--encre);text-decoration:underline;text-underline-offset:3px;padding:12px 0}
+@container px-window (max-width:850px) and (max-height:760px){.px-dialog[data-step="reseau"]:has([data-page="ig"]):has([data-page="fb"]) .px-scene{display:none}}
+@supports not (container-type:inline-size){@media (max-width:850px) and (max-height:760px){.px-dialog[data-step="reseau"]:has([data-page="ig"]):has([data-page="fb"]) .px-scene{display:none}}}
+@container px-window (max-width:850px){.px-photos{margin-inline:auto}}
+@supports not (container-type:inline-size){@media (max-width:850px){.px-photos{margin-inline:auto}}}
 </style>
 <style>.ru {
   --ru-courbe: clamp(16px, 3vw, 42px);
@@ -1508,7 +1522,7 @@ html.barre-nuit .bar-4 :focus-visible{outline-color:var(--miel)}
 <script src="/v9/demande.js?v=2612b" defer></script>
 <script defer src="/v9b/site.js?v=62feedb9"></script>
 <script defer src="/v9b/recherche.js?v=30c4b2a9"></script>
-<script defer src="/v9b/parcours.js?v=9d52fb5c"></script>
+<script defer src="/v9b/parcours.js?v=b1592f3a"></script>
 <script defer src="/v9b/brancher.js?v=f62f2085" onload="MFpret()" onerror="MFpret()"></script>
 <script src="/v9b/direct.js?v=18d3a30c" defer></script>
 <script defer src="/v9b/rue.js?v=d81fb663"></script>
