@@ -639,6 +639,7 @@ html:has(.px-dialog[open]){overflow:hidden}
 /* Passer : un vrai second bouton, toujours dans l'écran */
 .px-dialog .px-copy .px-passer{min-height:48px;padding:0 24px;margin:0;border-radius:99px;font-size:16px;background:var(--carte);color:var(--encre);box-shadow:inset 0 0 0 1.500px #8A7768}
 .px-dialog .px-buttons .px-passer{flex:none;min-height:56px}
+@media (max-width:420px){.px-dialog .px-buttons [data-act="skip"]{padding-inline:12px;font-size:15px}}
 .px-dialog[data-step="loading"] .px-copy .px-passer{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2;margin:14px 0 0;background:#3A2A1F;color:var(--clair);box-shadow:inset 0 0 0 1.500px #B7A28C}
 @container px-window (max-width:850px){.px-dialog[data-step="loading"] .px-copy .px-passer{margin:10px auto 0}}
 @supports not (container-type:inline-size){@media (max-width:850px){.px-dialog[data-step="loading"] .px-copy .px-passer{margin:10px auto 0}}}
@@ -1522,7 +1523,7 @@ html.barre-nuit .bar-4 :focus-visible{outline-color:var(--miel)}
 <script src="/v9/demande.js?v=2612b" defer></script>
 <script defer src="/v9b/site.js?v=62feedb9"></script>
 <script defer src="/v9b/recherche.js?v=30c4b2a9"></script>
-<script defer src="/v9b/parcours.js?v=b1592f3a"></script>
+<script defer src="/v9b/parcours.js?v=216cb0e0"></script>
 <script defer src="/v9b/brancher.js?v=f62f2085" onload="MFpret()" onerror="MFpret()"></script>
 <script src="/v9b/direct.js?v=18d3a30c" defer></script>
 <script defer src="/v9b/rue.js?v=d81fb663"></script>

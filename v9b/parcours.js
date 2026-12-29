@@ -269,15 +269,15 @@
             aria-describedby="px-error" ${step==='reseau'?`data-page="${siens()[0]}"`:'required'}>
         </div></div>`}
         <p id="px-error" role="alert"></p>
-        <div class="px-buttons">${step === 'reseau' ? '<button type="button" class="px-simple px-passer" data-act="skip">Passer</button>' : ''}<button type="submit" class="px-btn">${submit} ${icon('next')}</button></div>
+        <div class="px-buttons">${step === 'reseau' ? '<button type="button" class="px-simple px-passer" data-act="skip">Je ne sais plus</button>' : ''}<button type="submit" class="px-btn">${submit} ${icon('next')}</button></div>
         ${helper}${suite}
       </form>`;
     if (get('.px-choix')) get('.px-choix span').textContent = nomMetier(metier()) + ' ' + aLieu(draft.commune);
     field().placeholder = example;
     if (step !== 'reseau') field().value = draft[fieldKey()];
     for (const i of dialog.querySelectorAll('[data-page]')) {
-      i.placeholder = deux ? 'Ex. ' + example : example;
-      i.value = draft[i.dataset.page] || (deux ? '' : draft.name); // les deux : rien d’écrit à sa place
+      i.placeholder = deux ? 'Ex. ' + example : '';
+      i.value = draft[i.dataset.page] || '';
     }
     setSign();
     if (step === 'commune') propose();
@@ -366,7 +366,7 @@
     }
     if (step === 'reseau') {
       const noms = siens().map(k => [RESEAUX[k], (draft[k] || '').trim()]);
-      if (!noms.some(([, nom]) => nom)) return invalidate(noms.length > 1 ? 'Écrivez au moins un nom, ou passez.' : 'Écrivez son nom, ou passez.');
+      if (!noms.some(([, nom]) => nom)) return invalidate(noms.length > 1 ? 'Écrivez au moins un nom ou choisissez « Je ne sais plus ».' : 'Écrivez son nom ou choisissez « Je ne sais plus ».');
       return repondre(draft.reseau, (noms.length > 1 ? 'Réseaux : les deux. ' : '') + noms.map(([r, nom]) => r + ' : ' + (nom || 'nom pas donné')).join('. '));
     }
     const contact = MF.contact(draft[mode]);
@@ -445,7 +445,7 @@
   function relancer() { for (const x of reste) if (x.n >= 3 && !x.trop) x.n = 0; vider(); }
   window.addEventListener('online', relancer);
 
-  /* Sa réponse sur ses réseaux part toujours, « aucun » et « Passer » compris. */
+  /* Sa réponse sur ses réseaux part toujours, « aucun » et « Je ne sais plus » compris. */
   function repondre(choix, page = '') {
     draft.choix = choix;
     draft.page = page;
