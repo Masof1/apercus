@@ -1,0 +1,18 @@
+.local h1{font-size:clamp(48px,5.05vw,78px)}
+.local .slot a{font-weight:680;display:inline-block;color:var(--rust)}
+.local .hero .slot{max-width:48ch}
+.local .art{display:flex;justify-content:center;gap:0;align-items:center;text-decoration:none;background:var(--fond);padding:4% 2%;isolation:isolate}
+.local .art img{width:39%;height:auto;transform:rotate(-5deg);box-shadow:0 12px 24px #2515074d;border:5px solid #201913;border-radius:12% / 5.55%}
+.boulangerie{--fond:#c5ab7d}.salon-de-coiffure{--fond:#afc7b3}.namur{--fond:#e6bc89}.bruxelles{--fond:#dbbd87}.la-louviere{--fond:#b8accb}
+.ticket{position:relative;background:#fffcf4;box-shadow:0 10px 24px #27110535;width:51%;transform:rotate(3deg);border-radius:3px;padding:5% 4%;font-size:clamp(14px,1.3vw,20px)}
+.ticket strong,.ticket span,.ticket b{display:block}
+.ticket strong{font:500 clamp(26px,2.4vw,36px)/1.08 News,serif;letter-spacing:-.03em;padding:12% 0 7%;margin-top:8%;border-top:1px dashed #806c58}
+.ticket b{margin-top:14%;font-size:.88em;text-decoration:underline;text-underline-offset:4px;color:#90300a;min-height:24px}
+.ticket .lieu{font-size:.84em;font-weight:650}
+.local blockquote{margin:1.2em 0;font:500 1.4em/1.26 News,serif;color:#90300a}
+.local .gallery+ .btn{margin-top:36px}
+.local .read p a{text-decoration-color:var(--rust)}
+.local .art:hover b{text-decoration-thickness:2px}
+@media(max-width:800px){.local h1{font-size:clamp(39px,10.8vw,60px)}.local .hero{min-height:0}.ticket strong{font-size:clamp(21px,6.1vw,29px)}.local .art img{border-width:3px}.ticket b{font-size:13px}.local .art{margin-inline:auto}.local .hero p.slot{margin:16px 0}.local .hero p{margin-top:12px}}
+.langues{min-width:0;margin:28px 0;padding:20px;border:1px solid #aa9173}.langues input{accent-color:var(--rust);width:18px;height:18px;vertical-align:middle}.langues label{display:inline-block;padding:10px 6px;cursor:pointer}.langues input:checked+label{color:#90300a;font-weight:650}.langues h3{margin-top:16px}.langues p{margin-top:8px}#fr:checked~div[lang=nl],#nl:checked~div[lang=fr]{display:none}
+.langues input{display:inline-block;margin:0 3px;padding:0}.langues label{line-height:24px}.local .offre{font-size:clamp(16px,1.3vw,19px);margin:18px 0}.offre a{font-weight:680;display:block;margin-bottom:3px;font-size:1.24em;color:var(--rust);text-decoration:none}.offre a:hover{text-decoration:underline}
